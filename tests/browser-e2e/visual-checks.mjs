@@ -257,7 +257,7 @@ export const CHECKPOINTS = [
     expect: [
       "In-page back arrow and AI title are visible; the section form fills the viewport width",
       "Provider select, API key and API base fields are fully visible with no horizontal clipping",
-      "Provider add (+) sits beside its label without overlapping it; the select below stays aligned (its 44×44px hit area is asserted by the scenario's touch-target check)",
+      "Provider add (+) is a visible 44×44 button with a border/background and a legible plus glyph; labels wrap without overlap",
     ],
   },
   {

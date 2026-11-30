@@ -120,6 +120,18 @@ async function metrics(page) {
       addOverlaps,
       picker: rect(picker),
       pickerButton: rect(picker?.shadowRoot?.querySelector(".button")),
+      iconButton: (() => {
+        const button = document.getElementById("btnAddCustomProvider");
+        if (!button) return null;
+        const style = getComputedStyle(button);
+        return {
+          ...rect(button),
+          borderTop: parseFloat(style.borderTopWidth),
+          backgroundColor: style.backgroundColor,
+          fontSize: parseFloat(style.fontSize),
+          borderRadius: style.borderRadius,
+        };
+      })(),
       sidebarDisplay: getComputedStyle(document.getElementById("sideBar")).display,
       menuDisplay: getComputedStyle(document.getElementById("btnOpenMenu")).display,
       desktopSelectHeight: Math.round(document.getElementById("selectTargetLanguage")?.getBoundingClientRect().height || 0),
@@ -237,6 +249,11 @@ export async function run(scope) {
           assert(m.pickerButton && m.pickerButton.w >= 44 && m.pickerButton.h >= 44, `360 style: picker button ${JSON.stringify(m.pickerButton)}`);
         }
         if (id === "ai") {
+          assert(m.iconButton, "360 ai: provider add button missing");
+          assert(m.iconButton.w >= 44 && m.iconButton.h >= 44, `360 ai: provider add button ${JSON.stringify(m.iconButton)}`);
+          assert(m.iconButton.borderTop >= 1, `360 ai: provider add button has no visible border ${JSON.stringify(m.iconButton)}`);
+          assert(m.iconButton.backgroundColor !== "rgba(0, 0, 0, 0)", `360 ai: provider add button has no background ${JSON.stringify(m.iconButton)}`);
+          assert(m.iconButton.fontSize >= 18, `360 ai: provider add glyph is ${m.iconButton.fontSize}px`);
           await screenshotCheckpoint(page, "options-mobile-ai", { scenario: name });
         } else if (id === "translations") {
           await screenshotCheckpoint(page, "options-mobile-translations", { scenario: name });

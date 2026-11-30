@@ -317,10 +317,19 @@ select {
   }
 
   .dt-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 44px;
     min-height: 44px;
     padding: 0;
-    font-size: 20px;
+    font-size: 22px !important; /* .w3-tiny sets 10px !important; without this the + stays tiny */
+    line-height: 1;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background-color: #e6e6e6;
+    color: #111;
+    vertical-align: middle;
   }
 
   .list li {
