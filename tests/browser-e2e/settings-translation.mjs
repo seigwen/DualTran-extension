@@ -1284,6 +1284,15 @@ async function s11ColdStartPersistence(scope) {
     // 导航到选项页的翻译标签
     await isolatedPage.goto(`chrome-extension://${isolatedExtId}/options/options.html#ai`, { waitUntil: "load" });
     await isolatedPage.waitForTimeout(1000);
+    // 冷启动上下文的 provider 列表依赖 models.dev 首取，固定 1s 存在竞态；
+    // 等到列表真正填充（上限 10s），断言本身保持不变。
+    await isolatedPage
+      .waitForFunction(
+        () => document.getElementById("aiProvider")?.options.length > 0,
+        null,
+        { timeout: 10000 }
+      )
+      .catch(() => {});
 
     // 验证 AI 提供商面板加载
     const hasProviderSelect = await isolatedPage.evaluate(() => {

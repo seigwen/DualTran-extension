@@ -413,6 +413,7 @@
 import twpLang from "../lib/languages.js" // Import language utilities
 import twpConfig from "../lib/config.js" // Import config storage module
 import platformInfo from "../lib/platformInfo.js" // Import platform info (detect mobile, etc.)
+import { buildHomeEntries, resolveView } from "./mobileLayout.js"; // Pure mobile navigation helpers (plan 120)
 import "../lib/i18n.js" // Import i18n initialization script (side-effect import)
 import { createAiOptionsController } from "./aiOptionsController.js";
 import { enableDarkMode, disableDarkMode } from "./darkmode.js"; // Import dark mode toggle functions
@@ -435,64 +436,266 @@ twpConfig.onReady(function () {
     document.head.appendChild(style); // Inject into page
   }
 
-  let sideBarIsVisible = false; // Track whether sidebar is currently expanded; false when page width is small (typically mobile), true when expanded
+  const phoneQuery = window.matchMedia("(max-width: 600px)");
+  const tabletQuery = window.matchMedia("(max-width: 992px)");
+  const SECTION_IDS = [
+    "languages",
+    "sites",
+    "translations",
+    "ai",
+    "style",
+    "hotkeys",
+    "storage",
+    "others",
+    "feedback",
+  ];
+  const sectionElements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+  const homeList = document.getElementById("mobileHomeList");
+  const headerTitle = document.getElementById("mobileHeaderTitle");
+  const brandLabel = headerTitle ? headerTitle.textContent.trim() : "";
+  const backButton = document.getElementById("btnBackToSettings");
+  const settingsLabel = i18nOrDefault("lblSettings", "Settings");
+  const isMobileUA = Boolean(platformInfo.isMobile && platformInfo.isMobile.any);
 
-  $("#btnOpenMenu").onclick = (e) => { // Bind click event for menu button, located at top-right corner, visible on mobile.
-    $("#menuContainer").classList.toggle("change"); // Toggle animation/style class
+  let sideBarIsVisible = false; // Drawer state for tablet widths.
+  let lastRenderedView = null;
+  let homeScrollY = 0;
+  let restoreHomeScroll = false;
 
-    if (sideBarIsVisible) { // If currently shown, hide it
-      $("#sideBar").style.display = "none";
-      sideBarIsVisible = false; // Update state
-    } else { // If currently hidden, show it
-      $("#sideBar").style.display = "block";
-      sideBarIsVisible = true; // Update state
-    }
-  };
+  if (backButton) {
+    // The back button returns to the settings home. Label it with the previous
+    // screen name, matching the platform convention without adding an i18n key.
+    backButton.setAttribute("aria-label", settingsLabel);
+    backButton.setAttribute("title", settingsLabel);
+  }
 
   /**
-   * Callback function for url hash change event
-   * When the url hash changes, show the element represented by the hash (tab content) and hide others
+   * Sections available in the current navigation mode. On a mobile user agent
+   * the desktop-only Hotkeys section is hidden by CSS, so it must not be
+   * reachable from the phone home list or a deep link.
    */
-  function hashchange() { // Handle address bar #hash switching
-    const hash = location.hash || "#languages"; // Current hash, defaults to languages tab
-    const divs = [ // Collection of all tab content blocks
-      $("#languages"),
-      $("#sites"),
-      $("#translations"),
-      $("#ai"),
-      $("#style"),
-      $("#hotkeys"),
-      $("#storage"),
-      $("#others"),
-      $("#feedback"),
-    ];
-    divs.forEach((element) => { // Hide all uniformly
-      element.style.display = "none";
+  function visibleSectionIds() {
+    return SECTION_IDS.filter((id) => {
+      if (!isMobileUA) return true;
+      const element = document.getElementById(id);
+      return Boolean(element) && !element.classList.contains("desktopOnly");
     });
-
-    document.querySelectorAll("nav a").forEach((a) => { // Remove all navigation highlights
-      a.classList.remove("w3-light-grey");
-    });
-
-    if($(hash).style.display){ // If the element for current hash has a display property (this check seems redundant)
-      $(hash).style.display = "block"; // Show the corresponding tab
-    }
-    $('a[href="' + hash + '"]').classList.add("w3-light-grey"); // Highlight the corresponding nav link
-
-    let text; // Title text
-    text = chrome.i18n.getMessage("lblSettings"); // Get localized title
-
-    $("#itemSelectedName").textContent = text; // Update the selected item name displayed in header
-
-    if (sideBarIsVisible) { // If sidebar is currently shown, toggle to hidden (close on mobile after click)
-      $("#menuContainer").classList.toggle("change"); // Sync button visual state
-      $("#sideBar").style.display = "none"; // Hide sidebar
-      sideBarIsVisible = false; // Update state
-    }
-
   }
-  hashchange(); // On init, show the tab corresponding to current hash
-  window.addEventListener("hashchange", hashchange); // Listen for hash changes
+
+  /** Read a section label from the sidebar (the single i18n source). */
+  function sectionLabel(id) {
+    const link = document.querySelector('nav a[href="#' + id + '"]');
+    return link ? link.textContent.trim() : "";
+  }
+
+  /** Build the phone home list from the already-localized sidebar anchors. */
+  function buildMobileHome() {
+    if (!homeList) return;
+    homeList.textContent = "";
+    const entries = buildHomeEntries(Array.from(document.querySelectorAll("nav a")), { isMobileUA });
+    for (const entry of entries) {
+      const row = document.createElement("a");
+      row.className = "dt-home-row";
+      row.href = entry.href;
+      row.dataset.sectionId = entry.id;
+      row.textContent = entry.label;
+      row.addEventListener("click", (event) => {
+        if (!phoneQuery.matches) return;
+        event.preventDefault();
+        openSection(entry.id);
+      });
+      homeList.appendChild(row);
+    }
+  }
+
+  /** Close the tablet drawer. On desktop the sidebar is CSS-driven. */
+  function closeDrawer() {
+    const sideBar = document.getElementById("sideBar");
+    const backdrop = document.getElementById("sideBarBackdrop");
+    const menuContainer = document.getElementById("menuContainer");
+
+    if (!tabletQuery.matches) {
+      if (sideBar) sideBar.style.display = "";
+      if (backdrop) backdrop.classList.remove("dt-visible");
+      if (menuContainer) menuContainer.classList.remove("change");
+      sideBarIsVisible = false;
+      return;
+    }
+
+    if (sideBar) sideBar.style.display = "none";
+    if (backdrop) backdrop.classList.remove("dt-visible");
+    if (menuContainer) menuContainer.classList.remove("change");
+    sideBarIsVisible = false;
+  }
+
+  /** Open or close the tablet drawer (the phone never uses it). */
+  function setDrawer(open) {
+    if (!tabletQuery.matches || phoneQuery.matches) return;
+    const sideBar = document.getElementById("sideBar");
+    const backdrop = document.getElementById("sideBarBackdrop");
+    const menuContainer = document.getElementById("menuContainer");
+    if (sideBar) sideBar.style.display = open ? "block" : "none";
+    if (backdrop) backdrop.classList.toggle("dt-visible", open);
+    if (menuContainer) menuContainer.classList.toggle("change", open);
+    sideBarIsVisible = open;
+  }
+
+  /** Enter a section on a phone, keeping a history entry for the back button. */
+  function openSection(id, { push = true } = {}) {
+    if (phoneQuery.matches) {
+      homeScrollY = window.scrollY;
+      if (push) {
+        try {
+          history.pushState({ dtView: id }, "", "#" + id);
+        } catch (error) {
+          debugLog("[options.js] pushState failed; falling back to hash navigation", error);
+          location.hash = "#" + id;
+          return;
+        }
+      }
+    }
+    renderView();
+    if (phoneQuery.matches) window.scrollTo(0, 0);
+  }
+
+  /** Return from a section to the phone home list. */
+  function goHome() {
+    if (!phoneQuery.matches) {
+      location.hash = "#languages";
+      return;
+    }
+    restoreHomeScroll = true;
+    if (history.state && history.state.dtView && history.state.dtView !== "home") {
+      history.back();
+      return;
+    }
+    try {
+      history.replaceState({ dtView: "home" }, "", location.pathname + location.search);
+    } catch (error) {
+      debugLog("[options.js] replaceState failed; falling back to #home", error);
+      location.hash = "#home";
+      return;
+    }
+    renderView();
+  }
+
+  /** Render the single visible view and keep all navigation chrome in sync. */
+  function renderView() {
+    const isPhone = phoneQuery.matches;
+    const view = resolveView({ hash: location.hash, isPhone, sectionIds: visibleSectionIds() });
+    const isHome = view === "home";
+    const viewChanged = view !== lastRenderedView;
+
+    document.body.classList.toggle("dt-mobile-home", isPhone && isHome);
+    document.body.classList.toggle("dt-mobile-section", isPhone && !isHome);
+
+    for (const element of sectionElements) element.style.display = "none";
+    if (!isHome) {
+      const target = document.getElementById(view);
+      if (target) target.style.display = "block";
+    }
+
+    for (const link of document.querySelectorAll("nav a")) link.classList.remove("w3-light-grey");
+    if (!isHome) {
+      const activeLink = document.querySelector('nav a[href="#' + view + '"]');
+      if (activeLink) activeLink.classList.add("w3-light-grey");
+    }
+
+    const heading = document.getElementById("itemSelectedName");
+    if (heading) {
+      heading.textContent = settingsLabel;
+      heading.style.display = isPhone && !isHome ? "none" : "";
+    }
+
+    if (headerTitle) {
+      headerTitle.textContent = isPhone && !isHome ? sectionLabel(view) || brandLabel : brandLabel;
+    }
+
+    closeDrawer();
+
+    if (viewChanged) {
+      if (isPhone && isHome && restoreHomeScroll) {
+        restoreHomeScroll = false;
+        window.scrollTo(0, homeScrollY);
+      } else if (!isHome) {
+        window.scrollTo(0, 0);
+      }
+      lastRenderedView = view;
+    }
+  }
+
+  buildMobileHome();
+
+  if (phoneQuery.matches) {
+    const initialView = resolveView({ hash: location.hash, isPhone: true, sectionIds: visibleSectionIds() });
+    try {
+      // Keep a home entry underneath a deep-linked section so Back is in-app.
+      history.replaceState({ dtView: "home" }, "", location.pathname + location.search);
+      if (initialView !== "home") history.pushState({ dtView: initialView }, "", "#" + initialView);
+    } catch (error) {
+      debugLog("[options.js] initial history seed failed", error);
+      if (initialView !== "home") location.hash = "#" + initialView;
+    }
+  }
+
+  renderView();
+
+  window.addEventListener("hashchange", renderView);
+  window.addEventListener("popstate", renderView);
+  window.addEventListener("resize", () => {
+    syncColorPickerSizes();
+    renderView();
+  });
+
+  const onPhoneViewportChange = () => {
+    syncColorPickerSizes();
+    renderView();
+  };
+  if (phoneQuery.addEventListener) phoneQuery.addEventListener("change", onPhoneViewportChange);
+  else if (phoneQuery.addListener) phoneQuery.addListener(onPhoneViewportChange);
+
+  $("#btnOpenMenu").onclick = () => {
+    if (phoneQuery.matches) return;
+    setDrawer(!sideBarIsVisible);
+  };
+
+  const backdrop = document.getElementById("sideBarBackdrop");
+  if (backdrop) backdrop.addEventListener("click", () => setDrawer(false));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setDrawer(false);
+  });
+
+  if (backButton) {
+    backButton.addEventListener("click", (event) => {
+      if (!phoneQuery.matches) return;
+      event.preventDefault();
+      goHome();
+    });
+  }
+
+  /** Keep the color picker's shadow-DOM button at a touch size below 993px. */
+  function syncColorPickerSizes() {
+    const useTouchSize = tabletQuery.matches;
+    for (const picker of document.querySelectorAll("toolcool-color-picker")) {
+      if (!picker.shadowRoot) continue;
+      const existing = picker.shadowRoot.querySelector("style[data-dt-mobile]");
+      if (!useTouchSize) {
+        if (existing) existing.remove();
+        continue;
+      }
+      if (existing) continue;
+      const style = document.createElement("style");
+      style.setAttribute("data-dt-mobile", "1");
+      style.textContent = ".button{width:100%;height:44px}";
+      picker.shadowRoot.appendChild(style);
+    }
+  }
+
+  syncColorPickerSizes();
+  if (window.customElements && window.customElements.whenDefined) {
+    window.customElements.whenDefined("toolcool-color-picker").then(syncColorPickerSizes).catch(() => {});
+  }
 
   /**
    * Fill language list for a dropdown

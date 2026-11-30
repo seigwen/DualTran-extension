@@ -16,7 +16,7 @@
   </style>
 </head>
 
-<body class="w3-content" style="min-width: 1080px; min-height: 600px;">
+<body class="w3-content">
   <nav class="w3-sidebar w3-bar-block w3-collapse w3-top" style="z-index: 3; width: 300px" id="sideBar">
     <div class="w3-container w3-display-container w3-padding-16">
       <h3 class="w3-wide"><b>DualTran</b></h3>
@@ -34,9 +34,14 @@
     </div>
   </nav>
 
+  <div id="sideBarBackdrop" class="dt-sidebar-backdrop" aria-hidden="true"></div>
+
   <header class="w3-bar w3-top w3-black w3-hide-large w3-xlarge" id="header">
-    <div class="w3-bar-item w3-padding-20 w3-wide">DualTran</div>
-    <a class="w3-bar-item  w3-padding-24 w3-right" id="btnOpenMenu">
+    <a class="w3-bar-item dt-back-button" id="btnBackToSettings" href="#home">
+      <span class="dt-back-chevron" aria-hidden="true"></span>
+    </a>
+    <div class="w3-bar-item w3-padding-20 w3-wide dt-header-title" id="mobileHeaderTitle">DualTran</div>
+    <a class="w3-bar-item w3-padding-24 w3-right dt-menu-button" id="btnOpenMenu">
       <div class="menu-container" id="menuContainer">
         <div class="bar1"></div>
         <div class="bar2"></div>
@@ -51,10 +56,12 @@
     <div class="w3-hide-large" style="margin-top: 83px"></div>
 
     <header class="w3-container w3-xlarge">
-      <p id="itemSelectedName" data-i18n="lblSettings" style="float: left">
+      <p id="itemSelectedName" class="dt-page-heading" data-i18n="lblSettings" style="float: left">
         Settings
       </p>
     </header>
+
+    <div id="mobileHomeList" class="dt-home-list"></div>
 
     <div>
       <div id="languages" class="w3-container">
@@ -92,7 +99,7 @@
           </li>
         </ul>
         <br />
-        <div class="w3-display-container w3-padding w3-margin-top">
+        <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
           <div class="w3-display-left">
             <p>
               <b data-i18n="lblNeverTranslateLangs">Never translate these languages</b>
@@ -112,7 +119,7 @@
         <ul id="neverTranslateLangs" class="w3-ul w3-card-4 w3-margin w3-round list"></ul>
         <div class="desktopOnly">
           <br />
-          <div class="w3-display-container w3-padding w3-margin-top">
+          <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
             <div class="w3-display-left">
               <p>
                 <b data-i18n="optionsAlwaysTranslate">Always translate these languages with Google</b>
@@ -133,7 +140,7 @@
         </div>
         <div class="desktopOnly">
           <br />
-          <div class="w3-display-container w3-padding w3-margin-top">
+          <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
             <div class="w3-display-left">
               <p>
                 <b data-i18n="optionsAlwaysTranslateWithAi">Always translate these languages with AI</b>
@@ -154,7 +161,7 @@
         </div>
         <div class="desktopOnly">
           <br />
-          <div class="w3-display-container w3-padding w3-margin-top">
+          <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
             <div class="w3-display-left">
               <p>
                 <b data-i18n="lblShowTranslatedHoveringLangs">Show translated text when hovering over sites with these
@@ -178,7 +185,7 @@
 
       <div id="sites" class="w3-container">
         <div class="desktopOnly">
-          <div class="w3-display-container w3-padding w3-margin-top">
+          <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
             <div class="w3-display-left">
               <p>
                 <b data-i18n="lblAlwaysTranslateSites">Always translate these sites with Google</b>
@@ -195,7 +202,7 @@
         </div>
         <div class="desktopOnly">
           <br />
-          <div class="w3-display-container w3-padding w3-margin-top">
+          <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
             <div class="w3-display-left">
               <p>
                 <b data-i18n="lblAlwaysTranslateSitesWithAi">Always translate these sites with AI</b>
@@ -211,7 +218,7 @@
           <ul id="alwaysTranslateSitesAI" class="w3-ul w3-card-4 w3-margin w3-round list"></ul>
         </div>
         <br />
-        <div class="w3-display-container w3-padding w3-margin-top">
+        <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
           <div class="w3-display-left">
             <p>
               <b data-i18n="optionsNeverTranslate">Never translate these sites</b>
@@ -227,7 +234,7 @@
         <ul id="neverTranslateSites" class="w3-ul w3-card-4 w3-margin w3-round list"></ul>
         <div class="desktopOnly">
           <br />
-          <div class="w3-display-container w3-padding w3-margin-top">
+          <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
             <div class="w3-display-left">
               <p>
                 <b data-i18n="lblShowTranslatedHoveringSites">Show translated text when hovering on these sites</b>
@@ -244,7 +251,7 @@
         </div>
         <div class="desktopOnly">
           <br />
-          <div class="w3-display-container w3-padding w3-margin-top">
+          <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
             <div class="w3-display-left">
               <p>
                 <b data-i18n="optionsAddToCustomDictionary">Add to custom dictionary (This allows you to skip certain
@@ -423,7 +430,7 @@
         </select>
         <br />
         <p><b data-i18n="lblAiProvider">AI provider</b>
-          <button id="btnAddCustomProvider" class="w3-btn w3-tiny w3-round" style="margin-left:8px;padding:2px 8px;" title="Add a custom provider not in the list" data-i18n-title="btnAddCustomProviderTooltip">+</button>
+          <button id="btnAddCustomProvider" class="w3-btn w3-tiny w3-round dt-icon-btn" title="Add a custom provider not in the list" data-i18n-title="btnAddCustomProviderTooltip">+</button>
         </p>
         <select id="aiProvider" class="w3-select w3-margin">
           <!-- Options populated dynamically from providerRegistry.js -->
@@ -444,7 +451,7 @@
             <br />
             <p>
               <b id="genericModelLabel">Model</b> <span class="model-loading-msg" data-i18n="msgLoadingModels">Loading...</span>
-              <button id="btnAddCustomModel" class="w3-btn w3-tiny w3-round" style="margin-left:8px;padding:2px 8px;" title="Add a custom model" data-i18n-title="btnAddCustomModelTooltip">+</button>
+              <button id="btnAddCustomModel" class="w3-btn w3-tiny w3-round dt-icon-btn" title="Add a custom model" data-i18n-title="btnAddCustomModelTooltip">+</button>
             </p>
             <select id="genericModel" class="w3-select w3-margin" disabled>
               <option value="" disabled data-i18n="msgLoadingModels">Loading...</option>
@@ -476,7 +483,7 @@
         <p>
           <b data-i18n="lblTranslatedStyle">Color of translated text </b>
         </p>
-        <div class="w3-margin">
+        <div class="w3-margin dt-color-row">
           <toolcool-color-picker id="translatedColorEyeDropper"></toolcool-color-picker>
           <button id="resetTranslatedColor" data-i18n="lblReset">reset</button>
         </div>
@@ -484,7 +491,7 @@
         <p>
           <b data-i18n="lblAiTranslatedStyle">Color of AI translated text</b>
         </p>
-        <div class="w3-margin">
+        <div class="w3-margin dt-color-row">
           <toolcool-color-picker id="aiTranslatedColorEyeDropper"></toolcool-color-picker>
           <button id="resetAiTranslatedColor" data-i18n="lblReset">reset</button>
         </div>
