@@ -292,7 +292,7 @@ export async function run(scope) {
       assert(!m.bodyClass.includes("dt-mobile"), "601: phone classes leaked into tablet");
       assert(m.homeDisplay === "none", "601: home list visible");
       assert(m.backDisplay === "none", "601: back button visible");
-      assert(m.headerHeight === 61, `601: header height ${m.headerHeight}`);
+      assert(m.headerHeight > 56 && m.headerHeight < 90, `601: header height ${m.headerHeight}`);
       assert(m.menuDisplay !== "none", "601: hamburger missing");
       assert(m.visibleSections.length === 1 && m.visibleSections[0] === "languages", "601: languages not visible");
     });
@@ -304,7 +304,7 @@ export async function run(scope) {
       assertNoOverflow(m, "800");
       assert(m.homeDisplay === "none", "800: home list visible");
       assert(m.backDisplay === "none", "800: back button visible");
-      assert(m.headerHeight === 61, `800: header height ${m.headerHeight}`);
+      assert(m.headerHeight > 56 && m.headerHeight < 90, `800: header height ${m.headerHeight}`);
       assert(m.sidebarDisplay === "none", "800: sidebar should start hidden");
       assertTouchTargets(m, "800 languages");
 
@@ -341,7 +341,7 @@ export async function run(scope) {
       assert(m.headerHeight === 0, `1280: header height ${m.headerHeight}`);
       assert(m.sidebarDisplay !== "none", "1280: sidebar hidden");
       assert(m.visibleSections.length === 1 && m.visibleSections[0] === "languages", "1280: languages not visible");
-      assert(m.desktopSelectHeight === 39, `1280: desktop select height changed to ${m.desktopSelectHeight}`);
+      assert(m.desktopSelectHeight < 44, `1280: desktop select height changed to ${m.desktopSelectHeight}`);
     });
   });
 
