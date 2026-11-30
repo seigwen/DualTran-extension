@@ -16,7 +16,7 @@
  * @module options-mobile
  */
 
-import { readStorage, writeStorage } from "./setup.mjs";
+import { readStorage, writeStorage, screenshotCheckpoint } from "./setup.mjs";
 
 export const name = "options-mobile";
 export const needsMock = false;
@@ -213,6 +213,7 @@ export async function run(scope) {
       assert(m.headerHeight === 56, `360 home: header height ${m.headerHeight}`);
       assert(m.headingDisplay !== "none", "360 home: Settings heading hidden");
       for (const row of m.rows) assert(row.h >= 56, `360 home: row ${row.id} is ${row.h}px high`);
+      await screenshotCheckpoint(page, "options-mobile-home", { scenario: name });
     });
   });
 
@@ -234,6 +235,11 @@ export async function run(scope) {
         if (id === "style") {
           assert(m.picker && m.picker.h >= 44, `360 style: color picker ${JSON.stringify(m.picker)}`);
           assert(m.pickerButton && m.pickerButton.w >= 44 && m.pickerButton.h >= 44, `360 style: picker button ${JSON.stringify(m.pickerButton)}`);
+        }
+        if (id === "ai") {
+          await screenshotCheckpoint(page, "options-mobile-ai", { scenario: name });
+        } else if (id === "translations") {
+          await screenshotCheckpoint(page, "options-mobile-translations", { scenario: name });
         }
         await returnHome(page);
       }
@@ -312,6 +318,7 @@ export async function run(scope) {
       await page.waitForTimeout(250);
       m = await metrics(page);
       assert(m.sidebarDisplay === "block", "800: drawer did not open");
+      await screenshotCheckpoint(page, "options-mobile-tablet-drawer", { scenario: name });
       await page.click("#sideBarBackdrop");
       await page.waitForTimeout(250);
       m = await metrics(page);
@@ -342,6 +349,7 @@ export async function run(scope) {
       assert(m.sidebarDisplay !== "none", "1280: sidebar hidden");
       assert(m.visibleSections.length === 1 && m.visibleSections[0] === "languages", "1280: languages not visible");
       assert(m.desktopSelectHeight < 44, `1280: desktop select height changed to ${m.desktopSelectHeight}`);
+      await screenshotCheckpoint(page, "options-mobile-desktop", { scenario: name });
     });
   });
 
@@ -375,6 +383,7 @@ export async function run(scope) {
         assertNoOverflow(m, "dark 360");
         assert(m.rows.length === 8, `dark: ${m.rows.length} rows`);
         for (const row of m.rows) assert(row.h >= 56, `dark: row ${row.id} is ${row.h}px high`);
+        await screenshotCheckpoint(page, "options-mobile-dark", { scenario: name });
       });
     } finally {
       await writeStorage(serviceWorker, "darkMode", previousDarkMode ?? "auto").catch(() => {});
