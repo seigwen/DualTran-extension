@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-11-30
+
+### Added
+- **One alphabetical provider list, and the endpoint fills itself in** — the options page now shows built-in providers and the models.dev catalogue as a single list (aliases de-duplicated, custom providers last), and choosing a provider writes its API base URL into the endpoint field. A value the user typed is never overwritten.
+
+### Changed
+- **A fresh install has no AI provider.** The provider picker starts empty with a readable empty state, the model picker stays disabled until a provider is chosen, and the reasoning selector keeps its "lowest" intent. This matches every DualTran host.
+
+### Fixed
+- **Google failures are surfaced instead of shipped as empty translations** — when the Google endpoint fails, the engine reports the failure and leaves the page untouched instead of writing empty translation spans.
+- **AI page translation keeps working when Google fails first** — a failing Google pass no longer takes the AI pass down with it.
+- **AI blocks are registered from the source DOM scan** — `replaceOriginal` and `newLine` both resolve the live span before writing, so a result can no longer land in a detached node after restore.
+
 ## [2.3.0] - 2026-10-27
 
 ### Added
