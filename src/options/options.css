@@ -307,6 +307,10 @@ select {
     margin-right: 0 !important;
   }
 
+  select.w3-select {
+    text-overflow: ellipsis;
+  }
+
   input[type="range"] {
     width: 100%;
     min-height: 44px;
@@ -523,6 +527,28 @@ select {
   input[type="checkbox"].check {
     width: 20px;
     height: 20px;
+  }
+
+  /* The four advanced checkboxes are sibling input/label pairs. Grid keeps
+     each checkbox beside its own label even when the label wraps. */
+  #translateSelectedAdvancedOptions {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: center;
+  }
+
+  #translateSelectedAdvancedOptions .check {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  #translateSelectedAdvancedOptions label {
+    grid-column: 2;
+  }
+
+  #translateSelectedAdvancedOptions br {
+    display: none;
   }
 
   input[type="range"] {
