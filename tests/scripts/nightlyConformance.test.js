@@ -109,7 +109,7 @@ exit 0
     FAKE_ROOT: root,
     CALLS: calls,
     NOTIFY_ARGS: notifyArgs,
-    NIGHTLY_LOG: log,
+    NIGHTLY_CONFORMANCE_LOG: log,
     NIGHTLY_NOTIFY: notify,
     FAIL_STEP: failStep,
   };
@@ -125,20 +125,22 @@ exit 0
   const notification = existsSync(notifyArgs)
     ? readFileSync(notifyArgs, "utf8")
     : "";
-  return { result, callLines, notification };
+  const logText = existsSync(log) ? readFileSync(log, "utf8") : "";
+  return { result, callLines, notification, logText };
 }
 
 describe("scripts/nightly.sh — clean build + honest failure mail", () => {
   it("removes a stale dist before the chrome build so the previous release's firefox artifact cannot fail the postbuild guards", () => {
-    const { result, callLines, notification } = createSandbox();
+    const { result, callLines, notification, logText } = createSandbox();
     expect(result.status).toBe(0);
     expect(callLines[0]).toBe("npm run build dist=absent");
     expect(callLines).toContain("npm run build:firefox dist=present");
     expect(notification).toBe("");
+    expect(logText).toContain("all green");
   });
 
   it("reports the failing test tail and the failing stage when the chrome postbuild guards fail", () => {
-    const { result, callLines, notification } = createSandbox({
+    const { result, callLines, notification, logText } = createSandbox({
       failStep: "chrome",
     });
     expect(result.status).toBe(1);
@@ -148,11 +150,15 @@ describe("scripts/nightly.sh — clean build + honest failure mail", () => {
     );
     expect(notification).not.toContain("Chromium 构建失败");
     expect(callLines).not.toContain("npm run build:firefox dist=present");
+    expect(logText).toContain("Chrome 构建/产物校验 failed");
   });
 
   it("names the firefox stage when the firefox build fails", () => {
-    const { result, notification } = createSandbox({ failStep: "firefox" });
+    const { result, notification, logText } = createSandbox({
+      failStep: "firefox",
+    });
     expect(result.status).toBe(1);
     expect(notification).toContain("Firefox 构建/产物校验失败");
+    expect(logText).toContain("Firefox 构建/产物校验 failed");
   });
 });
