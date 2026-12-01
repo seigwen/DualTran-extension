@@ -230,6 +230,88 @@ export const CHECKPOINTS = [
       "Reset buttons aligned next to their pickers, no clipped text",
     ],
   },
+  // ── options mobile (plan 120) ─────────────────────────────
+  // Captured by the options-mobile scenario at phone/tablet/desktop widths.
+  // These are visual backstops for layout defects that the DOM assertions
+  // above cannot name (overlap, clipping, unexpected scroll, broken chrome).
+  {
+    id: "options-mobile-home",
+    scenario: "options-mobile",
+    capture: {
+      page: "options.html (360×900, Android UA)",
+      when: "fresh load: section home",
+    },
+    expect: [
+      "Black DualTran app bar with a 56dp class title; Settings heading visible; no back arrow",
+      "Exactly 8 full-width rows, each with a right chevron; labels legible and not clipped",
+      "No horizontal scrollbar, no zoomed-out/desktop-width content, no blank or duplicated rows",
+    ],
+  },
+  {
+    id: "options-mobile-ai",
+    scenario: "options-mobile",
+    capture: {
+      page: "options.html#ai (360×900, Android UA)",
+      when: "AI section opened from the phone home list",
+    },
+    expect: [
+      "In-page back arrow and AI title are visible; the section form fills the viewport width",
+      "Provider select, API key and API base fields are fully visible with no horizontal clipping",
+      "Provider add (+) is a visible 44×44 button with a border/background and a legible plus glyph; labels wrap without overlap",
+    ],
+  },
+  {
+    id: "options-mobile-translations",
+    scenario: "options-mobile",
+    capture: {
+      page: "options.html#translations (360×900, Android UA)",
+      when: "Translations section opened from the phone home list",
+    },
+    expect: [
+      "Checkbox sits left of its label with a consistent gap; long labels wrap and are never clipped",
+      "Selects and the TTS slider span the content width with visible chevrons/thumbs",
+      "No overlap between labels, controls or the fixed back/title bar",
+    ],
+  },
+  {
+    id: "options-mobile-tablet-drawer",
+    scenario: "options-mobile",
+    capture: {
+      page: "options.html#languages (800×900, tablet width)",
+      when: "hamburger drawer opened",
+    },
+    expect: [
+      "Sidebar drawer is open over the content with a visible backdrop; all nav entries remain legible",
+      "Drawer does not squeeze or clip the form underneath; no stray double scrollbar",
+      "Back button is not shown at tablet width; hamburger and drawer are the navigation affordance",
+    ],
+  },
+  {
+    id: "options-mobile-desktop",
+    scenario: "options-mobile",
+    capture: {
+      page: "options.html#languages (1280×900, desktop UA)",
+      when: "desktop regression checkpoint",
+    },
+    expect: [
+      "Desktop layout remains the 1080px canvas with the fixed sidebar — no mobile home list or phone app bar",
+      "Language selects and favorite rows keep their desktop density; no 44px touch inflation",
+      "No horizontal overflow or clipped content at 1280px",
+    ],
+  },
+  {
+    id: "options-mobile-dark",
+    scenario: "options-mobile",
+    capture: {
+      page: "options.html (360×900, Android UA, darkMode=yes)",
+      when: "fresh load in dark mode: section home",
+    },
+    expect: [
+      "All 8 home rows remain readable against the dark background; no light-on-light or dark-on-dark text",
+      "Dividers and chevrons stay visible; no unthemed white panels or clipped rows",
+      "No horizontal overflow introduced by the dark-mode stylesheet",
+    ],
+  },
   // ── cross-level journey (#70/#73 escape-analysis regression anchor) ──
   // These four checkpoints back the L2 assertions in cross-level-journey.mjs:
   // the scenario asserts visible truth programmatically; these declarations
@@ -272,6 +354,7 @@ export const CHECKPOINTS = [
       page: "mock test-page.html",
       when: "newLine: after the O→A round trip and a page-level AI switch (all blocks should show AI)",
     },
+    programmatic: ["assertHoverGroupHidesAfterPointerOut"],
     expect: [
       "Every translated block shows AI text — none shows the original language (#73 assertion: the O restore must be undone by the next AI display)",
       "No block appears empty or partially hidden",
@@ -285,6 +368,7 @@ export const CHECKPOINTS = [
       page: "mock test-page.html",
       when: "replaceOriginal: after the O→A round trip and a page-level AI switch",
     },
+    programmatic: ["assertHoverGroupHidesAfterPointerOut"],
     expect: [
       "Block 0 and its neighbours show AI translation text after the round trip (#73)",
       "No block left showing raw untranslated source text",

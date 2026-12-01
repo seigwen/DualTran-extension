@@ -71,6 +71,7 @@ const SCENARIO_MODULE_PATHS = [
   "./error-edge.mjs",
   "./popup-behavior.mjs",
   "./options-behavior.mjs",
+  "./options-mobile.mjs",
   "./provider-migration.mjs",
   "./models-dev-cache.mjs",
   "./i18n-behavior.mjs",

@@ -24,7 +24,7 @@ import {
 } from "./panelShared.js"
 import { aiTranslateWord } from "./translateSelected.js"
 import wordsCount from "../util/globalWordsCount.js"
-import Toastify from 'toastify-js'
+import { showToast } from "./toast.js";
 
 const TRANSLATION_TIMEOUT_MS = 10000; // Timeout duration (milliseconds)
 
@@ -480,20 +480,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
           ? ((chrome && chrome.i18n && chrome.i18n.getMessage("errorTranslationTimeout")) || "Translation request timed out")
           : ((chrome && chrome.i18n && chrome.i18n.getMessage("errorTranslationFailed")) || "Translation failed");
 
-        Toastify({
-          text: toastMsg,
-          duration: 5000,
-          newWindow: true,
-          close: true,
-          gravity: "top",
-          position: "left",
-          stopOnFocus: true,
-          style: {
-            background: "linear-gradient(to bottom, red, darkred)",
-            fontSize: "12px"
-          },
-          onClick: function () { }
-        }).showToast();
+        showToast({ text: toastMsg });
 
         // Q3: the failure stays visible INSIDE the box (error color) — the
         // panel is not destroyed; leaving the hover target retires it.
@@ -741,36 +728,10 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
             }, 500);
           })
           .catch((e) => {
-            Toastify({
-              text: chrome.i18n.getMessage("errorCopyFailed") + " " + e,
-              duration: 3500,
-              newWindow: true,
-              close: true,
-              gravity: "top",
-              position: "left",
-              stopOnFocus: true,
-              style: {
-                background: "linear-gradient(to bottom, red, darkred)",
-                fontSize: "12px"
-              },
-              onClick: function () { }
-            }).showToast();
+            showToast({ text: chrome.i18n.getMessage("errorCopyFailed") + " " + e, duration: 3500 });
           })
       } else {
-        Toastify({
-          text: chrome.i18n.getMessage("errorCopyFailedInsecure"),
-          duration: 5000,
-          newWindow: true,
-          close: true,
-          gravity: "top",
-          position: "left",
-          stopOnFocus: true,
-          style: {
-            background: "linear-gradient(to bottom, red, darkred)",
-            fontSize: "12px"
-          },
-          onClick: function () { }
-        }).showToast();
+        showToast({ text: chrome.i18n.getMessage("errorCopyFailedInsecure") });
       }
     };
 

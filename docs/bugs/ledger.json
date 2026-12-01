@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-23",
+  "updatedAt": "2026-12-01",
   "bugs": [
     {
       "id": "BUG-001",
@@ -90,6 +90,21 @@
       "guarded": false,
       "fixedIn": "monitor",
       "createdAt": "2026-10-23"
+    },
+    {
+      "id": "BUG-007",
+      "title": "DualTran toasts were translated by the page-translation pipeline",
+      "channel": "extension",
+      "detectedBy": "user",
+      "symptom": "Google/AI 按钮高亮时，Toastify toast 内的错误提示被扩展自身的页面翻译管道翻译",
+      "rootCause": "Toastify 把 div.toastify 直接插入 document.body，根节点没有其他 DualTran UI 宿主都带的 .notranslate / translate=\"no\" 标记；MutationObserver 把它当作页面新增内容送入 getPiecesToTranslate",
+      "regressionTests": [
+        "tests/contentScript/toast.test.js",
+        "tests/contentScript/toastNotTranslated.test.js"
+      ],
+      "guarded": true,
+      "fixedIn": "2.4.1",
+      "createdAt": "2026-12-01"
     }
   ]
 }

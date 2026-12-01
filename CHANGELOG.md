@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **A phone-friendly settings page** — at 600px and below the options page opens a section list (Languages, Sites, Translations, AI, Style, Storage, Others, Report a problem) and drills into one section at a time, with a 56px app bar and an in-page back control. Form controls, Add rows, lists and color pickers now use touch-sized targets; tablet widths keep the drawer and get the same touch sizing. The 1080px desktop canvas is unchanged.
+
+### Fixed
+- **DualTran's own error toasts are no longer translated** — every toast now carries `notranslate` / `translate="no"`, and the page scanner treats `dualtran-toast` as extension UI, so an in-progress Google or AI translation can no longer rewrite a toast label.
+
+## [2.4.0] - 2026-11-30
+
+### Added
+- **One alphabetical provider list, and the endpoint fills itself in** — the options page now shows built-in providers and the models.dev catalogue as a single list (aliases de-duplicated, custom providers last), and choosing a provider writes its API base URL into the endpoint field. A value the user typed is never overwritten.
+
+### Changed
+- **A fresh install has no AI provider.** The provider picker starts empty with a readable empty state, the model picker stays disabled until a provider is chosen, and the reasoning selector keeps its "lowest" intent. This matches every DualTran host.
+
+### Fixed
+- **Google failures are surfaced instead of shipped as empty translations** — when the Google endpoint fails, the engine reports the failure and leaves the page untouched instead of writing empty translation spans.
+- **AI page translation keeps working when Google fails first** — a failing Google pass no longer takes the AI pass down with it.
+- **AI blocks are registered from the source DOM scan** — `replaceOriginal` and `newLine` both resolve the live span before writing, so a result can no longer land in a detached node after restore.
+
 ## [2.3.0] - 2026-10-27
 
 ### Added
