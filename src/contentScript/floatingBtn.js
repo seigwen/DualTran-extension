@@ -6,6 +6,8 @@
 console.log("floatingBtn.js is running")
 
 import twpConfig from "../lib/config.js"
+import platformInfo from "../lib/platformInfo.js"
+import { ENGINE_COLORS } from "../lib/engineColors.js"
 import { registerHost } from "./hostLifecycle.js"
 import { pageTranslator } from "./pageTranslator.js"
 import { resolveFloatingBtnClick, resolveInitialUiState } from "./floatingBtnClickResolver.js"
@@ -43,6 +45,9 @@ if (window.self !== window.top) {
   Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     console.log("floatingBtn.js is still running")
     const tabHostName = _[1];
+    // Phone browsers (Firefox Android et al.) get the compact three-button
+    // layout: 56px wide, 44px touch rows. Desktop keeps the 92px card.
+    const isMobileCompact = !!(platformInfo.isMobile && platformInfo.isMobile.any);
 
   const htmlMobile = `
     <style>
@@ -84,6 +89,64 @@ if (window.self !== window.top) {
         overflow: hidden;
         text-overflow: ellipsis;
       }
+
+      /* Mobile compact mode: phone browsers keep the three engine buttons
+         resident but shrink the panel from 92px to 56px wide and raise each
+         row to the 44px touch minimum. Width is fixed on mobile — the
+         resize handle and the settings shortcut strip are desktop-only. */
+      #floatingBtnLayer.dualtran-mobile #floatingBtnBody {
+        padding: 0 !important;
+      }
+
+      #floatingBtnLayer.dualtran-mobile #floatingBtnContainer {
+        width: 40px !important;
+        min-width: 0 !important;
+        padding: 4px 1px !important;
+        gap: 4px !important;
+        border-radius: 10px !important;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14) !important;
+      }
+
+      #floatingBtnLayer.dualtran-mobile #floatingBtnContainer > button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        height: 44px !important;
+        min-height: 44px !important;
+        padding: 0 !important;
+        font-size: 13px !important;
+        line-height: 1 !important;
+        border-radius: 8px;
+      }
+
+      #floatingBtnLayer.dualtran-mobile .dualtran-btn-letter {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 14px;
+      }
+
+      #floatingBtnLayer.dualtran-mobile .dualtran-btn-caption {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        font-weight: 400;
+        line-height: 10px;
+        opacity: 0.7;
+      }
+
+      #floatingBtnLayer.dualtran-mobile #dragHandle {
+        height: 16px !important;
+      }
+
+      #floatingBtnLayer.dualtran-mobile #resizeHandle,
+      #floatingBtnLayer.dualtran-mobile #btnOptionsShortcut {
+        display: none !important;
+      }
     </style>
     <div id="floatingBtnLayer" style="position: fixed; top: 50%; right: 0px; transform: translateY(-50%); z-index: 2147483647;">
       <div id="floatingBtnBody">
@@ -100,8 +163,8 @@ if (window.self !== window.top) {
           <div style="width: 22px; height: 2px; background: #9ca3af; border-radius: 999px;"></div>
           </div>
           <button id="btnOriginal" type="button" style="cursor: pointer; border: 1px solid #d1d5db; background: #f3f4f6; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 700; color: #6b7280; transition: all 0.2s ease; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></button>
-          <button id="btnGoogle" type="button" style="cursor: pointer; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 700; color: #1d4ed8; transition: all 0.2s ease; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></button>
-          <button id="btnAi" type="button" style="cursor: pointer; border: 1px solid #ddd6fe; background: #f5f3ff; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 700; color: #7c3aed; transition: all 0.2s ease; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></button>
+          <button id="btnGoogle" type="button" style="cursor: pointer; border: 1px solid ${ENGINE_COLORS.google.border}; background: ${ENGINE_COLORS.google.tint}; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 700; color: ${ENGINE_COLORS.google.text}; transition: all 0.2s ease; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></button>
+          <button id="btnAi" type="button" style="cursor: pointer; border: 1px solid ${ENGINE_COLORS.ai.border}; background: ${ENGINE_COLORS.ai.tint}; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 700; color: ${ENGINE_COLORS.ai.text}; transition: all 0.2s ease; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></button>
         </div>
       </div>
     </div>
@@ -156,12 +219,16 @@ if (window.self !== window.top) {
   let shortcutRevealTimer = null;
   let lastViewportWidth = window.innerWidth;
   const MIN_FLOATING_BTN_WIDTH = 48;
+  // Mobile compact width: 40px panel → 36px buttons. The 1px side frame is
+  // deliberate: it keeps the outer border visible without eating caption
+  // width (9px "Original" ≈ 31px). Row height stays 44px.
+  const MOBILE_FLOATING_BTN_WIDTH = 40;
   // Height of the options shortcut strip reserved by #floatingBtnBody padding
   // (padding-top: 38px, flipped to padding-bottom near the top edge). The
   // POSITIONED element is the layer, whose box is the container plus this
   // strip — so every viewport budget must include it, or the panel bottom
   // (AI button row) can be placed up to 38px past the viewport edge (#80).
-  const SHORTCUT_STRIP_SIZE = 38;
+  const SHORTCUT_STRIP_SIZE = isMobileCompact ? 0 : 38;
 
   // B3: engineStateOverride handoff into the registered create() callback.
   // show(forceShow, engineStateOverride) stores the override here right
@@ -316,6 +383,7 @@ if (window.self !== window.top) {
     getElemById = shadowRoot.getElementById.bind(shadowRoot);
 
     const layerEl = getElemById("floatingBtnLayer");
+    if (isMobileCompact) layerEl.classList.add("dualtran-mobile");
     const containerEl = getElemById("floatingBtnContainer");
     const resizeHandleEl = getElemById("resizeHandle");
     const dragHandleEl = getElemById("dragHandle");
@@ -325,7 +393,9 @@ if (window.self !== window.top) {
     const btnOptionsShortcutEl = getElemById("btnOptionsShortcut");
     lastViewportWidth = window.innerWidth;
 
-    let currentFloatingBtnWidth = twpConfig.get("floatingBtnWidth");
+    let currentFloatingBtnWidth = isMobileCompact
+      ? MOBILE_FLOATING_BTN_WIDTH
+      : twpConfig.get("floatingBtnWidth");
     // Three-state model state (Q28 behavior table)
     // On re-show (SPA navigation rebuild), initialize from pageTranslator's
     // live state instead of hardcoding "original". pageTranslator's state
@@ -430,16 +500,20 @@ if (window.self !== window.top) {
     }
 
     function applyFloatingBtnWidth(nextWidth, saveAfterChange = false) {
-      const normalizedWidth = clamp(
-        typeof nextWidth === "number" ? nextWidth : 92,
-        MIN_FLOATING_BTN_WIDTH,
-        getMaxFloatingBtnWidth()
-      );
+      // Mobile width is a layout constant, not a preference: a desktop-saved
+      // floatingBtnWidth must never blow the panel back up on a phone.
+      const normalizedWidth = isMobileCompact
+        ? MOBILE_FLOATING_BTN_WIDTH
+        : clamp(
+          typeof nextWidth === "number" ? nextWidth : 92,
+          MIN_FLOATING_BTN_WIDTH,
+          getMaxFloatingBtnWidth()
+        );
       currentFloatingBtnWidth = normalizedWidth;
       containerEl.style.width = normalizedWidth + "px";
       updateShortcutPlacement();
       updateButtons();
-      if (saveAfterChange) {
+      if (saveAfterChange && !isMobileCompact) {
         persistFloatingBtnWidth(normalizedWidth);
       }
       return normalizedWidth;
@@ -541,14 +615,14 @@ if (window.self !== window.top) {
         compactLabel: "O",
       },
       google: {
-        active: { color: "#ffffff", background: "#1d4ed8", borderColor: "#1d4ed8" },
-        inactive: { color: "#1d4ed8", background: "#eff6ff", borderColor: "#bfdbfe" },
+        active: { color: "#ffffff", background: ENGINE_COLORS.google.text, borderColor: ENGINE_COLORS.google.text },
+        inactive: { color: ENGINE_COLORS.google.text, background: ENGINE_COLORS.google.tint, borderColor: ENGINE_COLORS.google.border },
         label: GOOGLE_ENGINE_LABEL,
         compactLabel: "G",
       },
       ai: {
-        active: { color: "#ffffff", background: "#7c3aed", borderColor: "#7c3aed" },
-        inactive: { color: "#7c3aed", background: "#f5f3ff", borderColor: "#ddd6fe" },
+        active: { color: "#ffffff", background: ENGINE_COLORS.ai.text, borderColor: ENGINE_COLORS.ai.text },
+        inactive: { color: ENGINE_COLORS.ai.text, background: ENGINE_COLORS.ai.tint, borderColor: ENGINE_COLORS.ai.border },
         label: AI_ENGINE_LABEL,
         compactLabel: "A",
       },
@@ -903,6 +977,7 @@ if (window.self !== window.top) {
       }
 
       const isCompact = btnGoogleEl.clientWidth < 58;
+      const stackedCompact = isMobileCompact;
       const buttons = [
         { el: btnOriginalEl, key: "original" },
         { el: btnGoogleEl, key: "google" },
@@ -911,7 +986,21 @@ if (window.self !== window.top) {
       buttons.forEach(({ el, key }) => {
         const spec = BUTTON_STYLES[key];
         const active = highlight === key;
-        el.textContent = isCompact ? spec.compactLabel : spec.label;
+        if (stackedCompact) {
+          // Two-line phone face: big engine letter over a light full label.
+          // Rebuilt each render so a locale change can never leave a stale
+          // caption behind (labels are read from BUTTON_STYLES every time).
+          el.textContent = "";
+          const letterEl = document.createElement("span");
+          letterEl.className = "dualtran-btn-letter";
+          letterEl.textContent = spec.compactLabel;
+          const captionEl = document.createElement("span");
+          captionEl.className = "dualtran-btn-caption";
+          captionEl.textContent = spec.label;
+          el.append(letterEl, captionEl);
+        } else {
+          el.textContent = isCompact ? spec.compactLabel : spec.label;
+        }
         const style = active ? spec.active : spec.inactive;
         el.style.color = style.color;
         el.style.background = style.background;

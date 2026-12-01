@@ -3,6 +3,7 @@
 console.log("config.js is running")
 
 import twpLang from "../lib/languages.js"
+import { GOOGLE_ENGINE_COLORS, AI_ENGINE_COLORS } from "../lib/engineColors.js"
 
 const twpConfig = (function () {
   /**
@@ -46,8 +47,8 @@ const twpConfig = (function () {
     openRouterApiBase: "",
     openRouterReferer: "",
     openRouterTitle: "",
-    translatedColor: "#1d4ed8", // Google-blue — keep in sync with the floating button palette (BTN_COLORS/BUTTON_STYLES google)
-    aiTranslatedColor: "#7c3aed", // AI-purple — keep in sync with the floating button palette (BTN_COLORS/BUTTON_STYLES ai)
+    translatedColor: GOOGLE_ENGINE_COLORS.text, // Google-blue — same module as the floating button palette (BTN_COLORS/BUTTON_STYLES google)
+    aiTranslatedColor: AI_ENGINE_COLORS.text, // AI-purple — same module as the floating button palette (BTN_COLORS/BUTTON_STYLES ai)
     translateLongerThan: 0,
     whereToDisplayTranslatedText: "newLine", // newLine replaceOriginal 
     pageTranslatorService: "google", // google yandex microsoft

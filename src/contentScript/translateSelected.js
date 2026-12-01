@@ -33,6 +33,7 @@ import {
   applyAiTranslatingState,
   formatAiTranslationError,
 } from "./aiUiState.js"
+import { AI_ENGINE_COLORS } from "../lib/engineColors.js"
 import {
   PANEL_BTN_COLORS,
   PANEL_DARK_MODE_CSS_DARK,
@@ -144,7 +145,7 @@ let aiTranslateWord = async (toBeTranslated, showToastForError = true) => {
       applyAiTranslatingState(btnAi, {
         translatedText: accumulatedText,
         translatedTextColor: twpConfig.get("aiTranslatedColor"),
-        tooltipColor: "darkgreen...",
+        tooltipColor: AI_ENGINE_COLORS.text,
       })
     } catch (e) {
       console.log("Response parsing error 2", e)

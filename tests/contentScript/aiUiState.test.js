@@ -6,6 +6,7 @@ import {
   ERROR_CROSS_COLOR,
   SUCCESS_CHECK_COLOR,
   applyAiErrorState,
+  applyAiResult,
   applyAiSuccessState,
   applyAiTranslatedTextColor,
   applyAiTranslatingState,
@@ -40,6 +41,37 @@ describe("aiUiState", () => {
     expect(button.classList.contains("dualtran-ai-success")).toBe(true);
     expect(button.btnAiTxtNode.querySelector(`.${AI_SUCCESS_CHECK_CLASS}`)).toBeNull();
     expect(button.btnAiTxtNode.children.length).toBe(0);
+  });
+
+  it("wears the AI engine color while translating and after arrival (no stale darkgreen)", async () => {
+    const { AI_ENGINE_COLORS, engineColorToRgb } = await import("../../src/lib/engineColors.js");
+    const aiColor = engineColorToRgb(AI_ENGINE_COLORS.text);
+
+    const translating = createButton();
+    applyAiTranslatingState(translating, { translatedText: "bonjour" });
+    expect(translating.style.color).toBe(aiColor);
+    expect(translating.tooltip.style.color).toBe(aiColor);
+
+    const arrived = createButton();
+    applyAiResult(arrived, { translatedText: "bonjour" });
+    expect(arrived.style.color).toBe(aiColor);
+    expect(arrived.tooltip.style.color).toBe(aiColor);
+    expect(arrived.style.color).toBe("rgb(124, 58, 237)"); // AI purple (palette anchor)
+  });
+
+  it("still honors explicit tooltipColor / buttonColor overrides", () => {
+    const button = createButton();
+
+    applyAiTranslatingState(button, {
+      translatedText: "bonjour",
+      tooltipColor: "#123456",
+      buttonColor: "#123456",
+    });
+
+    // The engine palette is only the DEFAULT — a caller may still override,
+    // and the override reaches both the tooltip and the button.
+    expect(button.style.color).toBe("rgb(18, 52, 86)");
+    expect(button.tooltip.style.color).toBe("rgb(18, 52, 86)");
   });
 
   it("renders an error indicator with the shared class and color", () => {

@@ -2,7 +2,7 @@
  * Block-level translation loading/error indicators.
  *
  * Manages small inline spinners next to each paragraph being translated.
- * - "google" type: green spinner
+ * - "google" type: Google-blue spinner
  * - "ai" type: purple spinner
  * - state: "loading" | "error" | "done"
  * - Idempotent per (targetNode, translationType, position) triple
@@ -24,11 +24,17 @@
  */
 
 import { getMessageWithFallback } from "./i18n.js";
+import { ENGINE_COLORS } from "../lib/engineColors.js";
 
+// Engine identity colors — read from the shared palette module (the same one
+// the engine buttons and the translated-text defaults use), so recolouring an
+// engine can never leave its block spinner or ⚠ error glyph on the old color.
 const TYPE_COLORS = {
-  google: "rgb(22, 163, 74)",   // green-600
-  ai: "rgb(124, 58, 237)",      // violet-600
+  google: ENGINE_COLORS.google.text,
+  ai: ENGINE_COLORS.ai.text,
 };
+
+export { TYPE_COLORS };
 
 /** Normalize a caller-provided anchor; unknown values fall back to "after". */
 function normalizePosition(position) {
