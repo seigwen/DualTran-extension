@@ -70,7 +70,7 @@ import {
   getMessageWithFallback,
 } from "./i18n.js"
 import { AI_ENGINE_LABEL } from "./engineLabels.js";
-import Toastify from 'toastify-js'
+import { showToast } from "./toast.js";
 import { encode } from 'gpt-tokenizer'
 import { wordsCount } from "../util/globalWordsCount.js"
 import { registerBlock, createSingletonButtonGroup, destroySingletonButtonGroup, attachHoverDelegation, setCallbacks, getProxiesForTranslation, getAllProxies, getBlockState, updateSingletonUI, hideButtonGroup, setEntryPolicyProvider, syncBlockBadges, syncAllBlockBadgeActiveStates, clearAllBlockStates } from "./singletonBtnGroup.js";
@@ -634,19 +634,7 @@ function _shouldSkipAiTranslation(hasApiKey, rateLimitCountdown, shouldForce) {
  */
 function showProviderRequiredToast(message) {
   try {
-    Toastify({
-      text: message,
-      duration: 8000,
-      close: true,
-      gravity: "top",
-      position: "right",
-      stopOnFocus: true,
-      style: {
-        background: "linear-gradient(to bottom, red, darkred)",
-        fontSize: "12px"
-      },
-      onClick: function () { }
-    }).showToast();
+    showToast({ text: message, duration: 8000, position: "right" });
   } catch (e) {
     console.warn("[DualTran] provider-required toast failed", e)
   }
@@ -1606,20 +1594,7 @@ let aiTranslateText = async (toBeTranslated, showToastForError = true, onBlockSe
       })
 
     if(showToastForError){
-      Toastify({
-        text: errTxt,
-        duration: 5000,
-        newWindow: true,
-        close: true,
-        gravity: "top", // `top` or `bottom`
-        position: "left", // `left`, `center` or `right`
-        stopOnFocus: true, // Prevents dismissing of toast on hover
-        style: {
-          background: "linear-gradient(to bottom, red, darkred)",
-          fontSize: "12px"
-        },
-        onClick: function () { } // Callback after click
-      }).showToast();
+      showToast({ text: errTxt });
     }
   }
   let onFinished = () => {
@@ -2536,6 +2511,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
    * - .dualtran-block-indicator: loading spinner / error icon
    * - .dualtran-block-badge / .dualtran-block-btn-row / .dualtran-block-btn: always-visible
    *   paragraph controls (#171)
+   * - .dualtran-toast: toast root from contentScript/toast.js (never page content)
    * - [data-dualtran-encapsulated]: <font> wrapper from encapsulateTextNode (showOriginal)
    *
    * @param {Node} node
@@ -2548,6 +2524,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       node.classList?.contains("dualtran-block-badge") ||
       node.classList?.contains("dualtran-block-btn-row") ||
       node.classList?.contains("dualtran-block-btn") ||
+      node.classList?.contains("dualtran-toast") ||
       node.hasAttribute?.("data-dualtran-encapsulated")
     );
   }
@@ -4278,20 +4255,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     const text = errorText
       ? getMessageWithFallback("errorTranslationWithMessage", `Translation failed: ${errorText}`, [errorText])
       : getMessageWithFallback("errorTranslationUnknown", "Unknown translation error");
-    Toastify({
-      text,
-      duration: 5000,
-      newWindow: true,
-      close: true,
-      gravity: "top",
-      position: "left",
-      stopOnFocus: true,
-      style: {
-        background: "linear-gradient(to bottom, red, darkred)",
-        fontSize: "12px"
-      },
-      onClick: function () { }
-    }).showToast();
+    showToast({ text });
   }
 
   /**
