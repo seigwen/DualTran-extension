@@ -225,6 +225,48 @@ async function assertAiButtonStaysPlainIntentOnly(page, timeoutMs = 30000) {
 }
 
 /**
+ * #82: the journey drives hovering with synthesized `mouseover` events and
+ * never dispatches the matching pointer-out. The product's hide path is
+ * event-driven (`_onMouseout` → hideButtonGroup after HIDE_DELAY_MS=250;
+ * `_onScroll` → immediate), so in the synthetic path the hover group stays
+ * parked on screen forever — a state a real pointer cannot produce: clicking
+ * the right-edge floating group requires leaving the block first, which fires
+ * the same mouseout.
+ *
+ * This helper replays the pointer-out on the hovered block and asserts the
+ * group is gone (host parked at -9999px — the same visibility oracle
+ * clickGroupButtonWithoutHover uses). It turns the "hover group not stuck on
+ * screen" clause into a live guard: if the product's hide path regresses, the
+ * journey fails here instead of the daily visual review re-reporting a stuck
+ * group forever.
+ */
+async function assertHoverGroupHidesAfterPointerOut(page, blockIndex = 0) {
+  await page.evaluate((idx) => {
+    const el = document.querySelectorAll("[data-dualtran-block]")[idx];
+    if (!el) throw new Error(`pointer-out: no block at index ${idx}`);
+    // relatedTarget:null = the pointer leaves the page content entirely — the
+    // same bubbling `mouseout` a real pointer fires when moving to the
+    // right-edge floating group. The product's document-level `_onMouseout`
+    // delegate arms its HIDE_DELAY_MS timer; no product branch is bypassed.
+    el.dispatchEvent(new MouseEvent("mouseout", { bubbles: true, relatedTarget: null }));
+  }, blockIndex);
+
+  // HIDE_DELAY_MS (singletonBtnGroup.js:821 = 250ms) + one frame of slack.
+  await page.waitForTimeout(350);
+
+  const state = await page.evaluate(() => {
+    const host = document.getElementById("dualtran-singleton-btn-host");
+    return { present: !!host, top: host?.style.top || null };
+  });
+  if (!state.present) return; // group never created → nothing can be stuck
+  if (state.top !== "-9999px") {
+    throw new Error(
+      `#82: hover group still on screen after pointer-out — host.style.top=${JSON.stringify(state.top)}`
+    );
+  }
+}
+
+/**
  * 配置扩展指向 Mock LLM 服务器（AI provider + key + apiBase）。
  *
  * 必需：hover AI 点击走 fetchAi → aiTranslateText；若 hasApiKey() 为 false，
@@ -405,6 +447,14 @@ async function runJourney(page, serviceWorker, mockServerConfig, mode, collector
       );
     }
     console.log(`  ${label} Step 5 PASSED: ${sweep.aiVisible}/${sweep.total} blocks show AI`);
+
+    // #82: replay the pointer leaving the hovered block — the synthetic hover
+    // path never does this, so the group would stay parked in the terminal
+    // shot (a state unreachable for a real pointer: reaching the right-edge
+    // floating group fires the same mouseout first). Also hard-asserts the
+    // product's hide path so the "hover group not stuck" clause stops being a
+    // dead visual-only item.
+    await assertHoverGroupHidesAfterPointerOut(page);
 
     await waitForVisualStability(page);
     if (mode === "newLine") {

@@ -354,6 +354,7 @@ export const CHECKPOINTS = [
       page: "mock test-page.html",
       when: "newLine: after the O→A round trip and a page-level AI switch (all blocks should show AI)",
     },
+    programmatic: ["assertHoverGroupHidesAfterPointerOut"],
     expect: [
       "Every translated block shows AI text — none shows the original language (#73 assertion: the O restore must be undone by the next AI display)",
       "No block appears empty or partially hidden",
@@ -367,6 +368,7 @@ export const CHECKPOINTS = [
       page: "mock test-page.html",
       when: "replaceOriginal: after the O→A round trip and a page-level AI switch",
     },
+    programmatic: ["assertHoverGroupHidesAfterPointerOut"],
     expect: [
       "Block 0 and its neighbours show AI translation text after the round trip (#73)",
       "No block left showing raw untranslated source text",
