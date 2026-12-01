@@ -21,7 +21,7 @@ import twpLang from "../lib/languages.js"
 import twpConfig from "../lib/config.js"
 import platformInfo from "../lib/platformInfo.js"
 const { backgroundTranslateSingleText, pageTranslator, aiTranslateText, abortControllers } = await import("./pageTranslator.js")
-import Toastify from 'toastify-js'
+import { showToast } from "./toast.js";
 import detectTextLanguage from "../util/detectTextLanguage.js"
 import wordsCount from "../util/globalWordsCount.js"
 import { translateWithAI } from "./fetchSSE.js"
@@ -169,20 +169,7 @@ let aiTranslateWord = async (toBeTranslated, showToastForError = true) => {
     })
 
     if (showToastForError) {
-      Toastify({
-        text: errTxt,
-        duration: 5000,
-        newWindow: true,
-        close: true,
-        gravity: "top", // `top` or `bottom`
-        position: "left", // `left`, `center` or `right`
-        stopOnFocus: true, // Prevents dismissing of toast on hover
-        style: {
-          background: "linear-gradient(to bottom, red, darkred)",
-          fontSize: "12px"
-        },
-        onClick: function () { } // Callback after click
-      }).showToast();
+      showToast({ text: errTxt });
     }
   }
 
@@ -713,36 +700,10 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
             }, 500);
           })
           .catch((e) => {
-            Toastify({
-              text: chrome.i18n.getMessage("errorCopyFailed") + " " + e,
-              duration: 3500,
-              newWindow: true,
-              close: true,
-              gravity: "top", // `top` or `bottom`
-              position: "left", // `left`, `center` or `right`
-              stopOnFocus: true, // Prevents dismissing of toast on hover
-              style: {
-                background: "linear-gradient(to bottom, red, darkred)",
-                fontSize: "12px"
-              },
-              onClick: function () { } // Callback after click
-            }).showToast();
+            showToast({ text: chrome.i18n.getMessage("errorCopyFailed") + " " + e, duration: 3500 });
           })
       } else {
-        Toastify({
-          text: chrome.i18n.getMessage("errorCopyFailedInsecure"),
-          duration: 5000,
-          newWindow: true,
-          close: true,
-          gravity: "top", // `top` or `bottom`
-          position: "left", // `left`, `center` or `right`
-          stopOnFocus: true, // Prevents dismissing of toast on hover
-          style: {
-            background: "linear-gradient(to bottom, red, darkred)",
-            fontSize: "12px"
-          },
-          onClick: function () { } // Callback after click
-        }).showToast();
+        showToast({ text: chrome.i18n.getMessage("errorCopyFailedInsecure") });
       }
     };
 
@@ -1409,20 +1370,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
           ? ((chrome && chrome.i18n && chrome.i18n.getMessage("errorTranslationTimeout")) || "Translation request timed out")
           : ((chrome && chrome.i18n && chrome.i18n.getMessage("errorTranslationFailed")) || "Translation failed");
 
-        Toastify({
-          text: toastMsg,
-          duration: 5000,
-          newWindow: true,
-          close: true,
-          gravity: "top",
-          position: "left",
-          stopOnFocus: true,
-          style: {
-            background: "linear-gradient(to bottom, red, darkred)",
-            fontSize: "12px"
-          },
-          onClick: function () { }
-        }).showToast();
+        showToast({ text: toastMsg });
 
         update_eDivResult(toastMsg);
         applyPanelTranslatedColor(eSelTextTrans, "error");

@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **A phone-friendly settings page** — at 600px and below the options page opens a section list (Languages, Sites, Translations, AI, Style, Storage, Others, Report a problem) and drills into one section at a time, with a 56px app bar and an in-page back control. Form controls, Add rows, lists and color pickers now use touch-sized targets; tablet widths keep the drawer and get the same touch sizing. The 1080px desktop canvas is unchanged.
 
+### Fixed
+- **DualTran's own error toasts are no longer translated** — every toast now carries `notranslate` / `translate="no"`, and the page scanner treats `dualtran-toast` as extension UI, so an in-progress Google or AI translation can no longer rewrite a toast label.
+
 ## [2.4.0] - 2026-11-30
 
 ### Added
