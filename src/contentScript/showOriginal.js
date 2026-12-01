@@ -33,6 +33,10 @@ twpConfig.onReady(function () {
     showOriginal.disable = () => {};
     showOriginal.add = () => {};
     showOriginal.removeAll = () => {};
+    // pageTranslator's onReady calls this unconditionally; without the no-op
+    // the mobile branch threw "enabledObserverSubscribe is not a function"
+    // and aborted the rest of that ready callback.
+    showOriginal.enabledObserverSubscribe = () => {};
     return;
   }
 

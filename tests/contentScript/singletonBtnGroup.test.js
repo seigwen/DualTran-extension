@@ -2,6 +2,7 @@ import { describe, test, expect, beforeEach, afterEach, vi } from "vitest";
 import { JSDOM } from "jsdom";
 import { BtnAiProxy, createBlockState, getProxiesForTranslation, getAllProxies, registerBlock, getBlockState, createSingletonButtonGroup, destroySingletonButtonGroup, attachHoverDelegation, updateSingletonUI, setCallbacks, setEntryPolicyProvider, syncBlockBadges, positionButtonGroup, BTN_COLORS } from "../../src/contentScript/singletonBtnGroup.js";
 import { applyAiTranslatingState, applyAiSuccessState, applyAiErrorState } from "../../src/contentScript/aiUiState.js";
+import { GOOGLE_ENGINE_COLORS, AI_ENGINE_COLORS } from "../../src/lib/engineColors.js";
 
 describe("BtnAiProxy", () => {
   let dom, doc, singleton, stateMap, element;
@@ -1085,6 +1086,16 @@ describe("三按钮结构 + 色板（#65：Original / Google / AI，对齐浮动
     expect(BTN_COLORS.google.active).toEqual({ color: "#ffffff", background: "#1d4ed8", borderColor: "#1d4ed8" });
     expect(BTN_COLORS.ai.inactive).toEqual({ color: "#7c3aed", background: "#f5f3ff", borderColor: "#ddd6fe" });
     expect(BTN_COLORS.ai.active).toEqual({ color: "#ffffff", background: "#7c3aed", borderColor: "#7c3aed" });
+
+    // Cross-surface parity: the button palette is the engine color SSOT's
+    // public face — spinner / error-glyph / translated-text surfaces read the
+    // same module, so this cell ties every one of them to these values.
+    expect(BTN_COLORS.google.inactive.color).toBe(GOOGLE_ENGINE_COLORS.text);
+    expect(BTN_COLORS.google.inactive.background).toBe(GOOGLE_ENGINE_COLORS.tint);
+    expect(BTN_COLORS.google.inactive.borderColor).toBe(GOOGLE_ENGINE_COLORS.border);
+    expect(BTN_COLORS.ai.inactive.color).toBe(AI_ENGINE_COLORS.text);
+    expect(BTN_COLORS.ai.inactive.background).toBe(AI_ENGINE_COLORS.tint);
+    expect(BTN_COLORS.ai.inactive.borderColor).toBe(AI_ENGINE_COLORS.border);
 
     const { original, google, ai } = buttons();
     // displayMode=google on register → G active, O/A inactive

@@ -5,12 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.5.0] - 2026-12-01
 
 ### Added
+- **The engine button group shrinks to a phone-sized strip** — on phone browsers the three engine buttons stay resident for one-tap switching, but the panel drops from the desktop card to a 40px strip with 44px touch rows and a two-line face (engine letter over the localized caption). The resize handle and settings strip are hidden on phones, and a desktop-saved `floatingBtnWidth` never stretches the panel back. Desktop keeps the 92px card, full labels, gear and resize handle.
 - **A phone-friendly settings page** — at 600px and below the options page opens a section list (Languages, Sites, Translations, AI, Style, Storage, Others, Report a problem) and drills into one section at a time, with a 56px app bar and an in-page back control. Form controls, Add rows, lists and color pickers now use touch-sized targets; tablet widths keep the drawer and get the same touch sizing. The 1080px desktop canvas is unchanged.
 
 ### Fixed
+- **Every engine surface now reads one color source** — Google blue and AI violet live in `src/lib/engineColors.js`; the floating / hover / selection-panel button palettes, the factory translated-text defaults, block-level loading spinners and ⚠ glyphs, and the AI button's own state colors all import it. The Google block spinner can no longer paint the old green beside a blue button after a recolour.
+- **Phones keep the page ready hook alive** — the mobile `showOriginal` branch now exports a no-op `enabledObserverSubscribe`; without it every phone page threw `… is not a function` right after the floating group mounted and skipped the rest of the ready callback.
+- **The selection panel's AI tooltip uses the AI color** — it carried the invalid literal `darkgreen...` (CSS ignored it), now the shared AI violet.
 - **DualTran's own error toasts are no longer translated** — every toast now carries `notranslate` / `translate="no"`, and the page scanner treats `dualtran-toast` as extension UI, so an in-progress Google or AI translation can no longer rewrite a toast label.
 
 ## [2.4.0] - 2026-11-30

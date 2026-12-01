@@ -150,6 +150,14 @@ async function installIndicatorProbe(page) {
             window.__aiIndicatorEvents.push({
               kind: "add",
               targetTag: target?.nodeName?.toLowerCase() || null,
+              // Engine color of the indicator (inline-style layer). Read from
+              // `style`, not `getComputedStyle`: the mock is fast enough that
+              // the spinner can be detached again before this callback runs,
+              // and a detached node computes no style. The inline value is the
+              // production write (createSpinner sets span.style.color) and the
+              // browser serializes it to rgb() — the old bug painted Google's
+              // spinner green while its button was already blue.
+              color: n.style.color,
               at: Date.now(),
             });
           }
@@ -325,6 +333,19 @@ function assertIndicatorLifetime(probe, mode) {
   if (probe.spinnersRemaining > 0) {
     throw new Error(
       `[${mode}] ${probe.spinnersRemaining} AI spinner(s) still on the page after the request settled — stranded indicator.`
+    );
+  }
+
+  // 4) 颜色（真实浏览器内的 inline-style 层）：AI spinner 必须穿 AI 引擎色
+  //    （紫 #7c3aed）。块级指示器读 src/lib/engineColors.js，与 AI 按钮同源；
+  //    旧实现的 Google spinner 是绿的（按钮早就变蓝了），这条把它锁死在真实
+  //    构建写入的样式上。用 style.color 而非 computed：mock 太快，回调时节点
+  //    可能已脱离 DOM（脱离节点没有 computed style），而 inline 值正是生产写入。
+  const offPalette = adds.filter((e) => e.color !== "rgb(124, 58, 237)");
+  if (offPalette.length > 0) {
+    throw new Error(
+      `[${mode}] AI spinner painted the wrong color: expected rgb(124, 58, 237) (AI violet), ` +
+      `got ${JSON.stringify(offPalette[0].color)} on ${offPalette.length}/${adds.length} insertion(s).`
     );
   }
 }

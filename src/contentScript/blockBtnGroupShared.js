@@ -11,7 +11,11 @@
  * Colors are applied as JS inline styles (same #65 convention as the
  * floating group's BUTTON_STYLES); the panel twin (panelShared.js
  * PANEL_BTN_COLORS) stays locked verbatim by its cross-surface parity test.
+ * The engine values themselves come from the one palette module
+ * (lib/engineColors.js) that the spinners / error glyphs / text defaults read.
  */
+
+import { ENGINE_COLORS } from "../lib/engineColors.js";
 
 const BTN_COLORS = {
   original: {
@@ -19,12 +23,12 @@ const BTN_COLORS = {
     inactive: { color: "#6b7280", background: "#f3f4f6", borderColor: "#d1d5db" },
   },
   google: {
-    active: { color: "#ffffff", background: "#1d4ed8", borderColor: "#1d4ed8" },
-    inactive: { color: "#1d4ed8", background: "#eff6ff", borderColor: "#bfdbfe" },
+    active: { color: "#ffffff", background: ENGINE_COLORS.google.text, borderColor: ENGINE_COLORS.google.text },
+    inactive: { color: ENGINE_COLORS.google.text, background: ENGINE_COLORS.google.tint, borderColor: ENGINE_COLORS.google.border },
   },
   ai: {
-    active: { color: "#ffffff", background: "#7c3aed", borderColor: "#7c3aed" },
-    inactive: { color: "#7c3aed", background: "#f5f3ff", borderColor: "#ddd6fe" },
+    active: { color: "#ffffff", background: ENGINE_COLORS.ai.text, borderColor: ENGINE_COLORS.ai.text },
+    inactive: { color: ENGINE_COLORS.ai.text, background: ENGINE_COLORS.ai.tint, borderColor: ENGINE_COLORS.ai.border },
   },
 };
 

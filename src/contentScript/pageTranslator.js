@@ -70,6 +70,7 @@ import {
   getMessageWithFallback,
 } from "./i18n.js"
 import { AI_ENGINE_LABEL } from "./engineLabels.js";
+import { ENGINE_COLORS } from "../lib/engineColors.js";
 import { showToast } from "./toast.js";
 import { encode } from 'gpt-tokenizer'
 import { wordsCount } from "../util/globalWordsCount.js"
@@ -1025,7 +1026,7 @@ async function handleSingletonBtnClick(buttonId, translatedElement) {
 
     case "fetchGoogle": {
       applyGoogleTranslating(state);
-      // Page-side feedback (plan 30 / PR-A): direct G click shows the green
+      // Page-side feedback (plan 30 / PR-A): direct G click shows the Google-blue
       // spinner until the request settles on the page (arrival-bound).
       showBlockProgressIndicator(translatedElement, "google");
       try {
@@ -1684,11 +1685,11 @@ function insertGlobalRule() {
       padding: 8px 10px;
       border-radius: 8px;
       cursor: pointer;
-      border: 1px solid #86efac;
+      border: 1px solid ${ENGINE_COLORS.google.border};
       white-space: nowrap;
       position: relative;
-      background: #f0fdf4;
-      color: #15803d;
+      background: ${ENGINE_COLORS.google.tint};
+      color: ${ENGINE_COLORS.google.text};
       transition: all 0.2s ease;
       box-sizing: border-box;
       overflow: hidden;
@@ -1700,25 +1701,28 @@ function insertGlobalRule() {
       padding: 8px 10px;
       border-radius: 8px;
       cursor: pointer;
-      border: 1px solid #ddd6fe;
+      border: 1px solid ${ENGINE_COLORS.ai.border};
       white-space: nowrap;
       position: relative;
-      background: #f5f3ff;
-      color: #7c3aed;
+      background: ${ENGINE_COLORS.ai.tint};
+      color: ${ENGINE_COLORS.ai.text};
       transition: all 0.2s ease;
       box-sizing: border-box;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    /* Engine buttons are intent-only (plan 30 / #106): the old per-state
+       decoration (grey loading / green success) is gone, so an AI button can
+       never wear the Google color. Only the failure face keeps its own red. */
     .dualtran-inline-ai-btn.dualtran-ai-loading {
-      background: #f3f4f6;
-      color: #6b7280;
-      border-color: #d1d5db;
+      background: ${ENGINE_COLORS.ai.tint};
+      color: ${ENGINE_COLORS.ai.text};
+      border-color: ${ENGINE_COLORS.ai.border};
     }
     .dualtran-inline-ai-btn.dualtran-ai-success {
-      background: #f0fdf4;
-      color: #15803d;
-      border-color: #86efac;
+      background: ${ENGINE_COLORS.ai.tint};
+      color: ${ENGINE_COLORS.ai.text};
+      border-color: ${ENGINE_COLORS.ai.border};
     }
     .dualtran-inline-ai-btn.dualtran-ai-error {
       background: #fef2f2;
@@ -2902,7 +2906,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     * Handle bfcache (back/forward cache) restore events.
     * When a page is restored from bfcache, the JavaScript heap state is preserved, but dynamic content may have been
     * re-fetched by the page's JavaScript. Google translations have cache so they can be re-applied to new DOM nodes,
-    * but AI translations have no cache — causing the AI button to show green (stale success state),
+    * but AI translations have no cache — causing the AI button to claim a stale success state,
     * while the actual page has no AI translations (only Google translations remain).
    *
     * Re-evaluate AI render state immediately on bfcache restore to correct stale states.
@@ -4354,7 +4358,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
             pendingGoogleBatches++;
             updateGoogleRenderState();
 
-            // Show green loading indicators for each piece
+            // Show the Google-blue loading indicators for each piece
             piecesToTranslateNow.forEach((ptt) => {
               if (ptt.nodes && ptt.nodes.length > 0 && ptt.nodes[0] && ptt.nodes[0].parentNode) {
                 setBlockTranslationIndicator(ptt.nodes[0], "google", "loading");
@@ -4454,7 +4458,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
                   : await translateResults(freshPieces, freshResults);
               }
 
-              // Remove green loading indicators — Google translation done
+              // Remove the Google-blue loading indicators — Google translation done
               freshPieces.forEach((ptt) => {
                 if (ptt.nodes && ptt.nodes.length > 0 && ptt.nodes[0] && ptt.nodes[0].parentNode) {
                   setBlockTranslationIndicator(ptt.nodes[0], "google", "done");

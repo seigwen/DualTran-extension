@@ -2,7 +2,11 @@
 
 import { markTextWrite } from "./extensionTextWrites.js";
 import { AI_ENGINE_LABEL } from "./engineLabels.js";
+import { AI_ENGINE_COLORS } from "../lib/engineColors.js";
 
+// State semantics, not engine identity: success green / failure red describe
+// the OUTCOME and are shared by both engines' state faces. Engine identity
+// (the per-engine color every surface must wear) lives in lib/engineColors.js.
 export const SUCCESS_CHECK_COLOR = "#16a34a";
 export const ERROR_CROSS_COLOR = "#dc2626";
 export const AI_SUCCESS_CHECK_CLASS = "dualtran-ai-success-check";
@@ -93,8 +97,11 @@ export function applyAiTranslatingState(btnAi, {
   translatedTextColor,
   labelText = "translating...",
   tooltipText = "translating...",
-  tooltipColor = "darkgreen",
-  buttonColor = "darkgreen",
+  // Engine identity, not state decoration: the AI button and its tooltip wear
+  // the shared AI palette color (they used to be "darkgreen" — the old Google
+  // color, left behind by the button recolour).
+  tooltipColor = AI_ENGINE_COLORS.text,
+  buttonColor = AI_ENGINE_COLORS.text,
 } = {}) {
   if (!btnAi) return;
 
@@ -212,9 +219,9 @@ export function applyAiResult(btnAi, {
   translatedText,
   translatedTextColor,
   tooltipText = "AI translated successfully!",
-  tooltipColor = "darkgreen",
+  tooltipColor = AI_ENGINE_COLORS.text,
   titleText = "AI translated successfully!",
-  buttonColor = "darkgreen",
+  buttonColor = AI_ENGINE_COLORS.text,
 } = {}) {
   if (!btnAi) return;
 

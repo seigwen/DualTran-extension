@@ -4,7 +4,7 @@
  * The indicator function `setBlockTranslationIndicator` manages small inline
  * spinners/error icons next to each paragraph being translated.
  *
- * - "google" type: green (#16a34a) spinner
+ * - "google" type: Google-blue (#1d4ed8) spinner
  * - "ai" type: purple (#7c3aed) spinner
  * - state: "loading" | "error" | "done"
  * - Indicators are inserted as inline <span> elements after the target node
@@ -19,7 +19,8 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { setBlockTranslationIndicator } from "../../src/contentScript/blockTranslationIndicator.js";
+import { setBlockTranslationIndicator, TYPE_COLORS } from "../../src/contentScript/blockTranslationIndicator.js";
+import { ENGINE_COLORS } from "../../src/lib/engineColors.js";
 
 function createParagraph(text) {
   const p = document.createElement("p");
@@ -95,7 +96,7 @@ describe("setBlockTranslationIndicator", () => {
     document.body.innerHTML = "";
   });
 
-  it("inserts a green loading spinner for Google translation", () => {
+  it("inserts a Google-blue loading spinner for Google translation", () => {
     const p = createParagraph("Hello world");
     setBlockTranslationIndicator(p, "google", "loading");
 
@@ -104,7 +105,8 @@ describe("setBlockTranslationIndicator", () => {
     expect(indicator.classList.contains("dualtran-block-spinner")).toBe(true);
     expect(indicator.dataset.type).toBe("google");
     expect(indicator.dataset.state).toBe("loading");
-    expect(indicator.style.color).toContain("22, 163, 74"); // green
+    // Google engine identity is blue — the same #1d4ed8 as the Google button.
+    expect(indicator.style.color).toContain("29, 78, 216"); // Google blue
   });
 
   it("inserts a purple loading spinner for AI translation", () => {
@@ -217,16 +219,39 @@ describe("setBlockTranslationIndicator", () => {
     expect(indicator.title).toBe("timeout");
   });
 
-  it("error icon uses the correct type color (green for Google, purple for AI)", () => {
+  it("error icon wears its engine color (Google blue, AI purple)", () => {
     const p = createParagraph("Hello world");
     setBlockTranslationIndicator(p, "google", "error", "network error");
     const googleErr = getIndicatorAfter(p, "google");
-    expect(googleErr.style.color).toContain("22, 163, 74"); // green
+    expect(googleErr.style.color).toContain("29, 78, 216"); // Google blue
 
     const p2 = createParagraph("Another paragraph");
     setBlockTranslationIndicator(p2, "ai", "error", "API error");
     const aiErr = getIndicatorAfter(p2, "ai");
-    expect(aiErr.style.color).toContain("124, 58, 237"); // purple
+    expect(aiErr.style.color).toContain("124, 58, 237"); // AI purple
+  });
+
+  it("indicator colors stay locked to the engine palette (SSOT)", async () => {
+    // The type→color map is the palette itself, not a copy: a surface that
+    // re-introduces its own hex would fail here.
+    expect(TYPE_COLORS).toEqual({
+      google: ENGINE_COLORS.google.text,
+      ai: ENGINE_COLORS.ai.text,
+    });
+
+    const { engineColorToRgb } = await import("../../src/lib/engineColors.js");
+
+    const p = createParagraph("Hello world");
+    setBlockTranslationIndicator(p, "google", "loading");
+    expect(getIndicatorAfter(p, "google").style.color).toBe(
+      engineColorToRgb(ENGINE_COLORS.google.text)
+    );
+
+    const p2 = createParagraph("Another paragraph");
+    setBlockTranslationIndicator(p2, "ai", "loading");
+    expect(getIndicatorAfter(p2, "ai").style.color).toBe(
+      engineColorToRgb(ENGINE_COLORS.ai.text)
+    );
   });
 });
 

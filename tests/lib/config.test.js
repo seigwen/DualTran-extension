@@ -246,6 +246,15 @@ describe("twpConfig", () => {
     // E2E translation.mjs additionally asserts rendered ≡ button live.
     expect(twpConfig.get("translatedColor")).toBe("#1d4ed8");
     expect(twpConfig.get("aiTranslatedColor")).toBe("#7c3aed");
+
+    // …and the palette itself lives in one module (src/lib/engineColors.js):
+    // the defaults, every button palette and every engine-side icon read it,
+    // so a recolour cannot update one surface and miss another.
+    const { GOOGLE_ENGINE_COLORS, AI_ENGINE_COLORS } = await import(
+      "../../src/lib/engineColors.js"
+    );
+    expect(twpConfig.get("translatedColor")).toBe(GOOGLE_ENGINE_COLORS.text);
+    expect(twpConfig.get("aiTranslatedColor")).toBe(AI_ENGINE_COLORS.text);
   });
 
   it("keeps a user-chosen translation color instead of the default (#94 — no migration)", async () => {
