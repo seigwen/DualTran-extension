@@ -105,6 +105,20 @@
       "guarded": true,
       "fixedIn": "2.4.1",
       "createdAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-008",
+      "title": "Nightly matrix went red on a stale firefox artifact checked by the chrome postbuild guards",
+      "channel": "nightly",
+      "detectedBy": "user",
+      "symptom": "夜间矩阵邮件只报「Chromium 构建失败，后续检查已跳过」；实际是 dist/firefox 仍为上一版本 2.3.0，postbuild 的 manifest 守卫拿它和 src 2.4.0 对比后失败，conformance 与商店审计全部跳过",
+      "rootCause": "夜间使用常驻检出，构建前不清 dist；npm run build 的 postbuild 会运行 firefox 产物守卫，而 build:firefox 排在它后面。版本号 bump 后守卫必然先红，且失败后 build:firefox 永不执行，dist/firefox 永久停在旧版本",
+      "regressionTests": [
+        "tests/scripts/nightlyConformance.test.js"
+      ],
+      "guarded": true,
+      "fixedIn": "nightly",
+      "createdAt": "2026-12-01"
     }
   ]
 }
