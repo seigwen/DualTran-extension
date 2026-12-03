@@ -292,8 +292,26 @@ function shouldAutoTaggedEcho(body) {
 function createAnthropicTaggedEchoChunks(body) {
   const taggedChunks = buildTaggedTranslationChunks(body);
   const fullText = taggedChunks.join("");
+  // A complete Anthropic stream: the provider's Zod schema requires `index` and
+  // `delta.type` on content_block_delta, and message_start carries the message metadata.
   return [
-    JSON.stringify({ type: "content_block_delta", delta: { text: fullText } }),
+    JSON.stringify({
+      type: "message_start",
+      message: {
+        id: "msg_mock",
+        type: "message",
+        role: "assistant",
+        content: [],
+        model: "claude-3-5-haiku-latest",
+        stop_reason: null,
+        stop_sequence: null,
+        usage: { input_tokens: 1, output_tokens: 0 },
+      },
+    }),
+    JSON.stringify({ type: "content_block_start", index: 0, content_block: { type: "text", text: "" } }),
+    JSON.stringify({ type: "content_block_delta", index: 0, delta: { type: "text_delta", text: fullText } }),
+    JSON.stringify({ type: "content_block_stop", index: 0 }),
+    JSON.stringify({ type: "message_delta", delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { output_tokens: 1 } }),
     JSON.stringify({ type: "message_stop" }),
   ];
 }
