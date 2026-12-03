@@ -54,6 +54,7 @@ printf '%s\n' "$STORE_OUT" >>"$LOG"
 
 if [ "$CONF_RC" -ne 0 ] || [ "$STORE_RC" -ne 0 ]; then
   SUMMARY="$(printf '%s\n' "$CONF_OUT" | grep -E '^\[conformance\] [0-9]+/' | tail -1)
+$(printf '%s\n' "$CONF_OUT" | grep -E '^    (FAIL|diag) ' | head -8)
 $(printf '%s\n' "$STORE_OUT" | grep -E '^FAIL|^\[store-audit\]' | tail -5)"
   "$NOTIFY" "夜间检查未通过（conformance rc=${CONF_RC}, store rc=${STORE_RC}）：
 ${SUMMARY}

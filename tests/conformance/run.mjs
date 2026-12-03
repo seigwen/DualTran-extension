@@ -81,14 +81,22 @@ async function runOne({ scenario, engineName, fixture, artifactsRoot }) {
   const assert = (name, ok, detail = "") => checks.push({ name, ok: Boolean(ok), detail: String(detail).slice(0, 300) });
   const started = Date.now();
   let error = "";
+  let diagnostics = null;
   try {
     if (engineName === "chromium") await ctx.setConfig(config);
     await scenario.run(ctx, env, assert);
   } catch (e) {
     error = String((e && e.message) || e);
     assert("scenario completed", false, error);
-    await ctx.screenshot("failure").catch(() => {});
   } finally {
+    const failed = Boolean(error) || checks.length === 0 || checks.some((check) => !check.ok);
+    if (failed) {
+      // Assertions say WHAT failed; diagnostics say WHY (raw engine error text, spinner
+      // still running, hidden page). Without them a red nightly costs a manual rerun
+      // just to learn which of those three it was.
+      diagnostics = ctx.diagnostics ? await ctx.diagnostics().catch(() => null) : null;
+      await ctx.screenshot("failure").catch(() => {});
+    }
     await ctx.close().catch(() => {});
     if (mock) await mock.close();
   }
@@ -100,6 +108,7 @@ async function runOne({ scenario, engineName, fixture, artifactsRoot }) {
     status: ok ? "pass" : "fail",
     durationMs: Date.now() - started,
     checks,
+    diagnostics: diagnostics || undefined,
     error: error || undefined,
   };
 }
@@ -135,6 +144,9 @@ async function main() {
         console.log(result.status.toUpperCase());
         for (const check of result.checks || []) {
           console.log(`    ${check.ok ? "ok  " : "FAIL"} ${check.name}${check.detail ? ` — ${check.detail}` : ""}`);
+        }
+        if (result.diagnostics) {
+          console.log(`    diag ${JSON.stringify(result.diagnostics)}`);
         }
         results.push(result);
       }
