@@ -140,6 +140,33 @@ export async function launch({ extensionDir, artifactsDir, config = {} }) {
       `);
     },
 
+    /**
+     * Failure evidence assertions cannot express. Engine failures render as
+     * `.dualtran-block-error` icons whose `title` is the raw error text (plan 118 P3);
+     * a live spinner means the request was still in flight, which is a different bug
+     * from "the engine answered 429".
+     */
+    async diagnostics() {
+      return runInPage(`return (() => {
+        const errors = [];
+        for (const node of document.querySelectorAll(".dualtran-block-error")) {
+          const message = (node.getAttribute("title") || "").trim().slice(0, 200);
+          const type = node.dataset.type || "";
+          if (message && !errors.some((e) => e.type === type && e.message === message)) {
+            errors.push({ type, message });
+          }
+        }
+        return {
+          url: location.href,
+          visibility: document.visibilityState,
+          readyState: document.readyState,
+          translated: document.querySelectorAll("translated").length,
+          spinners: document.querySelectorAll(".dualtran-block-spinner").length,
+          errors: errors.slice(0, 5),
+        };
+      })()`);
+    },
+
     async floatingHtml() {
       return runInPage(`
         const host = document.getElementById("dualtran-floating-btn-host");
