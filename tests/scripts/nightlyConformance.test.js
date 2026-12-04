@@ -90,6 +90,14 @@ exit 0
   writeExecutable(
     join(bin, "xvfb-run"),
     `#!/usr/bin/env bash
+if [ "$FAIL_STEP" = "conformance" ]; then
+  echo "[conformance] page-translate @ firefox ... FAIL"
+  echo "    FAIL translated nodes appear — 0 node(s)"
+  echo "    FAIL translation is Chinese — []"
+  echo '    diag {"visibility":"visible","translated":0,"spinners":0,"errors":[{"type":"google","message":"Google returned 429"}]}'
+  echo "[conformance] 5/6 passed — report: /tmp/report.json"
+  exit 1
+fi
 echo "[conformance] 6/6 passed"
 exit 0
 `
@@ -160,5 +168,18 @@ describe("scripts/nightly.sh — clean build + honest failure mail", () => {
     expect(result.status).toBe(1);
     expect(notification).toContain("Firefox 构建/产物校验失败");
     expect(logText).toContain("Firefox 构建/产物校验 failed");
+  });
+
+  it("includes the failing check and its diagnostics when the conformance matrix fails", () => {
+    const { result, notification, logText } = createSandbox({
+      failStep: "conformance",
+    });
+    expect(result.status).toBe(1);
+    // The summary used to carry only "5/6 passed"; the person reading the mail had to
+    // open the report to learn which scenario broke and why.
+    expect(notification).toContain("FAIL translated nodes appear — 0 node(s)");
+    expect(notification).toContain("Google returned 429");
+    expect(notification).toContain("conformance rc=1");
+    expect(logText).toContain('diag {"visibility":"visible"');
   });
 });
