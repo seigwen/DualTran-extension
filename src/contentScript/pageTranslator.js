@@ -76,7 +76,7 @@ import { encode } from 'gpt-tokenizer'
 import { wordsCount } from "../util/globalWordsCount.js"
 import { registerBlock, createSingletonButtonGroup, destroySingletonButtonGroup, attachHoverDelegation, setCallbacks, getProxiesForTranslation, getAllProxies, getBlockState, updateSingletonUI, hideButtonGroup, setEntryPolicyProvider, syncBlockBadges, syncAllBlockBadgeActiveStates, clearAllBlockStates } from "./singletonBtnGroup.js";
 import { resolveSingletonBtnClick } from "./singletonBtnClickResolver.js";
-import { setBlockTranslationIndicator, injectBlockIndicatorStyles } from "./blockTranslationIndicator.js";
+import { setBlockTranslationIndicator, injectBlockIndicatorStyles, clearLoadingBlockIndicators } from "./blockTranslationIndicator.js";
 import {
   GOOGLE_BATCH_MAX_CHARS,
   GOOGLE_BATCH_MAX_PIECES,
@@ -293,7 +293,10 @@ function showBlockProgressIndicator(el, type) {
 function settleBlockProgressIndicator(el, type, failed = false, message) {
   if (!el) return;
   _cancelBlockProgressGuard(el, type);
-  if (!el.parentNode) return;
+  // Do NOT bail when el.parentNode is null: the host page may have re-rendered
+  // the translated node while our spinner (inserted before it) is still a live
+  // sibling in the old parent. The indicator registry can remove that orphan;
+  // returning early here is exactly how GitHub Actions left spinners stranded.
   if (failed) {
     setBlockTranslationIndicator(el, type, "error", message || "Translation error", aiBlockIndicatorPosition(el));
   } else {
@@ -4269,7 +4272,9 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       }
     }
     const firstNode = piece?.nodes?.[0];
-    if (firstNode && firstNode.parentNode) {
+    if (firstNode) {
+      // Even when a host re-render detached this source node, the indicator
+      // registry must be allowed to remove the spinner it left in the old parent.
       setBlockTranslationIndicator(firstNode, "google", "error", errorText || "Translation error");
     }
   }
@@ -4481,7 +4486,9 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     if (dispatchEpoch !== googleDispatchEpoch) return;
 
     freshPieces.forEach((ptt) => {
-      if (ptt.nodes && ptt.nodes.length > 0 && ptt.nodes[0] && ptt.nodes[0].parentNode) {
+      if (ptt.nodes && ptt.nodes.length > 0 && ptt.nodes[0]) {
+        // No parentNode guard: a host re-render can detach the source node
+        // while our spinner survives as a sibling in the old parent.
         setBlockTranslationIndicator(ptt.nodes[0], "google", "done");
       }
     });
@@ -4960,8 +4967,8 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       pageTranslator.translatePage(targetLanguage);
     } else {
        // Page is already translated (e.g., by Google) → reset error blocks to idle,
-       // otherwise getProxiesForTranslation() will filter out blocks in translationError state,
-       // causing aiTranslateDynamically() to have no blocks to translate and not send requests
+      // otherwise getProxiesForTranslation() will filter out blocks in translationError state,
+      // causing aiTranslateDynamically() to have no blocks to translate and not send requests
       getAllProxies().forEach((p) => {
         if (p.translationStatus === "translationError" || p.translationStatus === "userPinned") {
           p.translationStatus = "idle";
@@ -4970,6 +4977,13 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       // If already translated, force AI on remaining un-AI-translated nodes
       aiTranslateDynamically();
     }
+    // GitHub Actions-style pages can have a slow Google backlog (2 in flight,
+    // 150ms apart) while AI finishes the whole page first. AI is now the active
+    // engine, so stop new Google batches and clear their loading spinners —
+    // otherwise the page reads "AI translated" with old Google spinners stuck
+    // on every actor/label block.
+    googleDispatchAborted = true;
+    clearLoadingBlockIndicators("google");
     return true;
   };
 

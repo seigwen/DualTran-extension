@@ -126,15 +126,17 @@ afterAll(() => {
 
 beforeEach(() => {
   toastMock.mockClear();
+  sendMessageMock.mockClear();
   document.body.innerHTML = "";
   configValues.whereToDisplayTranslatedText = "newLine";
 });
 
-function buildParagraphs(count) {
+function buildParagraphs(count, fillerLength = 0) {
+  const filler = fillerLength > 0 ? ` ${"x".repeat(fillerLength)}` : "";
   for (let i = 0; i < count; i++) {
     const p = document.createElement("p");
     p.style.display = "flex";
-    p.textContent = `Paragraph ${i}: a unique sentence for the batch dispatcher.`;
+    p.textContent = `Paragraph ${i}: a unique sentence for the batch dispatcher.${filler}`;
     document.body.appendChild(p);
   }
 }
@@ -176,6 +178,28 @@ function installImmediateGoogleResponder() {
   });
 }
 
+function googleSourceLength(sourceArray2d) {
+  return sourceArray2d.reduce(
+    (total, row) => total + row.join("").length,
+    0
+  );
+}
+
+function respondToGoogleCall({ payload, callback }) {
+  const sourceArray2d = payload.sourceArray2d || [];
+  const results = sourceArray2d.map((row) => row.map((text) => `T:${text}`));
+  const outcomes = results.map((row, i) => ({
+    status: "complete",
+    errorMessage: "",
+    errorCode: null,
+    retryAfterMs: null,
+    originalText: (sourceArray2d[i] || []).join("\n\n\n"),
+    translatedText: row.join("\n\n\n"),
+    detectedLanguage: "en",
+  }));
+  callback?.({ results, outcomes });
+}
+
 describe("Google batch dispatch", () => {
   it("splits a 30-paragraph page into at most two Google calls and renders every piece", async () => {
     installImmediateGoogleResponder();
@@ -194,6 +218,60 @@ describe("Google batch dispatch", () => {
     expect(calls[0].sourceArray2d.length).toBe(24);
     expect(calls[1].sourceArray2d.length).toBe(6);
     expect(translatedCount()).toBe(30);
+  });
+
+  it("splits a 300-piece page by the 4000-char / 24-piece budget and renders the first batch before the rest", async () => {
+    const pending = [];
+    sendMessageMock.mockImplementation((payload, callback) => {
+      if (payload?.action === "getTabHostName") {
+        callback?.("example.com");
+        return;
+      }
+      if (payload?.action === "translateHTMLDetailed") {
+        pending.push({ payload, callback });
+        return;
+      }
+      callback?.(undefined);
+    });
+    buildParagraphs(300, 180);
+
+    pageTranslator.translatePage("fr");
+
+    await vi.waitFor(() => {
+      expect(pending.length).toBe(2);
+    }, { timeout: 5000 });
+
+    const firstBatch = pending[0].payload.sourceArray2d;
+    expect(firstBatch.length).toBeGreaterThan(0);
+    expect(firstBatch.length).toBeLessThanOrEqual(24);
+    expect(googleSourceLength(firstBatch)).toBeLessThanOrEqual(4000);
+
+    respondToGoogleCall(pending.shift());
+    await vi.waitFor(() => {
+      expect(translatedCount()).toBe(firstBatch.length);
+    }, { timeout: 3000 });
+
+    // The first batch must be visible before the remaining batches are released.
+    expect(translatedCount()).toBe(firstBatch.length);
+
+    installImmediateGoogleResponder();
+    while (pending.length > 0) {
+      respondToGoogleCall(pending.shift());
+    }
+
+    await vi.waitFor(() => {
+      expect(translatedCount()).toBe(300);
+    }, { timeout: 20000 });
+
+    const calls = googleCalls();
+    expect(calls.length).toBeGreaterThan(1);
+    expect(
+      calls.reduce((total, call) => total + call.sourceArray2d.length, 0)
+    ).toBe(300);
+    for (const call of calls) {
+      expect(call.sourceArray2d.length).toBeLessThanOrEqual(24);
+      expect(googleSourceLength(call.sourceArray2d)).toBeLessThanOrEqual(4000);
+    }
   });
 
   it("renders the first batch before the second batch resolves", async () => {
@@ -238,6 +316,40 @@ describe("Google batch dispatch", () => {
 
     renderPending(pending[1]);
     await vi.waitFor(() => expect(translatedCount()).toBe(30), { timeout: 3000 });
+  });
+
+  it("clears Google loading spinners when AI becomes the page engine", async () => {
+    const pending = [];
+    sendMessageMock.mockImplementation((payload, callback) => {
+      if (payload?.action === "getTabHostName") {
+        callback?.("example.com");
+        return;
+      }
+      if (payload?.action === "translateHTMLDetailed") {
+        pending.push({ payload, callback });
+        return;
+      }
+      callback?.(undefined);
+    });
+    buildParagraphs(30);
+
+    pageTranslator.translatePage("fr");
+    await vi.waitFor(() => expect(pending.length).toBe(2), { timeout: 5000 });
+    expect(
+      document.querySelectorAll(
+        '.dualtran-block-indicator[data-type="google"][data-state="loading"]'
+      ).length
+    ).toBeGreaterThan(0);
+
+    pageTranslator.translatePageAi("fr");
+
+    await vi.waitFor(() => {
+      expect(
+        document.querySelectorAll(
+          '.dualtran-block-indicator[data-type="google"][data-state="loading"]'
+        ).length
+      ).toBe(0);
+    }, { timeout: 3000 });
   });
 
   it("stops dispatching after a rate-limit outcome", async () => {
