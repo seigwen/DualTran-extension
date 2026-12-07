@@ -210,17 +210,32 @@ describe("check-visual-checks", () => {
     const { exitCode } = runCheck(
       checksFile([
         checkpoint("baseline-untranslated", { extra: 'programmatic: ["assertBaselinePristine"],' }),
-        checkpoint("after-google-translation", { extra: 'programmatic: ["assertGoogleNotAi"],' }),
+        checkpoint("after-google-translation", { extra: 'programmatic: ["assertGoogleNotAi", "assertNoLoadingIndicators"],' }),
         checkpoint("replace-original-mode", { extra: 'programmatic: ["assertReplaceOriginalDiffers"],' }),
       ]),
       auditFile(["baseline-untranslated", "after-google-translation", "replace-original-mode"], {
         preamble: [
           "async function assertBaselinePristine(page) { await page.evaluate(() => {}); }",
           "async function assertGoogleNotAi(page) { await page.evaluate(() => {}); }",
+          "async function assertNoLoadingIndicators(page) { await page.evaluate(() => {}); }",
           "async function assertReplaceOriginalDiffers(page) { await page.evaluate(() => {}); }",
         ],
       })
     );
     expect(exitCode).toBe(0);
+  });
+
+  it("catches a translation checkpoint without the no-loading assertion (rule 7)", () => {
+    const { exitCode, out } = runCheck(
+      checksFile([
+        checkpoint("after-ai-translation", { extra: 'programmatic: ["assertGoogleNotAi"],' }),
+      ]),
+      auditFile(["after-ai-translation"], {
+        preamble: ["async function assertGoogleNotAi(page) { await page.evaluate(() => {}); }"],
+      })
+    );
+    expect(exitCode).toBe(1);
+    expect(out).toContain("still-spinning");
+    expect(out).toContain("assertNoLoadingIndicators");
   });
 });

@@ -91,36 +91,221 @@ function removeIndicator(indicator) {
 }
 
 /**
- * Track the indicator element per (target, type). A DOM sibling lookup cannot
- * find the indicator after the host page re-renders the target (GitHub Actions
- * replaces translated nodes on auto-refresh): the target is detached, the
- * spinner is still a live sibling in the old parent, and a later `done` call
- * would otherwise be unable to locate it. The tracker is the cleanup handle
- * for that detached case; it never replaces the DOM lookup for normal paths.
+ * Track the indicator element per (target, type, position). A DOM sibling
+ * lookup cannot find the indicator after the host page re-renders the target
+ * (GitHub Actions replaces translated nodes on auto-refresh): the target is
+ * detached, the spinner is still a live sibling in the old parent, and a later
+ * `done` call would otherwise be unable to locate it. The tracker is the
+ * cleanup handle for that detached case; it never replaces the DOM lookup for
+ * normal paths.
+ *
+ * The same records feed the read-only audit used by E2E canaries and the
+ * detached-target reaper (a request that never settles must not leave a
+ * visible spinner forever).
  */
 const indicatorByTarget = new WeakMap();
+const indicatorRecords = new Set();
+const indicatorStats = { created: 0, removed: 0, orphanSwept: 0 };
+let nextIndicatorRecordId = 1;
+let reaperTimer = null;
+let reaperIntervalMs = 2000;
+let reaperEnabled = false;
 
 function indicatorKey(translationType, position) {
   return `${translationType}:${position}`;
 }
 
-function trackedIndicator(targetNode, translationType, position) {
+function recordFor(targetNode, translationType, position) {
   const map = indicatorByTarget.get(targetNode);
   return map ? map[indicatorKey(translationType, position)] || null : null;
 }
 
-function trackIndicator(targetNode, translationType, position, indicator) {
-  const map = indicatorByTarget.get(targetNode) || {};
-  map[indicatorKey(translationType, position)] = indicator;
-  indicatorByTarget.set(targetNode, map);
+function trackedIndicator(targetNode, translationType, position) {
+  return recordFor(targetNode, translationType, position)?.indicator || null;
 }
 
-function removeTrackedIndicator(targetNode, translationType, position) {
+function stopReaperIfIdle() {
+  if (indicatorRecords.size > 0 || !reaperTimer) return;
+  clearInterval(reaperTimer);
+  reaperTimer = null;
+}
+
+function ensureReaper() {
+  if (!reaperEnabled || reaperTimer || indicatorRecords.size === 0) return;
+  reaperTimer = setInterval(() => {
+    sweepDetachedIndicators();
+  }, reaperIntervalMs);
+  // In jsdom/Vitest the timer is a Node Timeout; do not keep the test process
+  // alive after the page is torn down. In a real content script this is a
+  // numeric id and optional chaining is a no-op.
+  reaperTimer?.unref?.();
+}
+
+function registerIndicator(targetNode, translationType, position, indicator) {
+  const key = indicatorKey(translationType, position);
+  const map = indicatorByTarget.get(targetNode) || Object.create(null);
+  const previous = map[key];
+  if (previous && previous.indicator !== indicator) {
+    removeIndicator(previous.indicator);
+    indicatorRecords.delete(previous);
+    indicatorStats.removed += 1;
+  }
+  const record = {
+    id: nextIndicatorRecordId++,
+    target: targetNode,
+    type: translationType,
+    position,
+    indicator,
+    createdAt: Date.now(),
+  };
+  map[key] = record;
+  indicatorByTarget.set(targetNode, map);
+  indicatorRecords.add(record);
+  indicatorStats.created += 1;
+  ensureReaper();
+  return record;
+}
+
+function removeRecord(targetNode, translationType, position) {
   const map = indicatorByTarget.get(targetNode);
   const key = indicatorKey(translationType, position);
-  if (!map || !map[key]) return;
-  removeIndicator(map[key]);
+  const record = map ? map[key] : null;
+  if (!record) return false;
   delete map[key];
+  if (Object.keys(map).length === 0) {
+    indicatorByTarget.delete(targetNode);
+  }
+  indicatorRecords.delete(record);
+  indicatorStats.removed += 1;
+  stopReaperIfIdle();
+  return true;
+}
+
+function removeRecordObject(record) {
+  if (!record) return false;
+  const map = indicatorByTarget.get(record.target);
+  const key = indicatorKey(record.type, record.position);
+  if (map && map[key] === record) {
+    delete map[key];
+    if (Object.keys(map).length === 0) {
+      indicatorByTarget.delete(record.target);
+    }
+  }
+  indicatorRecords.delete(record);
+  indicatorStats.removed += 1;
+  stopReaperIfIdle();
+  return true;
+}
+
+/**
+ * Read-only lifecycle audit for tests/canaries. Counts include terminal error
+ * icons (they are legitimate state, not leaks); `loading` is the quiescence
+ * signal. `detachedTargets`/`detachedIndicators` are the orphan classes this
+ * module exists to prevent.
+ */
+export function getIndicatorAudit() {
+  const records = [...indicatorRecords];
+  const byType = { google: 0, ai: 0 };
+  const duplicateCounts = new Map();
+  let loading = 0;
+  let error = 0;
+  let detachedTargets = 0;
+  let detachedIndicators = 0;
+  let oldestCreatedAt = null;
+
+  for (const record of records) {
+    if (record.type in byType) byType[record.type] += 1;
+    if (record.indicator.dataset.state === "loading") loading += 1;
+    if (record.indicator.dataset.state === "error") error += 1;
+    if (!record.target || !record.target.isConnected) detachedTargets += 1;
+    if (!record.indicator.isConnected) detachedIndicators += 1;
+    if (oldestCreatedAt === null || record.createdAt < oldestCreatedAt) {
+      oldestCreatedAt = record.createdAt;
+    }
+    let targetCounts = duplicateCounts.get(record.target);
+    if (!targetCounts) {
+      targetCounts = new Map();
+      duplicateCounts.set(record.target, targetCounts);
+    }
+    const key = indicatorKey(record.type, record.position);
+    targetCounts.set(key, (targetCounts.get(key) || 0) + 1);
+  }
+
+  let duplicates = 0;
+  for (const targetCounts of duplicateCounts.values()) {
+    for (const count of targetCounts.values()) {
+      if (count > 1) duplicates += count - 1;
+    }
+  }
+
+  return {
+    active: records.length,
+    loading,
+    error,
+    detachedTargets,
+    detachedIndicators,
+    duplicates,
+    byType,
+    created: indicatorStats.created,
+    removed: indicatorStats.removed,
+    orphanSwept: indicatorStats.orphanSwept,
+    oldestAgeMs: oldestCreatedAt === null ? 0 : Date.now() - oldestCreatedAt,
+    reaperActive: !!reaperTimer,
+  };
+}
+
+/**
+ * Remove every tracked indicator whose target (or indicator itself) no longer
+ * lives in the document. This is the fallback for a host re-render that
+ * detaches a target while the request never settles; it deliberately never
+ * touches a connected loading indicator.
+ */
+export function sweepDetachedIndicators() {
+  let swept = 0;
+  for (const record of [...indicatorRecords]) {
+    if (record.target && record.target.isConnected && record.indicator.isConnected) {
+      continue;
+    }
+    removeIndicator(record.indicator);
+    removeRecordObject(record);
+    indicatorStats.orphanSwept += 1;
+    swept += 1;
+  }
+  stopReaperIfIdle();
+  return { swept };
+}
+
+/** Enable the low-frequency production orphan reaper. */
+export function enableIndicatorReaper(intervalMs = 2000) {
+  reaperEnabled = true;
+  if (Number.isFinite(intervalMs) && intervalMs > 0) {
+    reaperIntervalMs = intervalMs;
+  }
+  ensureReaper();
+}
+
+/** Stop the reaper (module teardown / tests). */
+export function stopIndicatorReaper() {
+  if (reaperTimer) {
+    clearInterval(reaperTimer);
+    reaperTimer = null;
+  }
+}
+
+/** Remove all block indicators and reset the lifecycle ledger. */
+export function clearAllBlockIndicators() {
+  for (const record of [...indicatorRecords]) {
+    removeIndicator(record.indicator);
+    removeRecordObject(record);
+  }
+  document.querySelectorAll(".dualtran-block-indicator").forEach((indicator) => {
+    removeIndicator(indicator);
+  });
+  indicatorStats.created = 0;
+  indicatorStats.removed = 0;
+  indicatorStats.orphanSwept = 0;
+  nextIndicatorRecordId = 1;
+  stopReaperIfIdle();
 }
 
 /**
@@ -135,18 +320,19 @@ function insertIndicator(targetNode, position, indicator) {
 
   if (pos === "append") {
     targetNode.appendChild(indicator);
-    return;
+    return true;
   }
 
   const parent = targetNode.parentNode;
-  if (!parent) return;
+  if (!parent) return false;
 
   if (pos === "before") {
     parent.insertBefore(indicator, targetNode);
-    return;
+    return true;
   }
 
   parent.insertBefore(indicator, targetNode.nextSibling);
+  return true;
 }
 
 function createSpinner(type) {
@@ -203,7 +389,7 @@ export function setBlockTranslationIndicator(targetNode, translationType, state,
 
   if (state === "done") {
     removeIndicator(existing);
-    removeTrackedIndicator(targetNode, translationType, pos);
+    removeRecord(targetNode, translationType, pos);
     return;
   }
 
@@ -211,27 +397,46 @@ export function setBlockTranslationIndicator(targetNode, translationType, state,
     if (existing && existing.dataset.state === "loading") {
       // Already loading — idempotent no-op. Re-track a sibling found by the
       // DOM lookup (e.g. an indicator created before the tracker existed).
-      trackIndicator(targetNode, translationType, pos, existing);
+      if (!recordFor(targetNode, translationType, pos)) {
+        registerIndicator(targetNode, translationType, pos, existing);
+      }
       return;
     }
     removeIndicator(existing);
-    removeTrackedIndicator(targetNode, translationType, pos);
+    removeRecord(targetNode, translationType, pos);
     const spinner = createSpinner(translationType);
-    insertIndicator(targetNode, pos, spinner);
-    trackIndicator(targetNode, translationType, pos, spinner);
+    if (insertIndicator(targetNode, pos, spinner)) {
+      registerIndicator(targetNode, translationType, pos, spinner);
+    } else {
+      removeIndicator(spinner);
+    }
     return;
   }
 
   if (state === "error") {
     removeIndicator(existing);
-    removeTrackedIndicator(targetNode, translationType, pos);
+    removeRecord(targetNode, translationType, pos);
     const errorIcon = createErrorIcon(translationType, errorMessage);
-    insertIndicator(targetNode, pos, errorIcon);
-    trackIndicator(targetNode, translationType, pos, errorIcon);
+    if (insertIndicator(targetNode, pos, errorIcon)) {
+      registerIndicator(targetNode, translationType, pos, errorIcon);
+    } else {
+      removeIndicator(errorIcon);
+    }
   }
 }
 
 export function clearLoadingBlockIndicators(translationType) {
+  const tracked = [...indicatorRecords].filter(
+    (record) =>
+      record.type === translationType &&
+      record.indicator.dataset.state === "loading"
+  );
+  for (const record of tracked) {
+    removeIndicator(record.indicator);
+    removeRecordObject(record);
+  }
+  // Legacy/untracked indicators (e.g. created before this module had a ledger)
+  // still need removal; they do not own a record.
   document
     .querySelectorAll(
       `.dualtran-block-indicator[data-state="loading"][data-type="${translationType}"]`

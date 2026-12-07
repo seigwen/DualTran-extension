@@ -213,6 +213,17 @@ export const SCENARIOS = [
       "Translate gitlab.com/explore/projects/active (real SPA application representative) — translation-reality gate must hold. The FINAL URL is used deliberately: /explore client-redirects to /explore/projects/active (measured <1.1s in a real browser), so a waitForPath on /explore can never settle (calibration run 36659013595 caught this).",
     steps: [{ type: "goto", url: "https://gitlab.com/explore/projects/active" }, { type: "translate" }],
   },
+  {
+    name: "bug-indicator-github-actions",
+    source: "user report 2026-12-07 (plan 127: AI/Google block spinners stranded on GitHub Actions)",
+    description:
+      "Translate the reported GitHub Actions page with the real Google endpoint, then require the settled page to have zero block-level loading indicators. The AI-side sequence is covered deterministically by tests/browser-e2e/indicator-host-rerender.mjs; this canary is the real-host drift alarm.",
+    steps: [
+      { type: "goto", url: "https://github.com/obra/superpowers/actions?page=2" },
+      { type: "translate" },
+      { type: "assert-no-loading" },
+    ],
+  },
   // ── Client-route roundtrips (plan 36, user request 2026-09-30) ──
   // Same-document routing measured on all five sites (probe archive
   // 2026-09-30: token/timeOrigin constant + per-hop popstate + stable

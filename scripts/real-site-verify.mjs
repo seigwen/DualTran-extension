@@ -557,6 +557,38 @@ async function stepAssertTranslated(page, scenario) {
 }
 
 /**
+ * Plan 127 canary: the settled page must not retain any block-level loading
+ * spinner. This is the Google-side real-site early warning; the AI-side
+ * matrix is deterministic in tests/browser-e2e/indicator-host-rerender.mjs.
+ */
+async function stepAssertNoLoading(page) {
+  const started = Date.now();
+  let stableSince = null;
+  let last = null;
+  while (Date.now() - started < 20_000) {
+    last = await page.evaluate(() => ({
+      loading: document.querySelectorAll(
+        '.dualtran-block-indicator[data-state="loading"]'
+      ).length,
+      spinners: document.querySelectorAll(".dualtran-block-spinner").length,
+      translated: document.querySelectorAll("translated").length,
+    }));
+    if (last.loading > 0 || last.spinners > 0) {
+      stableSince = null;
+    } else {
+      if (stableSince === null) stableSince = Date.now();
+      if (Date.now() - stableSince >= 1_000) {
+        return `no loading indicators (translated=${last.translated})`;
+      }
+    }
+    await page.waitForTimeout(100);
+  }
+  throw new Error(
+    `block-level spinner still present after settle: ${JSON.stringify(last)}`
+  );
+}
+
+/**
  * Write an off-screen saved floating position into extension storage
  * BEFORE the page loads (plan 34 §三.C, issue #78 lock). Seeding via the
  * extension's own storage is the same mechanism the user's drag persists
@@ -836,6 +868,8 @@ async function executeStep(page, step, scenario, context) {
     }
     case "assert-translated":
       return stepAssertTranslated(page, scenario);
+    case "assert-no-loading":
+      return stepAssertNoLoading(page);
     case "seed-position":
       return stepSeedPosition(step, context);
     case "assert-floating-visible":

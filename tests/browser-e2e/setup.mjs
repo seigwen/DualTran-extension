@@ -632,6 +632,107 @@ export async function sendMessageToTab(serviceWorker, tabUrl, message) {
 }
 
 /**
+ * Plan 127 — read the content-script's indicator lifecycle ledger through the
+ * ACTIVE tab. The URL lookup used by sendMessageToTab is unreliable on hosts
+ * outside the granted permissions; active-tab id works for arbitrary pages.
+ */
+export async function readIndicatorAudit(serviceWorker, page) {
+  await page.bringToFront();
+  return serviceWorker.evaluate(async () => {
+    const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    const tabId = tabs[0]?.id;
+    if (!tabId) return null;
+    return await new Promise((resolve) => {
+      chrome.tabs.sendMessage(tabId, { action: "getIndicatorAudit" }, (response) => {
+        if (chrome.runtime.lastError) {
+          resolve(null);
+          return;
+        }
+        resolve(response ?? null);
+      });
+    });
+  });
+}
+
+/**
+ * Plan 127 — wait until the page has had a stable quiescent translator state
+ * for `stableMs`: no loading indicators, no detached-target records, no
+ * duplicate records. A single sample is not enough on dynamic pages.
+ */
+export async function waitForTranslationQuiescence(page, serviceWorker, options = {}) {
+  const { timeoutMs = 15_000, stableMs = 1_000, pollMs = 100 } = options;
+  const started = Date.now();
+  let stableSince = null;
+  let last = null;
+
+  while (Date.now() - started < timeoutMs) {
+    last = await readIndicatorAudit(serviceWorker, page);
+    const bad = !last || last.loading > 0 || last.detachedTargets > 0 || last.duplicates > 0;
+    if (bad) {
+      stableSince = null;
+    } else {
+      if (stableSince === null) stableSince = Date.now();
+      if (Date.now() - stableSince >= stableMs) {
+        return last;
+      }
+    }
+    await page.waitForTimeout(pollMs);
+  }
+
+  const dom = await page
+    .evaluate(() => ({
+      loading: document.querySelectorAll(
+        '.dualtran-block-indicator[data-state="loading"]'
+      ).length,
+      spinners: document.querySelectorAll(".dualtran-block-spinner").length,
+      url: location.href,
+    }))
+    .catch(() => ({ error: "page unavailable" }));
+
+  throw new Error(
+    `Translation quiescence not reached within ${timeoutMs}ms.\n` +
+      `  audit: ${JSON.stringify(last)}\n` +
+      `  dom: ${JSON.stringify(dom)}`
+  );
+}
+
+/** Assert plan-127 quiescence invariant; throws with the full audit dump. */
+export async function assertTranslationQuiescence(page, serviceWorker, label = "translation") {
+  const audit = await waitForTranslationQuiescence(page, serviceWorker);
+  if (!audit || audit.loading !== 0 || audit.detachedTargets !== 0 || audit.duplicates !== 0) {
+    throw new Error(`${label}: indicator quiescence failed: ${JSON.stringify(audit)}`);
+  }
+  return audit;
+}
+
+/**
+ * Plan 127 visual gate: a translation checkpoint may not capture a page with
+ * a live loading spinner. DOM count catches indicators even if the ledger is
+ * older than the current build; when a service worker is supplied, the audit
+ * also rejects detached targets and duplicate records.
+ */
+export async function assertNoLoadingIndicators(page, serviceWorker = null, label = "visual") {
+  if (serviceWorker) {
+    const audit = await waitForTranslationQuiescence(page, serviceWorker, { timeoutMs: 15_000 });
+    if (audit.loading > 0 || audit.detachedTargets > 0 || audit.duplicates > 0) {
+      throw new Error(`[${label}] indicator audit not quiescent: ${JSON.stringify(audit)}`);
+    }
+    return;
+  }
+  const dom = await page.evaluate(() => ({
+    loading: document.querySelectorAll(
+      '.dualtran-block-indicator[data-state="loading"]'
+    ).length,
+    spinners: document.querySelectorAll(".dualtran-block-spinner").length,
+  }));
+  if (dom.loading > 0 || dom.spinners > 0) {
+    throw new Error(
+      `[${label}] loading indicator(s) present at a settled checkpoint: ${JSON.stringify(dom)}`
+    );
+  }
+}
+
+/**
  * 输出诊断日志转储。
  * 在 AI 翻译失败或页面崩溃时调用，帮助定位问题。
  *

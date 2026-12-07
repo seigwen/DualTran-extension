@@ -26,6 +26,7 @@ import {
   waitForHostState,
   waitForOptionsSelectReady,
   writeStorage,
+  assertNoLoadingIndicators,
 } from "./setup.mjs";
 
 export const name = "visual-audit";
@@ -572,6 +573,7 @@ export async function run(scope) {
   await page.waitForFunction(() => document.querySelectorAll("translated").length > 0, null, { timeout: 30000 });
   await page.waitForTimeout(500);
   await assertGoogleNotAi(page);
+  await assertNoLoadingIndicators(page, serviceWorker, "visual-audit after-google");
   await applySelfTestInjection(page, "after-google-translation");
   await screenshotCheckpoint(page, "after-google-translation", { scenario: name });
   await clearSelfTestInjection(page);
@@ -590,7 +592,26 @@ export async function run(scope) {
     { timeout: 60000 }
   );
   await page.waitForTimeout(500);
+  await assertNoLoadingIndicators(page, serviceWorker, "visual-audit after-ai");
   await screenshotCheckpoint(page, "after-ai-translation", { scenario: name });
+
+  // Plan 127 checkpoint: Google→AI switch must not leave Google's slower
+  // backlog spinners on an AI-translated page.
+  await page.evaluate(() => {
+    document.getElementById("dualtran-floating-btn-host")?.shadowRoot?.getElementById("btnGoogle")?.click();
+  });
+  await page.waitForTimeout(600);
+  await page.evaluate(() => {
+    document.getElementById("dualtran-floating-btn-host")?.shadowRoot?.getElementById("btnAi")?.click();
+  });
+  await page.waitForFunction(
+    (snippet) => document.body.innerText.includes(snippet),
+    mockServerConfig?.expectedAiSnippet || "[aimock]",
+    { timeout: 60000 }
+  );
+  await page.waitForTimeout(500);
+  await assertNoLoadingIndicators(page, serviceWorker, "visual-audit after-mode-switch-ai");
+  await screenshotCheckpoint(page, "after-mode-switch-ai", { scenario: name });
 
   // checkpoint 4: 悬停组可见（悬停已注册块）
   await page.evaluate(() => {
