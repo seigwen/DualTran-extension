@@ -246,6 +246,10 @@
     "message": "Serviciul AI nu poate fi contactat — verificați endpointul API și rețeaua",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google limitează temporar cererile automate din această rețea. Încearcă din nou mai târziu sau schimbă la traducerea AI.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Cererea de traducere a expirat",
     "description": "Toast + in-box error text when a text translation request times out"

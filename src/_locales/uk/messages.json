@@ -246,6 +246,10 @@
     "message": "Не вдається підключитися до сервісу ШІ — перевірте кінцеву точку API та мережу",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google тимчасово обмежує автоматичні запити з цієї мережі. Спробуйте пізніше або перейдіть на переклад через AI.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Час очікування запиту на переклад вичерпано",
     "description": "Toast + in-box error text when a text translation request times out"

@@ -246,6 +246,10 @@
     "message": "Nevar savienoties ar AI pakalpojumu — pārbaudiet API galapunktu un tīklu",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google īslaicīgi ierobežo automātiskos pieprasījumus no šī tīkla. Mēģiniet vēlāk vai pārslēdzieties uz AI tulkojumu.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Tulkošanas pieprasījuma noildze",
     "description": "Toast + in-box error text when a text translation request times out"

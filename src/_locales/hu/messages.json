@@ -246,6 +246,10 @@
     "message": "Az AI-szolgáltatás nem érhető el — ellenőrizze az API-végpontot és a hálózatot",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "A Google ideiglenesen korlátozza az e hálózatról érkező automatizált kéréseket. Próbálja újra később, vagy váltson AI-fordításra.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "A fordítási kérés túllépte az időkorlátot",
     "description": "Toast + in-box error text when a text translation request times out"

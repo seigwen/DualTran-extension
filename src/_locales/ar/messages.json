@@ -246,6 +246,10 @@
     "message": "تعذّر الوصول إلى خدمة الذكاء الاصطناعي — تحقّق من عنوان API والشبكة",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "يقيّد Google مؤقتًا الطلبات الآلية القادمة من هذه الشبكة. حاول مرة أخرى لاحقًا أو انتقل إلى ترجمة AI.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "انتهت مهلة طلب الترجمة",
     "description": "Toast + in-box error text when a text translation request times out"

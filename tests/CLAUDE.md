@@ -449,6 +449,14 @@ tests/
 - lint：`scripts/check-core-boundary.js`（第 19 个 lint，pre-push-verify 第 19 项）；校准：`tests/manifest/coreBoundary.test.js` 三向（真树 PASS / 违规 RED 逐形状 / 字符串与假阳性放行）。
 - 纪律：① 新增/迁移 core 代码 → 跑 `npm run lint:core-boundary`；② 改动注入面必须同步检查全部宿主接线（aiProxy 端口适配器 / translationService 门面 / Node CLI）与其测试；③ shim（`src/lib/ai/*` 等旧路径）只许 re-export，禁止夹带逻辑（`providerModelPreview` 的 chrome.storage 宿主胶水为已登记例外）；④ 失败面纪律：宿主无关入口（如 `translateGoogle`）不得把请求错误塌缩为空串，失败必须抛错且不得毒化会话 memo（plan 61）。
 
+### Google 请求塑形（Request Shaping，plan 126）
+
+- **批量传输契约：** Google 页面翻译默认走 `translate_a/t?client=dict-chrome-ex` 的 repeated-q POST；一块一个请求的旧路径只允许出现在 `googleTransport="legacy"` 回滚分支。传输门禁：`tests/services/googleBatchTransport.test.js` + `tests/contentScript/pageTranslator.googleBatchDispatch.integration.test.js`。
+- **批处理边界：** 每个 HTTP 请求最多 4000 字符 / 24 块；批内 `q` 顺序与结果顺序一一对应；空 `q` 保位（`null` 视为空串）。边界格：`googleBatchTransport.test.js` + `translationService.test.js`。
+- **限流纪律：** 429 / `automated queries` / 200+HTML 必须进入 `rate_limited` / `bad_response` 错误码 + 冷却；页面不得自动重锤；200+HTML 不得当空译文成功。测试：`tests/services/translationService.test.js` + `tests/background/googleRequestScheduler.test.js` + E2E `google-ban-ai-independence.mjs`。
+- **请求数门禁：** 30 个 flex piece 的页面必须 ≤3 个 Google 请求，且至少一个请求携带多个 `q`；E2E `google-batch-request-shape.mjs`。pre-fix 构建的 30 请求必须使该断言红。
+- **RED 能力：** 新断言必须先在 pre-fix 构建上验证失败，再在 post-fix 构建上验证通过；不得只对最终产物跑绿。
+
 ### 基础设施假设 → 测试映射表（M3 issue #33）
 
 **规则：** CLAUDE.md「基础设施假设清单」的每条假设必须有测试引用（`check-infra-assumptions.js` CI 强制）。恢复机制类假设（observer 挂载点/死亡/重建、popstate 定时器、pageshow）100% 必须有测试；非恢复机制类假设 100% 必须有文档条目。新增基础设施假设时同步更新此表 + CLAUDE.md。

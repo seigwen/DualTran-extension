@@ -1,18 +1,33 @@
 /**
- * Google Translate engine (client=gtx free endpoint) — host-free (plan 59 M3-5).
+ * Google Translate engine.
  *
- * Extracted from src/background/translationService.js: the batch separators
- * (intra-request "\n\n\n", inter-request "\n\n\n\n\n"), HTML escaping, the
- * response parsing and the detected-language extraction are unchanged.
- * parseGoogleResponse is exported pure for tests and the Node CLI;
- * translateGoogle is the one-shot helper for non-extension hosts (plan 59 §5).
+ * Two host-free transports share the same service contract:
+ *   - batch:  POST translate_a/t?client=dict-chrome-ex (repeated `q` params)
+ *   - legacy: GET  translate_a/single?client=gtx (one piece per request)
+ *
+ * `serviceRuntime.googleTransport` selects the transport at request time so
+ * the extension can roll back without rebuilding the core. `translateGoogle`
+ * is the one-shot helper for non-extension hosts (plan 59 §5).
  */
+
 import { Service, serviceRuntime } from "./serviceBase.js";
 import { Utils } from "./utils.js";
+import {
+  GOOGLE_BATCH_MAX_CHARS,
+  GOOGLE_BATCH_MAX_PIECES,
+  buildGoogleBatchBody,
+  buildGoogleBatchQuery,
+  parseGoogleBatchResponse,
+} from "./googleBatchTransport.js";
+
+const GOOGLE_LEGACY_URL =
+  "https://translate.googleapis.com/translate_a/single";
+const GOOGLE_BATCH_URL =
+  "https://translate.googleapis.com/translate_a/t";
 
 /**
  * Parse the client=gtx response into the concatenated translated text and the
- * detected language (pure — used by googleService.cbParseResponse).
+ * detected language (pure — used by the legacy transport).
  * Response is a nested array: [[["translated sentence", "original sentence", ...], ...], null, "detectedLang", ...]
  * @param {*} response
  * @returns {{fullTranslatedText: string, detectedLanguage: string|null}}
@@ -37,68 +52,84 @@ export function parseGoogleResponse(response) {
   return { fullTranslatedText, detectedLanguage };
 }
 
-export const googleService = new (class extends Service {
+/** Join the text nodes of one piece with the intra-request separator. */
+function transformRequest(sourceArray) {
+  return sourceArray.map((text) => Utils.escapeHTML(text)).join("\n\n\n");
+}
+
+/** Split a translated piece back into its source text nodes. */
+function transformResponse(result) {
+  if (!result) return [""];
+  return result.split("\n\n\n").map((value) => Utils.unescapeHTML(value));
+}
+
+/** Run a Google request through the optional host scheduler (rate limit gate). */
+async function scheduleGoogleRequest(run) {
+  const scheduler = serviceRuntime.googleScheduler;
+  return scheduler ? await scheduler.run(run) : await run();
+}
+
+/**
+ * Batch transport: one POST carries many logical pieces as repeated `q`
+ * parameters. The server returns one aligned result per `q`.
+ */
+class GoogleBatchService extends Service {
   constructor() {
     super(
       "google",
-      "https://translate.googleapis.com/translate_a/single",
-      "GET",
-
-      /**
-       * Takes `sourceArray` and joins them with a separator for a single request.
-       * Each element is escaped for safe transport.
-       */
-      function cbTransformRequest(sourceArray) {
-        return sourceArray.map((text) => Utils.escapeHTML(text)).join("\n\n\n");
+      GOOGLE_BATCH_URL,
+      "POST",
+      transformRequest,
+      function cbParseResponse(response, expectedCount) {
+        return parseGoogleBatchResponse(response, expectedCount);
       },
+      transformResponse,
+      function cbGetExtraParameters(sourceLanguage, targetLanguage) {
+        return `?${buildGoogleBatchQuery(sourceLanguage, targetLanguage)}`;
+      },
+      function cbGetRequestBody(sourceLanguage, targetLanguage, requests) {
+        return buildGoogleBatchBody(requests);
+      }
+    );
 
-      /**
-       * Parses the client=gtx response format.
-       * Response is a nested array: [[["translated sentence", "original sentence", ...], ...], null, "detectedLang", ...]
-       * We concatenate all response[0][i][0] to get the full translated text.
-       *
-       * IMPORTANT: The base class translate() iterates `for (const idx in request)`
-       * and accesses `results[idx]`, so we MUST return one result per request item.
-       * Since cbGetExtraParameters joins all request items with "\n\n\n\n\n",
-       * we split the concatenated translation by the same separator.
-       * @param {*} response
-       * @returns {Service_Single_Result_Response[]}
-       */
+    this.maxRequestChars = GOOGLE_BATCH_MAX_CHARS;
+    this.maxRequestPieces = GOOGLE_BATCH_MAX_PIECES;
+    this.requestTimeoutMs = 30000;
+  }
+
+  async makeRequest(sourceLanguage, targetLanguage, requests) {
+    return scheduleGoogleRequest(() =>
+      super.makeRequest(sourceLanguage, targetLanguage, requests)
+    );
+  }
+}
+
+/**
+ * Legacy transport: GET translate_a/single?client=gtx, one piece per request.
+ * Kept as a rollback path (`googleTransport="legacy"`).
+ */
+class GoogleLegacyService extends Service {
+  constructor() {
+    super(
+      "google",
+      GOOGLE_LEGACY_URL,
+      "GET",
+      transformRequest,
       function cbParseResponse(response) {
-        const { fullTranslatedText, detectedLanguage } = parseGoogleResponse(response);
+        const { fullTranslatedText, detectedLanguage } =
+          parseGoogleResponse(response);
 
         // Split by the inter-request separator to get one result per request item.
         // The separator "\n\n\n\n\n" (5 newlines) is used between request items
-        // in cbGetExtraParameters, distinct from the intra-request "\n\n\n" (3 newlines)
-        // used by cbTransformRequest to join sourceArray elements.
+        // in cbGetExtraParameters, distinct from the intra-request "\n\n\n" (3 newlines).
         const parts = fullTranslatedText.split("\n\n\n\n\n");
         return parts.map((text) => ({ text, detectedLanguage }));
       },
-
-      /**
-       * Splits the translated text back into the original sourceArray structure.
-       * The separator "\n\n\n" corresponds to the join in cbTransformRequest.
-       * @param {string} result
-       * @param {boolean} dontSortResults - not used for this endpoint
-       * @returns {string[]}
-       */
-      function cbTransformResponse(result, dontSortResults) {
-        if (!result) return [""];
-        const parts = result.split("\n\n\n");
-        return parts.map((value) => Utils.unescapeHTML(value));
-      },
-
-      /**
-       * Builds the query string parameters for the GET request.
-       * Joins multiple request items with "\n\n\n\n\n" (5 newlines) so that
-       * cbParseResponse can split them back into individual results.
-       */
+      transformResponse,
       function cbGetExtraParameters(sourceLanguage, targetLanguage, requests) {
         const text = requests.map((info) => info.originalText).join("\n\n\n\n\n");
         return `?client=gtx&sl=${sourceLanguage}&tl=${targetLanguage}&dt=t&q=${encodeURIComponent(text)}`;
       },
-
-      // No request body needed for GET requests
       undefined
     );
   }
@@ -106,13 +137,12 @@ export const googleService = new (class extends Service {
   /**
    * Google free endpoint occasionally collapses or rewrites separator runs when
    * multiple logical requests are concatenated into a single network payload.
-   * That makes `cbParseResponse` return fewer result items than the original
-   * request list, which later causes `result.text` access to throw and the
-   * runtime message to resolve as `null` in Chrome.
+   * That makes the response parser return fewer result items than the original
+   * request list, which later causes `result.text` access to throw.
    *
    * To keep page translation deterministic, each request item is sent as its
    * own network request while still preserving the inner `sourceArray`
-   * aggregation handled by `cbTransformRequest`.
+   * aggregation handled by `transformRequest`.
    *
    * @param {string} sourceLanguage
    * @param {string} targetLanguage
@@ -127,11 +157,9 @@ export const googleService = new (class extends Service {
 
     for (const sourceArray of sourceArray2d) {
       const requestString = this.fixString(this.cbTransformRequest(sourceArray));
-      const requestHash = [
-        sourceLanguage,
-        targetLanguage,
-        requestString,
-      ].join(", ");
+      const requestHash = [sourceLanguage, targetLanguage, requestString].join(
+        ", "
+      );
 
       const progressInfo = this.translationsInProgress.get(requestHash);
       if (progressInfo) {
@@ -182,9 +210,63 @@ export const googleService = new (class extends Service {
 
     return [requests, currentTranslationsInProgress];
   }
-})();
 
+  async makeRequest(sourceLanguage, targetLanguage, requests) {
+    return scheduleGoogleRequest(() =>
+      super.makeRequest(sourceLanguage, targetLanguage, requests)
+    );
+  }
+}
 
+const googleBatchService = new GoogleBatchService();
+const googleLegacyService = new GoogleLegacyService();
+
+function activeGoogleService() {
+  return serviceRuntime.googleTransport === "legacy"
+    ? googleLegacyService
+    : googleBatchService;
+}
+
+/**
+ * Service facade. The active backend is resolved per call so `sw.js` can wire
+ * `serviceRuntime.googleTransport` after this module has been imported.
+ */
+export const googleService = {
+  serviceName: "google",
+
+  get baseURL() {
+    return activeGoogleService().baseURL;
+  },
+
+  get translationsInProgress() {
+    return activeGoogleService().translationsInProgress;
+  },
+
+  getRequests(...args) {
+    return activeGoogleService().getRequests(...args);
+  },
+
+  makeRequest(...args) {
+    return activeGoogleService().makeRequest(...args);
+  },
+
+  translate(...args) {
+    return activeGoogleService().translate(...args);
+  },
+
+  translateWithOutcomes(...args) {
+    return activeGoogleService().translateWithOutcomes(...args);
+  },
+
+  removeTranslationsWithError() {
+    googleBatchService.removeTranslationsWithError();
+    googleLegacyService.removeTranslationsWithError();
+  },
+
+  fixString(str) {
+    return activeGoogleService().fixString(str);
+  },
+};
 
 /**
  * One-shot Google translation for non-extension hosts (plan 59 §5).
@@ -209,22 +291,23 @@ export async function translateGoogle({ sourceArray, sourceLanguage, targetLangu
   serviceRuntime.fetchImpl = fetchImpl;
   try {
     const pieces = Array.from(sourceArray);
-    // Mirror googleService.getRequests' single-request shape so the memo entry
-    // looked up below is the one THIS call created (plan 61).
-    const requestString = googleService.fixString(googleService.cbTransformRequest(pieces));
-    const requestHash = [sourceLanguage, targetLanguage, requestString].join(", ");
+    const { rows, outcomes } = await googleService.translateWithOutcomes(
+      sourceLanguage,
+      targetLanguage,
+      [pieces]
+    );
 
-    const [row] = await googleService.translate(sourceLanguage, targetLanguage, [pieces]);
-
-    const info = googleService.translationsInProgress.get(requestHash);
-    if (!info || info.status === "error") {
+    const failed = outcomes.find((outcome) => outcome.status === "error");
+    if (failed) {
       // Never collapse a failed request into a silent empty string (plan 61), and
       // never poison the session memo: clear the errored entry so a retry re-fetches.
-      googleService.translationsInProgress.delete(requestHash);
-      const reason = info?.error?.message || "request failed (network or HTTP error)";
+      googleService.removeTranslationsWithError();
+      const reason =
+        failed.error?.message || "request failed (network or HTTP error)";
       throw new Error(`Google translation failed: ${reason}`);
     }
-    return row;
+
+    return rows[0] || [];
   } finally {
     serviceRuntime.cache = prevCache;
     serviceRuntime.fetchImpl = prevFetch;

@@ -246,6 +246,10 @@
     "message": "Službu AI nelze kontaktovat — zkontrolujte koncový bod API a síť",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google dočasně omezuje automatizované požadavky z této sítě. Zkuste to prosím později nebo přejděte na AI překlad.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Časový limit požadavku na překlad vypršel",
     "description": "Toast + in-box error text when a text translation request times out"

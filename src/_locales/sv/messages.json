@@ -246,6 +246,10 @@
     "message": "Det går inte att nå AI-tjänsten — kontrollera API-slutpunkten och nätverket",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google begränsar tillfälligt automatiserade förfrågningar från detta nätverk. Försök igen senare eller byt till AI-översättning.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Tidsgränsen för översättningsbegäran överskreds",
     "description": "Toast + in-box error text when a text translation request times out"

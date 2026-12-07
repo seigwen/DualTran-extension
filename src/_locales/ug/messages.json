@@ -246,6 +246,10 @@
     "message": "AI مۇلازىمىتىگە ئۇلىنالمايدۇ — API ئاخىرقى نۇقتىسى ۋە تورنى تەكشۈرۈڭ",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google بۇ تورىدىكى ئاۋتوماتىك سوراشلارنى ۋاقىتلىق چەكلىدى. كېيىن قايتا سىناڭ ياكى AI تەرجىمىسىگە ئالماشتۇرۇڭ.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "تەرجىمە تەلەپ قىلىش ۋاقتى ئۆتۈپ كەتتى",
     "description": "Toast + in-box error text when a text translation request times out"

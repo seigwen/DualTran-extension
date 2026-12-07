@@ -163,7 +163,7 @@ describe("translation pipeline integration", () => {
     const { translationService } = await importTranslationModules();
 
     mockState.fetchMock.mockResolvedValueOnce(
-      createFetchResponse([[ ["Hola"] ], null, "en"])
+      createFetchResponse([["Hola", "en"]])
     );
 
     await expect(
@@ -177,7 +177,7 @@ describe("translation pipeline integration", () => {
     const { translationService, translationCache } = await importTranslationModules();
 
     mockState.fetchMock.mockResolvedValueOnce(
-      createFetchResponse([[ ["Bonjour"] ], null, "en"])
+      createFetchResponse([["Bonjour", "en"]])
     );
 
     await translationService.translateSingleText("google", "auto", "fr", "Hello");
@@ -199,7 +199,7 @@ describe("translation pipeline integration", () => {
     const sourceText = `Hello-cache-${Date.now()}`;
 
     mockState.fetchMock.mockResolvedValueOnce(
-      createFetchResponse([[ ["Hola"] ], null, "en"])
+      createFetchResponse([["Hola", "en"]])
     );
 
     await expect(
@@ -217,9 +217,12 @@ describe("translation pipeline integration", () => {
   it("translateHTML preserves the 2D result shape across multiple requests", async () => {
     const { translationService } = await importTranslationModules();
 
-    mockState.fetchMock
-      .mockResolvedValueOnce(createFetchResponse([[ ["Uno\n\n\nDos"] ], null, "en"]))
-      .mockResolvedValueOnce(createFetchResponse([[ ["Tres"] ], null, "en"]));
+    mockState.fetchMock.mockResolvedValueOnce(
+      createFetchResponse([
+        ["Uno\n\n\nDos", "en"],
+        ["Tres", "en"],
+      ])
+    );
 
     await expect(
       translationService.translateHTML("google", "auto", "es", [["One", "Two"], ["Three"]])
@@ -233,7 +236,7 @@ describe("translation pipeline integration", () => {
     const { translationService } = await importTranslationModules();
 
     mockState.fetchMock.mockResolvedValueOnce(
-      createFetchResponse([[ ["Uno\n\n\nDos"] ], null, "en"])
+      createFetchResponse([["Uno\n\n\nDos", "en"]])
     );
 
     await expect(
@@ -246,9 +249,12 @@ describe("translation pipeline integration", () => {
     const listener = await getTranslationServiceRuntimeListener();
     expect(listener).toEqual(expect.any(Function));
 
-    mockState.fetchMock
-      .mockResolvedValueOnce(createFetchResponse([[ ["Uno"] ], null, "en"]))
-      .mockResolvedValueOnce(createFetchResponse([[ ["Dos"] ], null, "en"]));
+    mockState.fetchMock.mockResolvedValueOnce(
+      createFetchResponse([
+        ["Uno", "en"],
+        ["Dos", "en"],
+      ])
+    );
 
     const sendResponse = vi.fn();
     const keepAlive = listener({
@@ -275,7 +281,7 @@ describe("translation pipeline integration", () => {
     expect(listener).toEqual(expect.any(Function));
 
     mockState.fetchMock.mockResolvedValueOnce(
-      createFetchResponse([[ ["Bonjour"] ], null, "en"])
+      createFetchResponse([["Bonjour", "en"]])
     );
 
     const sendResponse = vi.fn();
@@ -306,7 +312,7 @@ describe("translation pipeline integration", () => {
     expect(await translationCache.get("google", "auto", "es", sourceText)).toBeUndefined();
 
     mockState.fetchMock.mockResolvedValueOnce(
-      createFetchResponse([[ ["Canalización"] ], null, "en"])
+      createFetchResponse([["Canalización", "en"]])
     );
 
     const sendResponse = vi.fn();

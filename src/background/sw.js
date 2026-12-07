@@ -8,6 +8,8 @@ import twpConfig from "../lib/config.js"
 import platformInfo from "../lib/platformInfo.js"
 import translationCache from "../background/translationCache.js"
 import { aiTranslationCacheGet, aiTranslationCacheSet } from "./aiTranslationCache.js";
+import { serviceRuntime } from "../core/engines/serviceBase.js";
+import { GoogleRequestScheduler } from "./googleRequestScheduler.js";
 import {
   buildOpenAiRequestTrackingExecutionPlan,
   executeOpenAiRequestTracking,
@@ -193,6 +195,34 @@ import {
 import "../background/translationService.js"
 import "../background/textToSpeech.js"
 import "../background/aiProxy.js"
+
+// ── Google request gate (plan 126) ──
+// One cooldown/concurrency budget across tabs. The storage adapter keeps the
+// cooldown across MV3 service-worker restarts; the core engine reads the
+// scheduler per request, so this wiring order is safe.
+serviceRuntime.googleScheduler = new GoogleRequestScheduler({
+  storage: {
+    get: (key) =>
+      new Promise((resolve) => chrome.storage.local.get(key, (value) => resolve(value))),
+    set: (value) =>
+      new Promise((resolve) => chrome.storage.local.set(value, () => resolve())),
+    remove: (key) =>
+      new Promise((resolve) => chrome.storage.local.remove(key, () => resolve())),
+  },
+});
+// E2E/operator reset seam (the scheduler stays the only owner of the state).
+globalThis.__dualtranGoogleGate = serviceRuntime.googleScheduler;
+
+function applyGoogleTransportConfig() {
+  serviceRuntime.googleTransport =
+    twpConfig.get("googleTransport") === "legacy" ? "legacy" : "batch";
+}
+twpConfig.onReady(applyGoogleTransportConfig);
+twpConfig.onChanged((name, value) => {
+  if (name === "googleTransport") {
+    serviceRuntime.googleTransport = value === "legacy" ? "legacy" : "batch";
+  }
+});
 
 // Run provider config migration after storage is loaded (must be inside onReady to prevent overwriting user API keys with empty data)
 twpConfig.onReady(() => {

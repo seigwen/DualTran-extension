@@ -213,7 +213,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "ar": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -430,7 +431,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "ca": {
       "backupToFile": "d8c6b60067ff",
@@ -641,7 +643,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "cs": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -856,7 +859,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "da": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -1067,7 +1071,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "de": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -1279,7 +1284,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "el": {
       "backupToFile": "d8c6b60067ff",
@@ -1494,7 +1500,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "es": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -1706,7 +1713,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "fa": {
       "backupToFile": "d8c6b60067ff",
@@ -1921,7 +1929,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "fi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -2136,7 +2145,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "fr": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -2345,7 +2355,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "he": {
       "backupToFile": "d8c6b60067ff",
@@ -2560,7 +2571,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "hi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -2777,7 +2789,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "hr": {
       "backupToFile": "d8c6b60067ff",
@@ -2991,7 +3004,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "hu": {
       "backupToFile": "d8c6b60067ff",
@@ -3207,7 +3221,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "is": {
       "backupToFile": "d8c6b60067ff",
@@ -3422,7 +3437,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "it": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -3636,7 +3652,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "ja": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -3852,7 +3869,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "ko": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -4069,7 +4087,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "lv": {
       "backupToFile": "d8c6b60067ff",
@@ -4284,7 +4303,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "nl": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -4496,7 +4516,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "no": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -4709,7 +4730,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "pl": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -4925,7 +4947,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "pt_BR": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -5137,7 +5160,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "pt_PT": {
       "backupToFile": "d8c6b60067ff",
@@ -5349,7 +5373,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "ro": {
       "backupToFile": "d8c6b60067ff",
@@ -5563,7 +5588,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "ru": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -5779,7 +5805,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "sl": {
       "backupToFile": "d8c6b60067ff",
@@ -5995,7 +6022,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "sr": {
       "backupToFile": "d8c6b60067ff",
@@ -6212,7 +6240,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "sv": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -6423,7 +6452,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "th": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -6638,7 +6668,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "tr": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -6855,7 +6886,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "ug": {
       "backupToFile": "d8c6b60067ff",
@@ -7070,7 +7102,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "uk": {
       "backupToFile": "d8c6b60067ff",
@@ -7285,7 +7318,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "vi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -7501,7 +7535,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "zh_CN": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -7718,7 +7753,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     },
     "zh_TW": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -7935,7 +7971,8 @@
       "providerPlaceholder": "71e2ca7b1c9f",
       "providerRequiredError": "478579719018",
       "providerRequiredForModel": "fbd4230d6570",
-      "errorTranslationNetwork": "d7707f61896b"
+      "errorTranslationNetwork": "d7707f61896b",
+      "errorGoogleRateLimited": "eee6fb777686"
     }
   }
 }

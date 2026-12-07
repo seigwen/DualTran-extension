@@ -32,8 +32,9 @@ const translationService = (function () {
 
   // Utils — moved to src/core/engines/utils.js (plan 59 M3-3)
 
-  // GoogleHelper removed — the old client=te endpoint with TKK hash is no longer accessible.
-  // Google Translate now uses the free client=gtx endpoint (GET, no hash required).
+  // Google transport moved to src/core/engines/google.js (plan 59 M3-5):
+  // batch POST translate_a/t?client=dict-chrome-ex by default, with the older
+  // client=gtx GET path kept as a rollback (`googleTransport="legacy"`).
 
   class YandexHelper {
     /** @type {number} */
@@ -228,9 +229,9 @@ const translationService = (function () {
   // Service — base class moved to src/core/engines/serviceBase.js (plan 59 M3-4)
 
   /**
-   * Google Translate service using the free client=gtx endpoint.
-   * Uses GET requests with no hash/TKK calculation required.
-   * Response format: nested JSON array, translated text at response[0][i][0].
+   * Google Translate service (moved to src/core/engines/google.js):
+   * batch POST translate_a/t?client=dict-chrome-ex by default; legacy
+   * client=gtx GET remains behind googleTransport="legacy".
    */
   // googleService — moved to src/core/engines/google.js (plan 59 M3-5)
 
@@ -1037,6 +1038,8 @@ const translationService = (function () {
     return {
       status: outcome?.status === "error" ? "error" : "complete",
       errorMessage: outcome?.error?.message || "",
+      errorCode: outcome?.errorCode || null,
+      retryAfterMs: outcome?.retryAfterMs ?? null,
       originalText: outcome?.originalText || "",
       translatedText: outcome?.translatedText ?? null,
       detectedLanguage: outcome?.detectedLanguage ?? null,

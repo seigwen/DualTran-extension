@@ -246,6 +246,10 @@
     "message": "Der KI-Dienst ist nicht erreichbar — prüfen Sie den API-Endpunkt und die Netzwerkverbindung",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google begrenzt vorübergehend automatisierte Anfragen aus diesem Netzwerk. Versuchen Sie es später erneut oder wechseln Sie zur AI-Übersetzung.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Zeitüberschreitung bei der Übersetzungsanfrage",
     "description": "Toast + in-box error text when a text translation request times out"

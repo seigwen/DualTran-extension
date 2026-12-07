@@ -246,6 +246,10 @@
     "message": "Cannot reach the AI service — check the API endpoint and network",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google is temporarily limiting automated requests from this network. Try again later or switch to AI translation.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Translation request timed out",
     "description": "Toast + in-box error text when a text translation request times out"

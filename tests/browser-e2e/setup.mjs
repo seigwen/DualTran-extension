@@ -1090,6 +1090,9 @@ export async function resetScenarioState(scope) {
           neverTranslateSites: [],
           neverTranslateLangs: [],
         });
+        // Plan 126: a Google 429 in one scenario must not start the next one
+        // inside the persisted rate-limit cooldown.
+        globalThis.__dualtranGoogleGate?.reset?.();
       })
       .catch((err) => console.warn(`[reset] chrome.storage 复位失败（忽略）: ${err.message}`));
   }

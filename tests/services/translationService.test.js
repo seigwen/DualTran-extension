@@ -109,8 +109,9 @@ function createFetchResponse(body, init = {}) {
     ok: init.ok ?? (status >= 200 && status < 300),
     status,
     statusText: init.statusText ?? "OK",
+    headers: init.headers ?? new Headers(),
     text: vi.fn().mockResolvedValue(textBody),
-    json: vi.fn().mockResolvedValue(typeof body === "string" ? JSON.parse(body) : body),
+    json: vi.fn().mockImplementation(async () => JSON.parse(textBody)),
   };
 }
 
@@ -268,6 +269,8 @@ describe("translationService", () => {
     installChromeMock();
     globalThis.fetch = mockState.fetchMock;
     globalThis.XMLHttpRequest = MockXMLHttpRequest;
+    coreServiceRuntime.googleTransport = "batch";
+    coreServiceRuntime.googleScheduler = null;
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(console, "debug").mockImplementation(() => {});
     vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -381,6 +384,30 @@ describe("translationService", () => {
       expect(requests[1][0].originalText).toBe("fresh");
     });
 
+    it("honors maxRequestPieces when grouping uncached work", async () => {
+      const translationService = await importTestableTranslationService();
+      const { Service } = translationService.__testHooks;
+      const service = new Service(
+        "custom",
+        "https://service.test",
+        "GET",
+        (sourceArray) => sourceArray.join("|"),
+        () => [],
+        (result) => (result ? result.split("|") : [""])
+      );
+      service.maxRequestPieces = 2;
+
+      mockState.translationCacheGetMock.mockResolvedValue(undefined);
+
+      const [requests] = await service.getRequests("en", "fr", [
+        ["one"],
+        ["two"],
+        ["three"],
+      ]);
+
+      expect(requests.map((request) => request.length)).toEqual([2, 1]);
+    });
+
     it("translateWithOutcomes keeps per-row failure truth (plan 118 / P3)", async () => {
       const translationService = await importTestableTranslationService();
       const { Service } = translationService.__testHooks;
@@ -451,7 +478,7 @@ describe("translationService", () => {
       // 误导线上排障（用户上报日志时把 SW 路径误读为页面路径）。
       const translationService = await importActualTranslationService();
       mockState.fetchMock.mockResolvedValueOnce(
-        createFetchResponse([[["Bonjour"]], null, "en"])
+        createFetchResponse(["Bonjour"])
       );
 
       await translationService.translateSingleText("google", "en", "fr", "Hello");
@@ -465,7 +492,7 @@ describe("translationService", () => {
       delete globalThis.chrome.runtime.id;
       const translationService = await importActualTranslationService();
       mockState.fetchMock.mockResolvedValueOnce(
-        createFetchResponse([[["Bonjour"]], null, "en"])
+        createFetchResponse(["Bonjour"])
       );
 
       await translationService.translateSingleText("google", "en", "fr", "Hello");
@@ -475,10 +502,10 @@ describe("translationService", () => {
       expect(debugCall[1].inServiceWorker).toBe(false);
     });
 
-    it("google translateSingleText builds the expected URL, parses the response, and caches it", async () => {
+    it("google translateSingleText builds the expected batch request, parses the response, and caches it", async () => {
       const translationService = await importActualTranslationService();
       mockState.fetchMock.mockResolvedValueOnce(
-        createFetchResponse([[['Bonjour &lt;b&gt;Monde&lt;/b&gt; &amp; &quot;amis&quot;']], null, "en"])
+        createFetchResponse(["Bonjour &lt;b&gt;Monde&lt;/b&gt; &amp; &quot;amis&quot;"])
       );
 
       const result = await translationService.translateSingleText(
@@ -490,13 +517,15 @@ describe("translationService", () => {
 
       expect(result).toBe('Bonjour <b>Monde</b> & "amis"');
       expect(mockState.fetchMock).toHaveBeenCalledOnce();
-      const [url] = mockState.fetchMock.mock.calls[0];
+      const [url, options] = mockState.fetchMock.mock.calls[0];
       const parsedUrl = new URL(url);
       expect(parsedUrl.origin).toBe("https://translate.googleapis.com");
-      expect(parsedUrl.searchParams.get("client")).toBe("gtx");
+      expect(parsedUrl.pathname).toBe("/translate_a/t");
+      expect(parsedUrl.searchParams.get("client")).toBe("dict-chrome-ex");
       expect(parsedUrl.searchParams.get("sl")).toBe("en");
       expect(parsedUrl.searchParams.get("tl")).toBe("fr");
-      expect(parsedUrl.searchParams.get("q")).toBe(
+      expect(options.method).toBe("POST");
+      expect(new URLSearchParams(options.body).get("q")).toBe(
         "Hello &lt;b&gt;World&lt;/b&gt; &amp; &quot;friends&quot;"
       );
       expect(mockState.translationCacheGetMock).toHaveBeenCalledWith(
@@ -511,15 +540,122 @@ describe("translationService", () => {
         "fr",
         "Hello &lt;b&gt;World&lt;/b&gt; &amp; &quot;friends&quot;",
         "Bonjour &lt;b&gt;Monde&lt;/b&gt; &amp; &quot;amis&quot;",
-        "en"
+        "und"
       );
     });
 
-    it("translateHTML uses the HTML path and preserves nested google results", async () => {
+    it("classifies a 429 automated-queries response as rate_limited with Retry-After", async () => {
       const translationService = await importActualTranslationService();
-      mockState.fetchMock
-        .mockResolvedValueOnce(createFetchResponse([[['Uno\n\n\nDos']], null, "en"]))
-        .mockResolvedValueOnce(createFetchResponse([[['Tres']], null, "en"]));
+      mockState.fetchMock.mockResolvedValueOnce(
+        createFetchResponse(
+          '<html><body>We\'re sorry... but your computer or network may be sending automated queries.</body></html>',
+          {
+            status: 429,
+            statusText: "Too Many Requests",
+            headers: new Headers({
+              "content-type": "text/html; charset=UTF-8",
+              "retry-after": "120",
+            }),
+          }
+        )
+      );
+
+      const { result, outcome } = await translationService.translateSingleTextDetailed(
+        "google",
+        "en",
+        "fr",
+        "hello"
+      );
+
+      expect(result).toBe("");
+      expect(outcome.status).toBe("error");
+      expect(outcome.errorCode).toBe("rate_limited");
+      expect(outcome.retryAfterMs).toBe(120000);
+    });
+
+    it("treats a 200 HTML anti-bot page as rate_limited, never as an empty success", async () => {
+      const translationService = await importActualTranslationService();
+      mockState.fetchMock.mockResolvedValueOnce(
+        createFetchResponse(
+          "<html><body>Our systems have detected unusual traffic from your network.</body></html>",
+          {
+            status: 200,
+            headers: new Headers({ "content-type": "text/html; charset=UTF-8" }),
+          }
+        )
+      );
+
+      const { result, outcome } = await translationService.translateSingleTextDetailed(
+        "google",
+        "en",
+        "fr",
+        "hello"
+      );
+
+      expect(result).toBe("");
+      expect(outcome.status).toBe("error");
+      expect(outcome.errorCode).toBe("rate_limited");
+      expect(mockState.translationCacheSetMock).not.toHaveBeenCalled();
+    });
+
+    it("keeps the legacy client=gtx transport available for rollback", async () => {
+      coreServiceRuntime.googleTransport = "legacy";
+      const translationService = await importTestableTranslationService();
+      mockState.fetchMock.mockResolvedValueOnce(
+        createFetchResponse([[["Bonjour"]], null, "en"])
+      );
+
+      const result = await translationService.translateSingleText(
+        "google",
+        "en",
+        "fr",
+        "Hello"
+      );
+
+      expect(result).toBe("Bonjour");
+      const [url] = mockState.fetchMock.mock.calls[0];
+      const parsedUrl = new URL(url);
+      expect(parsedUrl.pathname).toBe("/translate_a/single");
+      expect(parsedUrl.searchParams.get("client")).toBe("gtx");
+    });
+
+    it("classifies non-JSON HTML without an anti-bot marker as bad_response", async () => {
+      const translationService = await importActualTranslationService();
+      mockState.fetchMock.mockResolvedValueOnce(
+        createFetchResponse("<html><body>gateway error</body></html>", {
+          status: 200,
+          headers: new Headers({ "content-type": "text/html" }),
+        })
+      );
+
+      const { result, outcome } = await translationService.translateSingleTextDetailed(
+        "google",
+        "en",
+        "fr",
+        "hello"
+      );
+
+      expect(result).toBe("");
+      expect(outcome.status).toBe("error");
+      expect(outcome.errorCode).toBe("bad_response");
+    });
+
+    it("routes google requests through the host scheduler when one is wired", async () => {
+      const gate = { run: vi.fn((task) => task()) };
+      coreServiceRuntime.googleScheduler = gate;
+      const translationService = await importTestableTranslationService();
+      mockState.fetchMock.mockResolvedValueOnce(createFetchResponse(["Bonjour"]));
+
+      await translationService.translateSingleText("google", "en", "fr", "Hello");
+
+      expect(gate.run).toHaveBeenCalledOnce();
+    });
+
+    it("translateHTML batches pieces and preserves nested google results", async () => {
+      const translationService = await importActualTranslationService();
+      mockState.fetchMock.mockResolvedValueOnce(
+        createFetchResponse(["Uno\n\n\nDos", "Tres"])
+      );
 
       const result = await translationService.translateHTML("google", "en", "es", [
         ["One", "Two"],
@@ -531,6 +667,10 @@ describe("translationService", () => {
         ["Tres"],
       ]);
       expect(mockState.getAlternativeServiceMock).toHaveBeenCalledWith("es", "google", true);
+      expect(mockState.fetchMock).toHaveBeenCalledOnce();
+      const [, options] = mockState.fetchMock.mock.calls[0];
+      const qs = new URLSearchParams(options.body).getAll("q");
+      expect(qs).toEqual(["One\n\n\nTwo", "Three"]);
     });
 
     it("translateText dispatches to the selected alternative service and returns bing output", async () => {
@@ -696,7 +836,7 @@ describe("translationService", () => {
     });
 
     it("returns an empty string for empty google translations and does not cache them", async () => {
-      mockState.fetchMock.mockResolvedValueOnce(createFetchResponse([[['']], null, "en"]));
+      mockState.fetchMock.mockResolvedValueOnce(createFetchResponse([""]));
       const translationService = await importActualTranslationService();
 
       const result = await translationService.translateSingleText("google", "en", "fr", "");
@@ -710,7 +850,7 @@ describe("translationService", () => {
       mockState.fetchMock.mockImplementationOnce(
         () =>
           new Promise((resolve) => {
-            resolveFetch = () => resolve(createFetchResponse([[['bonjour']], null, "en"]));
+            resolveFetch = () => resolve(createFetchResponse(["bonjour"]));
           })
       );
       const translationService = await importActualTranslationService();
@@ -730,14 +870,14 @@ describe("translationService", () => {
     });
 
     it("falls back to google when the requested service is unknown", async () => {
-      mockState.fetchMock.mockResolvedValueOnce(createFetchResponse([[['bonjour']], null, "en"]));
+      mockState.fetchMock.mockResolvedValueOnce(createFetchResponse(["bonjour"]));
       const translationService = await importActualTranslationService();
 
       const result = await translationService.translateSingleText("unknown-service", "en", "fr", "hello");
 
       expect(result).toBe("bonjour");
       const [url] = mockState.fetchMock.mock.calls[0];
-      expect(url).toContain("translate.googleapis.com/translate_a/single");
+      expect(url).toContain("translate.googleapis.com/translate_a/t");
     });
 
     it("MicrosoftEdgeHelper fetches and caches a valid token", async () => {
@@ -979,8 +1119,8 @@ describe("translationService", () => {
       vi.spyOn(translationService, "translateHTMLDetailed").mockResolvedValueOnce({
         rows: [["bonjour"], [""]],
         outcomes: [
-          { status: "complete", error: null, originalText: "hello", translatedText: "bonjour", detectedLanguage: "en" },
-          { status: "error", error: new Error("429 Too Many Requests"), originalText: "fail", translatedText: null, detectedLanguage: null },
+          { status: "complete", error: null, errorCode: null, retryAfterMs: null, originalText: "hello", translatedText: "bonjour", detectedLanguage: "en" },
+          { status: "error", error: new Error("429 Too Many Requests"), errorCode: "rate_limited", retryAfterMs: 60000, originalText: "fail", translatedText: null, detectedLanguage: null },
         ],
       });
       const sendResponse = vi.fn();
@@ -1003,8 +1143,8 @@ describe("translationService", () => {
       expect(sendResponse).toHaveBeenCalledWith({
         results: [["bonjour"], [""]],
         outcomes: [
-          { status: "complete", errorMessage: "", originalText: "hello", translatedText: "bonjour", detectedLanguage: "en" },
-          { status: "error", errorMessage: "429 Too Many Requests", originalText: "fail", translatedText: null, detectedLanguage: null },
+          { status: "complete", errorMessage: "", errorCode: null, retryAfterMs: null, originalText: "hello", translatedText: "bonjour", detectedLanguage: "en" },
+          { status: "error", errorMessage: "429 Too Many Requests", errorCode: "rate_limited", retryAfterMs: 60000, originalText: "fail", translatedText: null, detectedLanguage: null },
         ],
       });
     });

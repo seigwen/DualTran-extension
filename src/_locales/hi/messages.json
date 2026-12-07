@@ -246,6 +246,10 @@
     "message": "AI सेवा तक नहीं पहुँच सका — API एंडपॉइंट और नेटवर्क जाँचें",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google इस नेटवर्क से स्वचालित अनुरोधों को अस्थायी रूप से सीमित कर रहा है। बाद में पुनः प्रयास करें या AI अनुवाद पर स्विच करें।",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "अनुवाद अनुरोध का समय समाप्त हो गया",
     "description": "Toast + in-box error text when a text translation request times out"

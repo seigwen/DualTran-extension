@@ -246,6 +246,10 @@
     "message": "Не удаётся подключиться к сервису ИИ — проверьте эндпоинт API и сеть",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google временно ограничивает автоматические запросы из этой сети. Попробуйте позже или переключитесь на перевод через AI.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Время ожидания запроса на перевод истекло",
     "description": "Toast + in-box error text when a text translation request times out"
