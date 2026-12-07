@@ -76,7 +76,7 @@ import { encode } from 'gpt-tokenizer'
 import { wordsCount } from "../util/globalWordsCount.js"
 import { registerBlock, createSingletonButtonGroup, destroySingletonButtonGroup, attachHoverDelegation, setCallbacks, getProxiesForTranslation, getAllProxies, getBlockState, updateSingletonUI, hideButtonGroup, setEntryPolicyProvider, syncBlockBadges, syncAllBlockBadgeActiveStates, clearAllBlockStates } from "./singletonBtnGroup.js";
 import { resolveSingletonBtnClick } from "./singletonBtnClickResolver.js";
-import { setBlockTranslationIndicator, injectBlockIndicatorStyles, clearLoadingBlockIndicators } from "./blockTranslationIndicator.js";
+import { setBlockTranslationIndicator, injectBlockIndicatorStyles, clearLoadingBlockIndicators, clearAllBlockIndicators, getIndicatorAudit, enableIndicatorReaper } from "./blockTranslationIndicator.js";
 import {
   GOOGLE_BATCH_MAX_CHARS,
   GOOGLE_BATCH_MAX_PIECES,
@@ -4579,6 +4579,10 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
 
   // Inject CSS animation keyframes for block-level translation indicators
   injectBlockIndicatorStyles();
+  // Plan 127: a low-frequency orphan reaper is the last-resort cleanup when a
+  // host re-render detaches a target and its request never settles. Page init
+  // is the single enable point; the reaper starts lazily on the first indicator.
+  enableIndicatorReaper();
 
   // Feedback entry (plan 35): clicking a block error icon sends the page
   // context + error text to the SW, which opens the prefilled issue form.
@@ -5081,8 +5085,9 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
      // Remove all <translated> elements
     document.querySelectorAll("translated").forEach((node) => { node.parentNode.removeChild(node); node = null })
 
-    // Remove all block-level translation indicators
-    document.querySelectorAll(".dualtran-block-indicator").forEach((node) => { if (node.parentNode) node.parentNode.removeChild(node); node = null })
+    // Remove all block-level translation indicators (plan 127: also clears the
+    // lifecycle ledger, so a restore cannot leave audit records for removed DOM).
+    clearAllBlockIndicators()
 
      // Remove all inline button groups (including their AI and Google buttons)
      // Destroy the singleton button group
@@ -5288,6 +5293,10 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
         aiRenderState,
         aiModeActive,
       });
+    } else if (request.action === "getIndicatorAudit") {
+      // Plan 127: read-only lifecycle ledger for E2E/canary assertions.
+      // Isolated world only — do not expose this on the page window.
+      sendResponse(getIndicatorAudit());
     } else if (request.action === "getCurrentPageTranslatorService") {
       sendResponse(currentPageTranslatorService);
     } else if (request.action === "swapTranslationService") {

@@ -103,6 +103,17 @@ const FIDELITY_CRITICAL_IDS = [
 ];
 
 /**
+ * Plan 127: translation checkpoints must declare the semantic no-loading
+ * assertion. A screenshot alone cannot prove that no spinner is still
+ * animating; the capture scenario must hard-fail on a non-zero indicator count.
+ */
+const TRANSLATION_INDICATOR_IDS = [
+  "after-google-translation",
+  "after-ai-translation",
+  "after-mode-switch-ai",
+];
+
+/**
  * Extract function call-site names from a scenario source.
  *
  * Used by rule 6a: a `programmatic: ["assertXxx"]` declaration must have a
@@ -321,6 +332,16 @@ async function main() {
           `run itself fails (issue #75). Declare programmatic: ["assertXxx"].`
       );
       violations.push("missing-programmatic");
+    }
+
+    // 7 — translation checkpoints must carry the semantic no-loading gate
+    if (TRANSLATION_INDICATOR_IDS.includes(id) && !declaredProg.includes("assertNoLoadingIndicators")) {
+      console.warn(
+        `⚠️  checkpoint "${id}" is a translation checkpoint but does not declare ` +
+          `programmatic: ["assertNoLoadingIndicators"] — a still-spinning block would ` +
+          `pass the screenshot and the text assertions (plan 127).`
+      );
+      violations.push("missing-no-loading-assertion");
     }
   }
 

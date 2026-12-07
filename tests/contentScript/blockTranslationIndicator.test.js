@@ -18,8 +18,17 @@
  *                the target IS the block, so the spinner trails its text)
  */
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { setBlockTranslationIndicator, clearLoadingBlockIndicators, TYPE_COLORS } from "../../src/contentScript/blockTranslationIndicator.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  setBlockTranslationIndicator,
+  clearLoadingBlockIndicators,
+  clearAllBlockIndicators,
+  getIndicatorAudit,
+  sweepDetachedIndicators,
+  enableIndicatorReaper,
+  stopIndicatorReaper,
+  TYPE_COLORS,
+} from "../../src/contentScript/blockTranslationIndicator.js";
 import { ENGINE_COLORS } from "../../src/lib/engineColors.js";
 
 function createParagraph(text) {
@@ -538,5 +547,123 @@ describe("localized indicator text (#157 batch ①)", () => {
 
     const indicator = getIndicatorAfter(p, "google");
     expect(indicator.getAttribute("aria-label")).toBe("google translation in progress");
+  });
+});
+
+describe("indicator lifecycle audit", () => {
+  beforeEach(() => {
+    clearAllBlockIndicators();
+    stopIndicatorReaper();
+    document.body.innerHTML = "";
+  });
+
+  afterEach(() => {
+    stopIndicatorReaper();
+    clearAllBlockIndicators();
+    vi.useRealTimers();
+    document.body.innerHTML = "";
+  });
+
+  it("counts create and remove without leaking active records", () => {
+    const p = createParagraph("audit");
+    expect(getIndicatorAudit()).toMatchObject({
+      active: 0,
+      loading: 0,
+      created: 0,
+      removed: 0,
+      detachedTargets: 0,
+    });
+
+    setBlockTranslationIndicator(p, "ai", "loading", undefined, "before");
+    expect(getIndicatorAudit()).toMatchObject({
+      active: 1,
+      loading: 1,
+      error: 0,
+      created: 1,
+      removed: 0,
+      detachedTargets: 0,
+    });
+
+    setBlockTranslationIndicator(p, "ai", "done", undefined, "before");
+    expect(getIndicatorAudit()).toMatchObject({
+      active: 0,
+      loading: 0,
+      created: 1,
+      removed: 1,
+      detachedTargets: 0,
+    });
+  });
+
+  it("sweeps a spinner whose target was detached by a host re-render", () => {
+    const p = createParagraph("audit");
+    const translated = document.createElement("translated");
+    translated.textContent = "译文";
+    p.appendChild(translated);
+    setBlockTranslationIndicator(translated, "ai", "loading", undefined, "before");
+    const spinner = getIndicatorBefore(translated, "ai");
+    expect(spinner).not.toBeNull();
+
+    // Host replaces <translated> but leaves the sibling spinner behind.
+    p.removeChild(translated);
+    expect(spinner.parentNode).toBe(p);
+    expect(getIndicatorAudit()).toMatchObject({ active: 1, detachedTargets: 1 });
+
+    const result = sweepDetachedIndicators();
+    expect(result.swept).toBe(1);
+    expect(spinner.parentNode).toBeNull();
+    expect(getIndicatorAudit()).toMatchObject({
+      active: 0,
+      loading: 0,
+      detachedTargets: 0,
+      orphanSwept: 1,
+    });
+  });
+
+  it("does not sweep a connected target or a connected error indicator", () => {
+    const first = createParagraph("connected");
+    const second = createParagraph("connected-error");
+    setBlockTranslationIndicator(first, "google", "loading");
+    setBlockTranslationIndicator(second, "google", "error", "boom");
+
+    expect(sweepDetachedIndicators().swept).toBe(0);
+    expect(getIndicatorAudit()).toMatchObject({
+      active: 2,
+      loading: 1,
+      error: 1,
+      detachedTargets: 0,
+    });
+  });
+
+  it("reaps a detached target after the reaper interval", () => {
+    vi.useFakeTimers();
+    enableIndicatorReaper(50);
+    const p = createParagraph("reaper");
+    const translated = document.createElement("translated");
+    translated.textContent = "译文";
+    p.appendChild(translated);
+    setBlockTranslationIndicator(translated, "ai", "loading", undefined, "before");
+    const spinner = getIndicatorBefore(translated, "ai");
+
+    p.removeChild(translated);
+    vi.advanceTimersByTime(120);
+
+    expect(spinner.parentNode).toBeNull();
+    expect(getIndicatorAudit()).toMatchObject({
+      active: 0,
+      loading: 0,
+      detachedTargets: 0,
+      orphanSwept: 1,
+    });
+  });
+
+  it("clearAllBlockIndicators clears both DOM and ledger", () => {
+    const p = createParagraph("clear-all");
+    setBlockTranslationIndicator(p, "google", "loading");
+    setBlockTranslationIndicator(p, "ai", "error", "boom");
+    expect(getIndicatorAudit().active).toBe(2);
+
+    clearAllBlockIndicators();
+    expect(document.querySelectorAll(".dualtran-block-indicator")).toHaveLength(0);
+    expect(getIndicatorAudit()).toMatchObject({ active: 0, loading: 0, error: 0 });
   });
 });

@@ -13,7 +13,7 @@
  * @module run-all
  */
 
-import { setupBasic, setupFull, teardown, captureFailureShot, resetScenarioState } from "./setup.mjs";
+import { setupBasic, setupFull, teardown, captureFailureShot, resetScenarioState, readIndicatorAudit, assertTranslationQuiescence } from "./setup.mjs";
 import { resolveMockModeConfig, parseBrowserE2eArgs } from "./browser-e2e-config.mjs";
 
 // ═══════════════════════════════════════════════════════════════
@@ -89,6 +89,8 @@ const SCENARIO_MODULE_PATHS = [
   "./floating-btn-position-restore.mjs",
   "./cross-level-journey.mjs",
   "./ai-block-indicator.mjs",
+  "./indicator-host-rerender.mjs",
+  "./indicator-navigation-switch.mjs",
   "./block-btn-group.mjs",
   "./selected-panel.mjs",
   "./hover-panel.mjs",
@@ -132,6 +134,7 @@ async function loadScenarios() {
         name: mod.name,
         needsMock: mod.needsMock === true,
         smoke: mod.smoke === true,
+        checksTranslation: mod.checksTranslation !== false,
         run: mod.run,
       });
       console.log(`[OK] 已加载场景: "${mod.name}" (needsMock=${mod.needsMock}, smoke=${mod.smoke === true})`);
@@ -206,6 +209,32 @@ function filterScenarios(scenarios, options) {
 // ═══════════════════════════════════════════════════════════════
 
 /**
+ * Plan 127 — every scenario that leaves the tab on a real HTTP page must end
+ * with a quiescent indicator ledger. Extension pages have no content script
+ * and are skipped. A scenario can opt out with `checksTranslation: false`;
+ * declaring `checksTranslation: true` makes a missing audit a hard failure.
+ */
+async function assertScenarioQuiescence(scope, scenario) {
+  if (scenario.checksTranslation === false) return;
+  const url = typeof scope.page?.url === "function" ? scope.page.url() : "";
+  if (!/^https?:\/\//.test(url)) return;
+
+  const audit = await readIndicatorAudit(scope.serviceWorker, scope.page);
+  if (!audit) {
+    if (scenario.checksTranslation === true) {
+      throw new Error(
+        `[${scenario.name}] indicator audit unavailable on ${url}; ` +
+          `the scenario declared checksTranslation:true but the content script did not answer.`
+      );
+    }
+    console.warn(`[WARN] indicator audit unavailable on ${url} — scenario not indicator-checked`);
+    return;
+  }
+
+  await assertTranslationQuiescence(scope.page, scope.serviceWorker, scenario.name);
+}
+
+/**
  * 执行一组需要 Mock 服务器的场景。
  *
  * 使用 setupFull() 启动完整环境（Mock 服务器 + 静态页面服务器 + 浏览器）。
@@ -258,6 +287,7 @@ async function runMockScenarios(scenarios, cliOptions) {
       );
       try {
         await withSkipCapture(scenario.name, () => scenario.run(scope));
+        await assertScenarioQuiescence(scope, scenario);
         console.log(`--- 场景通过: "${scenario.name}" ---`);
       } catch (scenarioErr) {
         // 单个场景失败不影响后续场景
@@ -319,6 +349,7 @@ async function runBasicScenarios(scenarios) {
       );
       try {
         await withSkipCapture(scenario.name, () => scenario.run(scope));
+        await assertScenarioQuiescence(scope, scenario);
         console.log(`--- 场景通过: "${scenario.name}" ---`);
       } catch (scenarioErr) {
         fatalCount++;

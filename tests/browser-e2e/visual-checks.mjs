@@ -66,7 +66,7 @@ export const CHECKPOINTS = [
       page: "mock test-page.html",
       when: "after Google translation completes",
     },
-    programmatic: ["assertGoogleNotAi"],
+    programmatic: ["assertGoogleNotAi", "assertNoLoadingIndicators"],
     mustDifferFrom: ["after-ai-translation"],
     expect: [
       "Translated text is rendered on the page (French), original text still readable",
@@ -83,10 +83,27 @@ export const CHECKPOINTS = [
       page: "mock test-page.html",
       when: "after AI translation completes (mock provider)",
     },
+    programmatic: ["assertNoLoadingIndicators"],
     expect: [
       "AI translation text is visible with the configured AI color treatment",
       "No duplicate/stacked translation blocks at any paragraph",
       "Text remains legible — no contrast failure (dark-on-dark / light-on-light)",
+      "Floating group shows exactly one highlighted button (AI)",
+      "No loading spinner remains on any block after AI translation settles",
+    ],
+  },
+  {
+    id: "after-mode-switch-ai",
+    scenario: "visual-audit",
+    capture: {
+      page: "mock test-page.html",
+      when: "after switching Google → AI with the page already translated",
+    },
+    programmatic: ["assertNoLoadingIndicators"],
+    expect: [
+      "AI translation text is visible after the mode switch",
+      "No Google loading spinner remains from the superseded backlog",
+      "No block shows a spinner after the switch settles",
       "Floating group shows exactly one highlighted button (AI)",
     ],
   },

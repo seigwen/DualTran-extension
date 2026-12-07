@@ -308,6 +308,7 @@ tests/
 - **静默死亡守卫**：守卫兜底必须有一格（传输层永不回调 → 推进超过守卫常量 → spinner 被清）；守卫常量必须大于传输层不活动超时。
 - **双模式**：newLine / replaceOriginal 两模式都测（newLine 锚在 `<translated>` 前、replaceOriginal 锚在块内——**目标块 own direct-child**，禁止 `querySelector` 首匹配：嵌套块会读到后代 span 造成假阳性）。
 - **RED 能力验证**：新检查必须证明能抓目标 bug（pre-fix 源码 stash 循环 / pre-fix 构建 E2E 各跑一次必红）。
+- **宿主重渲染 / detach（plan 127）**：清理不得以 `target.parentNode` 为前置条件；indicator 必须按 `(target,type,position)` 记账，`done`/guard/`clearLoadingBlockIndicators` 都要能用账本移除 detached sibling。每个翻译 E2E 场景收口必须跑 `assertTranslationQuiescence`（ledger `loading=0`、`detachedTargets=0`、`duplicates=0`）；视觉 checkpoint `after-google-translation` / `after-ai-translation` / `after-mode-switch-ai` 必须声明并调用 `assertNoLoadingIndicators`。参考实现：`indicator-host-rerender.mjs` / `indicator-navigation-switch.mjs`。
 - 参考实现：`aiBlockIndicator.integration.test.js`（6 格 + 实现点映射）+ `blockTranslationIndicator.test.js`（position 12 格）+ E2E `ai-block-indicator.mjs`（双模式顺序断言）。
 
 ### 事件缺失场景测试（Event-Absence Testing）
