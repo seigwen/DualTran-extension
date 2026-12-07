@@ -19,7 +19,7 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { setBlockTranslationIndicator, TYPE_COLORS } from "../../src/contentScript/blockTranslationIndicator.js";
+import { setBlockTranslationIndicator, clearLoadingBlockIndicators, TYPE_COLORS } from "../../src/contentScript/blockTranslationIndicator.js";
 import { ENGINE_COLORS } from "../../src/lib/engineColors.js";
 
 function createParagraph(text) {
@@ -402,6 +402,35 @@ describe("setBlockTranslationIndicator — position support", () => {
     const orphan = document.createElement("translated");
     expect(() => setBlockTranslationIndicator(orphan, "ai", "loading", undefined, "before")).not.toThrow();
     expect(orphan.childNodes.length).toBe(0);
+  });
+
+  it("done removes a before-anchored spinner after the target was detached by a host re-render", () => {
+    const { p, translated } = createParagraphWithTranslated("Hello world");
+    setBlockTranslationIndicator(translated, "ai", "loading", undefined, "before");
+    const spinner = getIndicatorBefore(translated, "ai");
+    expect(spinner).not.toBeNull();
+
+    // GitHub Actions auto-refresh replaces the translated node; our spinner is
+    // a sibling in the old parent and therefore survives the replacement.
+    p.removeChild(translated);
+    expect(spinner.parentNode).toBe(p);
+
+    setBlockTranslationIndicator(translated, "ai", "done", undefined, "before");
+    expect(spinner.parentNode).toBeNull();
+  });
+
+  it("clearLoadingBlockIndicators removes only loading indicators of the requested type", () => {
+    const first = createParagraph("first");
+    const second = createParagraph("second");
+    setBlockTranslationIndicator(first, "google", "loading");
+    setBlockTranslationIndicator(second, "google", "error", "boom");
+    setBlockTranslationIndicator(first, "ai", "loading");
+
+    clearLoadingBlockIndicators("google");
+
+    expect(document.querySelectorAll('.dualtran-block-indicator[data-type="google"][data-state="loading"]')).toHaveLength(0);
+    expect(document.querySelectorAll('.dualtran-block-indicator[data-type="google"][data-state="error"]')).toHaveLength(1);
+    expect(document.querySelectorAll('.dualtran-block-indicator[data-type="ai"][data-state="loading"]')).toHaveLength(1);
   });
 });
 

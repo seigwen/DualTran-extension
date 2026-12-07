@@ -327,6 +327,28 @@ describe("AI block indicator lifecycle — dispatch vs arrival", () => {
     expect(spinnerBefore(a.translatedEl)).toBeNull();
   });
 
+  it("never-stranded after a host re-render: the guard removes a spinner whose translated node was detached", async () => {
+    vi.useFakeTimers();
+    createSingletonButtonGroup();
+    const a = createNewLineBlock("Hello world");
+    pageTranslator._setForceAiTranslation(true);
+
+    translateWithAIMock.mockImplementation(() => {});
+
+    await pageTranslator._aiTranslateDynamically();
+    const spinner = spinnerBefore(a.translatedEl);
+    expect(spinner).not.toBeNull();
+
+    // GitHub Actions auto-refresh replaces the translated node. The spinner is
+    // a live sibling in the old paragraph, not inside the replaced subtree.
+    a.p.removeChild(a.translatedEl);
+    expect(spinner.parentNode).toBe(a.p);
+
+    vi.advanceTimersByTime(181_000);
+
+    expect(a.p.querySelector('.dualtran-block-indicator[data-type="ai"]')).toBeNull();
+  });
+
   it("anchor parity: spinner is inline (not a standalone line below the block)", async () => {
     createSingletonButtonGroup();
     const a = createNewLineBlock("Hello world");

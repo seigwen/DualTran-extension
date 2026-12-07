@@ -91,6 +91,39 @@ function removeIndicator(indicator) {
 }
 
 /**
+ * Track the indicator element per (target, type). A DOM sibling lookup cannot
+ * find the indicator after the host page re-renders the target (GitHub Actions
+ * replaces translated nodes on auto-refresh): the target is detached, the
+ * spinner is still a live sibling in the old parent, and a later `done` call
+ * would otherwise be unable to locate it. The tracker is the cleanup handle
+ * for that detached case; it never replaces the DOM lookup for normal paths.
+ */
+const indicatorByTarget = new WeakMap();
+
+function indicatorKey(translationType, position) {
+  return `${translationType}:${position}`;
+}
+
+function trackedIndicator(targetNode, translationType, position) {
+  const map = indicatorByTarget.get(targetNode);
+  return map ? map[indicatorKey(translationType, position)] || null : null;
+}
+
+function trackIndicator(targetNode, translationType, position, indicator) {
+  const map = indicatorByTarget.get(targetNode) || {};
+  map[indicatorKey(translationType, position)] = indicator;
+  indicatorByTarget.set(targetNode, map);
+}
+
+function removeTrackedIndicator(targetNode, translationType, position) {
+  const map = indicatorByTarget.get(targetNode);
+  const key = indicatorKey(translationType, position);
+  if (!map || !map[key]) return;
+  removeIndicator(map[key]);
+  delete map[key];
+}
+
+/**
  * Insert the indicator at the requested anchor.
  *
  * "append" needs no parent (the target itself is the container), but "before" /
@@ -165,30 +198,45 @@ function createErrorIcon(type, errorMessage) {
  */
 export function setBlockTranslationIndicator(targetNode, translationType, state, errorMessage, position = "after") {
   const pos = normalizePosition(position);
-  const existing = findExistingIndicator(targetNode, translationType, pos);
+  const tracked = trackedIndicator(targetNode, translationType, pos);
+  const existing = findExistingIndicator(targetNode, translationType, pos) || tracked;
 
   if (state === "done") {
     removeIndicator(existing);
+    removeTrackedIndicator(targetNode, translationType, pos);
     return;
   }
 
   if (state === "loading") {
     if (existing && existing.dataset.state === "loading") {
-      // Already loading — idempotent no-op
+      // Already loading — idempotent no-op. Re-track a sibling found by the
+      // DOM lookup (e.g. an indicator created before the tracker existed).
+      trackIndicator(targetNode, translationType, pos, existing);
       return;
     }
     removeIndicator(existing);
+    removeTrackedIndicator(targetNode, translationType, pos);
     const spinner = createSpinner(translationType);
     insertIndicator(targetNode, pos, spinner);
+    trackIndicator(targetNode, translationType, pos, spinner);
     return;
   }
 
   if (state === "error") {
     removeIndicator(existing);
+    removeTrackedIndicator(targetNode, translationType, pos);
     const errorIcon = createErrorIcon(translationType, errorMessage);
     insertIndicator(targetNode, pos, errorIcon);
-    return;
+    trackIndicator(targetNode, translationType, pos, errorIcon);
   }
+}
+
+export function clearLoadingBlockIndicators(translationType) {
+  document
+    .querySelectorAll(
+      `.dualtran-block-indicator[data-state="loading"][data-type="${translationType}"]`
+    )
+    .forEach(removeIndicator);
 }
 
 /**
