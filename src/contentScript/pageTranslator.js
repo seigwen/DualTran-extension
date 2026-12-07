@@ -77,6 +77,12 @@ import { wordsCount } from "../util/globalWordsCount.js"
 import { registerBlock, createSingletonButtonGroup, destroySingletonButtonGroup, attachHoverDelegation, setCallbacks, getProxiesForTranslation, getAllProxies, getBlockState, updateSingletonUI, hideButtonGroup, setEntryPolicyProvider, syncBlockBadges, syncAllBlockBadgeActiveStates, clearAllBlockStates } from "./singletonBtnGroup.js";
 import { resolveSingletonBtnClick } from "./singletonBtnClickResolver.js";
 import { setBlockTranslationIndicator, injectBlockIndicatorStyles } from "./blockTranslationIndicator.js";
+import {
+  GOOGLE_BATCH_MAX_CHARS,
+  GOOGLE_BATCH_MAX_PIECES,
+  GOOGLE_MAX_IN_FLIGHT_BATCHES,
+  selectGoogleBatch,
+} from "./googleDispatchPolicy.js";
 import { installFeedbackReporter } from "./feedbackReporter.js";
 import { getState as getUiStateStoreState, dumpLog as dumpUiStateLog } from "./uiStateStore.js";
 
@@ -4204,6 +4210,25 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
   }
 
   let pendingGoogleBatches = 0;
+  let googleBatchInFlight = 0;
+  let googleDispatchAborted = false;
+  let googleCooldownUntil = 0;
+  let googleDispatchEpoch = 0;
+
+  /**
+   * Reset the per-run Google dispatch state. Called by translatePage and
+   * restorePage; the epoch invalidates callbacks from the previous run.
+   */
+  function resetGoogleDispatchState() {
+    googleBatchInFlight = 0;
+    googleDispatchAborted = false;
+    googleCooldownUntil = 0;
+    googleDispatchEpoch++;
+    hadGoogleTranslationError = false;
+    googleErrorToastShown = false;
+    pendingGoogleBatches = 0;
+  }
+
   function updateGoogleRenderState() {
     if (pageLanguageState !== "translated") return;
     if (pendingGoogleBatches > 0) {
@@ -4253,9 +4278,17 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
    * One toast per translation run (a ban fails many batches; one message is
    * enough and avoids a toast storm). Plan 118 / P3.
    */
-  function showGoogleErrorToastOnce(errorText) {
+  function showGoogleErrorToastOnce(errorText, errorCode = "", retryAfterMs = null) {
     if (googleErrorToastShown) return;
     googleErrorToastShown = true;
+    if (errorCode === "rate_limited") {
+      const text = getMessageWithFallback(
+        "errorGoogleRateLimited",
+        "Google is temporarily limiting automated requests from this network. Try again later or switch to AI translation."
+      );
+      showToast({ text, duration: 8000 });
+      return;
+    }
     const text = errorText
       ? getMessageWithFallback("errorTranslationWithMessage", `Translation failed: ${errorText}`, [errorText])
       : getMessageWithFallback("errorTranslationUnknown", "Unknown translation error");
@@ -4263,19 +4296,210 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
   }
 
   /**
+   * Select and dispatch up to GOOGLE_MAX_IN_FLIGHT_BATCHES batches. The
+   * transport groups each selected batch into one or more HTTP requests, while
+   * the content side keeps the visible text ahead of the offscreen remainder.
+   */
+  function pumpGoogleBatches(dispatchEpoch = googleDispatchEpoch) {
+    if (!piecesToTranslate || !pageIsVisible) return;
+    if (dispatchEpoch !== googleDispatchEpoch) return;
+    if (googleDispatchAborted || Date.now() < googleCooldownUntil) return;
+
+    while (googleBatchInFlight < GOOGLE_MAX_IN_FLIGHT_BATCHES) {
+      const selected = selectGoogleBatch(piecesToTranslate, {
+        viewportHeight: window.innerHeight,
+        maxChars: GOOGLE_BATCH_MAX_CHARS,
+        maxPieces: GOOGLE_BATCH_MAX_PIECES,
+      });
+      if (selected.length === 0) break;
+      dispatchGoogleBatch(selected, dispatchEpoch);
+    }
+
+    isDynamicTranslating = googleBatchInFlight > 0 || pendingGoogleBatches > 0;
+  }
+
+  /**
+   * Dispatch one selected batch and render it as soon as it arrives. The
+   * dispatch epoch invalidates callbacks from a previous translate/restore run.
+   */
+  function dispatchGoogleBatch(pieces, dispatchEpoch) {
+    if (dispatchEpoch !== googleDispatchEpoch || googleDispatchAborted) return;
+
+    googleBatchInFlight++;
+    pendingGoogleBatches++;
+    updateGoogleRenderState();
+
+    pieces.forEach((ptt) => {
+      ptt.isTranslated = true;
+      if (ptt.nodes && ptt.nodes.length > 0 && ptt.nodes[0] && ptt.nodes[0].parentNode) {
+        setBlockTranslationIndicator(ptt.nodes[0], "google", "loading");
+      }
+    });
+
+    const array2d = pieces.map((ptt) =>
+      ptt.nodes.map((node) => filterKeywordsInText(node.textContent))
+    );
+
+    backgroundTranslateHTMLDetailed(
+      currentPageTranslatorService,
+      currentTargetLanguage,
+      array2d,
+      dontSortResults
+    )
+      .then(({ results, outcomes }) =>
+        applyGoogleBatchResults(pieces, array2d, results, outcomes, dispatchEpoch)
+      )
+      .catch((e) => {
+        if (dispatchEpoch !== googleDispatchEpoch) return;
+        hadGoogleTranslationError = true;
+        emitDualTranDebugLog("error", "[DualTran][TranslateHTMLCatch]", {
+          translationService: currentPageTranslatorService,
+          targetLanguage: currentTargetLanguage,
+          pieceCount: pieces.length,
+          requestPreview: array2d.slice(0, 5).map((row) => row.join(" ").slice(0, 160)),
+          errorMessage: e?.message,
+          errorName: e?.name,
+        });
+        showGoogleErrorToastOnce(e?.message || "", e?.errorCode || "");
+        pieces.forEach((ptt) => markPieceGoogleFailure(ptt, e?.message || ""));
+        updateGoogleRenderState();
+      })
+      .finally(() => {
+        if (dispatchEpoch !== googleDispatchEpoch) return;
+        googleBatchInFlight--;
+        pendingGoogleBatches--;
+        isDynamicTranslating = googleBatchInFlight > 0 || pendingGoogleBatches > 0;
+        updateGoogleRenderState();
+        setTimeout(() => pumpGoogleBatches(dispatchEpoch), 0);
+      });
+  }
+
+  /**
+   * Apply one batch's results. This is the plan-118/P3 write path, scoped to
+   * the batch that produced it: partial failures stay partial, a rate limit
+   * aborts the rest of the run, and stale pieces become eligible again.
+   */
+  async function applyGoogleBatchResults(pieces, array2d, results, outcomes, dispatchEpoch) {
+    if (
+      pageLanguageState !== "translated" ||
+      dispatchEpoch !== googleDispatchEpoch
+    ) {
+      return;
+    }
+
+    if (!Array.isArray(results) || results.length === 0) {
+      hadGoogleTranslationError = true;
+      emitDualTranDebugLog("error", "[DualTran][UnknownTranslationError]", {
+        translationService: currentPageTranslatorService,
+        targetLanguage: currentTargetLanguage,
+        pieceCount: pieces.length,
+        requestPreview: array2d.slice(0, 5).map((row) => row.join(" ").slice(0, 160)),
+        rawResults: results,
+      });
+      pieces.forEach((ptt) => markPieceGoogleFailure(ptt, ""));
+      showGoogleErrorToastOnce("");
+      updateGoogleRenderState();
+      return;
+    }
+
+    const freshPieces = [];
+    const freshResults = [];
+    let firstErrorMessage = "";
+    let firstErrorCode = "";
+    let firstRetryAfterMs = null;
+    let failedCount = 0;
+
+    for (let k = 0; k < pieces.length; k++) {
+      const ptt = pieces[k];
+      const outcome = outcomes ? outcomes[k] : null;
+
+      // Plan 118 / P3: an engine-reported failure is NOT an empty translation.
+      if (outcome?.status === "error" || !Array.isArray(results[k])) {
+        failedCount++;
+        if (!firstErrorMessage) {
+          firstErrorMessage = outcome?.errorMessage || "";
+        }
+        if (!firstErrorCode && outcome?.errorCode) {
+          firstErrorCode = outcome.errorCode;
+        }
+        if (firstRetryAfterMs === null && outcome?.retryAfterMs != null) {
+          firstRetryAfterMs = outcome.retryAfterMs;
+        }
+        if (outcome?.errorCode === "rate_limited") {
+          googleDispatchAborted = true;
+          const retryAfterMs = outcome.retryAfterMs || 60000;
+          googleCooldownUntil = Math.max(
+            googleCooldownUntil,
+            Date.now() + retryAfterMs
+          );
+        }
+        markPieceGoogleFailure(ptt, outcome?.errorMessage || "");
+        continue;
+      }
+
+      const row = array2d[k] || [];
+      let stale = false;
+      if (ptt.nodes) {
+        for (let j = 0; j < ptt.nodes.length; j++) {
+          const node = ptt.nodes[j];
+          if (row[j] === undefined || node.nodeType !== 3) continue;
+          if (filterKeywordsInText(node.textContent) !== row[j]) {
+            const drops = (staleDropCounts.get(node) || 0) + 1;
+            staleDropCounts.set(node, drops);
+            if (drops <= STALE_DROP_LIMIT) stale = true;
+          } else {
+            staleDropCounts.delete(node);
+          }
+        }
+      }
+      if (stale) {
+        ptt.isTranslated = false;
+        continue;
+      }
+      freshPieces.push(ptt);
+      freshResults.push(results[k]);
+    }
+
+    if (failedCount > 0) {
+      hadGoogleTranslationError = true;
+      showGoogleErrorToastOnce(
+        firstErrorMessage,
+        firstErrorCode,
+        firstRetryAfterMs
+      );
+      updateGoogleRenderState();
+    }
+
+    if (freshPieces.length > 0) {
+      if (twpConfig.get("whereToDisplayTranslatedText") === "newLine") {
+        await addTranslatedContent(freshPieces, freshResults);
+      } else {
+        await translateResults(freshPieces, freshResults);
+      }
+    }
+
+    if (dispatchEpoch !== googleDispatchEpoch) return;
+
+    freshPieces.forEach((ptt) => {
+      if (ptt.nodes && ptt.nodes.length > 0 && ptt.nodes[0] && ptt.nodes[0].parentNode) {
+        setBlockTranslationIndicator(ptt.nodes[0], "google", "done");
+      }
+    });
+  }
+
+  /**
     * Every 600ms, find nodes in piecesToTranslate and attributesToTranslate arrays that are in the visible screen area, and translate them
-    * This iterates element coordinates rather than using intersectionObserver — not sure why??? (possibly for easier coding or compatibility)
+   * This iterates element coordinates rather than using intersectionObserver — not sure why??? (possibly for easier coding or compatibility)
    */
   function translateDynamically() {
-    isDynamicTranslating = true;
     try {
       if (piecesToTranslate && pageIsVisible) {
         (function () {
           const innerHeight = window.innerHeight;
 
           /**
-            * Check if the element is completely within the screen
-           * @param {*} element 
+           * Check if the element is completely within the screen.
+           * @param {*} element
            * @returns {boolean}
            */
           function isInScreen(element) {
@@ -4289,61 +4513,10 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
             return false;
           }
 
-          /**
-            * Check if the element's top is visible on screen
-           * @param {*} element 
-           * @returns {boolean}
-           */
-          function topIsInScreen(element) {
-            if (!element) {
-              // debugger;
-              return false;
-            }
-            const rect = element.getBoundingClientRect();
-            if (rect.top > 0 && rect.top <= innerHeight) {
-              return true;
-            }
-            return false;
-          }
-
-          /**
-            * Check if the element's bottom is visible on screen
-           * @param {*} element 
-           * @returns {boolean}
-           */
-          function bottomIsInScreen(element) {
-            if (!element) {
-              // debugger;
-              return false;
-            }
-            const rect = element.getBoundingClientRect();
-            if (rect.bottom > 0 && rect.bottom <= innerHeight) {
-              return true;
-            }
-            return false;
-          }
-
           const currentFooCount = fooCount;
 
-           // Select untranslated elements from piecesToTranslate array that are in the visible screen area, put them in piecesToTranslateNow array
-          const piecesToTranslateNow = [];
-          piecesToTranslate.forEach((ptt) => {
-            if (!ptt.isTranslated) {
-              // if (
-              //   bottomIsInScreen(ptt.topElement) ||
-              //   topIsInScreen(ptt.bottomElement)
-              // ) {
-              //   ptt.isTranslated = true;
-              //   piecesToTranslateNow.push(ptt);
-              // }
-              ptt.isTranslated = true;
-              piecesToTranslateNow.push(ptt);
-              let time = new Date()
-               console.log(time.getHours() + ":" + time.getMinutes() + ":" + time.getSeconds() + "   " + "New nodes need translation!")
-            }
-          });
-
-           // Select untranslated elements from attributesToTranslate array that are in the visible screen area, put them in attributesToTranslateNow array
+          // Select untranslated elements from attributesToTranslate array that
+          // are in the visible screen area.
           const attributesToTranslateNow = [];
           attributesToTranslate.forEach((ati) => {
             if (!ati.isTranslated) {
@@ -4354,144 +4527,11 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
             }
           });
 
-          if (piecesToTranslateNow.length > 0) {
-            pendingGoogleBatches++;
-            updateGoogleRenderState();
-
-            // Show the Google-blue loading indicators for each piece
-            piecesToTranslateNow.forEach((ptt) => {
-              if (ptt.nodes && ptt.nodes.length > 0 && ptt.nodes[0] && ptt.nodes[0].parentNode) {
-                setBlockTranslationIndicator(ptt.nodes[0], "google", "loading");
-              }
-            });
-
-             // Translate node list
-            let array2d = piecesToTranslateNow.map((ptt) =>
-              ptt.nodes.map((node) => filterKeywordsInText(node.textContent))
-            )
-            backgroundTranslateHTMLDetailed(
-              currentPageTranslatorService,
-              currentTargetLanguage,
-              array2d,
-              dontSortResults
-            ).then(async ({ results, outcomes }) => {
-              if (
-                pageLanguageState !== "translated" ||
-                currentFooCount !== fooCount
-              ) {
-                return;
-              }
-
-              if (!Array.isArray(results) || results.length === 0) {
-                hadGoogleTranslationError = true;
-                emitDualTranDebugLog("error", "[DualTran][UnknownTranslationError]", {
-                  translationService: currentPageTranslatorService,
-                  targetLanguage: currentTargetLanguage,
-                  pieceCount: piecesToTranslateNow.length,
-                  requestPreview: array2d.slice(0, 5).map((row) => row.join(" ").slice(0, 160)),
-                  rawResults: results,
-                });
-                piecesToTranslateNow.forEach((ptt) => markPieceGoogleFailure(ptt, ""));
-                showGoogleErrorToastOnce("");
-                updateGoogleRenderState();
-                return;
-              }
-
-              const freshPieces = [];
-              const freshResults = [];
-              let firstErrorMessage = "";
-              let failedCount = 0;
-
-              for (let k = 0; k < piecesToTranslateNow.length; k++) {
-                const ptt = piecesToTranslateNow[k];
-                const outcome = outcomes ? outcomes[k] : null;
-
-                // Plan 118 / P3: an engine-reported failure is NOT an empty
-                // translation. Skip the write, mark the block ⚠, keep the
-                // source text, and let the page-level state become "error".
-                if (outcome?.status === "error" || !Array.isArray(results[k])) {
-                  failedCount++;
-                  if (!firstErrorMessage) {
-                    firstErrorMessage = outcome?.errorMessage || "";
-                  }
-                  markPieceGoogleFailure(ptt, outcome?.errorMessage || "");
-                  continue;
-                }
-
-                const row = array2d[k] || [];
-                let stale = false;
-                if (ptt.nodes) {
-                  for (let j = 0; j < ptt.nodes.length; j++) {
-                    const node = ptt.nodes[j];
-                    if (row[j] === undefined || node.nodeType !== 3) continue;
-                    if (filterKeywordsInText(node.textContent) !== row[j]) {
-                      const drops = (staleDropCounts.get(node) || 0) + 1;
-                      staleDropCounts.set(node, drops);
-                      if (drops <= STALE_DROP_LIMIT) stale = true;
-                    } else {
-                      staleDropCounts.delete(node);
-                    }
-                  }
-                }
-                if (stale) {
-                  ptt.isTranslated = false;
-                  continue;
-                }
-                freshPieces.push(ptt);
-                freshResults.push(results[k]);
-              }
-
-              if (failedCount > 0) {
-                hadGoogleTranslationError = true;
-                showGoogleErrorToastOnce(firstErrorMessage);
-                updateGoogleRenderState();
-              }
-
-              console.log("array2d:", array2d)
-              console.log("translated results:", results)
-
-              if (freshPieces.length > 0) {
-                twpConfig.get("whereToDisplayTranslatedText") === "newLine"
-                   // Add translated text child node
-                  ? await addTranslatedContent(freshPieces, freshResults)
-                   // Replace original node text with translated node text
-                  : await translateResults(freshPieces, freshResults);
-              }
-
-              // Remove the Google-blue loading indicators — Google translation done
-              freshPieces.forEach((ptt) => {
-                if (ptt.nodes && ptt.nodes.length > 0 && ptt.nodes[0] && ptt.nodes[0].parentNode) {
-                  setBlockTranslationIndicator(ptt.nodes[0], "google", "done");
-                }
-              });
-            })
-            .catch((e) => {
-              hadGoogleTranslationError = true
-              emitDualTranDebugLog("error", "[DualTran][TranslateHTMLCatch]", {
-                translationService: currentPageTranslatorService,
-                targetLanguage: currentTargetLanguage,
-                pieceCount: piecesToTranslateNow.length,
-                requestPreview: array2d.slice(0, 5).map((row) => row.join(" ").slice(0, 160)),
-                errorMessage: e?.message,
-                errorName: e?.name,
-              });
-              showGoogleErrorToastOnce(e?.message || "");
-
-              // Show error indicators for each piece
-              piecesToTranslateNow.forEach((ptt) => markPieceGoogleFailure(ptt, e?.message || ""));
-              updateGoogleRenderState();
-            }).finally(() => {
-              pendingGoogleBatches--;
-              updateGoogleRenderState();
-              isDynamicTranslating = false;
-            });
-          } else {
-            // No pieces to translate — reset flag immediately
-            isDynamicTranslating = false;
-          }
+          // Text batches are selected viewport-first by googleDispatchPolicy.
+          pumpGoogleBatches(googleDispatchEpoch);
 
           if (attributesToTranslateNow.length > 0) {
-             // Translate attribute list
+            // Translate attribute list
             backgroundTranslateTextDetailed(
               currentPageTranslatorService,
               currentTargetLanguage,
@@ -4501,7 +4541,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
                 pageLanguageState === "translated" &&
                 currentFooCount === fooCount
               ) {
-                 // Replace attribute text with translated attribute text
+                // Replace attribute text with translated attribute text
                 const failures = translateAttributes(attributesToTranslateNow, results, outcomes);
                 if (failures.length > 0) {
                   hadGoogleTranslationError = true;
@@ -4518,18 +4558,13 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
               updateGoogleRenderState();
             });
           }
-
-
-
         })();
-      } else {
-        // pageIsVisible=false or piecesToTranslate empty — reset flag
-        isDynamicTranslating = false;
       }
     } catch (e) {
       console.error(e);
-      isDynamicTranslating = false; // error path: reset flag
     }
+
+    isDynamicTranslating = googleBatchInFlight > 0 || pendingGoogleBatches > 0;
     setTimeout(translateDynamically, translationInterval);
   }
 
@@ -4959,9 +4994,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     // back-nav + same-page armed cells). Disarming here is the loop-side
     // twin of the announcement gate; the user's one AI click re-arms it.
     shouldForceAiAfterPageTranslation = shouldForceAiForThisRun && aiModeActive
-    hadGoogleTranslationError = false
-    googleErrorToastShown = false
-    pendingGoogleBatches = 0
+    resetGoogleDispatchState()
     setPageRenderState("loading")
     setAiRenderState(shouldForceAiAfterPageTranslation ? "loading" : "idle")
      // Enable hover-to-show-original text
@@ -5022,9 +5055,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
   // [intent-gate:restore-page-reset]
   pageTranslator.restorePage = function (silent = false) {
     shouldForceAiAfterPageTranslation = false;
-    hadGoogleTranslationError = false;
-    googleErrorToastShown = false;
-    pendingGoogleBatches = 0;
+    resetGoogleDispatchState();
     setPageRenderState("idle");
     setAiRenderState("idle");
      // User actively restores original text; clear AI translation marker to avoid auto-triggering AI translation on back navigation

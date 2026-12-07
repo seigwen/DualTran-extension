@@ -246,6 +246,10 @@
     "message": "AI サービスに接続できません — API エンドポイントとネットワークを確認してください",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google がこのネットワークからの自動リクエストを一時的に制限しています。しばらくしてから再試行するか、AI翻訳に切り替えてください。",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "翻訳リクエストがタイムアウトしました",
     "description": "Toast + in-box error text when a text translation request times out"

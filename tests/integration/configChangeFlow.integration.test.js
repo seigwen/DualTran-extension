@@ -34,6 +34,7 @@ const expectedConfigKeys = [
   "translateLongerThan",
   "whereToDisplayTranslatedText",
   "pageTranslatorService",
+  "googleTransport",
   "textTranslatorService",
   "ttsSpeed",
   "enableDeepL",

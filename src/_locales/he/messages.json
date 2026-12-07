@@ -246,6 +246,10 @@
     "message": "לא ניתן להתחבר לשירות ה-AI — בדקו את נקודת הקצה של ה-API ואת הרשת",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google מגבילה זמנית בקשות אוטומטיות מרשת זו. נסה שוב מאוחר יותר או עבור לתרגום AI.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "פסק הזמן של בקשת התרגום",
     "description": "Toast + in-box error text when a text translation request times out"

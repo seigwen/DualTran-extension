@@ -246,6 +246,10 @@
     "message": "دسترسی به سرویس هوش مصنوعی ممکن نیست — نقطه پایانی API و شبکه را بررسی کنید",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google در حال حاضر درخواست‌های خودکار از این شبکه را محدود کرده است. بعداً دوباره تلاش کنید یا به ترجمه‌ی AI switch کنید.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "زمان درخواست ترجمه به پایان رسید",
     "description": "Toast + in-box error text when a text translation request times out"

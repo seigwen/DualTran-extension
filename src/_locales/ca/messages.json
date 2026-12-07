@@ -246,6 +246,10 @@
     "message": "No es pot connectar amb el servei d'IA — comprova el punt final de l'API i la xarxa",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google està limitant temporalment les sol·licituds automatitzades des d'aquesta xarxa. Torna-ho a provar més tard o canvia a traducció amb AI.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "S'ha esgotat el temps d'espera de la sol·licitud de traducció",
     "description": "Toast + in-box error text when a text translation request times out"

@@ -246,6 +246,10 @@
     "message": "Nije moguće dosegnuti AI uslugu — provjerite API endpoint i mrežu",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google privremeno ograničava automatske zahtjeve s ove mreže. Pokušajte kasnije ili prijeđite na AI prijevod.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Zahtjev za prevođenje je istekao",
     "description": "Toast + in-box error text when a text translation request times out"

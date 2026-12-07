@@ -241,6 +241,10 @@
     "message": "无法连接 AI 服务 — 请检查 API 端点和网络",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google 暂时限制了来自此网络的自动请求。请稍后重试，或改用 AI 翻译。",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "翻译请求超时"
   },

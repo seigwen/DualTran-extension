@@ -246,6 +246,10 @@
     "message": "เชื่อมต่อบริการ AI ไม่ได้ — ตรวจสอบปลายทาง API และเครือข่าย",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google กำลังจำกัดคำขออัตโนมัติจากเครือข่ายนี้ชั่วคราว โปรดลองอีกครั้งภายหลังหรือสลับไปใช้การแปลด้วย AI",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "คำขอแปลหมดเวลา",
     "description": "Toast + in-box error text when a text translation request times out"

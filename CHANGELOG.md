@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Google page translation sends fewer, larger requests** — page text now goes out in batches (up to 4000 characters / 24 pieces per request) instead of one request per block, with visible text first. This substantially lowers the chance of Google's "automated queries" rate limit.
+- **Google rate limits are reported instead of silently shipping empty text** — HTTP 429 / the "automated queries" page (including a 200 HTML variant) now surfaces a localized "Google is temporarily limiting…" toast, pauses new Google requests, and leaves AI translation untouched. Failed blocks are retried only when the user clicks Google again.
+- **Google requests are paced across tabs** — at most 2 concurrent requests with a 150 ms start gap; a 429 starts a 60 s cooldown (doubling to 15 minutes) that survives service-worker restarts.
+
 ## [2.5.0] - 2026-12-01
 
 ### Added

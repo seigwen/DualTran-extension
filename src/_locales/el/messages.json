@@ -246,6 +246,10 @@
     "message": "Δεν είναι δυνατή η σύνδεση με την υπηρεσία AI — ελέγξτε το τελικό σημείο API και το δίκτυο",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Το Google περιορίζει προσωρινά τα αυτοματοποιημένα αιτήματα από αυτό το δίκτυο. Δοκιμάστε ξανά αργότερα ή αλλάξτε σε μετάφραση AI.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Το αίτημα μετάφρασης έληξε",
     "description": "Toast + in-box error text when a text translation request times out"

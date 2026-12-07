@@ -246,6 +246,10 @@
     "message": "AI hizmetine ulaşılamıyor — API uç noktasını ve ağı kontrol edin",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Şu anda bu ağdan gelen otomatik istekler geçici olarak sınırlandırılıyor. Daha sonra tekrar deneyin veya AI çeviriye geçin.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Çeviri isteği zaman aşımına uğradı",
     "description": "Toast + in-box error text when a text translation request times out"

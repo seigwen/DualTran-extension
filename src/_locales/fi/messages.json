@@ -246,6 +246,10 @@
     "message": "AI-palveluun ei saada yhteyttä — tarkista API-päätepiste ja verkko",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google rajoittaa väliaikaisesti automaattisia pyyntöjä tästä verkosta. Yritä myöhemmin uudelleen tai vaihda AI-kääntämiseen.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Käännöspyyntö aikakatkaistiin",
     "description": "Toast + in-box error text when a text translation request times out"

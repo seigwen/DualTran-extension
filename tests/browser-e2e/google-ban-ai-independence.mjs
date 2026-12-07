@@ -163,6 +163,7 @@ async function runMode(scope, mode, token) {
   await page.goto(verifyPageUrl, { waitUntil: "domcontentloaded" });
   await waitForContentScriptInjected(serviceWorker, page.url());
   await waitForPageTranslatorReady(serviceWorker, page.url());
+  await serviceWorker.evaluate(() => globalThis.__dualtranGoogleGate?.reset?.());
   await insertProbes(page, token);
 
   await installGoogleBan(serviceWorker);
@@ -202,6 +203,21 @@ async function runMode(scope, mode, token) {
     const banHits = await serviceWorker.evaluate(() => globalThis.__googleBanHits || 0);
     if (!(banHits > 0)) {
       throw new Error(`[${mode}] Google ban was never exercised (0 requests hit the 429 patch)`);
+    }
+
+    // The gate must not auto-retry the banned endpoint after the run aborts.
+    await new Promise((r) => setTimeout(r, 1200));
+    const banHitsAfterWait = await serviceWorker.evaluate(() => globalThis.__googleBanHits || 0);
+    if (banHitsAfterWait !== banHits) {
+      throw new Error(`[${mode}] Google requests kept firing after the 429 abort (${banHits} → ${banHitsAfterWait})`);
+    }
+
+    const toastText = await page.evaluate(() => {
+      const toast = document.querySelector(".dualtran-toast");
+      return toast ? (toast.textContent || "").trim() : "";
+    });
+    if (!toastText) {
+      throw new Error(`[${mode}] expected a rate-limit toast after the 429`);
     }
 
     // Google really produced nothing for the probes.

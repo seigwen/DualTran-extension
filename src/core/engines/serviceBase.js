@@ -7,7 +7,19 @@
  *   - fetchImpl: fetch override (tests / CLI fixtures); null = global fetch
  *   - isServiceWorkerContext: diagnostic probe for the makeRequest log; the
  *     extension host injects the chrome.runtime.id check (kept out of core)
+ *   - googleTransport: "batch" | "legacy" — host-selected Google transport
+ *   - googleScheduler: optional request gate ({ run(task) }); null = direct fetch
  */
+
+import {
+  BadResponseError,
+  NetworkError,
+  RateLimitError,
+  TimeoutError,
+  TranslationError,
+  classifyHttpFailure,
+  looksLikeAntiBotPage,
+} from "./translationErrors.js";
 
 /** Host-injected runtime. The extension wires it in src/background/translationService.js. */
 export const serviceRuntime = {
@@ -17,6 +29,10 @@ export const serviceRuntime = {
   fetchImpl: null,
   /** @type {() => boolean} */
   isServiceWorkerContext: () => false,
+  /** @type {"batch"|"legacy"} */
+  googleTransport: "batch",
+  /** @type {{run: (task: () => Promise<any>) => Promise<any>}|null} */
+  googleScheduler: null,
 };
 
 /**
@@ -106,6 +122,13 @@ export class Service {
      * Ensures that two identical requests share the same `XMLHttpRequest`.
      * */
     this.translationsInProgress = new Map();
+
+    /** Maximum source characters grouped into one HTTP request. */
+    this.maxRequestChars = 800;
+    /** Maximum logical pieces grouped into one HTTP request. */
+    this.maxRequestPieces = Infinity;
+    /** Per-request timeout in milliseconds. */
+    this.requestTimeoutMs = 15000;
   }
 
   /**
@@ -206,13 +229,18 @@ export class Service {
           progressInfo.status = "complete";
           //this.translationsInProgress.delete([sourceLanguage, targetLanguage, requestString])
         } else {
-          currentRequest.push(progressInfo);
-          currentSize += progressInfo.originalText.length;
-          if (currentSize > 800) {
+          const pieceSize = progressInfo.originalText.length;
+          if (
+            currentRequest.length > 0 &&
+            (currentSize + pieceSize > this.maxRequestChars ||
+              currentRequest.length >= this.maxRequestPieces)
+          ) {
             requests.push(currentRequest);
             currentSize = 0;
             currentRequest = [];
           }
+          currentRequest.push(progressInfo);
+          currentSize += pieceSize;
         }
       }
     }
@@ -273,7 +301,7 @@ export class Service {
 
     // Abort on timeout to surface hanging requests
     const controller = new AbortController();
-    const timeoutMs = 15000; // 15s
+    const timeoutMs = this.requestTimeoutMs;
     const timeoutId = setTimeout(() => controller.abort("timeout"), timeoutMs);
 
     // Helpful diagnostics
@@ -299,7 +327,6 @@ export class Service {
 
       if (!response.ok) {
         const text = await response.text().catch(() => "<failed to read body>");
-        const err = new Error(`HTTP ${response.status} ${response.statusText}`);
         console.error("[makeRequest] Non-OK response", {
           service: this.serviceName,
           url,
@@ -307,22 +334,46 @@ export class Service {
           statusText: response.statusText,
           bodySample: text.slice(0, 500),
         });
-        throw err;
+        throw classifyHttpFailure(
+          response.status,
+          response.statusText,
+          text,
+          response.headers
+        );
       }
 
       // Read body as text first, then try JSON parse.
       // Calling response.json() consumes the body stream; if it fails
       // response.text() would also fail. So always read text first.
       const rawText = await response.text();
+      const contentType = response.headers?.get?.("content-type") || "";
       try {
         return JSON.parse(rawText);
       } catch (jsonErr) {
-        console.warn("[makeRequest] JSON parse failed, returning text", {
+        console.warn("[makeRequest] JSON parse failed", {
           service: this.serviceName,
           url,
           textSample: rawText.slice(0, 500),
         });
-        return rawText;
+        // A 200 HTML anti-bot page is a failure, never an empty translation.
+        if (looksLikeAntiBotPage(contentType, rawText)) {
+          throw new RateLimitError(
+            `HTTP ${response.status} anti-bot page`,
+            {
+              reason: "automated_queries",
+              httpStatus: response.status,
+              cause: jsonErr,
+            }
+          );
+        }
+        throw new BadResponseError(
+          `[${this.serviceName}] Invalid JSON response`,
+          {
+            httpStatus: response.status,
+            bodySample: rawText.slice(0, 500),
+            cause: jsonErr,
+          }
+        );
       }
     } catch (e) {
       clearTimeout(timeoutId);
@@ -336,7 +387,17 @@ export class Service {
         message: e?.message,
         cause: e?.cause,
       });
-      throw e; // rethrow so callers can handle and mark status=error
+      if (e instanceof TranslationError) throw e;
+      if (e?.name === "AbortError" || e?.name === "TimeoutError") {
+        throw new TimeoutError(
+          `[${this.serviceName}] Translation request timed out after ${timeoutMs}ms`,
+          e
+        );
+      }
+      throw new NetworkError(
+        `[${this.serviceName}] ${e?.message || "Network error"}`,
+        e
+      );
     }
   }
 
@@ -388,7 +449,7 @@ export class Service {
           .then((response) => {
 
             // Parse response to get results
-            const results = this.cbParseResponse(response);
+            const results = this.cbParseResponse(response, request.length);
 
             for (const idx in request) {
               const result = results[idx];
@@ -440,6 +501,14 @@ export class Service {
     const outcomes = currentTranslationsInProgress.map((transInfo) => ({
       status: transInfo.status === "error" ? "error" : "complete",
       error: transInfo.error || null,
+      errorCode:
+        transInfo.status === "error"
+          ? transInfo.error?.code || "unknown"
+          : null,
+      retryAfterMs:
+        transInfo.status === "error"
+          ? transInfo.error?.retryAfterMs ?? null
+          : null,
       originalText: transInfo.originalText,
       translatedText: transInfo.translatedText,
       detectedLanguage: transInfo.detectedLanguage,

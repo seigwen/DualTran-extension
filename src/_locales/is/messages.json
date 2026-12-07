@@ -246,6 +246,10 @@
     "message": "Næst ekki sambandi við AI-þjónustuna — athugaðu API-endapunkt og netið",
     "description": "Toast + in-box error text when the AI provider cannot be reached at all (transport failure: connection closed, DNS, refused)"
   },
+  "errorGoogleRateLimited": {
+    "message": "Google takmarkar tímabundið sjálfvirkar beiðnir frá þessu neti. Reyndu aftur síðar eða skiptu yfir í AI-þýðingu.",
+    "description": "Toast when Google returns HTTP 429 or its automated-queries page"
+  },
   "errorTranslationTimeout": {
     "message": "Tímamörk þýðingarbeiðni runnu út",
     "description": "Toast + in-box error text when a text translation request times out"

@@ -40,9 +40,10 @@ beforeAll(async () => {
 }, 60_000);
 
 /** fetch stub returning a fixed Google payload + recording request URLs. */
-function fixtureFetch(response, record) {
-  return async (url) => {
+function fixtureFetch(response, record, bodyRecord = null) {
+  return async (url, init) => {
     record.push(String(url));
+    if (bodyRecord) bodyRecord.push(init?.body || "");
     return {
       ok: true,
       status: 200,
@@ -54,45 +55,45 @@ function fixtureFetch(response, record) {
 }
 
 describe("tx-cli — google leg (injected fetch fixture)", () => {
-  it("translates one line and builds the client=gtx request", async () => {
+  it("translates one line and builds the client=dict-chrome-ex batch request", async () => {
     const calls = [];
-    // Real response shape: [[["translated", "original", ...], ...], null, "detectedLang", ...]
+    // Batch response shape for one explicit-sl q: ["translated", ...]
     const results = await txCli.runGoogle({
       text: "Hello world",
       from: "en",
       to: "fr",
-      fetchImpl: fixtureFetch([[["Bonjour le monde", "Hello world", null, null, 10]], null, "en"], calls),
+      fetchImpl: fixtureFetch(["Bonjour le monde"], calls),
     });
 
     expect(results).toEqual(["Bonjour le monde"]);
     expect(calls).toHaveLength(1);
     const url = new URL(calls[0]);
-    expect(url.origin + url.pathname).toBe("https://translate.googleapis.com/translate_a/single");
-    expect(url.searchParams.get("client")).toBe("gtx");
+    expect(url.origin + url.pathname).toBe("https://translate.googleapis.com/translate_a/t");
+    expect(url.searchParams.get("client")).toBe("dict-chrome-ex");
     expect(url.searchParams.get("sl")).toBe("en");
     expect(url.searchParams.get("tl")).toBe("fr");
-    expect(url.searchParams.get("q")).toBe("Hello world");
   });
 
   it("batches multiple lines with the intra-request separator and splits them back", async () => {
     const calls = [];
+    const bodies = [];
     const results = await txCli.runGoogle({
       text: "Hello\nWorld",
       from: "en",
       to: "fr",
-      fetchImpl: fixtureFetch([[["Bonjour\n\n\nMonde"]], null, "en"], calls),
+      fetchImpl: fixtureFetch(["Bonjour\n\n\nMonde"], calls, bodies),
     });
 
     expect(results).toEqual(["Bonjour", "Monde"]);
     expect(calls).toHaveLength(1);
-    expect(new URL(calls[0]).searchParams.get("q")).toBe("Hello\n\n\nWorld");
+    expect(new URLSearchParams(bodies[0]).get("q")).toBe("Hello\n\n\nWorld");
   });
 
   it("persists through the file cache — a fresh process reads it back without any fetch (plan 61)", async () => {
     const calls = [];
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tx-cli-cache-"));
     const cachePath = path.join(dir, "cache.json");
-    const fetchImpl = fixtureFetch([[[ "Bonjour"]], null, "en"], calls);
+    const fetchImpl = fixtureFetch(["Bonjour"], calls);
 
     const first = await txCli.runGoogle({ text: "Hello", from: "en", to: "fr", fetchImpl, cachePath });
     expect(first).toEqual(["Bonjour"]);
@@ -147,7 +148,7 @@ describe("tx-cli — google leg (injected fetch fixture)", () => {
       text: "FailCase-beta",
       from: "en",
       to: "fr",
-      fetchImpl: fixtureFetch([[[ "Reprise"]], null, "en"], calls),
+      fetchImpl: fixtureFetch(["Reprise"], calls),
     });
     expect(retry).toEqual(["Reprise"]);
     expect(calls).toHaveLength(1);
