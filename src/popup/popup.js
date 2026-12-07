@@ -503,9 +503,37 @@ twpConfig.onReady(function () {
       el.setAttribute("id", "darkModeElement");
       el.setAttribute("rel", "stylesheet");
       el.textContent = `
+            html {
+                color-scheme: dark;
+            }
+
             body {
                 color: rgb(231, 230, 228) !important;
                 background-color: #181a1b !important;
+            }
+
+            /* Native checkboxes/radios must render their dark variants, not flat
+               light-grey squares with no unchecked affordance. */
+            input[type="checkbox"], input[type="radio"] {
+                accent-color: #3b82f6;
+            }
+
+            /* W3.CSS leaves checkboxes to the browser; Chromium's dark variant is a
+               flat light-grey tile here. Draw a real dark control instead. */
+            input[type="checkbox"].w3-check {
+                appearance: none;
+                -webkit-appearance: none;
+                background-color: #2b2b2b !important;
+                border: 1px solid #6b6b6b !important;
+                border-radius: 4px;
+            }
+            input[type="checkbox"].w3-check:checked {
+                background-color: #3b82f6 !important;
+                border-color: #3b82f6 !important;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M6.2 11.2 3 8l1.4-1.4 1.8 1.8 5.4-5.4L13 4.4z'/%3E%3C/svg%3E") !important;
+                background-repeat: no-repeat !important;
+                background-position: center !important;
+                background-size: 16px 16px !important;
             }
             
             .mdiv, .md, {

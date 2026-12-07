@@ -50,6 +50,10 @@ describe("options/darkmode", () => {
     expect(css).toContain("background-color: #181a1b");
     expect(css).toContain("#donation select");
     expect(css).toContain("color: black !important");
+    // Host chrome: native controls and the W3 selected row must not stay light.
+    expect(css).toContain("color-scheme: dark");
+    expect(css).toContain(".w3-light-grey");
+    expect(css).toContain('input[type="checkbox"].w3-check');
   });
 
   it("disableDarkMode sets sessionStorage to no", async () => {
