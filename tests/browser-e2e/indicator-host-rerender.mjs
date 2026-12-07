@@ -157,6 +157,40 @@ async function mutateHost(page, mutation) {
         source.parentNode.removeChild(source);
         count += 1;
       }
+    } else if (kind === "remove-translated") {
+      const spinners = document.querySelectorAll(
+        '.dualtran-block-spinner[data-type="ai"]'
+      );
+      for (const spinner of spinners) {
+        const translated =
+          spinner.nextSibling?.nodeName?.toLowerCase() === "translated"
+            ? spinner.nextSibling
+            : null;
+        if (!translated || !translated.parentNode) continue;
+        translated.parentNode.removeChild(translated);
+        count += 1;
+      }
+    } else if (kind === "replace-parent") {
+      const spinners = document.querySelectorAll(
+        '.dualtran-block-spinner[data-type="ai"]'
+      );
+      for (const spinner of spinners) {
+        const parent = spinner.parentNode;
+        if (!parent || !parent.parentNode) continue;
+        const clone = parent.cloneNode(false);
+        parent.replaceWith(clone);
+        count += 1;
+      }
+    } else if (kind === "remove-block") {
+      const spinners = document.querySelectorAll(
+        '.dualtran-block-spinner[data-type="ai"]'
+      );
+      for (const spinner of spinners) {
+        const block = spinner.parentNode;
+        if (!block || !block.parentNode) continue;
+        block.parentNode.removeChild(block);
+        count += 1;
+      }
     } else if (kind === "replace-block") {
       const spinners = document.querySelectorAll(
         '.dualtran-block-spinner[data-type="ai"]'
@@ -181,6 +215,17 @@ async function runCase(scope, { mode, engine, mutation, switchEngine }) {
   await resetScenarioState(scope);
   await configureExtension(serviceWorker, mockServerConfig, mode);
   await page.goto(testPageUrl, { waitUntil: "domcontentloaded" });
+  // The previous case may have left the AI-applied session flag; clear it and
+  // reload before measuring a fresh AI lifecycle. resetScenarioState does not
+  // own the test page's sessionStorage after the page has been recreated.
+  await page.evaluate(() => {
+    try {
+      sessionStorage.clear();
+    } catch (_) {
+      /* ignore */
+    }
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
   await waitForContentScriptInjected(serviceWorker, page.url());
   await waitForPageTranslatorReady(serviceWorker, page.url());
   await page.waitForFunction(
@@ -192,11 +237,18 @@ async function runCase(scope, { mode, engine, mutation, switchEngine }) {
     { timeout: 10_000 }
   );
 
-  if (engine === "google" || switchEngine) {
+  if (engine === "google" && !switchEngine) {
     await clickFloating(page, "btnGoogle");
     await waitForSpinner(page, "google");
   }
   if (engine === "ai" || switchEngine) {
+    if (switchEngine) {
+      // Start a Google request, then switch before asserting a Google spinner:
+      // the superseded backlog is covered by the unit-level clear test; this
+      // case's target is the AI lifecycle after the switch.
+      await clickFloating(page, "btnGoogle");
+      await page.waitForTimeout(250);
+    }
     await clickFloating(page, "btnAi");
     await waitForSpinner(page, "ai");
   }
@@ -230,9 +282,24 @@ export async function run(scope) {
       mutation: "replace-translated",
     });
     await runCase(scope, {
+      mode: "newLine",
+      engine: "ai",
+      mutation: "remove-translated",
+    });
+    await runCase(scope, {
+      mode: "newLine",
+      engine: "ai",
+      mutation: "replace-parent",
+    });
+    await runCase(scope, {
       mode: "replaceOriginal",
       engine: "ai",
       mutation: "replace-block",
+    });
+    await runCase(scope, {
+      mode: "replaceOriginal",
+      engine: "ai",
+      mutation: "remove-block",
     });
     await runCase(scope, {
       mode: "newLine",
