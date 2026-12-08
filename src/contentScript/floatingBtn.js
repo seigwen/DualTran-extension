@@ -879,11 +879,38 @@ if (window.self !== window.top) {
       };
     }
 
+    let actionEpoch = 0;
+
+    /**
+     * Let the button highlight paint before the (potentially expensive) page
+     * DOM scan starts. Without this, opencode.ai's animated homepage can block
+     * the first paint for several seconds. The epoch guards against a queued
+     * Google/AI action running after the user clicked Original or another engine.
+     * @param {Function} fn
+     */
+    function scheduleAfterPaint(fn) {
+      // Small pages finish the scan in a few milliseconds; keep their original
+      // synchronous contract (many callers and tests rely on it). Only defer on
+      // large pages where the scan can block the first paint for seconds.
+      const isHeavyPage = (document.getElementsByTagName?.("*")?.length || 0) >= 1000;
+      if (!isHeavyPage || typeof requestAnimationFrame !== "function") {
+        fn();
+        return;
+      }
+      const epoch = actionEpoch;
+      const run = () => {
+        if (epoch !== actionEpoch) return;
+        fn();
+      };
+      requestAnimationFrame(() => setTimeout(run, 0));
+    }
+
     function handleButtonClick(buttonId) {
       if (suppressNextClick) {
         suppressNextClick = false;
         return;
       }
+      actionEpoch++;
       console.log(`${buttonId} button clicked`);
       // Intent write: latch + highlight ATOMICALLY (single setState). Two
       // separate writes would mis-fire the latch auto-release: the first
@@ -907,16 +934,17 @@ if (window.self !== window.top) {
           break;
         case "translatePage":
           setState({ googleInFlight: true }, "handleButtonClick");
-          translatePage();
+          scheduleAfterPaint(() => translatePage());
           break;
         case "translatePageAi": {
-          const started = pageTranslator.translatePageAi();
-          if (started === false) {
-            // No API key: prompt shown by translatePageAi; AI stays highlighted (Q4)
-            setState({ aiInFlight: false }, "handleButtonClick");
-          } else {
-            setState({ aiInFlight: true }, "handleButtonClick");
-          }
+          setState({ aiInFlight: true }, "handleButtonClick");
+          scheduleAfterPaint(() => {
+            const started = pageTranslator.translatePageAi();
+            if (started === false) {
+              // No API key: prompt shown by translatePageAi; AI stays highlighted (Q4)
+              setState({ aiInFlight: false }, "handleButtonClick");
+            }
+          });
           break;
         }
         case "restorePage":
@@ -934,7 +962,7 @@ if (window.self !== window.top) {
           break;
         case "retryAi":
           setState({ aiInFlight: true }, "handleButtonClick");
-          pageTranslator.translatePageAi();
+          scheduleAfterPaint(() => pageTranslator.translatePageAi());
           break;
         case "promptConfig":
           pageTranslator.translatePageAi(); // shows config prompt, returns false

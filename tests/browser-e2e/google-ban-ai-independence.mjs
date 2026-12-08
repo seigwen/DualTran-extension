@@ -247,14 +247,18 @@ async function runMode(scope, mode, token) {
     });
     if (!clicked) throw new Error(`[${mode}] floating AI button not found`);
 
-    // The AI text must land inside the probe wrapper (newLine: <translated>
-    // sibling/child; replaceOriginal: the p itself).
+    // Wait for ALL probe blocks, not just the first one. AI streams can
+    // settle one block at a time; the old check returned on the first snippet
+    // and then counted 1–2/3 pending blocks as a failure (CI flake). The
+    // assertion below still catches a genuinely missing translation.
     await page.waitForFunction(
-      (snippetText) => {
+      ({ snippetText, expected }) => {
         const wrap = document.getElementById("ban-probe-wrap");
-        return !!wrap && (wrap.textContent || "").includes(snippetText);
+        if (!wrap) return false;
+        const blocks = [...wrap.querySelectorAll("[data-dualtran-block]")];
+        return blocks.filter((b) => (b.textContent || "").includes(snippetText)).length >= expected;
       },
-      snippet,
+      { snippetText: snippet, expected: PROBE_COUNT },
       { timeout: 45000 }
     );
 
