@@ -367,6 +367,21 @@ describe("getPiecesToTranslate (DOM 解析)", () => {
     );
     expect(hasCodeText).toBe(false);
   });
+
+  it("does not query computed style once per text node on large block trees", () => {
+    document.body.innerHTML = `<div>${Array.from({ length: 300 }, (_, i) => `<div>paragraph ${i}</div>`).join("")}</div>`;
+    const styleSpy = vi.spyOn(window, "getComputedStyle");
+    try {
+      const pieces = getPiecesToTranslate(document.body);
+      expect(pieces.length).toBeGreaterThan(0);
+      // Before the opencode.ai fix this was >= 600 calls (isNewLineBoundary +
+      // isParentBlockFlex for every text node), blocking the click for 10–20 s.
+      expect(styleSpy.mock.calls.length).toBeLessThan(20);
+    } finally {
+      styleSpy.mockRestore();
+    }
+  });
+
 });
 
 describe("filterKeywordsInText (自定义词典)", () => {

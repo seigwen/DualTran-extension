@@ -3016,6 +3016,15 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     let currentParagraphSize = 0;
 
     /**
+     * Per-scan computed-style cache. opencode.ai (plan 130 field report) has a
+     * style graph where calling getComputedStyle for every ancestor during the
+     * synchronous DOM scan blocks the main thread for 15–20 s. The scan is
+     * read-only, so one computed-style object per element can be reused for the
+     * whole scan; the cache dies with this getPiecesToTranslate call.
+     */
+    const computedStyleCache = new WeakMap();
+
+    /**
      * Some sites insert Text, Comment, ShadowRoot, and other non-Element nodes
      * between real DOM elements. getComputedStyle() only accepts Elements, so we
      * normalize the input before reading layout information.
@@ -3032,14 +3041,68 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       return null;
     }
 
+    function getComputedStyleFor(node) {
+      const styleElement = getStyleElement(node);
+      if (!styleElement) return null;
+      let style = computedStyleCache.get(styleElement);
+      if (!style) {
+        style = window.getComputedStyle(styleElement);
+        computedStyleCache.set(styleElement, style);
+      }
+      return style;
+    }
+
     /**
      * Safely read the display value for a node-like value.
      * @param {*} node
      * @returns {string}
      */
     function getDisplayValue(node) {
-      const styleElement = getStyleElement(node);
-      return styleElement ? window.getComputedStyle(styleElement).display : "";
+      return getComputedStyleFor(node)?.display || "";
+    }
+
+    /** HTML default block-level tags: skip getComputedStyle for the common
+     *  case. opencode.ai's 3D homepage makes a per-element style read expensive;
+     *  CSS-overridden tags still go through the computed-style path when they
+     *  are not in these sets. */
+    const HTML_BLOCK_TAGS = new Set([
+      "address", "article", "aside", "blockquote", "body", "canvas", "dd",
+      "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form",
+      "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "html", "li", "main",
+      "nav", "ol", "p", "pre", "section", "table", "tbody", "td", "tfoot",
+      "th", "thead", "tr", "ul", "video",
+    ]);
+
+    const HTML_INLINE_TAGS = new Set([
+      "a", "abbr", "b", "bdi", "bdo", "cite", "data", "dfn", "em",
+      "i", "label", "mark", "q", "s", "small", "span", "strong",
+      "sub", "sup", "time", "u", "var", "wbr", "img", "input", "select",
+      "textarea", "svg", "path", "rect", "circle", "ellipse", "line",
+      "polyline", "polygon", "g", "defs", "pattern", "use", "symbol", "source",
+    ]);
+
+    /**
+     * Detect a flex parent without paying one getComputedStyle per text node.
+     *
+     * Historically this branch read getComputedStyle(node.parentNode) for every
+     * text node. On opencode.ai's animated 3D homepage that was ~400 style
+     * reads and blocked the click handler for 13–20 seconds. Utility-class and
+     * inline-style hints cover the common flex layouts; unknown/custom CSS flex
+     * parents fall back to the old non-wrapping behaviour instead of freezing.
+     *
+     * @param {*} parentNode
+     * @returns {boolean}
+     */
+    function isFlexParent(parentNode) {
+      const parent = getStyleElement(parentNode);
+      if (!parent) return false;
+      const className = typeof parent.className === "string" ? parent.className : "";
+      const inlineStyle = parent.getAttribute?.("style") || "";
+      if (!/(?:^|[\s_-])flex(?:$|[\s_-])|display\s*:\s*flex/i.test(`${className} ${inlineStyle}`)) {
+        return false;
+      }
+      const display = getDisplayValue(parent);
+      return display.includes("flex") && !display.includes("inline");
     }
 
     /**
@@ -3049,8 +3112,11 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
      */
     function isNewLineBoundary(node) {
       const nodeName = node?.nodeName?.toLowerCase?.() || "";
-      if (["button", "br"].includes(nodeName)) {
+      if (["button", "br"].includes(nodeName) || HTML_BLOCK_TAGS.has(nodeName)) {
         return true;
+      }
+      if (HTML_INLINE_TAGS.has(nodeName)) {
+        return false;
       }
 
       if (!(node instanceof Element)) {
@@ -3098,6 +3164,13 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
         10 Node.DOCUMENT_TYPE_NODE	        A DocumentType describing the document type. E.g., <!DOCTYPE html> is for HTML5.
         11 Node.DOCUMENT_FRAGMENT_NODE		  A DocumentFragment node
        */
+      // Empty subtrees cannot contribute translatable text. Skipping them is
+      // not only faster; opencode.ai's 3D hero is a large textless <div>/SVG
+      // tree whose getComputedStyle traversal freezes the animation. Attribute
+      // translation is handled separately by getAttributesToTranslate().
+      if (node.nodeType === 1 && !node.textContent?.trim() && !node.shadowRoot) {
+        return;
+      }
        // element node or fragment node — these two types have child nodes
       if (node.nodeType == 1 || node.nodeType == 11) {
          // When video element is present, remove unlimit-height from the entire page
@@ -3424,13 +3497,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
             currentParagraphSize = 0;
           }
 
-          let isParentBlockFlex
-          try {
-            isParentBlockFlex = window.getComputedStyle(node.parentNode).display.includes("flex") && !window.getComputedStyle(node.parentNode).display.includes("inline")
-          } catch (e) {
-             console.log("Error checking if parent is flex element:", e)
-            isParentBlockFlex = false
-          }
+          const isParentBlockFlex = isFlexParent(node.parentNode)
           if (isParentBlockFlex) {
             currentParagraphSize = 0;
             tmpPiecesToTranslate[index].bottomElement = lastHTMLElement;
@@ -4969,6 +5036,11 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     emitRequestedModeChange("ai");
     if (pageLanguageState === "original") {
       pageTranslator.translatePage(targetLanguage);
+      // Start the first AI batch immediately instead of waiting for the next
+      // aiTranslationInterval tick. This also gives the AI spinners a chance
+      // to appear before the Google spinners are cleared below.
+      clearTimeout(timerAiTran);
+      aiTranslateDynamically();
     } else {
        // Page is already translated (e.g., by Google) → reset error blocks to idle,
       // otherwise getProxiesForTranslation() will filter out blocks in translationError state,
@@ -4979,6 +5051,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
         }
       });
       // If already translated, force AI on remaining un-AI-translated nodes
+      clearTimeout(timerAiTran);
       aiTranslateDynamically();
     }
     // GitHub Actions-style pages can have a slow Google backlog (2 in flight,

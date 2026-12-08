@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- **Buttons respond immediately on heavy animated pages** — the page DOM scan no longer calls `getComputedStyle` once per text node or descends into textless 3D/SVG subtrees. On opencode.ai's animated homepage this removed a 13–20 s main-thread block: Google/AI highlight paints immediately, and per-block loading indicators appear as soon as pieces are registered. AI now starts its first batch immediately after the scan instead of waiting for the next interval tick, so its per-block indicators are visible sooner.
 - **Google page translation sends fewer, larger requests** — page text now goes out in batches (up to 4000 characters / 24 pieces per request) instead of one request per block, with visible text first. This substantially lowers the chance of Google's "automated queries" rate limit.
 - **Google rate limits are reported instead of silently shipping empty text** — HTTP 429 / the "automated queries" page (including a 200 HTML variant) now surfaces a localized "Google is temporarily limiting…" toast, pauses new Google requests, and leaves AI translation untouched. Failed blocks are retried only when the user clicks Google again.
 - **Google requests are paced across tabs** — at most 2 concurrent requests with a 150 ms start gap; a 429 starts a 60 s cooldown (doubling to 15 minutes) that survives service-worker restarts.
