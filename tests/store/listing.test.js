@@ -24,6 +24,15 @@ describe("store listing copy", () => {
       expect(description).toMatch(/API Key|API key/);
     });
 
+    it(`${locale}: leads with the open-source advantage`, () => {
+      const { description, summary } = listing.locales[locale];
+      expect(summary).toMatch(/开源|Open-source/);
+      expect(description.indexOf("MPL-2.0")).toBeGreaterThanOrEqual(0);
+      // The claim must sit in the first third of the copy, not buried at the end.
+      expect(description.indexOf("MPL-2.0")).toBeLessThan(description.length / 3);
+      expect(description).toContain("https://github.com/seigwen/DualTran-extension");
+    });
+
     it(`${locale}: has no placeholder text`, () => {
       expect(listing.locales[locale].description).not.toMatch(/lorem|TODO|占位/);
     });

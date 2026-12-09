@@ -29,7 +29,7 @@ DualTran — Bilingual Translator
 
 **Short description**（≤80 字符）：
 ```
-Keep the original text and read the translation underneath it.
+Open-source (MPL-2.0) bilingual translation, original kept.
 ```
 
 **Full description**：
@@ -38,13 +38,17 @@ DualTran translates a web page without replacing what you are reading. Every par
 its original text, and the translation appears directly underneath — so you can check a
 negation, a term or a condition against the source at any time.
 
+Open source (MPL-2.0), not a claim: https://github.com/seigwen/DualTran-extension
+Audit exactly what is sent, build the package yourself, or point the AI engine at any
+OpenAI-compatible endpoint (including a local Ollama). No subscription, no account, no lock-in.
+
 • Google Translate works out of the box, no account and no configuration
 • Bring your own key for 20+ AI providers (OpenAI, Anthropic, Gemini, DeepSeek, Qwen,
   Moonshot, OpenRouter, local Ollama)
 • Run Google and an AI model at the same time and compare paragraph by paragraph
 • Skips code blocks, formulas and navigation
 • 38 interface languages
-• Open source (MPL-2.0), no telemetry, no relay server
+• No telemetry and no relay server; the source is public and auditable
 
 Best for reading documentation, papers, contracts and GitHub issues on a phone.
 ```

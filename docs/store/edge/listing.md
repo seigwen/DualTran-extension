@@ -7,7 +7,7 @@ Status: draft. Submit at https://partner.microsoft.com/dashboard/microsoftedge
 
 - **Name (suggested):** `DualTran: Dual-Language & AI Translator` (40 chars)
 - **Short description (<=132 chars):**
-  `Translate pages with Google or your own AI model and read the translation side by side with the original.`
+  `Translate pages with Google or your own AI model, side by side with the original. Open source (MPL-2.0), BYOK, no telemetry.`
 - **Category:** Productivity
 - **Search terms (suggested):** translate, translation, bilingual, ai translator, page translator
 - **Homepage:** https://github.com/seigwen/DualTran-extension
@@ -18,6 +18,10 @@ Status: draft. Submit at https://partner.microsoft.com/dashboard/microsoftedge
 
 ```
 DualTran translates web pages and shows the translation **next to the original text** instead of replacing it - read both languages side by side.
+
+**Open source (MPL-2.0) - a privacy claim you can verify**
+Every line of DualTran is public on GitHub: https://github.com/seigwen/DualTran-extension
+Audit exactly what is sent to which service, build the package yourself, or point the AI engine at any OpenAI-compatible endpoint (including a local Ollama). No subscription, no account, no vendor lock-in - you do not have to take our privacy claim on faith.
 
 **Two translation engines, your choice:**
 - **Google** - fast and reliable, works out of the box, no account needed.
@@ -36,7 +40,7 @@ DualTran translates web pages and shows the translation **next to the original t
 - AI requests go directly from your browser to your provider, with your own key.
 - All settings stay on your device.
 
-DualTran is based on the excellent Traduzir-paginas-web (TWP) by FilipePS, with significant enhancements for AI-powered translation. Licensed MPL-2.0.
+DualTran is open source under MPL-2.0 and builds on the excellent Traduzir-paginas-web (TWP) by FilipePS, with significant enhancements for AI-powered translation.
 
 Support: https://github.com/seigwen/DualTran-extension/issues 
 ```
