@@ -1,4 +1,4 @@
-# Chrome Web Store 上架材料（2.2.4）
+# Chrome Web Store 上架材料（2.5.1）
 
 > 用途：登录开发者后台后，把这几个字段逐项粘贴即可。截图在 `docs/assets/store/`。
 > 注意：Chrome 商店一个条目只有一套截图，文案按语言分。截图不要加中文字幕（英文用户也看）。
@@ -19,12 +19,12 @@
 
 **zh**：
 ```
-译文放在原文下面，读英文网页不丢原句。Google 免配置，也能接 20+ 家 AI（自带 Key）。
+开源双语对照翻译（MPL-2.0）：Google 与 20+ 家自带 Key 的 AI 模型同屏，原文译文并排阅读。
 ```
 
 **en**：
 ```
-Side-by-side translation: keep the original, read the Chinese underneath. Free with Google, BYOK for 20+ AI models.
+Open-source bilingual translator (MPL-2.0): Google + 20+ BYOK AI models, original and translation side by side.
 ```
 
 ## 详细说明（zh，约 700 字）
@@ -34,6 +34,10 @@ DualTran 是「双语对照」翻译：原文一直在页面上，译文放在�
 
 为什么是「对照」
 读论文、SDK 文档、GitHub issue 时，机翻一旦漏掉一个 not、翻错一个术语，替换式翻译会让你连原句都看不见。对照阅读让你随时抬头看原句、低头看译文。
+
+开源（MPL-2.0），隐私承诺可以被验证
+全部代码都在 GitHub 公开：https://github.com/seigwen/DualTran-extension
+你可以自己审计它把哪些文字发给了哪个服务、从源码构建安装包，或把 AI 引擎指向任意 OpenAI 兼容端点（包括本地 Ollama）。没有订阅、没有账号、没有厂商锁定——不需要只凭我们一句话相信隐私承诺。
 
 两种引擎可以同时开
 · Google 翻译：快、稳，装完就能用，不需要任何配置
@@ -52,9 +56,6 @@ DualTran 是「双语对照」翻译：原文一直在页面上，译文放在�
 · 使用 AI 时，密钥只保存在本机浏览器
 · 文本只发送给你选择的翻译服务（Google 或你自己的 AI 服务商）
 
-开源
-DualTran 基于 MPL-2.0 开源：https://github.com/seigwen/DualTran-extension
-
 适合：读英文文档、论文、GitHub issue、Reddit 与 X 的帖子，需要中英对照时尤其好用。
 ```
 
@@ -65,6 +66,10 @@ DualTran keeps the original text on the page and puts the translation underneath
 
 Why side-by-side
 Machine translation drops negations and mistranslates terminology often enough that losing the source is a real cost. With DualTran the source stays exactly where it was.
+
+Open source (MPL-2.0) — a privacy claim you can verify
+Every line of DualTran is public on GitHub: https://github.com/seigwen/DualTran-extension
+Audit exactly what is sent to which service, build the package yourself, or point the AI engine at any OpenAI-compatible endpoint (including a local Ollama). No subscription, no account, no vendor lock-in — you do not have to take our privacy claim on faith.
 
 Two engines, together
 · Google Translate — fast, reliable, works out of the box with no configuration
@@ -82,8 +87,6 @@ Privacy
 · No account, no analytics, no relay server
 · API keys stay in your browser
 · Text goes only to the service you choose
-
-Open source (MPL-2.0): https://github.com/seigwen/DualTran-extension
 ```
 
 ## 截图（1280×800，按顺序上传）
