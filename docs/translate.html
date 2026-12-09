@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DualTran Translate — bilingual translation for Google Docs</title>
+<meta name="description" content="DualTran Translate is an open-source Google Docs add-on that keeps the original paragraph and puts the translation directly underneath. Google Translate is free; AI translation is optional with your own key.">
+<meta property="og:title" content="DualTran Translate — bilingual translation for Google Docs">
+<meta property="og:description" content="Keep the original paragraph. Read the translation underneath. Open source (MPL-2.0), Google Translate free, optional BYOK AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seigwen.github.io/DualTran-extension/translate.html">
+<link rel="icon" href="assets/icon-128.png">
+<style>
+  :root{--bg:#0b0d10;--panel:#12161b;--line:#222a33;--text:#e8edf3;--muted:#93a1b1;--accent:#3b82f6;--accent-soft:#1e3a5f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+  a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+  .top{border-bottom:1px solid var(--line)}
+  .top .inner{max-width:960px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .brand img{width:28px;height:28px;border-radius:6px}
+  .brand a{color:var(--text)}
+  nav a{color:var(--muted);font-size:14px;margin-left:16px}
+  nav a:hover{color:var(--text)}
+  main{max-width:960px;margin:0 auto;padding:56px 20px 64px}
+  h1{font-size:40px;line-height:1.2;letter-spacing:-.5px;margin:0 0 16px}
+  .lead{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 24px}
+  .badge{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:#9ec5ff;margin-bottom:18px}
+  h2{font-size:24px;margin:44px 0 14px;letter-spacing:-.2px}
+  p{margin:0 0 14px}
+  ul{margin:0 0 14px;padding-left:22px}li{margin:0 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:14px 16px;margin:18px 0;color:#cfe1ff}
+  .note p{margin:0}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  footer .inner{max-width:960px;margin:0 auto;padding:24px 20px 40px}
+  @media (max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:31px}main{padding:36px 18px 52px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="inner">
+  <div class="brand"><img src="assets/icon-128.png" alt=""><a href="./">DualTran</a></div>
+  <nav><a href="translate-privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/seigwen/dualtran-gdocs">GitHub</a></nav>
+</div></header>
+
+<main>
+  <div class="badge">Open source (MPL-2.0) · Google Docs add-on</div>
+  <h1>DualTran Translate for Google Docs</h1>
+  <p class="lead">Keep the original paragraph. Read the translation directly underneath. Google Translate works with no account or key; AI translation is optional with your own key.</p>
+  <p><a class="btn primary" href="https://github.com/seigwen/dualtran-gdocs#readme">Installation guide</a> <a class="btn" href="https://github.com/seigwen/dualtran-gdocs">View source</a></p>
+
+  <h2>What it does</h2>
+  <p>DualTran Translate is a Google Docs editor add-on. Select one or more paragraphs, open the sidebar, choose a translation engine and target language, then click <strong>Translate selection</strong>. The add-on inserts the translation as a new paragraph directly below each original, in a muted colour, so nothing is overwritten.</p>
+  <div class="grid">
+    <div class="card"><h3>Two engines</h3><p>Google Translate is free and needs no key. AI translation uses your own key for OpenAI, Anthropic, Gemini, DeepSeek, Moonshot, Zhipu, Qwen, Groq, OpenRouter and other OpenAI-compatible providers.</p></div>
+    <div class="card"><h3>Current document only</h3><p>The add-on requests <code>documents.currentonly</code>: it reads the document you opened it in and cannot enumerate or open your other documents.</p></div>
+    <div class="card"><h3>No account, no server</h3><p>There is no DualTran account system or developer backend. Text is sent only to the translation provider you choose, directly from Apps Script.</p></div>
+  </div>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Select</strong> the paragraphs you want to translate in Google Docs.</li>
+    <li><strong>Choose</strong> Google Translate or an AI provider in the DualTran sidebar.</li>
+    <li><strong>Translate</strong>, then read the original and the translation side by side.</li>
+  </ul>
+
+  <h2>Permissions and data</h2>
+  <p>The add-on requests three OAuth scopes, each used only for the feature described:</p>
+  <ul>
+    <li><code>documents.currentonly</code> — read and edit the document you opened it in, to insert the translation.</li>
+    <li><code>script.container.ui</code> — display the DualTran sidebar inside Google Docs.</li>
+    <li><code>script.external_request</code> — call Google Translate or the AI provider you configured, using your own key.</li>
+  </ul>
+  <div class="note"><p><strong>Limited Use:</strong> DualTran's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Document content is used only to provide the translation you requested. It is not sold, not used for advertising, and not used to train AI models by the developer.</p></div>
+  <p>Read the full <a href="translate-privacy.html">Privacy Policy</a> for details on storage, providers and deletion.</p>
+
+  <h2>Open source</h2>
+  <p>Every line is public at <a href="https://github.com/seigwen/dualtran-gdocs">github.com/seigwen/dualtran-gdocs</a> under the Mozilla Public License 2.0. You can audit what is sent, build it yourself, or point the AI engine at any OpenAI-compatible endpoint, including a local Ollama server.</p>
+
+  <h2>Support</h2>
+  <p>Questions or bugs: <a href="https://github.com/seigwen/dualtran-gdocs/issues">github.com/seigwen/dualtran-gdocs/issues</a> or <a href="mailto:seigwen@gmail.com">seigwen@gmail.com</a>.</p>
+</main>
+
+<footer><div class="inner">
+  <p>DualTran Translate · Open source (MPL-2.0) · <a href="translate-privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+  <p>Contact: <a href="mailto:seigwen@gmail.com">seigwen@gmail.com</a></p>
+</div></footer>
+</body>
+</html>
