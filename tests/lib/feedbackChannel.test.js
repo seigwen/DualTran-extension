@@ -83,13 +83,17 @@ describe("feedback channel gate", () => {
 
   it("ships the label and intro keys in every locale", () => {
     expect(LOCALE_CODES).toHaveLength(38);
-    for (const code of LOCALE_CODES) {
-      const messages = localeMessages(code);
-      for (const key of KEYS) expect(messages[key]?.message?.trim(), `${code}:${key}`).toBeTruthy();
-      if (!/^zh|^ja/.test(code)) {
-        expect(KEYS.map((key) => messages[key].message).join(" "), code).not.toMatch(/[\u4e00-\u9fff]/);
-      }
-    }
+    const missing = LOCALE_CODES.flatMap((code) =>
+      KEYS.filter((key) => !localeMessages(code)[key]?.message?.trim()).map((key) => `${code}:${key}`)
+    );
+    expect(missing).toEqual([]);
+    // Only Chinese/Japanese catalogues may contain CJK; every other locale is a
+    // translation, not the English/Chinese source pasted in.
+    const cjkLeaks = LOCALE_CODES.filter((code) => {
+      const text = KEYS.map((key) => localeMessages(code)[key].message).join(" ");
+      return !/^zh|^ja/.test(code) && /[\u4e00-\u9fff]/.test(text);
+    });
+    expect(cjkLeaks).toEqual([]);
   });
 
   it("validates the payload projected from the real module", () => {
