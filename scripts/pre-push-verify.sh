@@ -43,6 +43,10 @@ echo "── 2/3 全量单元测试 ──"
 npm test
 
 echo ""
+echo "── feedback channel gate (FEEDBACK SPEC 1.0.0) ──"
+node scripts/feedback/check.mjs
+
+echo ""
 echo "── 3/3 构建（chrome + firefox + web-ext lint）──"
 npm run build
 npm run build:firefox

@@ -1,0 +1,10 @@
+{
+  "spec": "1.0.0",
+  "host": "DualTran-extension",
+  "displayName": "DualTran extension",
+  "repo": "seigwen/DualTran-extension",
+  "email": "seigwen@gmail.com",
+  "issueShape": "form",
+  "i18nKeys": ["lblReport", "lblFeedbackIntro"],
+  "platformLimits": []
+}
