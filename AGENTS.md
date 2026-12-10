@@ -20,6 +20,18 @@
 **代码改动完成后，应提交github。
 **所有 git message 统一使用英文**（commit message、PR 标题、PR 正文）。禁止中文 commit message。仓库文档（CLAUDE.md / 计划文档）可用中文，但 git 历史必须全英文。
 
+## 并发会话铁律（2026-12-10）
+
+本机可能同时跑多个 agent 会话（Hermes TUI/dashboard/desktop、Codex、Claude Code）。跨会话**没有任何文件锁**：共用工作树里一个会话的 `git checkout/stash/reset` 会静默吃掉另一个会话未提交的改动。
+
+1. **改码前先看有没有别人**：`~/.hermes/scripts/session-worktree.sh status <repo>` 列出同仓库的活跃会话（cwd 命中为准，最近消息里出现仓库路径为提示）。
+2. **并行改码必须隔离**：`~/.hermes/scripts/session-worktree.sh new <repo> <slug>` 在 `/root/DualTran-wt/` 下建独立 worktree（分支 `session/<slug>`），不要两个会话共用同一个工作树；用完 `session-worktree.sh rm <repo> <path>`。
+3. **共用工作树时**：改前 `git status` 必须干净；禁止用 `git stash` / `checkout` / `reset --hard` 清理别人的改动，脏文件先提交或先问归属。
+4. **家用节点串行**：在 home node 上跑任务一律走 `scripts/home-node/node-task.sh`（内部 flock，忙时退出码 75，可 `NODE_TASK_WAIT=<秒>` 排队；只读检查用 `probe`），不要直接 `ssh dual-home node ...` 开跑。
+5. **节点浏览器只复用不抢杀**：取浏览器一律 `scripts/home-node/chrome.sh up`（活着就 REUSE；`stop` 只在 9223 不响应时才清理僵死进程）。禁止 kill-and-relaunch。
+
+违反后果：文件被覆盖、节点上两个任务互杀浏览器、E2E 证据串台。
+
 ## 状态架构铁律（最高优先级）
 
 1. **SSOT（单一事实源）**：UI 状态（`highlight` / `displayMode` / `intervention` / `googleInFlight` / `aiInFlight`）唯一事实源是 `src/contentScript/uiStateStore.js`。**禁止在闭包/组件内持有状态副本**，禁止裸赋值（`highlight = ...` / `displayMode = ...`），所有变更必须走 `setState()`。
