@@ -8,7 +8,7 @@
  * 报告: .gstack/qa-reports/qa-report-dualtran-2026-07-03.md
  */
 
-import { beforeEach, describe, expect, it, vi, beforeAll } from "vitest";
+import { beforeEach, afterEach, describe, expect, it, vi, beforeAll } from "vitest";
 
 const mockState = vi.hoisted(() => {
   const configValues = {
@@ -316,6 +316,107 @@ describe("addTranslatedContent (newLine 模式)", () => {
     );
 
     expect(mockState.showOriginalAddMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("addTranslatedContent 高度限制解除范围（newLine 模式）", () => {
+  let originalInnerHeight;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockState.registerBlockMock.mockClear();
+    mockState.ensureSingletonInitMock.mockClear();
+    mockState.configValues.aiImproveForLongerThan = 0;
+    mockState.configValues.whereToDisplayTranslatedText = "newLine";
+    mockState.showOriginalIsEnabled = false;
+    mockState.showOriginalAddMock.mockClear();
+    originalInnerHeight = window.innerHeight;
+    Object.defineProperty(window, "innerHeight", { value: 720, configurable: true });
+    document.body.innerHTML = "";
+  });
+
+  afterEach(() => {
+    Object.defineProperty(window, "innerHeight", { value: originalInnerHeight, configurable: true });
+  });
+
+  function buildPiece(container, text, translatedText) {
+    const textNode = document.createTextNode(text);
+    const translatedElement = document.createElement("translated");
+    container.appendChild(textNode);
+    container.appendChild(translatedElement);
+    return {
+      piece: { nodes: [textNode], translatedElement, nodesToBeInTranslatedNode: [textNode] },
+      results: [[translatedText]],
+    };
+  }
+
+  it("视口高度的应用外壳不解除高度限制，其上的根节点不被加类", async () => {
+    const root = document.createElement("div");
+    const shell = document.createElement("div");
+    shell.style.height = "720px";
+    shell.style.overflowY = "clip";
+    shell.getBoundingClientRect = () => ({
+      x: 0, y: 0, width: 1280, height: 720, top: 0, right: 1280, bottom: 720, left: 0, toJSON() {},
+    });
+    Object.defineProperty(shell, "scrollHeight", { value: 4000, configurable: true });
+    Object.defineProperty(shell, "clientHeight", { value: 720, configurable: true });
+    const sidebarWrap = document.createElement("div");
+    shell.appendChild(sidebarWrap);
+    root.appendChild(shell);
+    document.body.appendChild(root);
+
+    const { piece, results } = buildPiece(sidebarWrap, "Sidebar navigation label", "Étiquette de navigation latérale");
+    await addTranslatedContent([piece], results);
+
+    expect(shell.classList.contains("unlimit-height")).toBe(false);
+    expect(shell.classList.contains("unlimit-height-2")).toBe(false);
+    expect(root.classList.contains("unlimit-height")).toBe(false);
+  });
+
+  it("滚动容器自身（overflow-y: auto）不被加 unlimit-height 类", async () => {
+    const main = document.createElement("div");
+    main.style.overflowY = "auto";
+    main.style.height = "660px";
+    main.getBoundingClientRect = () => ({
+      x: 0, y: 0, width: 1000, height: 660, top: 0, right: 1000, bottom: 660, left: 0, toJSON() {},
+    });
+    Object.defineProperty(main, "scrollHeight", { value: 2000, configurable: true });
+    Object.defineProperty(main, "clientHeight", { value: 660, configurable: true });
+    document.body.appendChild(main);
+
+    const { piece, results } = buildPiece(main, "Main paragraph text", "Texte du paragraphe principal");
+    await addTranslatedContent([piece], results);
+
+    expect(main.classList.contains("unlimit-height")).toBe(false);
+    expect(main.classList.contains("unlimit-height-2")).toBe(false);
+  });
+
+  it("max-height 裁剪的文本卡片仍会被解除高度限制", async () => {
+    const card = document.createElement("div");
+    card.style.maxHeight = "42px";
+    card.style.overflowY = "hidden";
+    const p = document.createElement("p");
+    card.appendChild(p);
+    document.body.appendChild(card);
+
+    const { piece, results } = buildPiece(p, "Clamped card text", "Texte de carte tronqué");
+    await addTranslatedContent([piece], results);
+
+    expect(card.classList.contains("unlimit-height")).toBe(true);
+    expect(card.classList.contains("unlimit-height-2")).toBe(true);
+  });
+
+  it("自适应高度且未裁剪内容的容器不被加 unlimit-height 类", async () => {
+    const article = document.createElement("article");
+    const p = document.createElement("p");
+    article.appendChild(p);
+    document.body.appendChild(article);
+
+    const { piece, results } = buildPiece(p, "Normal paragraph text", "Texte de paragraphe normal");
+    await addTranslatedContent([piece], results);
+
+    expect(p.classList.contains("unlimit-height")).toBe(false);
+    expect(article.classList.contains("unlimit-height")).toBe(false);
   });
 });
 

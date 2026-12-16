@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Translating an app-shell page no longer freezes scrolling** — releasing height limits for translated blocks now stops at scroll containers and viewport-filling app shells and only targets genuinely height-limited ancestors. On fixed-height dashboards with a hidden-overflow body and an inner scroll container (such as Paperclip's company settings page), sidebar text translations previously turned the shell and root into `height: auto`, eliminating the inner scroll range so neither wheel nor keyboard could scroll. Clamped cards still release their height limits. Tests: jsdom ancestor-scope cases and E2E `scroll-shell.mjs` (wheel + PageDown + computed layout).
+
 ## [2.5.1] - 2026-12-09
 
 ### Fixed

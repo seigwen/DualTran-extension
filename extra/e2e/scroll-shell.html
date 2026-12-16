@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DualTran scroll shell fixture</title>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+    #root {
+      height: 100%;
+    }
+    .app-shell {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: clip;
+    }
+    .app-row {
+      display: flex;
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow: clip;
+    }
+    .sidebar {
+      width: 220px;
+      flex: 0 0 auto;
+      overflow: hidden;
+      padding: 12px;
+      border-right: 1px solid #888;
+    }
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0%;
+      min-width: 0;
+      min-height: 0;
+    }
+    main#main-content {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow: auto;
+      padding: 16px;
+    }
+    .page-inner {
+      max-width: 720px;
+    }
+    #clamped-card {
+      max-height: 42px;
+      overflow: hidden;
+      border: 1px solid #888;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+    p {
+      margin: 0 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="app-shell" id="app-shell">
+      <div class="app-row" id="app-row">
+        <aside class="sidebar" id="app-sidebar">
+          <div id="sidebar-wrap">
+            <p>Sidebar navigation label for the settings page.</p>
+            <p>Sidebar shortcut help text stays outside the main scroller.</p>
+          </div>
+        </aside>
+        <div class="content-col" id="content-col">
+          <main id="main-content">
+            <div class="page-inner" id="page-inner">
+              <h1 id="heading">Company settings page title</h1>
+              <div id="clamped-card">This card has a fixed maximum height and hidden overflow so its translated content must still release the height limit.</div>
+              <p>Paragraph one describes the organization profile settings for the workspace.</p>
+              <p>Paragraph two explains how members and their roles are managed here.</p>
+              <p>Paragraph three covers secret storage and environment configuration options.</p>
+              <p>Paragraph four lists connection details for external integrations.</p>
+              <p>Paragraph five documents access policies and permission boundaries.</p>
+              <p>Paragraph six reviews export and import workflows for company data.</p>
+              <p>Paragraph seven summarizes experimental features and system plugins.</p>
+              <p>Paragraph eight describes adapter configuration and provider defaults.</p>
+              <p>Paragraph nine explains notification preferences for the board.</p>
+              <p>Paragraph ten walks through billing and subscription settings.</p>
+              <p>Paragraph eleven covers audit history and recent activity logs.</p>
+              <p>Paragraph twelve describes workspace branding and logo uploads.</p>
+              <p>Paragraph thirteen summarizes thread interaction governance rules.</p>
+              <p>Paragraph fourteen explains default decision owner assignments.</p>
+              <p>Paragraph fifteen covers budget ownership and approval routing.</p>
+              <p>Paragraph sixteen describes how new hire approval requests are reviewed.</p>
+              <p>Paragraph seventeen lists keyboard shortcuts available in the console.</p>
+              <p>Paragraph eighteen explains data retention and deletion schedules.</p>
+              <p>Paragraph nineteen summarizes security review checklists.</p>
+              <p>Paragraph twenty closes the settings tour with support contact details.</p>
+              <p>Paragraph twenty-one describes workspace invitation email templates.</p>
+              <p>Paragraph twenty-two lists available single sign-on identity providers.</p>
+              <p>Paragraph twenty-three explains how API tokens are rotated and revoked.</p>
+              <p>Paragraph twenty-four summarizes webhook delivery retries and logs.</p>
+              <p>Paragraph twenty-five covers scheduled maintenance windows and notices.</p>
+              <p>Paragraph twenty-six describes workspace-level feature flags and rollout groups.</p>
+              <p>Paragraph twenty-seven lists audit export destinations and retention limits.</p>
+              <p>Paragraph twenty-eight explains how shared drives connect to the workspace.</p>
+              <p>Paragraph twenty-nine summarizes incident response contacts and escalation paths.</p>
+              <p>Paragraph thirty reviews the onboarding checklist for new team members.</p>
+              <p>Paragraph thirty-one describes locale preferences and translation defaults.</p>
+              <p>Paragraph thirty-two covers accessibility options for keyboard navigation.</p>
+              <p>Paragraph thirty-three explains how custom domains are verified.</p>
+              <p>Paragraph thirty-four summarizes usage analytics available to administrators.</p>
+              <p>Paragraph thirty-five lists data residency regions and storage locations.</p>
+              <p>Paragraph thirty-six describes backup schedules and restore procedures.</p>
+              <p>Paragraph thirty-seven explains how support tickets are prioritized.</p>
+              <p>Paragraph thirty-eight summarizes third-party application connections.</p>
+              <p>Paragraph thirty-nine covers password policy and session timeout settings.</p>
+              <p>Paragraph forty closes the extended settings reference section.</p>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

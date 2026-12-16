@@ -144,6 +144,7 @@ tests/
 - 改变未翻译节点的样式
 - 应用配置外的颜色（replaceOriginal 模式不得应用 translatedColor/aiTranslatedColor）
 - 改变原文节点的字体/大小/布局
+- 给滚动容器（overflow-y auto/scroll）或视口高度应用外壳加 `unlimit-height`（见 CLAUDE.md「高度限制解除范围规则」；E2E `scroll-shell.mjs`）
 
 **规则：每个翻译成功测试必须至少一个负向断言。**
 
