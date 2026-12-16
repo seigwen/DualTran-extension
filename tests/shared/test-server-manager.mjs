@@ -32,7 +32,7 @@ const E2E_PAGES_DIR = path.join(projectRoot, "extra", "e2e");
 /**
  * 读取所有 E2E 测试页面 HTML 文件并构建路径→内容的映射表。
  *
- * 包含 9 个页面：
+ * 包含 10 个页面：
  *   - test-page.html（基础测试页面）
  *   - translation-verify-page.html（富内容验证页面）
  *   - long-page.html（长页面，200 个动态段落）
@@ -42,6 +42,7 @@ const E2E_PAGES_DIR = path.join(projectRoot, "extra", "e2e");
  *   - link-target.html（链接目标页面）
  *   - spa-source.html（SPA 源页面，模拟 Turbo Drive 导航）
  *   - spa-target.html（SPA 目标页面，模拟 Turbo Drive 导航）
+ *   - scroll-shell.html（视口高度外壳 + 内部滚动容器布局页）
  *
  * @returns {Promise<Map<string, string>>} 路径→HTML 内容的映射表
  */
@@ -57,6 +58,7 @@ async function loadDefaultPages() {
     "link-target.html",
     "spa-source.html",
     "spa-target.html",
+    "scroll-shell.html",
   ];
 
   const pages = new Map();

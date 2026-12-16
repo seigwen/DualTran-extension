@@ -167,6 +167,11 @@ Content Script (fetchSSE.js)
 
 **RULE: Every content block must have at most 1 `<translated>` element.** This is a hard invariant — any violation indicates a feedback loop (translation output being re-translated). All translation tests (jsdom + E2E) must assert this after any translation operation.
 
+**RULE: 高度限制解除范围规则（height-limit release scope rule）—— 禁止给滚动容器或视口高度外壳加 `unlimit-height`：**
+- `addTranslatedContent`（newLine）用 `unlimit-height.unlimit-height-2` 解除译文容器的固定高度 / line-clamp；遍历单点实现为 `src/contentScript/heightLimit.js` 的 `releaseAncestorHeightLimits`：遇 `overflow-y: scroll/auto` 的滚动容器停止、遇视口高度（±2px）的应用外壳停止、仅对 `max-height`/line-clamp 或 `scrollHeight > clientHeight` 的祖先加类。
+- 根因：body `overflow: hidden/clip` + 固定高度外壳（h-dvh/h-full）+ 内部滚动容器的 SPA（Paperclip 公司设置页），侧栏文本的祖先链会把外壳/根节点变成 `height:auto !important` → 内层滚动容器失去滚动范围 → 滚轮与键盘都翻不了页。
+- 测试：jsdom `tests/contentScript/pageTranslator.integration.test.js`「addTranslatedContent 高度限制解除范围」（外壳/滚动容器负向 + 裁剪卡片正向）+ E2E `tests/browser-e2e/scroll-shell.mjs`（computed 高度 + 真实 wheel/PageDown 滚动 + 卡片 max-height 释放）。
+
 **RULE: 译文颜色规则（translation color rule）—— 颜色只由"译文显示位置"决定：**
 - 当 `whereToDisplayTranslatedText` 配置项的值为 **`replaceOriginal`（"用译文替换原文"）** 时，译文颜色为**原文颜色**——Google 译文和 AI 译文都不得应用 options 页的"谷歌译文颜色"（`translatedColor`）或"AI 译文颜色"（`aiTranslatedColor`）。
 - 当 `whereToDisplayTranslatedText` 配置项的值为 **`newLine`（"在新行显示译文"）** 时，译文颜色遵循 options 页配置项"谷歌译文颜色"（`translatedColor`）和"AI 译文颜色"（`aiTranslatedColor`）。

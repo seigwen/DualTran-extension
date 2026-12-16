@@ -72,6 +72,7 @@ import {
 import { AI_ENGINE_LABEL } from "./engineLabels.js";
 import { ENGINE_COLORS } from "../lib/engineColors.js";
 import { showToast } from "./toast.js";
+import { releaseAncestorHeightLimits } from "./heightLimit.js";
 import { encode } from 'gpt-tokenizer'
 import { wordsCount } from "../util/globalWordsCount.js"
 import { registerBlock, createSingletonButtonGroup, destroySingletonButtonGroup, attachHoverDelegation, setCallbacks, getProxiesForTranslation, getAllProxies, getBlockState, updateSingletonUI, hideButtonGroup, setEntryPolicyProvider, syncBlockBadges, syncAllBlockBadgeActiveStates, clearAllBlockStates } from "./singletonBtnGroup.js";
@@ -4049,19 +4050,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
 
          // Remove height limits
         if (!hasVideoInPage) {
-          let parentNode = translatedElement.parentNode
-          let shouldRemoveHeightLimit = false
-          do {
-            parentNode?.classList?.add?.('unlimit-height')
-            parentNode?.classList?.add?.('unlimit-height-2')
-            parentNode = parentNode?.parentNode || parentNode?.parentElement
-            try {
-              shouldRemoveHeightLimit = (parentNode.nodeName !== "BODY" && !(['scroll', 'auto'].includes(window.getComputedStyle(parentNode).overflowY)))
-            } catch (e) {
-               console.log("Error removing height limit:", e)
-              shouldRemoveHeightLimit = false
-            }
-          } while (shouldRemoveHeightLimit)
+          releaseAncestorHeightLimits(translatedElement)
         }
          // dontSortResults: true: use translated node order; false: maintain original HTML node order (re-sorted results)
         if (dontSortResults) {
