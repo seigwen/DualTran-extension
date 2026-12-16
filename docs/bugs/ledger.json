@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-16",
   "bugs": [
     {
       "id": "BUG-001",
@@ -119,6 +119,22 @@
       "guarded": true,
       "fixedIn": "nightly",
       "createdAt": "2026-12-01"
+    },
+    {
+      "id": "BUG-009",
+      "title": "Page translation froze wheel and keyboard scrolling on fixed-height app-shell pages",
+      "channel": "extension",
+      "detectedBy": "user",
+      "symptom": "Paperclip 公司设置页（https://2.25.89.38:8444/DUAA/company/settings）使用 DualTran 翻译后无法翻页，滚轮和键盘都无法滚动",
+      "rootCause": "addTranslatedContent 解除高度限制时给所有祖先（含 overflow-clip / h-dvh 应用外壳与根节点）加 unlimit-height；height:auto !important 抹掉内部滚动容器的高度约束，scrollHeight == clientHeight，body overflow hidden 又禁止页面滚动。侧栏文本位于 main 滚动容器之外即可触发",
+      "regressionTests": [
+        "tests/contentScript/heightLimit.test.js",
+        "tests/contentScript/pageTranslator.integration.test.js",
+        "tests/browser-e2e/scroll-shell.mjs"
+      ],
+      "guarded": true,
+      "fixedIn": "unreleased",
+      "createdAt": "2026-12-16"
     }
   ]
 }
