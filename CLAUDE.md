@@ -172,6 +172,12 @@ Content Script (fetchSSE.js)
 - 根因：body `overflow: hidden/clip` + 固定高度外壳（h-dvh/h-full）+ 内部滚动容器的 SPA（Paperclip 公司设置页），侧栏文本的祖先链会把外壳/根节点变成 `height:auto !important` → 内层滚动容器失去滚动范围 → 滚轮与键盘都翻不了页。
 - 测试：jsdom `tests/contentScript/pageTranslator.integration.test.js`「addTranslatedContent 高度限制解除范围」（外壳/滚动容器负向 + 裁剪卡片正向）+ E2E `tests/browser-e2e/scroll-shell.mjs`（computed 高度 + 真实 wheel/PageDown 滚动 + 卡片 max-height 释放）。
 
+**RULE: 译文块容器规则（translated block layout rule）—— `<translated>` 不得留在水平 flex/grid 容器内成为被压缩的 flex/grid item：**
+- `getPiecesToTranslate` 扫描收尾对每个 piece 调用 `relocateTranslatedElementForLayout`（`src/contentScript/translationLayout.js`）：把 `<translated>` 从 `display: flex|inline-flex` 且 `flex-direction: row|row-reverse`（或省略=row）、`grid|inline-grid`、`display: contents` 的容器里移出，插到该容器之后并沿祖先链继续，直到遇到安全的 block / 竖向 flex 祖先；只移动扩展自己的 `<translated>` 节点，**不改站方元素 className/inline style**；迁移时复制源容器字体属性（fontSize/fontFamily/fontWeight/fontStyle/lineHeight/letterSpacing），不复制 text-align 与 padding；宽高均 ≤32px 的固定小方块（头像/logo）跳过；必须在 `registerSourceBlocks` 之前执行（badge/indicator 锚点一次到位）。
+- 根因：`<translated style="display:block">` 追加到水平 flex/grid 容器 → 浏览器按 flex/grid item 布局（默认 `flex: 0 1 auto` + 自动最小宽度）把它压进行内剩余宽度 → 译文被挤成窄列逐字折行（Paperclip Dashboard 的侧栏按钮 / Recent Activity 行 / Recent Tasks 行 / "1 more active/recent run"）。现有 `isFlexParent` 只处理直接文本节点且 wrapper 仍是 flex item，覆盖不到按钮内 `span` 等文本。
+- 测试：jsdom `tests/contentScript/translationLayout.test.js`（迁移/竖向 flex 与 block 负向/顺序/字体/小方块）+ `tests/contentScript/pageTranslator.integration.test.js`「getPiecesToTranslate — 译文块布局（水平 flex/grid 容器不挤压译文）」+ E2E `tests/browser-e2e/translation-layout.mjs`（computed 宽度 ≥ 容器 80% + 按钮/网格行尺寸不变 + 负向不误迁移 + 3s 无重复）。
+- **实现点清单（规则对称性）**：`relocateTranslatedElementForLayout`（布局迁移唯一实现点）、`getPiecesToTranslate`（扫描收尾调用点）。改任一处必须同步检查另一处 + 对应测试。
+
 **RULE: 译文颜色规则（translation color rule）—— 颜色只由"译文显示位置"决定：**
 - 当 `whereToDisplayTranslatedText` 配置项的值为 **`replaceOriginal`（"用译文替换原文"）** 时，译文颜色为**原文颜色**——Google 译文和 AI 译文都不得应用 options 页的"谷歌译文颜色"（`translatedColor`）或"AI 译文颜色"（`aiTranslatedColor`）。
 - 当 `whereToDisplayTranslatedText` 配置项的值为 **`newLine`（"在新行显示译文"）** 时，译文颜色遵循 options 页配置项"谷歌译文颜色"（`translatedColor`）和"AI 译文颜色"（`aiTranslatedColor`）。

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DualTran translation block layout fixture</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: Arial, sans-serif; color: #111; }
+    .section { margin-bottom: 16px; }
+    #nav-panel { width: 300px; }
+    #nav-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      width: 220px;
+      padding: 0 12px;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      border: 1px solid #888;
+      background: #fff;
+    }
+    #nav-dot { width: 12px; height: 12px; border-radius: 50%; background: #2563eb; flex: 0 0 auto; }
+    #grid-panel { width: 360px; }
+    #grid-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+      height: 32px;
+      font-size: 12px;
+      align-items: center;
+    }
+    #contents-panel { width: 360px; }
+    #contents-wrap { display: contents; }
+    #contents-row { display: flex; flex-direction: row; gap: 8px; font-size: 11px; }
+    #block-para { width: 360px; margin: 0; font-size: 14px; }
+    #column-card {
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      border: 1px solid #888;
+      padding: 8px;
+    }
+    #tiny-box {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      font-size: 10px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #eee;
+    }
+    #more-panel { width: 360px; }
+    #more-row { display: flex; justify-content: flex-end; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="section">
+    <div id="nav-panel">
+      <button id="nav-button" type="button">
+        <span id="nav-dot"></span>
+        <span id="nav-label">New task</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div id="grid-panel">
+      <div id="grid-row">
+        <span>Grid task title</span>
+        <span>DUAA-7</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div id="contents-panel">
+      <div id="contents-wrap">
+        <div id="contents-row">
+          <span>Contents row label</span>
+          <span>tag</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p id="block-para">Ordinary block paragraph text stays inside its paragraph.</p>
+  </div>
+
+  <div class="section">
+    <div id="column-card">
+      <span>Column card label</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div id="tiny-box">D</div>
+  </div>
+
+  <div class="section">
+    <div id="more-panel">
+      <div id="more-row">
+        <a href="#">1 more active/recent run</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
