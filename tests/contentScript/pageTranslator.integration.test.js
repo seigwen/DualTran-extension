@@ -485,6 +485,71 @@ describe("getPiecesToTranslate (DOM 解析)", () => {
 
 });
 
+describe("getPiecesToTranslate — 译文块布局（水平 flex/grid 容器不挤压译文）", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockState.configValues.translateLongerThan = -1;
+    document.body.innerHTML = "";
+  });
+
+  it("moves the translated block out of a horizontal flex button into the surrounding block", () => {
+    document.body.innerHTML = `
+      <div id="nav">
+        <button id="new-task" style="display: inline-flex; flex-direction: row; font-size: 12px;">
+          <span>New task</span>
+        </button>
+      </div>
+    `;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece).toBeTruthy();
+
+    const button = document.getElementById("new-task");
+    const nav = document.getElementById("nav");
+    expect(button.contains(piece.translatedElement)).toBe(false);
+    expect(piece.translatedElement.parentElement).toBe(nav);
+    expect(piece.translatedElement.style.fontSize).toBe("12px");
+  });
+
+  it("moves the translated block out of a grid row", () => {
+    document.body.innerHTML = `
+      <div id="list">
+        <div id="row" style="display: grid; grid-template-columns: 120px 1fr;">
+          <span>Task title</span><span>DUAA-1</span>
+        </div>
+      </div>
+    `;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece).toBeTruthy();
+
+    expect(document.getElementById("row").contains(piece.translatedElement)).toBe(false);
+    expect(piece.translatedElement.parentElement).toBe(document.getElementById("list"));
+  });
+
+  it("keeps the translated block inside an ordinary block paragraph", () => {
+    document.body.innerHTML = `<p id="para">Block paragraph text</p>`;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece).toBeTruthy();
+
+    expect(piece.translatedElement.parentElement).toBe(document.getElementById("para"));
+  });
+
+  it("keeps the translated block inside a vertical flex card", () => {
+    document.body.innerHTML = `
+      <div id="card" style="display: flex; flex-direction: column;">
+        <span>Card label</span>
+      </div>
+    `;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece).toBeTruthy();
+
+    expect(document.getElementById("card").contains(piece.translatedElement)).toBe(true);
+  });
+});
+
 describe("filterKeywordsInText (自定义词典)", () => {
   beforeEach(() => {
     vi.clearAllMocks();

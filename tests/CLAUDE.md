@@ -145,6 +145,8 @@ tests/
 - 应用配置外的颜色（replaceOriginal 模式不得应用 translatedColor/aiTranslatedColor）
 - 改变原文节点的字体/大小/布局
 - 给滚动容器（overflow-y auto/scroll）或视口高度应用外壳加 `unlimit-height`（见 CLAUDE.md「高度限制解除范围规则」；E2E `scroll-shell.mjs`）
+- 把 `<translated>` 留在水平 flex（`flex-direction: row|row-reverse`）/ grid 容器里成为被压缩的 flex/grid item（见 CLAUDE.md「译文块容器规则」；E2E `translation-layout.mjs`）
+- 为迁就译文块而修改站方容器的 className / inline style（只允许移动扩展自己的 `<translated>` 节点）
 
 **规则：每个翻译成功测试必须至少一个负向断言。**
 

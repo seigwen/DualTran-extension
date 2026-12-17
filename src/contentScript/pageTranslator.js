@@ -73,6 +73,7 @@ import { AI_ENGINE_LABEL } from "./engineLabels.js";
 import { ENGINE_COLORS } from "../lib/engineColors.js";
 import { showToast } from "./toast.js";
 import { releaseAncestorHeightLimits } from "./heightLimit.js";
+import { relocateTranslatedElementForLayout } from "./translationLayout.js";
 import { encode } from 'gpt-tokenizer'
 import { wordsCount } from "../util/globalWordsCount.js"
 import { registerBlock, createSingletonButtonGroup, destroySingletonButtonGroup, attachHoverDelegation, setCallbacks, getProxiesForTranslation, getAllProxies, getBlockState, updateSingletonUI, hideButtonGroup, setEntryPolicyProvider, syncBlockBadges, syncAllBlockBadgeActiveStates, clearAllBlockStates } from "./singletonBtnGroup.js";
@@ -3575,6 +3576,20 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
         translatedElement.style.display = "none";
         anchor.appendChild(translatedElement);
         lastPiece.translatedElement = translatedElement;
+      }
+    }
+
+    // Layout guard (translation block container rule): a <translated> element
+    // inserted into a horizontal flex/grid container is laid out as a
+    // flex/grid item and squeezed into the leftover row width. Move it after
+    // the offending container before block registration so badges and loading
+    // indicators anchor at its final position.
+    for (const piece of tmpPiecesToTranslate) {
+      if (piece && piece.translatedElement) {
+        relocateTranslatedElementForLayout(
+          piece.translatedElement,
+          getComputedStyleFor
+        );
       }
     }
 

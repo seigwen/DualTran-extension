@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "bugs": [
     {
       "id": "BUG-001",
@@ -135,6 +135,22 @@
       "guarded": true,
       "fixedIn": "unreleased",
       "createdAt": "2026-12-16"
+    },
+    {
+      "id": "BUG-010",
+      "title": "Translated text was squeezed into a narrow column inside flex and grid rows",
+      "channel": "extension",
+      "detectedBy": "user",
+      "symptom": "Paperclip 仪表盘（https://2.25.89.38:8444/DUAA/dashboard）使用 DualTran 翻译后，部分译文排版不合理：译文被挤在很窄的列里逐字折行（侧栏 New task / More / Board 按钮、顶部品牌按钮、卡片下 1 more active/recent run、Recent Activity 的标题行与时间行、Recent Tasks 任务行）",
+      "rootCause": "getPiecesToTranslate 把 <translated style=\"display:block\"> 直接追加到容器元素；当容器是水平 flex（flex/inline-flex + row/row-reverse）或 grid 时，译文成为 flex/grid item（默认 flex: 0 1 auto + 自动最小宽度），与原有子项共享一行并被压进行内剩余宽度。现有 isFlexParent 特例只包直接文本节点且 wrapper 仍是 flex item，覆盖不到按钮内 span 等文本",
+      "regressionTests": [
+        "tests/contentScript/translationLayout.test.js",
+        "tests/contentScript/pageTranslator.integration.test.js",
+        "tests/browser-e2e/translation-layout.mjs"
+      ],
+      "guarded": true,
+      "fixedIn": "unreleased",
+      "createdAt": "2026-12-17"
     }
   ]
 }
