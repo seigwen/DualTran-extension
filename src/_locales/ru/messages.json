@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Скорость преобразования текста в речь"
   },
+  "lblLineBreakMode": {
+    "message": "Режим переноса строк",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Всегда с новой строки",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Умный перенос",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Где отображать переведенный текст"
   },

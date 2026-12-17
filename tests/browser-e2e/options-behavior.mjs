@@ -1,5 +1,5 @@
 /**
- * options-behavior E2E 场景 — 验证选项页 9 个控件的行为效果。
+ * options-behavior E2E 场景 — 验证选项页 10 个控件的行为效果。
  *
  * 测试范围：
  *   - O-A: showTranslateSelectedButton ON → 选中文本 → 按钮出现
@@ -11,6 +11,7 @@
  *   - O-G: dontShowIfSelectedTextIsUnknown ON → 未知语言文本 → 按钮不出现
  *   - O-H: translateSelectedWhenPressTwice ON → Ctrl×2 → 翻译
  *   - O-I: translateTextOverMouseWhenPressTwice ON → hover + Ctrl×2 → 翻译
+ *   - O-J: lineBreakMode 换行方式下拉框 → 选项值 / 仅 newLine 显示 / 持久化回填
  *
  * @module options-behavior
  */
@@ -22,6 +23,8 @@ import {
   writeStorage,
   readStorage,
   waitForHostState,
+  waitForOptionsSelectReady,
+  setOptionsSelectValueAndWait,
 } from "./setup.mjs";
 
 /** 场景名称 */
@@ -496,6 +499,132 @@ async function oiCtrlDoublePressHoverTranslate(page, serviceWorker, testPageUrl)
   await writeStorage(serviceWorker, "translateTextOverMouseWhenPressTwice", "no");
 }
 
+// ─── O-J: lineBreakMode 换行方式下拉框（plan 145）──────────────
+
+async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
+  console.log("[O-J] lineBreakMode 换行方式下拉框测试...");
+  const initialLineBreakMode = await readStorage(serviceWorker, "lineBreakMode");
+  const initialDisplayMode = await readStorage(serviceWorker, "whereToDisplayTranslatedText");
+
+  try {
+    await writeStorage(serviceWorker, "whereToDisplayTranslatedText", "newLine");
+    await page.goto(`chrome-extension://${extensionId}/options/options.html#translations`, {
+      waitUntil: "load",
+    });
+    await page.waitForSelector("#lineBreakMode", { timeout: 5000 });
+    await waitForOptionsSelectReady(page, "lineBreakMode");
+
+    const initial = await page.evaluate(() => {
+      const sel = document.getElementById("lineBreakMode");
+      const container = document.getElementById("lineBreakModeContainer");
+      return {
+        options: sel instanceof HTMLSelectElement
+          ? Array.from(sel.options).map((o) => o.value)
+          : null,
+        value: sel instanceof HTMLSelectElement ? sel.value : null,
+        visible: container ? getComputedStyle(container).display !== "none" : false,
+      };
+    });
+    if (JSON.stringify(initial.options) !== JSON.stringify(["always", "smart"])) {
+      throw new Error(
+        `[O-J] #lineBreakMode 选项应为 ["always","smart"]，实际: ${JSON.stringify(initial.options)}`
+      );
+    }
+    const expectedInitialValue = initialLineBreakMode || "always";
+    if (initial.value !== expectedInitialValue) {
+      throw new Error(
+        `[O-J] #lineBreakMode 初始值应为 "${expectedInitialValue}"，实际: "${initial.value}"`
+      );
+    }
+    if (!initial.visible) {
+      throw new Error("[O-J] newLine 模式下 #lineBreakModeContainer 应可见");
+    }
+    console.log("  [O-J] 选项值/默认值/可见性 ✓");
+
+    // 切到 replaceOriginal → 隐藏
+    await setOptionsSelectValueAndWait(page, "whereToDisplayTranslatedText", "replaceOriginal");
+    const hiddenDisplay = await page.evaluate(() => {
+      const container = document.getElementById("lineBreakModeContainer");
+      return container ? getComputedStyle(container).display : null;
+    });
+    if (hiddenDisplay !== "none") {
+      throw new Error(
+        `[O-J] replaceOriginal 模式下 #lineBreakModeContainer 应隐藏，实际 display=${hiddenDisplay}`
+      );
+    }
+    console.log("  [O-J] replaceOriginal → 隐藏 ✓");
+
+    // 切回 newLine → 重新显示
+    await setOptionsSelectValueAndWait(page, "whereToDisplayTranslatedText", "newLine");
+    const shownDisplay = await page.evaluate(() => {
+      const container = document.getElementById("lineBreakModeContainer");
+      return container ? getComputedStyle(container).display : null;
+    });
+    if (shownDisplay === "none") {
+      throw new Error("[O-J] 切回 newLine 后 #lineBreakModeContainer 应重新显示");
+    }
+    console.log("  [O-J] newLine → 显示 ✓");
+
+    // 切换为 smart → 持久化
+    await setOptionsSelectValueAndWait(page, "lineBreakMode", "smart");
+    await page.waitForTimeout(300);
+    const savedValue = await readStorage(serviceWorker, "lineBreakMode");
+    if (savedValue !== "smart") {
+      throw new Error(
+        `[O-J] storage 中 lineBreakMode 应为 "smart"，实际为 "${savedValue}"`
+      );
+    }
+    console.log(`  [O-J] storage.lineBreakMode = ${savedValue} ✓`);
+
+    // 刷新 → 回填
+    await page.reload({ waitUntil: "load" });
+    await page.waitForSelector("#lineBreakMode", { timeout: 5000 });
+    // 显式同步谓词等待初始化回填（waitForOptionsSelectReady 的异步谓词存在
+    // 竞态：页面 onReady 尚未回填 value 时可能提前满足）。
+    await page.waitForFunction(
+      () => {
+        const sel = document.getElementById("lineBreakMode");
+        return (
+          sel instanceof HTMLSelectElement &&
+          typeof sel.onchange === "function" &&
+          sel.value === "smart"
+        );
+      },
+      null,
+      { timeout: 10000 }
+    );
+    const afterReload = await page.evaluate(() => {
+      const sel = document.getElementById("lineBreakMode");
+      const container = document.getElementById("lineBreakModeContainer");
+      return {
+        value: sel instanceof HTMLSelectElement ? sel.value : null,
+        visible: container ? getComputedStyle(container).display !== "none" : false,
+      };
+    });
+    if (afterReload.value !== "smart") {
+      throw new Error(`[O-J] 刷新后 #lineBreakMode 应回填 "smart"，实际: "${afterReload.value}"`);
+    }
+    if (!afterReload.visible) {
+      throw new Error("[O-J] 刷新后 newLine 模式下 #lineBreakModeContainer 应可见");
+    }
+    console.log("  [O-J] 刷新后回填 = smart 且可见 ✓");
+    console.log("[O-J] 通过 ✓\n");
+  } finally {
+    if (initialLineBreakMode === null || initialLineBreakMode === undefined) {
+      await serviceWorker.evaluate(async () => {
+        await chrome.storage.local.remove("lineBreakMode");
+      });
+    } else {
+      await writeStorage(serviceWorker, "lineBreakMode", initialLineBreakMode);
+    }
+    await writeStorage(
+      serviceWorker,
+      "whereToDisplayTranslatedText",
+      initialDisplayMode ?? "newLine"
+    );
+  }
+}
+
 // ─── 主入口 ───────────────────────────────────────────────
 
 export async function run(scope) {
@@ -530,6 +659,7 @@ export async function run(scope) {
   await runStep("O-G", () => ogDontShowUnknownLang(page, serviceWorker, testPageUrl));
   await runStep("O-H", () => ohCtrlDoublePressTranslate(page, serviceWorker, testPageUrl));
   await runStep("O-I", () => oiCtrlDoublePressHoverTranslate(page, serviceWorker, testPageUrl));
+  await runStep("O-J", () => ojLineBreakModeSelect(page, extensionId, serviceWorker));
 
   // ═════════════════════════════════════════════════════════════════
   // T3: expandPanel + floatingBtn 拖拽测试
@@ -620,7 +750,7 @@ export async function run(scope) {
 
   // 汇总
   console.log(`\n=== 场景 "${name}" 执行完毕 ===`);
-  console.log(`总步骤数: 9, 失败: ${stepErrors.length}`);
+  console.log(`总步骤数: 10, 失败: ${stepErrors.length}`);
 
   if (stepErrors.length > 0) {
     for (const { step, error } of stepErrors) {

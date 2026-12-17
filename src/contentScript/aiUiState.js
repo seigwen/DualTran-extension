@@ -4,6 +4,11 @@ import { markTextWrite } from "./extensionTextWrites.js";
 import { AI_ENGINE_LABEL } from "./engineLabels.js";
 import { AI_ENGINE_COLORS } from "../lib/engineColors.js";
 import { getMessageWithFallback } from "./i18n.js";
+import {
+  getTranslatedContainerForSpan,
+  setEngineSpanVisible,
+  showTranslatedElement,
+} from "./translatedLayout.js";
 
 // State semantics, not engine identity: success green / failure red describe
 // the OUTCOME and are shared by both engines' state faces. Engine identity
@@ -136,16 +141,16 @@ export function applyAiTranslatingState(btnAi, {
       // #73: this state claims the display (displayMode = "ai" below) and
       // toggles the spans — so it must also un-hide a container hidden by a
       // prior O restore, or the claim outruns the display (M4 / #70 family).
-      const container = btnAi.googleSpan && btnAi.googleSpan.parentNode;
+      const container = getTranslatedContainerForSpan(btnAi.googleSpan || btnAi.aiSpan);
       if (container && container.style && container.style.display === "none") {
-        container.style.display = "block";
+        showTranslatedElement(container);
       }
       if (typeof translatedText === "string") {
         btnAi.aiSpan.textContent = translatedText;
       }
-      btnAi.aiSpan.style.display = "block";
+      setEngineSpanVisible(btnAi.aiSpan, true, container);
       if (btnAi.googleSpan) {
-        btnAi.googleSpan.style.display = "none";
+        setEngineSpanVisible(btnAi.googleSpan, false, container);
       }
     } else if (typeof translatedText === "string" && btnAi.translatedTextNode) {
       // Legacy single-span mode
@@ -322,13 +327,13 @@ export function switchToAiDisplay(btnAi) {
       // must undo it — the mirror of the Google acts (writeGoogleIntoBlock /
       // showBlockGoogleOnly), which already un-hide. Without this the state
       // says "ai" while the user still reads the original text (#70 family).
-      const container = btnAi.googleSpan && btnAi.googleSpan.parentNode;
+      const container = getTranslatedContainerForSpan(btnAi.googleSpan || btnAi.aiSpan);
       if (container && container.style && container.style.display === "none") {
-        container.style.display = "block";
+        showTranslatedElement(container);
       }
-      btnAi.aiSpan.style.display = "block";
+      setEngineSpanVisible(btnAi.aiSpan, true, container);
       if (btnAi.googleSpan) {
-        btnAi.googleSpan.style.display = "none";
+        setEngineSpanVisible(btnAi.googleSpan, false, container);
       }
     }
   } catch (_) {
@@ -358,13 +363,13 @@ export function applyShowAiOnlyState(btnAi) {
       // #73: same un-hide guard as switchToAiDisplay — a block restored to
       // original (container display:none) must become visible again when the
       // user switches the page back to AI display.
-      const container = btnAi.googleSpan && btnAi.googleSpan.parentNode;
+      const container = getTranslatedContainerForSpan(btnAi.googleSpan || btnAi.aiSpan);
       if (container && container.style && container.style.display === "none") {
-        container.style.display = "block";
+        showTranslatedElement(container);
       }
-      btnAi.aiSpan.style.display = "block";
+      setEngineSpanVisible(btnAi.aiSpan, true, container);
       if (btnAi.googleSpan) {
-        btnAi.googleSpan.style.display = "none";
+        setEngineSpanVisible(btnAi.googleSpan, false, container);
       }
     }
   } catch (_) {}
@@ -446,8 +451,9 @@ export function applyAiErrorState(btnAi, {
     // to the AI line: claim it the same way the translating state does.
     if (btnAi.aiSpan) {
       if (typeof translatedText === "string") btnAi.aiSpan.textContent = translatedText;
-      btnAi.aiSpan.style.display = "block";
-      if (btnAi.googleSpan) btnAi.googleSpan.style.display = "none";
+      const container = getTranslatedContainerForSpan(btnAi.googleSpan || btnAi.aiSpan);
+      setEngineSpanVisible(btnAi.aiSpan, true, container);
+      if (btnAi.googleSpan) setEngineSpanVisible(btnAi.googleSpan, false, container);
     } else if (translatedText !== undefined && translatedText !== null && btnAi.translatedTextNode) {
       btnAi.translatedTextNode.textContent = translatedText;
     }
@@ -525,9 +531,10 @@ export function applyShowGoogleOnlyState(btnAi, nodesToRestore = []) {
 
   if (btnAi.googleSpan) {
     // newLine mode (dual-span): show Google, hide AI
-    btnAi.googleSpan.style.display = "block";
+    const container = getTranslatedContainerForSpan(btnAi.googleSpan);
+    setEngineSpanVisible(btnAi.googleSpan, true, container);
     if (btnAi.aiSpan) {
-      btnAi.aiSpan.style.display = "none";
+      setEngineSpanVisible(btnAi.aiSpan, false, container);
     }
   } else if (btnAi.nodesToClear) {
     // replaceOriginal mode: restore Google translation into cleared text nodes

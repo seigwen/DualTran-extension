@@ -2,7 +2,7 @@
  * popup-controls E2E 场景 — 验证弹出页的控件交互与持久化。
  *
  * 测试范围：
- *   - 1 个 <select>：目标语言下拉框 (#selectTargetLanguage)
+ *   - 3 个 <select>：目标语言 (#selectTargetLanguage)、译文显示位置 (#whereToDisplayTranslatedText)、换行方式 (#lineBreakMode)
  *   - 8 个复选框：语言/站点翻译开关、悬停显示（issue #88 起在真实页面上下文中测试点击路径）
  *   - 1 个链接：更多选项 (#cbMoreOptions)
  *
@@ -756,14 +756,15 @@ async function p8LanguageRowLabelsNameTheLanguage(page, extensionId, serviceWork
 // ═════════════════════════════════════════════════════════════════
 
 /**
- * [P7] 验证弹出页中"译文显示位置"下拉框 (#whereToDisplayTranslatedText) 存在且可操作。
+ * [P7] 验证弹出页中「译文显示位置」(#whereToDisplayTranslatedText) 与
+ * 「换行方式」(#lineBreakMode) 下拉框存在、可操作且仅 newLine 时可见。
  *
  * 流程：
- *   1. 打开弹出页，验证 #whereToDisplayTranslatedText select 存在
- *   2. 验证包含 newLine 和 replaceOriginal 两个选项
- *   3. 选择 replaceOriginal，验证 storage 更新
- *   4. 导航离开并重新打开，验证值持久化
- *   6. 恢复为 newLine
+ *   1. 打开弹出页，验证两个 select 存在及选项值
+ *   2. 选择 replaceOriginal → storage 更新、换行方式容器隐藏
+ *   3. 导航离开并重新打开 → 值持久化、容器仍隐藏
+ *   4. 切回 newLine → 容器显示；换行方式选 smart → storage 更新；重开回填 smart
+ *   5. 恢复初始值
  *
  * @param {import("playwright").Page} page - Playwright 页面对象
  * @param {string} extensionId - 扩展 ID
@@ -771,7 +772,8 @@ async function p8LanguageRowLabelsNameTheLanguage(page, extensionId, serviceWork
  * @returns {Promise<void>}
  */
 async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
-  console.log("[P7] 译文显示位置下拉框测试...");
+  console.log("[P7] 译文显示位置 / 换行方式下拉框测试...");
+  const initialLineBreakMode = await readStorage(serviceWorker, "lineBreakMode");
 
   // 1. 打开弹出页
   await openPopup(page, extensionId);
@@ -786,6 +788,15 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   }
   console.log("  [P7] #whereToDisplayTranslatedText 存在 ✓");
 
+  const lineBreakExists = await page.evaluate(() => {
+    const sel = document.getElementById("lineBreakMode");
+    return sel instanceof HTMLSelectElement;
+  });
+  if (!lineBreakExists) {
+    throw new Error("[P7] #lineBreakMode select 不存在于弹出页");
+  }
+  console.log("  [P7] #lineBreakMode 存在 ✓");
+
   // 3. 验证选项
   const optionValues = await page.evaluate(() => {
     const sel = document.getElementById("whereToDisplayTranslatedText");
@@ -798,10 +809,37 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   }
   console.log(`  [P7] 选项正确: ${optionValues.join(", ")} ✓`);
 
-  // 4. 记录初始值，切换为 replaceOriginal
-  const initialValue = await page.evaluate(() => {
-    return document.getElementById("whereToDisplayTranslatedText").value;
+  const lineBreakState = await page.evaluate(() => {
+    const sel = document.getElementById("lineBreakMode");
+    const container = document.getElementById("lineBreakModeContainer");
+    const displaySel = document.getElementById("whereToDisplayTranslatedText");
+    return {
+      options: Array.from(sel.options).map((o) => o.value),
+      value: sel.value,
+      visible: container ? getComputedStyle(container).display !== "none" : false,
+      displayMode: displaySel.value,
+    };
   });
+  if (JSON.stringify(lineBreakState.options) !== JSON.stringify(["always", "smart"])) {
+    throw new Error(
+      `[P7] #lineBreakMode 选项应为 ["always","smart"]，实际为: ${JSON.stringify(lineBreakState.options)}`
+    );
+  }
+  if (lineBreakState.value !== (initialLineBreakMode || "always")) {
+    throw new Error(
+      `[P7] #lineBreakMode 初始值应为 "${initialLineBreakMode || "always"}"，实际为 "${lineBreakState.value}"`
+    );
+  }
+  const expectVisible = lineBreakState.displayMode === "newLine";
+  if (lineBreakState.visible !== expectVisible) {
+    throw new Error(
+      `[P7] 初始显示模式 ${lineBreakState.displayMode} 下换行方式容器可见性应为 ${expectVisible}，实际 ${lineBreakState.visible}`
+    );
+  }
+  console.log(`  [P7] #lineBreakMode 选项/初始值/可见性 ✓`);
+
+  // 4. 记录初始值，切换为 replaceOriginal
+  const initialValue = lineBreakState.displayMode;
   console.log(`  [P7] 初始值: ${initialValue}`);
 
   await page.selectOption("#whereToDisplayTranslatedText", "replaceOriginal");
@@ -815,6 +853,17 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
     );
   }
   console.log(`  [P7] storage.whereToDisplayTranslatedText = ${savedValue} ✓`);
+
+  const hiddenForReplace = await page.evaluate(() => {
+    const container = document.getElementById("lineBreakModeContainer");
+    return container ? getComputedStyle(container).display : null;
+  });
+  if (hiddenForReplace !== "none") {
+    throw new Error(
+      `[P7] replaceOriginal 模式下 #lineBreakModeContainer 应隐藏，实际 display=${hiddenForReplace}`
+    );
+  }
+  console.log("  [P7] replaceOriginal → 换行方式容器隐藏 ✓");
 
   // 5. 导航离开并重新打开，验证持久化
   await page.goto("about:blank", { waitUntil: "load" });
@@ -832,6 +881,49 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   }
   console.log(`  [P7] 重新打开后值 = ${restoredValue} ✓`);
 
+  const hiddenAfterReopen = await page.evaluate(() => {
+    const container = document.getElementById("lineBreakModeContainer");
+    return container ? getComputedStyle(container).display : null;
+  });
+  if (hiddenAfterReopen !== "none") {
+    throw new Error(
+      `[P7] 重开弹出页后 replaceOriginal 下换行方式容器应仍隐藏，实际 display=${hiddenAfterReopen}`
+    );
+  }
+  console.log("  [P7] 重开后换行方式容器仍隐藏 ✓");
+
+  // 5b. 切回 newLine → 容器显示；换行方式选 smart → 持久化 + 重开回填
+  await page.selectOption("#whereToDisplayTranslatedText", "newLine");
+  await page.waitForTimeout(500);
+  const visibleAfterNewLine = await page.evaluate(() => {
+    const container = document.getElementById("lineBreakModeContainer");
+    return container ? getComputedStyle(container).display : null;
+  });
+  if (visibleAfterNewLine === "none") {
+    throw new Error("[P7] 切回 newLine 后 #lineBreakModeContainer 应重新显示");
+  }
+  console.log("  [P7] newLine → 换行方式容器显示 ✓");
+
+  await page.selectOption("#lineBreakMode", "smart");
+  await page.waitForTimeout(500);
+  const savedLineBreak = await readStorage(serviceWorker, "lineBreakMode");
+  if (savedLineBreak !== "smart") {
+    throw new Error(`[P7] storage 中 lineBreakMode 应为 "smart"，实际为 "${savedLineBreak}"`);
+  }
+  console.log(`  [P7] storage.lineBreakMode = ${savedLineBreak} ✓`);
+
+  await page.goto("about:blank", { waitUntil: "load" });
+  await page.waitForTimeout(300);
+  await openPopup(page, extensionId);
+  const restoredLineBreak = await page.evaluate(() => {
+    const sel = document.getElementById("lineBreakMode");
+    return sel instanceof HTMLSelectElement ? sel.value : null;
+  });
+  if (restoredLineBreak !== "smart") {
+    throw new Error(`[P7] 重新打开后换行方式应为 "smart"，实际为 "${restoredLineBreak}"`);
+  }
+  console.log(`  [P7] 重新打开后换行方式 = ${restoredLineBreak} ✓`);
+
   // 6. 回归断言：hover-lang label 必须包含语言名（不得是空占位符）
   // 无页面上下文时 originalTabLanguage="und" → twpLang.codeToLanguage("und")="Unknown"
   // 正常环境下应显示实际语言名（如 "French"、"中文"）。
@@ -846,7 +938,15 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   }
   console.log(`  [P7] hover-lang label = "${hoverLangLabel}" ✓`);
 
-  // 7. 恢复
+  // 7. 恢复（当前页面 display=newLine，换行方式下拉可见）
+  if (initialLineBreakMode === null || initialLineBreakMode === undefined) {
+    await serviceWorker.evaluate(async () => {
+      await chrome.storage.local.remove("lineBreakMode");
+    });
+  } else {
+    await page.selectOption("#lineBreakMode", initialLineBreakMode);
+    await page.waitForTimeout(300);
+  }
   await page.selectOption("#whereToDisplayTranslatedText", initialValue || "newLine");
   await page.waitForTimeout(300);
 

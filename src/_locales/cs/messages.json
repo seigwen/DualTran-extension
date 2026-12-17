@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Rychlost audia textu na řeč"
   },
+  "lblLineBreakMode": {
+    "message": "Režim zalomení řádků",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Vždy zalomit",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Chytré zalamování",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Kde zobrazit přeložený text"
   },

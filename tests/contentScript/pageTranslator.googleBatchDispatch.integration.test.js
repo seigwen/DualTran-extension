@@ -148,8 +148,10 @@ function googleCalls() {
 }
 
 function translatedCount() {
+  // Fixture paragraphs use display:flex, which takes the inline layout form
+  // (NBSP gap before the box), so read the Google engine span directly.
   return [...document.querySelectorAll("translated")].filter((el) =>
-    el.textContent.startsWith("T:")
+    (el.querySelector(".dualtran-google")?.textContent || "").startsWith("T:")
   ).length;
 }
 

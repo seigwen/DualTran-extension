@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Metin okuma ses hızı"
   },
+  "lblLineBreakMode": {
+    "message": "Satır sonu modu",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Her zaman alt satıra geçir",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Akıllı sarma",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Çevrilmiş metnin nerede görüntüleneceği"
   },

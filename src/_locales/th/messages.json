@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "ความเร็วเสียงอ่านออกเสียงข้อความ"
   },
+  "lblLineBreakMode": {
+    "message": "โหมดการขึ้นบรรทัดใหม่",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "ขึ้นบรรทัดใหม่เสมอ",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "ขึ้นบรรทัดใหม่อัจฉริยะ",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "ตำแหน่งที่จะแสดงข้อความที่แปลแล้ว"
   },

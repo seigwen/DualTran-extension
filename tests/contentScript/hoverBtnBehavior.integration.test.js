@@ -200,7 +200,7 @@ describe("Behavior 1 — O → restore original → G → local replay (no netwo
     // Click G: local replay of the stored Google text — zero network calls
     sendMessageSpy.mockClear();
     await handleBtn("google", translatedEl);
-    expect(translatedEl.style.display).toBe("block");
+    expect(translatedEl.style.display).toBe("inline");
     expect(googleSpan.textContent).toBe("Google译文");
     expect(googleSpan.style.display).toBe("block");
     expect(aiSpan.style.display).toBe("none");

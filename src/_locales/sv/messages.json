@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Ljudhastighet för text-till-tal"
   },
+  "lblLineBreakMode": {
+    "message": "Radbrytningsläge",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Radbryt alltid",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Smart radbrytning",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Var den översatta texten ska visas"
   },

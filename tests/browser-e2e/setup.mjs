@@ -1633,7 +1633,10 @@ export async function teardown(scope) {
 
 /**
  * Assert no duplicate <translated> elements per parent.
- * Each parent element should have at most 1 <translated> child.
+ * Each parent element should have at most 1 <translated> child, except that a
+ * block split on source <br> boundaries legitimately yields up to
+ * (source <br> count + 1) <translated> children (plan 145: both engines split
+ * <br> lines into independent translation blocks).
  * Returns the total translated count for chaining.
  * @param {import("playwright").Page} page
  * @returns {Promise<number>} total translated element count
@@ -1641,7 +1644,8 @@ export async function teardown(scope) {
 export async function assertNoDuplicateTranslations(page) {
   const result = await page.evaluate(() => {
     const all = document.querySelectorAll("translated");
-    // Group by DIRECT parent element (each content block should have at most 1 <translated>)
+    // Group by DIRECT parent element (each content block should have at most 1
+    // <translated>, or one per <br>-split line).
     const parentCount = new Map();
     all.forEach(t => {
       const p = t.parentElement;
@@ -1651,11 +1655,19 @@ export async function assertNoDuplicateTranslations(page) {
     });
     const duplicates = [];
     parentCount.forEach((count, p) => {
-      if (count > 1) {
+      // Count source <br> boundaries (exclude the layout <br> scaffold inside
+      // <translated>).
+      const sourceBrCount = p.querySelectorAll
+        ? [...p.querySelectorAll("br")].filter(
+            (br) => !br.classList.contains("dualtran-layout-br")
+          ).length
+        : 0;
+      const allowed = Math.max(1, sourceBrCount + 1);
+      if (count > allowed) {
         let desc = p.tagName.toLowerCase();
         if (p.id) desc = `#${p.id}`;
         else if (p.className) desc = `${p.tagName.toLowerCase()}.${String(p.className).split(/\s+/)[0]}`;
-        duplicates.push([`${desc} (y=${p.getBoundingClientRect().top|0})`, count]);
+        duplicates.push([`${desc} (y=${p.getBoundingClientRect().top|0})`, count, allowed]);
       }
     });
     return { total: all.length, duplicates };
@@ -1663,7 +1675,7 @@ export async function assertNoDuplicateTranslations(page) {
 
   if (result.duplicates.length > 0) {
     throw new Error(
-      `[DualTran Test] Duplicate translations detected: ${result.duplicates.map(([k, v]) => `${k}\u00d7${v}`).join(", ")}. ` +
+      `[DualTran Test] Duplicate translations detected: ${result.duplicates.map(([k, v, allowed]) => `${k}\u00d7${v} (max ${allowed})`).join(", ")}. ` +
       `Total: ${result.total}`
     );
   }

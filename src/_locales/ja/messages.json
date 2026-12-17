@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "音声読み上げの速度"
   },
+  "lblLineBreakMode": {
+    "message": "改行モード",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "常に改行",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "スマート改行",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "翻訳文の表示場所"
   },

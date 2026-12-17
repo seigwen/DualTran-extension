@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "텍스트 음성 변환 오디오 속도"
   },
+  "lblLineBreakMode": {
+    "message": "줄바꿈 모드",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "항상 줄바꿈",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "스마트 줄바꿈",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "번역된 텍스트 표시 위치"
   },

@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "سرعة صوت تحويل النص إلى كلام"
   },
+  "lblLineBreakMode": {
+    "message": "وضع فاصل الأسطر",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "التفاف دائمًا",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "التفاف ذكي",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "أين يتم عرض النص المترجم"
   },

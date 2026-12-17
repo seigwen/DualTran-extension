@@ -471,6 +471,7 @@ function createOptionsDom() {
     <select id="translateDynamicallyCreatedContent"><option value="yes">yes</option><option value="no">no</option></select>
     <select id="autoTranslateWhenClickingALink"><option value="yes">yes</option><option value="no">no</option></select>
     <select id="whereToDisplayTranslatedText"><option value="newLine">newLine</option><option value="replaceOriginal">replaceOriginal</option></select>
+    <div id="lineBreakModeContainer"><select id="lineBreakMode"><option value="always">always</option><option value="smart">smart</option></select></div>
     <select id="enableDeepL"><option value="yes">yes</option><option value="no">no</option></select>
     <select id="useOldPopup"><option value="yes">yes</option><option value="no">no</option></select>
     <select id="showPopupMobile"><option value="yes">yes</option><option value="no">no</option><option value="threeFingersOnTheScreen">threeFingersOnTheScreen</option></select>

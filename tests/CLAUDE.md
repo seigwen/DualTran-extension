@@ -145,10 +145,22 @@ tests/
 - 应用配置外的颜色（replaceOriginal 模式不得应用 translatedColor/aiTranslatedColor）
 - 改变原文节点的字体/大小/布局
 - 给滚动容器（overflow-y auto/scroll）或视口高度应用外壳加 `unlimit-height`（见 CLAUDE.md「高度限制解除范围规则」；E2E `scroll-shell.mjs`）
-- 把 `<translated>` 留在水平 flex（`flex-direction: row|row-reverse`）/ grid 容器里成为被压缩的 flex/grid item（见 CLAUDE.md「译文块容器规则」；E2E `translation-layout.mjs`）
+- 把 **block 形态**的 `<translated>` 留在 grid 等压缩容器里成为被压缩的 flex/grid item（见 CLAUDE.md「译文块容器规则」/「双语对照换行排版规则」；flex 锚点走 inline 形态原地显示；E2E `translation-layout.mjs`）
 - 为迁就译文块而修改站方容器的 className / inline style（只允许移动扩展自己的 `<translated>` 节点）
 
 **规则：每个翻译成功测试必须至少一个负向断言。**
+
+### 双语对照换行排版不变量（Bilingual Line-Break Layout，plan 145 / DUAA-17）
+
+newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md「双语对照换行排版规则」）——测试按下列负向不变量锁定：
+
+- **block 形态：** 外层 `<translated>` 的 `style.display === "inline"`（**禁止** `display:block`）；首子节点 `<br class="dualtran-layout-br">` + `.dualtran-layout-box`（`display:inline-block`、`margin:8px 0`、`padding:0`）；**禁止** `padding-top:4px` 残留。E2E computed：单行段落块高 64px、h2 88px；长译文 box 宽度 = 容器宽、短译文收缩、居中段 box 居中；styled 段继承字号/行高/颜色。
+- **inline 形态（smart 短段；flex 锚点两模式）：** **无** `<br>`；`.dualtran-inline-gap` 文本 === `"\u00a0\u00a0"`；box `display:inline` 且无 margin；容器高度不增加。引擎 span 显示为 `"inline"`（**禁止** `"block"`）。
+- **smart 边界矩阵（IT 实测，严格小于）：** `trimmed.length < 24 && trimmed.split("\n").length < 2 && trimmed.split(" ").length < 4` → inline；`>=24` 字符 / `>=4` 空格切词（NBSP 不切词）/ 含换行 → block；`display` 含 `flex` → 两模式都 inline。
+- **迁移边界（141）：** inline 形态**禁止**被 `relocateTranslatedElementForLayout` 迁移（负向：留在原父元素）；block 形态在 grid 容器仍被迁出（正向）。
+- **形态切换：** 重译短→长（或切换 lineBreakMode 后重译）必须 inline↔block 切换且保留 `.dualtran-google`/`.dualtran-ai` 节点身份与文本；旧扁平结构（直接子 span）迁移进 box。
+- **replaceOriginal：** 不生成 `<translated>` / layout 结构（负向）。
+- **参考实现：** `tests/lib/lineBreakLayout.test.js`、`tests/contentScript/translatedLayout.test.js`、`tests/contentScript/bilingualLayout.aiUiState.test.js`、`tests/contentScript/pageTranslator.integration.test.js`「bilingual line-break layout — always/smart mode」、E2E `tests/browser-e2e/bilingual-linebreak.mjs` + `tests/browser-e2e/translation-layout.mjs`。
 
 ### 测试意图审查
 

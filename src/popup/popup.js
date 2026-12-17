@@ -284,6 +284,12 @@ twpConfig.onReady(function () {
         updateInterface();
       });
 
+      // Set "Line break mode" select change handler
+      $("#lineBreakMode").addEventListener("change", (e) => {
+        twpConfig.set("lineBreakMode", e.target.value);
+        updateInterface();
+      });
+
       // Set "Show original text when hovering" checkbox click handler
       $("#cbShowOriginalWhenHovering").addEventListener("change", (e) => {
         if (e.target.checked) {
@@ -413,6 +419,9 @@ twpConfig.onReady(function () {
     // Set "Where to display translated text" select value
     $("#whereToDisplayTranslatedText").value = twpConfig.get("whereToDisplayTranslatedText") || "newLine";
 
+    // Set "Line break mode" select value
+    $("#lineBreakMode").value = twpConfig.get("lineBreakMode") || "always";
+
     // Set "Show original when hovering" checkbox style
     $("#cbShowOriginalWhenHovering").checked = twpConfig.get("showOriginalTextWhenHovering") == "yes" ? true : false;
 
@@ -458,11 +467,13 @@ twpConfig.onReady(function () {
       $("#containerShowTranslatedWhenHoveringThisSite").style.display = "none"
       $("#containerShowTranslatedWhenHoveringThisLang").style.display = "none"
       $("#hrOfLastItem").style.display = "none"
+      $("#lineBreakModeContainer").style.display = "block"
     } else {
       $("#containerShowOriginalWhenHovering").style.display = "block"
       $("#containerShowTranslatedWhenHoveringThisSite").style.display = "block"
       $("#containerShowTranslatedWhenHoveringThisLang").style.display = "block"
       $("#hrOfLastItem").style.display = "block"
+      $("#lineBreakModeContainer").style.display = "none"
     }
   }
 

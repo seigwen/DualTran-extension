@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "טקסט-אל-קול מהירות קול"
   },
+  "lblLineBreakMode": {
+    "message": "מצב שבירת שורות",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "תמיד שבירת שורה",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "שבירת שורה חכמה",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "איפה להציג את התרגום"
   },

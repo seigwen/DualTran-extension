@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Tekst-til-tale lydhastighed"
   },
+  "lblLineBreakMode": {
+    "message": "Linjeskiftstilstand",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Altid ombryd",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Smart ombrydning",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Hvor den oversatte tekst skal vises"
   },

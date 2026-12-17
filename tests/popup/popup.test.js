@@ -177,6 +177,12 @@ describe("popup", () => {
         <option value="newLine">new line</option>
         <option value="replaceOriginal">replace</option>
       </select>
+      <div id="lineBreakModeContainer">
+        <select id="lineBreakMode">
+          <option value="always">always</option>
+          <option value="smart">smart</option>
+        </select>
+      </div>
       <input type="checkbox" id="cbAlwaysTranslateThisLanguage"/>
       <label id="lblAlwaysTranslateThisLanguage"></label>
       <input type="checkbox" id="cbAlwaysTranslateThisLanguageAI"/>
