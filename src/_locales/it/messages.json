@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Velocità audio della pronuncia"
   },
+  "lblLineBreakMode": {
+    "message": "Modalità di interruzione di riga",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Interruzione sempre",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Interruzione intelligente",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Dove mostrare il testo tradotto"
   },

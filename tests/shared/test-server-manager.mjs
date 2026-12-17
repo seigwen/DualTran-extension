@@ -44,6 +44,7 @@ const E2E_PAGES_DIR = path.join(projectRoot, "extra", "e2e");
  *   - spa-target.html（SPA 目标页面，模拟 Turbo Drive 导航）
  *   - scroll-shell.html（视口高度外壳 + 内部滚动容器布局页）
  *   - translation-layout.html（水平 flex / grid 译文块布局页）
+ *   - bilingual-linebreak.html（双语对照换行布局矩阵页：always / smart 两模式）
  *
  * @returns {Promise<Map<string, string>>} 路径→HTML 内容的映射表
  */
@@ -61,6 +62,7 @@ async function loadDefaultPages() {
     "spa-target.html",
     "scroll-shell.html",
     "translation-layout.html",
+    "bilingual-linebreak.html",
   ];
 
   const pages = new Map();

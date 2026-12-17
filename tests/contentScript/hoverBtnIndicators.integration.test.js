@@ -290,7 +290,7 @@ describe("direct G click — page-side google spinner (newLine)", () => {
 
     expect(spinnerBefore(translatedEl, "google")).toBeNull();
     expect(googleSpan.textContent).toBe("Google译文");
-    expect(translatedEl.style.display).toBe("block");
+    expect(translatedEl.style.display).toBe("inline");
   });
 
   it("failure resolves to the ⚠ indicator, not a stuck spinner", async () => {

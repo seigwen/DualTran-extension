@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Ταχύτητα ήχου κειμένου σε ομιλία"
   },
+  "lblLineBreakMode": {
+    "message": "Λειτουργία αλλαγής γραμμής",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Πάντα αναδίπλωση",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Έξυπνη αναδίπλωση",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Πού να εμφανίζεται το μεταφρασμένο κείμενο"
   },

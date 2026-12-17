@@ -605,6 +605,18 @@
   "lblTtsSpeed": {
     "message": "文字轉語音速度"
   },
+  "lblLineBreakMode": {
+    "message": "換行方式",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "總是換行",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "智慧換行",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "譯文顯示位置"
   },

@@ -295,6 +295,14 @@ async function s3NeverTranslateLangs(page, extensionId, serviceWorker) {
 const S4_CONTROLS = [
   { id: "translateLongerThan", type: "number", testValue: 5, tab: "translations" },
   { id: "whereToDisplayTranslatedText", type: "select", testValue: "replaceOriginal", tab: "translations" },
+  {
+    id: "lineBreakMode",
+    type: "select",
+    testValue: "smart",
+    tab: "translations",
+    options: ["always", "smart"],
+    verifyUiAfterReload: true,
+  },
   { id: "aiImproveForLongerThan", type: "number", testValue: 10, tab: "ai" },
   { id: "translateDynamicallyCreatedContent", type: "select", testValue: "yes", tab: "translations" },
   { id: "showTranslateSelectedButton", type: "select", testValue: "no", tab: "translations" },
@@ -358,6 +366,20 @@ async function s4TranslationBehaviorPersistence(page, extensionId, serviceWorker
         await waitForOptionsSelectReady(page, cfg.id);
       } catch {
         console.warn(`    [S4] ⚠ waitForOptionsSelectReady(#${cfg.id}) 超时，继续执行。`);
+      }
+      if (Array.isArray(cfg.options)) {
+        const actualOptions = await page.evaluate((id) => {
+          const sel = document.getElementById(id);
+          return sel instanceof HTMLSelectElement
+            ? Array.from(sel.options).map((o) => o.value)
+            : null;
+        }, cfg.id);
+        if (JSON.stringify(actualOptions) !== JSON.stringify(cfg.options)) {
+          throw new Error(
+            `[S4] #${cfg.id} options mismatch: expected ${JSON.stringify(cfg.options)}, got ${JSON.stringify(actualOptions)}`
+          );
+        }
+        console.log(`    [S4] #${cfg.id} option values = ${actualOptions.join(",")} ✓`);
       }
     }
 
@@ -429,6 +451,33 @@ async function s4TranslationBehaviorPersistence(page, extensionId, serviceWorker
       throw new Error(`[S4] #${cfg.id} storage 持久化失败: 期望 "${expectedStorageValue}"，storage="${persistedStorageValue}"，ui="${uiVal}"`);
     }
     console.log(`    [S4] #${cfg.id} storage 持久化验证通过: ${persistedStorageValue} ✓`);
+
+    // 可选：刷新后 UI 回填断言（重开页面后下拉框应显示持久化值）
+    if (cfg.verifyUiAfterReload && cfg.type === "select") {
+      // 显式同步谓词等待初始化回填（避免与 options onReady 竞态）
+      await page.waitForFunction(
+        ({ id, expected }) => {
+          const el = document.getElementById(id);
+          return (
+            el instanceof HTMLSelectElement &&
+            typeof el.onchange === "function" &&
+            el.value === expected
+          );
+        },
+        { id: cfg.id, expected: String(cfg.testValue) },
+        { timeout: 10000 }
+      );
+      const uiValueAfterReload = await page.evaluate((id) => {
+        const el = document.getElementById(id);
+        return el instanceof HTMLSelectElement ? el.value : null;
+      }, cfg.id);
+      if (String(uiValueAfterReload) !== String(cfg.testValue)) {
+        throw new Error(
+          `[S4] #${cfg.id} UI value after reload mismatch: expected "${cfg.testValue}", got "${uiValueAfterReload}"`
+        );
+      }
+      console.log(`    [S4] #${cfg.id} UI 回填验证通过: ${uiValueAfterReload} ✓`);
+    }
 
     // 注意：选项页 onReady 可能覆盖 UI 值，仅验证 storage 持久化（已在上方完成）。
     console.log(`    [S4] #${cfg.id} storage 持久化验证通过 ✓`);

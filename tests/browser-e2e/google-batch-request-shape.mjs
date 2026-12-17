@@ -127,7 +127,12 @@ export async function run(scope) {
       const main = document.getElementById("batch-probe");
       if (!main) return false;
       const translated = [...main.querySelectorAll("translated")];
-      return translated.length > 0 && translated.every((el) => el.textContent.startsWith("T:"));
+      return (
+        translated.length > 0 &&
+        translated.every((el) =>
+          (el.querySelector(".dualtran-google")?.textContent || "").startsWith("T:")
+        )
+      );
     }, { timeout: 20000 });
 
     const requests = await readRequests(serviceWorker);
@@ -146,7 +151,9 @@ export async function run(scope) {
     const rendered = await page.evaluate((count) => {
       const main = document.getElementById("batch-probe");
       const translated = [...main.querySelectorAll("translated")];
-      return translated.slice(0, count).map((el) => (el.textContent || "").trim());
+      return translated
+        .slice(0, count)
+        .map((el) => (el.querySelector(".dualtran-google")?.textContent || "").trim());
     }, PIECE_COUNT);
 
     for (let i = 0; i < PIECE_COUNT; i++) {

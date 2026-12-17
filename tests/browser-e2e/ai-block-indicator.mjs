@@ -114,20 +114,29 @@ async function installIndicatorProbe(page) {
       return null;
     };
 
-    /** 只读块「自身」的 AI 文本（直接子 span），不误读嵌套块的 span。 */
+    /** 只读块「自身」的 AI 文本，不误读嵌套块的 span。 */
     const aiTextOf = (target) => {
       if (!target || !target.children) return "";
       const isTranslated = target.nodeName.toLowerCase() === "translated";
-      for (const child of target.children) {
-        if (isTranslated) {
-          if (child.classList?.contains("dualtran-ai")) {
+      const ownChildText = (parent, className) => {
+        for (const child of parent.children) {
+          if (child.classList?.contains(className)) {
             return (child.textContent || "").trim();
           }
-        } else if (child.classList?.contains("dualtran-aitranslatedtext-replacemode")) {
-          return (child.textContent || "").trim();
         }
+        return "";
+      };
+      if (isTranslated) {
+        // plan 145：译文 span 位于 .dualtran-layout-box 内；旧扁平结构直接子 span 兜底
+        for (const child of target.children) {
+          if (child.classList?.contains("dualtran-layout-box")) {
+            const text = ownChildText(child, "dualtran-ai");
+            if (text) return text;
+          }
+        }
+        return ownChildText(target, "dualtran-ai");
       }
-      return "";
+      return ownChildText(target, "dualtran-aitranslatedtext-replacemode");
     };
 
     /** 块自身的 error 图标（直接子元素）。 */

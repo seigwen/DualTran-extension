@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Teksta pārvēršana runā ātrums"
   },
+  "lblLineBreakMode": {
+    "message": "Rindu pārtraukuma režīms",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Vienmēr pārnest",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Viedā pārnese",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Kur parādīt tulkoto tekstu"
   },

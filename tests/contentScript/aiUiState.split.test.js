@@ -197,7 +197,7 @@ describe("display-claim completeness — a claimed AI display must be physically
   it("switchToAiDisplay un-hides a container hidden by a prior O restore", () => {
     const btnAi = makeRestoredNewLineBtnAi();
     switchToAiDisplay(btnAi);
-    expect(btnAi._container.style.display).toBe("block");
+    expect(btnAi._container.style.display).toBe("inline");
     expect(btnAi.aiSpan.style.display).toBe("block");
     expect(btnAi.googleSpan.style.display).toBe("none");
     expect(btnAi._st().displayMode).toBe("ai");
@@ -206,7 +206,7 @@ describe("display-claim completeness — a claimed AI display must be physically
   it("applyShowAiOnlyState un-hides a container hidden by a prior O restore", () => {
     const btnAi = makeRestoredNewLineBtnAi();
     applyShowAiOnlyState(btnAi);
-    expect(btnAi._container.style.display).toBe("block");
+    expect(btnAi._container.style.display).toBe("inline");
     expect(btnAi.aiSpan.style.display).toBe("block");
     expect(btnAi._st().displayMode).toBe("ai");
   });
@@ -214,7 +214,7 @@ describe("display-claim completeness — a claimed AI display must be physically
   it("applyAiTranslatingState (stream mid-flight claim) un-hides the same way", () => {
     const btnAi = makeRestoredNewLineBtnAi();
     applyAiTranslatingState(btnAi, { translatedText: "AI stream chunk" });
-    expect(btnAi._container.style.display).toBe("block");
+    expect(btnAi._container.style.display).toBe("inline");
     expect(btnAi.aiSpan.style.display).toBe("block");
     expect(btnAi._st().displayMode).toBe("ai");
   });

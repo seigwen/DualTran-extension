@@ -1,0 +1,62 @@
+/**
+ * Bilingual line-break layout classifier (pure, no DOM).
+ *
+ * Mirrors Immersive Translate v1.36.5 "always / smart" line-break behavior
+ * calibrated against computed-style probes (plan 145 §1.3):
+ *
+ *   inline = paragraph display contains "flex"
+ *         || mode === "smart" && trimmed.length < 24
+ *                             && trimmed.split("\n").length < 2
+ *                             && trimmed.split(" ").length < 4
+ *
+ * Thresholds are strict: 24 chars or 4 space-delimited words force a block.
+ * NBSP is NOT a word separator (split only on the ASCII space).
+ */
+
+export const LINE_BREAK_MODE_ALWAYS = "always";
+export const LINE_BREAK_MODE_SMART = "smart";
+export const SMART_LINE_MIN_TEXT_COUNT = 24;
+export const SMART_LINE_MIN_WORD_COUNT = 4;
+
+/**
+ * @param {*} display - computed display value
+ * @returns {boolean}
+ */
+export function isFlexDisplay(display) {
+  return typeof display === "string" && display.includes("flex");
+}
+
+/**
+ * Whether a paragraph qualifies for the inline (same-line) translation form
+ * under the smart line-break rule.
+ *
+ * @param {*} text - source paragraph text
+ * @param {*} display - computed display of the paragraph element
+ * @returns {boolean}
+ */
+export function isSmartLineInline(text, display) {
+  const trimmed = typeof text === "string" ? text.trim() : "";
+  if (isFlexDisplay(display)) return true;
+  return (
+    trimmed.length < SMART_LINE_MIN_TEXT_COUNT &&
+    trimmed.split("\n").length < 2 &&
+    trimmed.split(" ").length < SMART_LINE_MIN_WORD_COUNT
+  );
+}
+
+/**
+ * Resolve the line-break layout for one paragraph.
+ *
+ * @param {{ lineBreakMode?: string, text?: string, display?: string }} input
+ * @returns {"inline" | "block"}
+ */
+export function resolveLineBreakLayout({ lineBreakMode, text, display } = {}) {
+  if (isFlexDisplay(display)) return "inline";
+  if (
+    lineBreakMode === LINE_BREAK_MODE_SMART &&
+    isSmartLineInline(text, display)
+  ) {
+    return "inline";
+  }
+  return "block";
+}

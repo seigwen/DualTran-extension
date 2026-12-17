@@ -33,6 +33,7 @@ const expectedConfigKeys = [
   "translatedColor",
   "translateLongerThan",
   "whereToDisplayTranslatedText",
+  "lineBreakMode",
   "pageTranslatorService",
   "googleTransport",
   "textTranslatorService",

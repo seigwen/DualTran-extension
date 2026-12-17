@@ -506,9 +506,12 @@ describe("getPiecesToTranslate — 译文块布局（水平 flex/grid 容器不�
 
     const button = document.getElementById("new-task");
     const nav = document.getElementById("nav");
-    expect(button.contains(piece.translatedElement)).toBe(false);
-    expect(piece.translatedElement.parentElement).toBe(nav);
-    expect(piece.translatedElement.style.fontSize).toBe("12px");
+    // Flex-display anchors always use the inline form (Immersive Translate
+    // smart/always rule): the translation stays inline inside the button.
+    expect(piece.layoutInline).toBe(true);
+    expect(piece.translatedElement.dataset.dualtranLayout).toBe("inline");
+    expect(piece.translatedElement.querySelector(".dualtran-layout-br")).toBeNull();
+    expect(button.contains(piece.translatedElement)).toBe(true);
   });
 
   it("moves the translated block out of a grid row", () => {
@@ -1544,7 +1547,7 @@ describe("addTranslatedContent 最后防线 — 跳过 <translated> 内部节点
     await addTranslatedContent([normalPiece], [["Bonjour le monde"]]);
 
     expect(translatedEl.isConnected).toBe(true);
-    expect(translatedEl.style.display).toBe("block");
+    expect(translatedEl.style.display).toBe("inline");
     expect(translatedEl.textContent).toContain("Bonjour le monde");
   });
 
@@ -1584,7 +1587,7 @@ describe("addTranslatedContent 最后防线 — 跳过 <translated> 内部节点
     ]);
 
     expect(normalTranslated.isConnected).toBe(true);
-    expect(normalTranslated.style.display).toBe("block");
+    expect(normalTranslated.style.display).toBe("inline");
     expect(duplicateTranslated.isConnected).toBe(false);
     expect(existingTranslated.isConnected).toBe(true);
     expect(p.querySelectorAll("translated").length).toBe(1);
@@ -1759,5 +1762,200 @@ describe("pageTranslator — feedback reporter wiring (plan 35)", () => {
       "sourceLang",
       "targetLang",
     ]);
+  });
+});
+
+// ──────────────────────────────────────────────────────────────
+// Bilingual line-break layout (plan 145 / M1 + M2)
+// ──────────────────────────────────────────────────────────────
+
+describe("bilingual line-break layout — always mode (M1)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockState.configValues.whereToDisplayTranslatedText = "newLine";
+    mockState.configValues.lineBreakMode = "always";
+    mockState.configValues.aiImproveForLongerThan = 0;
+    mockState.configValues.translateLongerThan = -1;
+    mockState.configValues.dontSortResults = "yes";
+    document.body.innerHTML = "";
+  });
+
+  afterEach(() => {
+    delete mockState.configValues.lineBreakMode;
+  });
+
+  it("getPiecesToTranslate prepares <br> + inline-block box with 8px vertical margins", () => {
+    document.body.innerHTML = `<p>Hello world</p>`;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece).toBeTruthy();
+    expect(piece.layoutInline).toBe(false);
+
+    const translated = piece.translatedElement;
+    expect(translated.dataset.dualtranLayout).toBe("block");
+    expect(translated.style.display).toBe("none");
+    expect(translated.children).toHaveLength(2);
+    expect(translated.children[0].className).toBe("dualtran-layout-br");
+    expect(translated.children[0].tagName.toLowerCase()).toBe("br");
+    const box = translated.children[1];
+    expect(box.classList.contains("dualtran-layout-box")).toBe(true);
+    expect(box.style.display).toBe("inline-block");
+    expect(box.style.marginTop).toBe("8px");
+    expect(box.style.marginBottom).toBe("8px");
+    expect(parseFloat(box.style.paddingTop)).toBe(0);
+  });
+
+  it("addTranslatedContent shows the container inline, drops padding-top and boxes the engine spans", async () => {
+    const textNode = document.createTextNode("Hello world");
+    const p = document.createElement("p");
+    p.appendChild(textNode);
+    const translated = document.createElement("translated");
+    translated.style.display = "none";
+    p.appendChild(translated);
+    document.body.appendChild(p);
+
+    const piece = { nodes: [textNode], translatedElement: translated, nodesToBeInTranslatedNode: [textNode] };
+    await addTranslatedContent([piece], [["Bonjour le monde"]]);
+
+    expect(translated.style.display).toBe("inline");
+    expect(translated.style.paddingTop).toBe("");
+    expect(translated.dataset.dualtranLayout).toBe("block");
+    const box = translated.querySelector(".dualtran-layout-box");
+    expect(box).toBeTruthy();
+    const googleSpan = translated.querySelector(".dualtran-google");
+    expect(googleSpan.parentElement).toBe(box);
+    expect(googleSpan.textContent).toBe("Bonjour le monde");
+    expect(translated.querySelector(".dualtran-ai").parentElement).toBe(box);
+    expect(translated.firstChild.className).toBe("dualtran-layout-br");
+  });
+
+  it("keeps a block paragraph inside its parent (no relocation)", () => {
+    document.body.innerHTML = `<div id="card"><p>Hello block paragraph</p></div>`;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece.layoutInline).toBe(false);
+    expect(piece.translatedElement.parentElement.tagName).toBe("P");
+  });
+});
+
+describe("bilingual line-break layout — smart mode (M2)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockState.configValues.whereToDisplayTranslatedText = "newLine";
+    mockState.configValues.lineBreakMode = "smart";
+    mockState.configValues.aiImproveForLongerThan = 0;
+    mockState.configValues.translateLongerThan = -1;
+    mockState.configValues.dontSortResults = "yes";
+    document.body.innerHTML = "";
+  });
+
+  afterEach(() => {
+    delete mockState.configValues.lineBreakMode;
+  });
+
+  it("short paragraphs use the inline form (no <br>, two-NBSP gap, inline box)", () => {
+    document.body.innerHTML = `<p>Short sentence.</p>`;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece.layoutInline).toBe(true);
+
+    const translated = piece.translatedElement;
+    expect(translated.dataset.dualtranLayout).toBe("inline");
+    expect(translated.querySelector(".dualtran-layout-br")).toBeNull();
+    const gap = translated.children[0];
+    expect(gap.classList.contains("dualtran-inline-gap")).toBe(true);
+    expect(gap.textContent).toBe("\u00a0\u00a0");
+    const box = translated.children[1];
+    expect(box.classList.contains("dualtran-layout-box")).toBe(true);
+    expect(box.style.display).toBe("inline");
+    expect(box.style.marginTop).toBe("");
+  });
+
+  it("24-char and 4-word paragraphs use the block form", () => {
+    document.body.innerHTML = `
+      <p id="a">Acknowledgment sentence.</p>
+      <p id="b">One two three four</p>
+    `;
+    const pieces = getPiecesToTranslate(document.body);
+    const layouts = pieces.filter((p) => p.translatedElement).map((p) => p.layoutInline);
+    expect(layouts.length).toBeGreaterThanOrEqual(2);
+    expect(layouts.every((inline) => inline === false)).toBe(true);
+  });
+
+  it("flex-display anchors stay inline in smart mode", () => {
+    document.body.innerHTML = `<div style="display:flex">A long flex paragraph that exceeds every smart threshold</div>`;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece.layoutInline).toBe(true);
+    expect(piece.translatedElement.dataset.dualtranLayout).toBe("inline");
+  });
+
+  it("flex-display anchors stay inline in always mode too", () => {
+    mockState.configValues.lineBreakMode = "always";
+    document.body.innerHTML = `<div style="display:flex">A long flex paragraph that exceeds every smart threshold</div>`;
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece.layoutInline).toBe(true);
+    expect(piece.translatedElement.dataset.dualtranLayout).toBe("inline");
+  });
+
+  it("re-translation switches inline → block when the source text grows", async () => {
+    const textNode = document.createTextNode("Short sentence.");
+    const p = document.createElement("p");
+    p.appendChild(textNode);
+    document.body.appendChild(p);
+
+    const pieces = getPiecesToTranslate(document.body);
+    const piece = pieces.find((p) => p.translatedElement);
+    expect(piece.layoutInline).toBe(true);
+    await addTranslatedContent([piece], [["Court."]]);
+    const translated = piece.translatedElement;
+    expect(translated.dataset.dualtranLayout).toBe("inline");
+    expect(translated.style.display).toBe("inline");
+
+    textNode.textContent = "A much longer paragraph that definitely exceeds the smart inline threshold.";
+    await addTranslatedContent([piece], [["Un paragraphe beaucoup plus long."]]);
+    expect(translated.dataset.dualtranLayout).toBe("block");
+    expect(translated.querySelector(".dualtran-layout-br")).not.toBeNull();
+    expect(translated.querySelector(".dualtran-inline-gap")).toBeNull();
+    const box = translated.querySelector(".dualtran-layout-box");
+    expect(box.style.display).toBe("inline-block");
+    expect(box.style.marginTop).toBe("8px");
+    expect(translated.querySelector(".dualtran-google").textContent).toBe("Un paragraphe beaucoup plus long.");
+  });
+
+  it("inline form is not relocated; block form in a grid row is relocated", () => {
+    mockState.configValues.lineBreakMode = "always";
+    document.body.innerHTML = `
+      <div id="card">
+        <div id="grid-row" style="display: grid; grid-template-columns: 120px 1fr;">
+          <span>Task title</span><span>DUAA-1</span>
+        </div>
+      </div>
+      <div id="flex-row" style="display: flex;">Short.</div>
+    `;
+    const pieces = getPiecesToTranslate(document.body);
+    const gridPiece = pieces.find((p) => p.nodes?.some((n) => (n.textContent || "").includes("Task title")));
+    expect(gridPiece).toBeTruthy();
+    expect(gridPiece.layoutInline).toBe(false);
+    expect(gridPiece.translatedElement.dataset.dualtranLayout).toBe("block");
+    expect(document.getElementById("grid-row").contains(gridPiece.translatedElement)).toBe(false);
+    expect(gridPiece.translatedElement.parentElement).toBe(document.getElementById("card"));
+
+    const flexPiece = pieces.find((p) => p.nodes?.some((n) => (n.textContent || "").includes("Short.")));
+    expect(flexPiece).toBeTruthy();
+    expect(flexPiece.layoutInline).toBe(true);
+    expect(flexPiece.translatedElement.dataset.dualtranLayout).toBe("inline");
+    expect(document.getElementById("flex-row").contains(flexPiece.translatedElement)).toBe(true);
+  });
+
+  it("replaceOriginal never creates <translated> layout structure (negative)", () => {
+    mockState.configValues.whereToDisplayTranslatedText = "replaceOriginal";
+    document.body.innerHTML = `<p>Hello world</p>`;
+    const textNode = document.querySelector("p").firstChild;
+    const piece = { nodes: [textNode] };
+    translateResults([piece], [["Bonjour le monde"]]);
+    expect(document.querySelector("translated")).toBeNull();
+    expect(document.querySelector(".dualtran-layout-box")).toBeNull();
   });
 });

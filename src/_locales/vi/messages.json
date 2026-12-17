@@ -611,6 +611,18 @@
   "lblTtsSpeed": {
     "message": "Tốc độ âm thanh chuyển văn bản thành giọng nói"
   },
+  "lblLineBreakMode": {
+    "message": "Chế độ ngắt dòng",
+    "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lineBreakModeAlways": {
+    "message": "Luôn xuống dòng",
+    "description": "Line-break mode option: every paragraph shows its translation on a new line below the source text"
+  },
+  "lineBreakModeSmart": {
+    "message": "Xuống dòng thông minh",
+    "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
+  },
   "lblWhereToDisplayTranslatedText": {
     "message": "Nơi hiển thị văn bản đã dịch"
   },

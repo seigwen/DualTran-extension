@@ -74,6 +74,15 @@ import { ENGINE_COLORS } from "../lib/engineColors.js";
 import { showToast } from "./toast.js";
 import { releaseAncestorHeightLimits } from "./heightLimit.js";
 import { relocateTranslatedElementForLayout } from "./translationLayout.js";
+import { resolveLineBreakLayout } from "../lib/lineBreakLayout.js";
+import {
+  prepareTranslatedLayout,
+  getOrCreateEngineSpans,
+  showTranslatedElement,
+  hideTranslatedElement,
+  getTranslatedContainerForSpan,
+  setEngineSpanVisible,
+} from "./translatedLayout.js";
 import { encode } from 'gpt-tokenizer'
 import { wordsCount } from "../util/globalWordsCount.js"
 import { registerBlock, createSingletonButtonGroup, destroySingletonButtonGroup, attachHoverDelegation, setCallbacks, getProxiesForTranslation, getAllProxies, getBlockState, updateSingletonUI, hideButtonGroup, setEntryPolicyProvider, syncBlockBadges, syncAllBlockBadgeActiveStates, clearAllBlockStates } from "./singletonBtnGroup.js";
@@ -772,7 +781,7 @@ function restoreBlockOriginal(state, translatedElement) {
   // newLine mode: hide the whole <translated> element
   if (state.googleSpan && translatedElement && translatedElement.style) {
     try {
-      translatedElement.style.display = "none";
+      hideTranslatedElement(translatedElement);
       state.googleSpan.style.display = "none";
       if (state.aiSpan) state.aiSpan.style.display = "none";
     } catch (e) { console.warn("[DualTran] restoreBlockOriginal failed", e); }
@@ -791,11 +800,13 @@ function showBlockGoogleOnly(state, translatedElement) {
   if (!state) return;
   if (state.googleSpan) {
     // newLine dual-span
-    if (translatedElement && translatedElement.style) {
-      try { translatedElement.style.display = "block"; } catch (e) { console.warn("[DualTran] showBlockGoogleOnly failed", e); }
+    const container =
+      getTranslatedContainerForSpan(state.googleSpan) || translatedElement;
+    if (container && container.style) {
+      try { showTranslatedElement(container); } catch (e) { console.warn("[DualTran] showBlockGoogleOnly failed", e); }
     }
-    state.googleSpan.style.display = "block";
-    if (state.aiSpan) state.aiSpan.style.display = "none";
+    setEngineSpanVisible(state.googleSpan, true, container);
+    if (state.aiSpan) setEngineSpanVisible(state.aiSpan, false, container);
   } else {
     // replaceOriginal: restore Google text into text nodes
     if (state.nodesToClear && Array.isArray(state.nodesToClear)) {
@@ -860,13 +871,15 @@ function showBlockGoogleOnly(state, translatedElement) {
 function writeGoogleIntoBlock(state, result, translatedElement) {
   if (state.googleSpan) {
     // newLine: write into googleSpan and show it
-    if (translatedElement && translatedElement.style) {
-      try { translatedElement.style.display = "block"; } catch (e) { console.warn("[DualTran] showBlockGoogleOnly failed", e); }
+    const container =
+      getTranslatedContainerForSpan(state.googleSpan) || translatedElement;
+    if (container && container.style) {
+      try { showTranslatedElement(container); } catch (e) { console.warn("[DualTran] showBlockGoogleOnly failed", e); }
     }
     state.googleSpan.textContent = result;
     markTextWrite(state.googleSpan);
-    state.googleSpan.style.display = "block";
-    if (state.aiSpan) state.aiSpan.style.display = "none";
+    setEngineSpanVisible(state.googleSpan, true, container);
+    if (state.aiSpan) setEngineSpanVisible(state.aiSpan, false, container);
   } else {
     // replaceOriginal: first text node gets the result, others cleared
     if (state.nodesToClear && Array.isArray(state.nodesToClear)) {
@@ -998,12 +1011,12 @@ async function handleSingletonBtnClick(buttonId, translatedElement) {
       if (state.googleSpan) {
         // newLine: toggle spans. #73: also un-hide the <translated> container —
         // a prior O restore hid it, and this click claims the AI display.
-        const container = state.googleSpan.parentNode;
+        const container = getTranslatedContainerForSpan(state.googleSpan);
         if (container && container.style && container.style.display === "none") {
-          container.style.display = "block";
+          showTranslatedElement(container);
         }
-        state.googleSpan.style.display = "none";
-        if (state.aiSpan) state.aiSpan.style.display = "block";
+        setEngineSpanVisible(state.googleSpan, false, container);
+        if (state.aiSpan) setEngineSpanVisible(state.aiSpan, true, container);
       } else {
         // replaceOriginal: clear text nodes, re-show AI span (text preserved)
         if (state.nodesToClear && Array.isArray(state.nodesToClear)) {
@@ -3579,17 +3592,28 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       }
     }
 
-    // Layout guard (translation block container rule): a <translated> element
-    // inserted into a horizontal flex/grid container is laid out as a
-    // flex/grid item and squeezed into the leftover row width. Move it after
-    // the offending container before block registration so badges and loading
-    // indicators anchor at its final position.
+    // Bilingual line-break layout (plan 145): classify every piece before
+    // block registration and prepare its DOM shape. The inline decision reads
+    // the source text and the anchor container's computed display BEFORE any
+    // relocation. Block-form translations keep the horizontal flex/grid
+    // relocation guard; inline-form translations stay beside the source text.
+    const lineBreakMode = twpConfig.get("lineBreakMode") || "always";
     for (const piece of tmpPiecesToTranslate) {
-      if (piece && piece.translatedElement) {
-        relocateTranslatedElementForLayout(
-          piece.translatedElement,
-          getComputedStyleFor
-        );
+      const el = piece?.translatedElement;
+      if (!el) continue;
+      const text = (piece.nodes || []).map((n) => n.textContent || "").join("");
+      const display = getComputedStyleFor(el.parentElement)?.display || "";
+      const inline =
+        resolveLineBreakLayout({ lineBreakMode, text, display }) === "inline";
+      prepareTranslatedLayout(el, { inline });
+      piece.layoutInline = inline;
+      // Layout guard (translation block container rule): a block-form
+      // <translated> inserted into a horizontal flex/grid container is laid
+      // out as a flex/grid item and squeezed into the leftover row width.
+      // Move it after the offending container before block registration so
+      // badges and loading indicators anchor at its final position.
+      if (!inline) {
+        relocateTranslatedElementForLayout(el, getComputedStyleFor);
       }
     }
 
@@ -3939,19 +3963,9 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
           if (!translatedElement || !translatedElement.isConnected) continue;
           // Never overwrite an existing block (dynamic-content rescans, reruns).
           if (getBlockState(translatedElement)) continue;
-          let googleSpan = translatedElement.querySelector(":scope > .dualtran-google");
-          let aiSpan = translatedElement.querySelector(":scope > .dualtran-ai");
-          if (!googleSpan) {
-            googleSpan = document.createElement("span");
-            googleSpan.className = "dualtran-google";
-            translatedElement.appendChild(googleSpan);
-          }
-          if (!aiSpan) {
-            aiSpan = document.createElement("span");
-            aiSpan.className = "dualtran-ai";
-            aiSpan.style.display = "none";
-            translatedElement.appendChild(aiSpan);
-          }
+          // Engine spans live inside the line-break layout box (migrated from
+          // the legacy flat structure when present).
+          const { googleSpan, aiSpan } = getOrCreateEngineSpans(translatedElement);
           candidates.push({
             anchor: translatedElement,
             sourceString,
@@ -4046,22 +4060,32 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
 
          // Set styles
         // translatedElement.classList.add("columnified")
-        translatedElement.style.display = "block"
         translatedElement.classList.add("dualtran-result-container")
 
-        // translatedElement.style.marginTop = "4px"
-        // translatedElement.style.marginBottom = "4px"
-        translatedElement.style.paddingTop = "4px"
-        // translatedElement.style.paddingBottom = "4px"
-        // translatedElement.style.backgroundColor = "rgba(255,255,0,0.15)"
-        // translatedElement.style.opacity = "0.75"
+        // Re-resolve the bilingual line-break layout against the CURRENT source
+        // text and anchor display (a re-translated block can switch form when
+        // the site rewrites its text). prepareTranslatedLayout is idempotent.
+        const lineBreakMode = twpConfig.get("lineBreakMode") || "always"
+        const sourceText = sourceNodes
+          .map((node) => node?.textContent || "")
+          .join("")
+        const parentEl = translatedElement.parentElement
+        const anchorDisplay =
+          parentEl && typeof window !== "undefined" && typeof window.getComputedStyle === "function"
+            ? window.getComputedStyle(parentEl).display || ""
+            : ""
+        const layoutInline =
+          resolveLineBreakLayout({
+            lineBreakMode,
+            text: sourceText,
+            display: anchorDisplay,
+          }) === "inline"
+        const layoutBox = prepareTranslatedLayout(translatedElement, {
+          inline: layoutInline,
+        })
+        piecesToTranslateNow[i].layoutInline = layoutInline
+        showTranslatedElement(translatedElement)
         applyTranslatedColorToNode(translatedElement)
-
-         // Force left/right padding to match parent (when parent is inline, its padding cannot affect block-type children, so manually set padding to inherit)
-        if (translatedElement.parentNode.style.display.includes("inline")) {
-          translatedElement.style.paddingLeft = "inherit"
-          translatedElement.style.paddingRight = "inherit"
-        }
 
          // Remove height limits
         if (!hasVideoInPage) {
@@ -4077,7 +4101,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
               // || (['','rgba(0, 0, 0, 1)'].includes(twpConfig.get("translatedColor")) && piecesToTranslateNow[i].nodes[0]?.textContent === results[i].reduce((accumulated, item) => { return "" + accumulated + item }))
             ) {
                // Then hide the translatedElement node
-              translatedElement.style.display = "none"
+              hideTranslatedElement(translatedElement)
               continue
             }
           }
@@ -4093,7 +4117,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
               }
             }
             if (same) {
-              translatedElement.style.display = "none"
+              hideTranslatedElement(translatedElement)
               continue
             }
           }
@@ -4140,19 +4164,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
           // existing spans must be REUSED, not appended again — appending would
           // leave the stale truncated translation visible and the container
           // non-duplicate assertion would pass while the page shows two lines.
-          let googleSpan = translatedElement.querySelector(":scope > .dualtran-google")
-          let aiSpan = translatedElement.querySelector(":scope > .dualtran-ai")
-          if (!googleSpan) {
-            googleSpan = document.createElement("span")
-            googleSpan.className = "dualtran-google"
-            translatedElement.appendChild(googleSpan)
-          }
-          if (!aiSpan) {
-            aiSpan = document.createElement("span")
-            aiSpan.className = "dualtran-ai"
-            aiSpan.style.display = "none"
-            translatedElement.appendChild(aiSpan)
-          }
+          const { googleSpan, aiSpan } = getOrCreateEngineSpans(translatedElement)
           googleSpan.textContent = finalResults
           // Mark the write so the observer classifies the resulting
           // characterData mutation as extension output (#98).
@@ -4194,13 +4206,14 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
                 currentPageTranslatorService,
                 currentTargetLanguage
               )
-               // Add translated text
-              translatedElement.appendChild(document.createTextNode(finalResults))
+               // Add translated text into the layout box (same host as the
+               // engine spans) so the line-break form stays uniform.
+              layoutBox.appendChild(document.createTextNode(finalResults))
             }
              // If the node does not need translation
             else {
                // Copy the node directly
-              translatedElement.appendChild(node.cloneNode(true))
+              layoutBox.appendChild(node.cloneNode(true))
             }
           }
         }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DualTran bilingual line-break layout fixture</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.5; /* 24px */
+      color: #222;
+      padding: 16px;
+    }
+    .wrap { width: 600px; }
+    p { margin: 0; }
+    h2 { margin: 0; font-size: 24px; line-height: 1.5; }
+    .section { margin-bottom: 20px; }
+    ul { margin: 0; padding-left: 24px; }
+    li { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="section"><p id="short-2">Short sentence.</p></div>
+    <div class="section"><p id="short-3">Three short words.</p></div>
+    <div class="section"><p id="char-23">Acknowledgment sentence</p></div>
+    <div class="section"><p id="char-24">Acknowledgment sentence.</p></div>
+    <div class="section"><p id="word-4">One two three four</p></div>
+    <div class="section">
+      <p id="long-para">This paragraph is deliberately long so that the smart wrap mode always keeps it in the block form no matter how the line break thresholds are tuned.</p>
+    </div>
+    <div class="section"><h2 id="h2-short">Short heading</h2></div>
+    <div class="section"><h2 id="h2-long">A considerably longer heading that stays wrapped as a block</h2></div>
+    <div class="section">
+      <p id="centered" style="text-align:center">The centered paragraph keeps a longer English sentence that stays block in both wrap modes.</p>
+    </div>
+    <div class="section">
+      <p id="styled" style="font-size:20px; line-height:1.8">This styled paragraph uses a larger font size and a taller line height to verify that the bilingual block inherits the source typography exactly.</p>
+    </div>
+    <div class="section">
+      <ul id="list">
+        <li id="li-short">List item</li>
+        <li id="li-long">A much longer list item that contains enough words to remain a block in smart mode.</li>
+      </ul>
+    </div>
+    <div class="section"><p id="with-br">First short line.<br>Second short line.</p></div>
+    <div class="section">
+      <div id="flex-row" style="display:flex">A flex row with a long sentence that should always take the inline line-break form in both wrap modes.</div>
+    </div>
+    <div class="section">
+      <div id="inline-block-box" style="display:inline-block; width:420px">An inline-block anchor with a long sentence that should stay in the block form with a fitted layout box.</div>
+    </div>
+    <div class="section">
+      <p id="inline-tags">A paragraph with <a href="#">a link</a>, <strong>bold text</strong>, <em>emphasis</em> and <code>code</code> that is long enough to stay a block.</p>
+    </div>
+  </div>
+</body>
+</html>
