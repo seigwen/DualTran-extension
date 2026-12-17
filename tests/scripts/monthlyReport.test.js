@@ -88,7 +88,11 @@ describe("buildReport", () => {
       ],
     };
 
-    const report = buildReport(ledger, { repoRoots });
+    const partialRoots = {
+      "dualtran-extension": repoRoots["dualtran-extension"],
+      "dualtran-utools": repoRoots["dualtran-utools"],
+    };
+    const report = buildReport(ledger, { repoRoots: partialRoots });
     expect(report.total).toBe(6);
     expect(report.selfReportedGuarded).toBe(5);
     expect(report.guardedRatio).toBe("2/6");
