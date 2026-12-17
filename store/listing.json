@@ -82,6 +82,7 @@
     "obsidian": {
       "listingId": "dualtran-translate",
       "repo": "seigwen/dualtran-obsidian",
+      "branch": "main",
       "apply": [],
       "verify": [
         "communityListing",
