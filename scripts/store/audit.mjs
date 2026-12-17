@@ -19,6 +19,7 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { publicPagePolicy } from "./publicPagePolicy.mjs";
+import { localObsidianVersion, OBSIDIAN_BRANCH } from "./obsidianVersion.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const LISTING = JSON.parse(fs.readFileSync(path.join(ROOT, "store", "listing.json"), "utf8"));
@@ -171,27 +172,19 @@ async function checkObsidian(listing, results) {
     detail: listed ? "present in community-plugins.json" : `HTTP ${community.status}, id not found`,
   });
 
-  const manifest = await fetchText(`https://raw.githubusercontent.com/${channel.repo}/master/manifest.json`);
+  const branch = channel.branch || OBSIDIAN_BRANCH;
+  const manifest = await fetchText(`https://raw.githubusercontent.com/${channel.repo}/${branch}/manifest.json`);
   let version = "";
   try {
     version = JSON.parse(manifest.text).version || "";
   } catch {}
-  const expected = localObsidianVersion(channel);
+  const expected = localObsidianVersion();
   results.push({
     channel: "obsidian",
     check: "repoManifest",
     status: version && (!expected || version === expected) ? "pass" : "fail",
-    detail: `repo ${version || "(none)"}${expected ? ` vs local ${expected}` : ""}`,
+    detail: `repo ${version || "(none)"}${expected ? ` vs origin/${branch} ${expected}` : ""}`,
   });
-}
-
-function localObsidianVersion() {
-  const file = path.join(os.homedir(), "DualTran-hosts", "dualtran-obsidian", "manifest.json");
-  try {
-    return JSON.parse(fs.readFileSync(file, "utf8")).version || "";
-  } catch {
-    return "";
-  }
 }
 
 async function checkNpm(listing, results) {
