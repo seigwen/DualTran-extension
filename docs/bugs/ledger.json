@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-17",
   "bugs": [
     {
@@ -70,12 +70,21 @@
       "symptom": "审核拒绝：进入插件后立即退出",
       "rootCause": "preload 中同步调用 utools.dbStorage / setExpendHeight 杀死渲染进程；@dualtran/core 动态 import 卡死窗口",
       "regressionTests": [
-        "tests/conformance/scenarios/utools-boot.mjs"
+        {
+          "repo": "dualtran-utools",
+          "path": "tests/unit/bootRegression.test.js",
+          "run": "npx vitest run tests/unit/bootRegression.test.js"
+        },
+        {
+          "repo": "dualtran-utools",
+          "path": "e2e/run.mjs",
+          "run": "npm run build && E2E_ONLY=boot-keeps-window node e2e/run.mjs"
+        }
       ],
-      "guarded": false,
+      "guarded": true,
       "fixedIn": "0.1.3",
       "createdAt": "2026-10-23",
-      "note": "宿主侧场景，随 P1 的宿主矩阵落地"
+      "note": "跨仓：回归测试在 uTools 宿主仓库 dualtran-utools（/root/DualTran-hosts/dualtran-utools）：tests/unit/bootRegression.test.js（4 用例：broken-host stub 断言 preload 启动/onPluginEnter 不触碰 utools.dbStorage 与 setExpendHeight、不向 window 暴露 preload 桥函数、启动图无 @dualtran/core 动态 import）与 e2e/run.mjs 的 boot-keeps-window 场景（真实页面 2.5s 内 ready、不触碰 dbStorage/window.__dualtran、不请求 dualtran-core）。跨仓台账语义见 DUAA-7 决策（/root/DualTran-manage/100-bug-ledger-cross-repo-guard-policy.md，schema v2 对象引用）。"
     },
     {
       "id": "BUG-006",
@@ -85,11 +94,16 @@
       "symptom": "监控脚本把「页面未加载完」误判为 NOT_FOUND",
       "rootCause": "正则只匹配 'DualTran <status> --'，且未等待页面渲染完成",
       "regressionTests": [
-        "tests/scripts/edgeStatusParse.test.mjs"
+        {
+          "repo": "dualtran-manage",
+          "path": "tests/edge-review-status.test.mjs",
+          "run": "node --test tests/edge-review-status.test.mjs"
+        }
       ],
-      "guarded": false,
+      "guarded": true,
       "fixedIn": "monitor",
-      "createdAt": "2026-10-23"
+      "createdAt": "2026-10-23",
+      "note": "跨仓：回归测试在 dualtran-manage 仓库 tests/edge-review-status.test.mjs（/root/DualTran-manage/tests/edge-review-status.test.mjs）；被测实现 scripts/home-node/edge-review-status.js 由生产监控脚本 scripts/home-node/edge-review-check.js 直接 require（非复制品）。"
     },
     {
       "id": "BUG-007",
