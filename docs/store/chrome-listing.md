@@ -41,7 +41,7 @@ DualTran 是「双语对照」翻译：原文一直在页面上，译文放在�
 
 两种引擎可以同时开
 · Google 翻译：快、稳，装完就能用，不需要任何配置
-· AI 翻译：质量更高，支持 OpenAI、Anthropic、Gemini、DeepSeek、月之暗面、智谱、通义千问、Groq、OpenRouter、Ollama 等 20+ 家
+· AI 翻译：质量更高，用你自己的 API Key 选择任意 20+ 家服务商
 · 两者可以并排显示，逐段比对，选你信得过的那个
 
 主要功能
@@ -73,7 +73,7 @@ Audit exactly what is sent to which service, build the package yourself, or poin
 
 Two engines, together
 · Google Translate — fast, reliable, works out of the box with no configuration
-· AI translation — higher quality, with your own key for OpenAI, Anthropic, Gemini, DeepSeek, Moonshot, Zhipu, Qwen, Groq, OpenRouter, Ollama and 20+ more
+· AI translation — higher quality, with your own API key and a choice of 20+ providers
 · Run both at once and compare paragraph by paragraph
 
 Features
