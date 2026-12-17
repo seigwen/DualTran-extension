@@ -15,10 +15,37 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EVIDENCE_PATH = path.join(ROOT, "release-evidence.json");
+const requireFromRoot = createRequire(import.meta.url);
+
+export const BROWSER_E2E_MAX_ATTEMPTS = 2;
+export const BROWSER_E2E_TIMEOUT_MS = 45 * 60 * 1000;
+export const PLAYWRIGHT_CHROMIUM_FIX = "npx playwright install chromium";
+
+/**
+ * Ordered release gate plan (DUAA-12). Exported so tests can pin the hard gates
+ * (build-chrome + browser-e2e) without running the suite. `required: true` means a
+ * failure blocks the release; there is deliberately no CLI flag to bypass a check.
+ */
+export const RELEASE_CHECK_PLAN = Object.freeze(
+  [
+    { name: "versions", required: true },
+    { name: "tag", required: false },
+    { name: "unit-tests", required: true },
+    { name: "bug-ledger", required: true },
+    { name: "lint-i18n-writes", required: true },
+    { name: "lint-core-boundary", required: true },
+    { name: "build-firefox", required: true },
+    { name: "conformance", required: true },
+    { name: "build-chrome", required: true },
+    { name: "browser-e2e", required: true },
+    { name: "store-audit", required: true },
+  ].map((entry) => Object.freeze(entry))
+);
 
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
 
@@ -100,6 +127,114 @@ const tail = (text) =>
     .join(" | ")
     .slice(0, 300);
 
+const spawnOutput = (result) =>
+  [result.error?.message, result.stdout, result.stderr].filter(Boolean).join("\n");
+
+/**
+ * Playwright's Chromium binary must already be on disk. A release check must never
+ * download browsers; a missing binary is a hard failure with an explicit fix hint.
+ */
+export function playwrightChromiumAvailable() {
+  try {
+    const { chromium } = requireFromRoot("playwright");
+    const executablePath = chromium.executablePath();
+    if (!executablePath || !fs.existsSync(executablePath)) {
+      return {
+        ok: false,
+        detail: `Playwright Chromium missing at ${executablePath || "(no executable path)"} — run: ${PLAYWRIGHT_CHROMIUM_FIX}`,
+      };
+    }
+    return { ok: true, executablePath };
+  } catch (err) {
+    return {
+      ok: false,
+      detail: `Playwright Chromium unavailable (${err.message}) — run: ${PLAYWRIGHT_CHROMIUM_FIX}`,
+    };
+  }
+}
+
+/** Same `!process.env.DISPLAY` detection as the conformance check above. */
+export function browserE2eInvocation(env = process.env) {
+  return env.DISPLAY
+    ? { command: "node", args: ["tests/browser-e2e/run-all.mjs"] }
+    : { command: "xvfb-run", args: ["-a", "node", "tests/browser-e2e/run-all.mjs"] };
+}
+
+function runBuildChrome({ required }) {
+  // browser-e2e loads dist/chrome, which release-check never built before DUAA-12.
+  // Clear any previous artifact first so a partial/failed build cannot leave a stale
+  // extension behind for the suite to pass against.
+  const distChrome = path.join(ROOT, "dist", "chrome");
+  try {
+    fs.rmSync(distChrome, { recursive: true, force: true });
+  } catch (err) {
+    return {
+      status: "fail",
+      durationMs: 0,
+      detail: `cannot clear dist/chrome before fresh build: ${err.message}`,
+    };
+  }
+  return run("build-chrome", "npm", ["run", "build"], { required, timeout: 900000 });
+}
+
+/**
+ * Full browser-e2e suite with CI-aligned retry: one automatic retry, fail only when
+ * both attempts fail. Single-attempt timeout is 45 minutes.
+ */
+function runBrowserE2e() {
+  const playwright = playwrightChromiumAvailable();
+  if (!playwright.ok) {
+    return {
+      status: "fail",
+      durationMs: 0,
+      attempts: 0,
+      maxAttempts: BROWSER_E2E_MAX_ATTEMPTS,
+      detail: playwright.detail,
+    };
+  }
+
+  const { command, args } = browserE2eInvocation();
+  const started = Date.now();
+  let attempts = 0;
+  let output = "";
+  let lastTimedOut = false;
+
+  for (let attempt = 1; attempt <= BROWSER_E2E_MAX_ATTEMPTS; attempt++) {
+    attempts = attempt;
+    const result = spawnSync(command, args, {
+      cwd: ROOT,
+      encoding: "utf8",
+      timeout: BROWSER_E2E_TIMEOUT_MS,
+      // The full 39-scenario suite prints ~0.5 MB; keep headroom so a chatty
+      // failure log cannot turn into an ENOBUFS false negative.
+      maxBuffer: 64 * 1024 * 1024,
+      env: process.env,
+    });
+    lastTimedOut = result.error?.code === "ETIMEDOUT";
+    output = spawnOutput(result);
+    if (result.status === 0) {
+      return {
+        status: "pass",
+        durationMs: Date.now() - started,
+        attempts,
+        maxAttempts: BROWSER_E2E_MAX_ATTEMPTS,
+        detail: `attempt ${attempt}/${BROWSER_E2E_MAX_ATTEMPTS} passed | ${tail(output)}`,
+      };
+    }
+  }
+
+  const failure = lastTimedOut
+    ? `attempt ${attempts}/${BROWSER_E2E_MAX_ATTEMPTS} failed (timed out after ${BROWSER_E2E_TIMEOUT_MS}ms)`
+    : `attempt ${attempts}/${BROWSER_E2E_MAX_ATTEMPTS} failed`;
+  return {
+    status: "fail",
+    durationMs: Date.now() - started,
+    attempts,
+    maxAttempts: BROWSER_E2E_MAX_ATTEMPTS,
+    detail: `${failure} | ${tail(output)}`,
+  };
+}
+
 function sha256(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
@@ -119,36 +254,62 @@ function main(argv) {
   const allowPending = argv.includes("--allow-pending");
   const checks = [];
 
-  checks.push({ name: "versions", ...checkVersions() });
-  checks.push({ name: "tag", ...checkTag(tagsAtHead(), { requireTag: argv.includes("--require-tag") }) });
-  checks.push(run("unit-tests", "npx", ["vitest", "run"], { timeout: 1800000 }));
+  const producers = {
+    versions: () => checkVersions(),
+    tag: () => checkTag(tagsAtHead(), { requireTag: argv.includes("--require-tag") }),
+    "unit-tests": ({ required }) => run("unit-tests", "npx", ["vitest", "run"], { required, timeout: 1800000 }),
+    "bug-ledger": ({ required }) =>
+      run("bug-ledger", "node", ["scripts/check-bug-ledger.mjs", "--release"], { required, timeout: 60000 }),
+    "lint-i18n-writes": ({ required }) =>
+      run("lint-i18n-writes", "npm", ["run", "lint:i18n-writes"], { required, timeout: 300000 }),
+    "lint-core-boundary": ({ required }) =>
+      run("lint-core-boundary", "npm", ["run", "lint:core-boundary"], { required, timeout: 300000 }),
+    "build-firefox": ({ required }) =>
+      run("build-firefox", "npm", ["run", "build:firefox"], { required, timeout: 900000 }),
+    conformance: ({ required }) => {
+      const conformance = path.join(ROOT, "tests", "conformance", "run.mjs");
+      if (!fs.existsSync(conformance)) {
+        return { status: "skipped", detail: "tests/conformance not implemented yet (P1)" };
+      }
+      // Both engines run headed (extensions need a real window), so a display is required.
+      const needsDisplay = !process.env.DISPLAY;
+      const command = needsDisplay ? "xvfb-run" : "node";
+      const args = needsDisplay
+        ? ["-a", "--server-args=-screen 0 1280x900x24", "node", "tests/conformance/run.mjs", "--engine=all"]
+        : ["tests/conformance/run.mjs", "--engine=all"];
+      return run("conformance", command, args, { required, timeout: 1200000 });
+    },
+    "build-chrome": ({ required }) => runBuildChrome({ required }),
+    "browser-e2e": () => {
+      // Never let e2e pass on an extension the current tree did not just build.
+      const build = checks.find((check) => check.name === "build-chrome");
+      if (!build || build.status !== "pass") {
+        return {
+          status: "fail",
+          durationMs: 0,
+          attempts: 0,
+          maxAttempts: BROWSER_E2E_MAX_ATTEMPTS,
+          detail: "build-chrome did not pass — refusing to run browser-e2e against a stale or missing dist/chrome",
+        };
+      }
+      return runBrowserE2e();
+    },
+    "store-audit": ({ required }) => {
+      const storeAudit = path.join(ROOT, "scripts", "store", "audit.mjs");
+      if (!fs.existsSync(storeAudit)) {
+        return { status: "skipped", detail: "scripts/store/audit.mjs not implemented yet (P2)" };
+      }
+      return run("store-audit", "node", ["scripts/store/audit.mjs"], { required, timeout: 600000 });
+    },
+  };
 
-  const ledger = run("bug-ledger", "node", ["scripts/check-bug-ledger.mjs", "--release"], { timeout: 60000 });
-  checks.push(ledger);
-
-  checks.push(run("lint-i18n-writes", "npm", ["run", "lint:i18n-writes"], { timeout: 300000 }));
-  checks.push(run("lint-core-boundary", "npm", ["run", "lint:core-boundary"], { timeout: 300000 }));
-  checks.push(run("build-firefox", "npm", ["run", "build:firefox"], { timeout: 900000 }));
-
-  const conformance = path.join(ROOT, "tests", "conformance", "run.mjs");
-  // Both engines run headed (extensions need a real window), so a display is required.
-  const needsDisplay = !process.env.DISPLAY;
-  const conformanceCommand = needsDisplay ? "xvfb-run" : "node";
-  const conformanceArgs = needsDisplay
-    ? ["-a", "--server-args=-screen 0 1280x900x24", "node", "tests/conformance/run.mjs", "--engine=all"]
-    : ["tests/conformance/run.mjs", "--engine=all"];
-  checks.push(
-    fs.existsSync(conformance)
-      ? run("conformance", conformanceCommand, conformanceArgs, { timeout: 1200000 })
-      : { name: "conformance", status: "skipped", detail: "tests/conformance not implemented yet (P1)" }
-  );
-
-  const storeAudit = path.join(ROOT, "scripts", "store", "audit.mjs");
-  checks.push(
-    fs.existsSync(storeAudit)
-      ? run("store-audit", "node", ["scripts/store/audit.mjs"], { timeout: 600000 })
-      : { name: "store-audit", status: "skipped", detail: "scripts/store/audit.mjs not implemented yet (P2)" }
-  );
+  for (const { name, required } of RELEASE_CHECK_PLAN) {
+    const producer = producers[name];
+    if (typeof producer !== "function") {
+      throw new Error(`release check plan entry "${name}" has no implementation`);
+    }
+    checks.push({ name, ...producer({ required, checks }) });
+  }
 
   const blockers = checks.filter((check) => check.status === "fail").map((check) => check.name);
   const pending = checks.filter((check) => check.status === "skipped").map((check) => check.name);
