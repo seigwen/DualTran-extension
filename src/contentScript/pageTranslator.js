@@ -3112,6 +3112,17 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       return display.includes("flex") && !display.includes("inline");
     }
 
+    /** Text-bearing HTML block tags whose computed display sites commonly
+     *  override to inline/inline-block (e.g. elmundo card headers render
+     *  <h2> inline next to a kicker span, france24 h1 inline). IT's Dl rule is
+     *  purely computed-display based, so these must be verified instead of
+     *  taking the HTML tag fast path. Structural containers (div/table/etc.)
+     *  keep the fast path to avoid per-element style reads on huge pages. */
+    const DISPLAY_VERIFIED_BLOCK_TAGS = new Set([
+      "p", "h1", "h2", "h3", "h4", "h5", "h6",
+      "li", "dt", "dd", "figcaption", "blockquote", "address",
+    ]);
+
     /**
      * Decide whether a node should start a new translation block.
      *
@@ -3119,21 +3130,22 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
      * block boundary when its computed display is not an inline-level display
      * (inline, inline-block, inline-flex, inline-grid, inline-table, contents,
      * ruby*, math). This matters for <a>/<span>/<time> elements that sites
-     * style as flex or block (agent cards, sidebar nav items): treating every
-     * inline tag as inline content merged card titles with their task rows.
-     * Children of an inline-flex parent stay in the same paragraph.
+     * style as flex or block (agent cards, sidebar nav items), and for
+     * text-bearing block tags that sites style inline (elmundo/france24
+     * headlines with kickers). Children of an inline-flex parent stay in the
+     * same paragraph.
      *
      * @param {*} node
      * @returns {boolean}
      */
     function isNewLineBoundary(node) {
       const nodeName = node?.nodeName?.toLowerCase?.() || "";
-      if (["button", "br", "input"].includes(nodeName) || HTML_BLOCK_TAGS.has(nodeName)) {
+      if (["button", "br", "input"].includes(nodeName)) {
         return true;
       }
 
       if (!(node instanceof Element)) {
-        return false;
+        return HTML_BLOCK_TAGS.has(nodeName);
       }
 
       const parentDisplay = getDisplayValue(node.parentElement || node.parentNode);
@@ -3141,7 +3153,17 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
         return false;
       }
 
-      return isBlockBoundaryDisplay(getDisplayValue(node));
+      if (DISPLAY_VERIFIED_BLOCK_TAGS.has(nodeName) || !HTML_BLOCK_TAGS.has(nodeName)) {
+        const display = getDisplayValue(node);
+        if (display) {
+          if (display === "none") {
+            return false;
+          }
+          return isBlockBoundaryDisplay(display);
+        }
+      }
+
+      return HTML_BLOCK_TAGS.has(nodeName);
     }
 
     /**
