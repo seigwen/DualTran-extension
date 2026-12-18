@@ -197,7 +197,7 @@
     "message": "Übersetzungscache löschen"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "neue Zeile unter dem Originaltext"
+    "message": "Zweisprachige Ansicht"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Möchten Sie alle vorhandenen Einstellungen mit den Backup-Daten überschreiben?"
@@ -509,7 +509,7 @@
     "message": "Originaltext beim Darüberfahren anzeigen"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Wirkt nur, wenn \"Wo der übersetzte Text angezeigt wird\" auf \"Originaltext durch übersetzten Text ersetzen\" gesetzt ist."
+    "message": "Wirkt nur, wenn der „Anzeigemodus der Übersetzung“ auf „Originaltext durch übersetzten Text ersetzen“ eingestellt ist."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Schaltfläche zur Übersetzung des ausgewählten Textes anzeigen"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Wo der übersetzte Text angezeigt werden soll"
+    "message": "Anzeigemodus der Übersetzung"
   },
   "lbldontsortresults": {
     "message": "Google-Übersetzungs-Ergebnisse nicht sortieren"

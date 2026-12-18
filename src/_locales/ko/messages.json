@@ -197,7 +197,7 @@
     "message": "번역 캐시 삭제"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "번역된 텍스트를 새 줄에 표시"
+    "message": "이중 언어 보기"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "백업 데이터를 사용하여 모든 기존 설정을 덮어쓰시겠습니까?"
@@ -509,7 +509,7 @@
     "message": "마우스를 가져다 대면 원본 텍스트 표시"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "\"번역문을 표시할 위치\"가 \"원문을 번역문으로 바꾸기\"로 설정된 경우에만 적용됩니다."
+    "message": "\"번역 표시 모드\"가 \"원문을 번역문으로 대체\"로 설정된 경우에만 적용됩니다."
   },
   "lblShowTranslateSelectedButton": {
     "message": "선택한 텍스트에 번역 버튼 표시"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "번역된 텍스트 표시 위치"
+    "message": "번역 표시 모드"
   },
   "lbldontsortresults": {
     "message": "Google 번역 결과를 정렬하지 않음"

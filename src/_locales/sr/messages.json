@@ -197,7 +197,7 @@
     "message": "Избришите кеш превода"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Прикажи преведени текст у новом реду"
+    "message": "Двојезични приказ"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Да ли желите да замените сва постојећа подешавања користећи резервне податке?"
@@ -509,7 +509,7 @@
     "message": "Прикажи оригинални текст када лебдите"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Примењује се само када је „Где приказати преведени текст“ подешено на „Замени оригинални текст преведеним текстом“."
+    "message": "Деловује само када је „Режим приказа превода“ постављен на „Замени оригинални текст преведеним текстом“."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Прикажи дугме за превод изабраног текста"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Где приказати преведени текст"
+    "message": "Режим приказа превода"
   },
   "lbldontsortresults": {
     "message": "Не сортирајте резултате Гоогле преводиоца"

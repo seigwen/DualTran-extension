@@ -197,7 +197,7 @@
     "message": "Verwijder vertaling cache"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Vertaalde tekst op een nieuwe regel weergeven"
+    "message": "Tweetalige weergave"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Wilt u alle bestaande instellingen overschrijven met de back-upgegevens?"
@@ -509,7 +509,7 @@
     "message": "Toon originele tekst bij zweven"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Werkt alleen als \"Waar de vertaalde tekst moet worden weergegeven\" is ingesteld op \"Originele tekst vervangen door vertaalde tekst\"."
+    "message": "Alleen van kracht wanneer 'Weergavemodus vertaling' is ingesteld op 'Originele tekst vervangen door vertaalde tekst'."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Toon de knop om de geselecteerde tekst te vertalen"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Waar vertaalde tekst weer te geven"
+    "message": "Weergavemodus vertaling"
   },
   "lbldontsortresults": {
     "message": "De google translate resultaten niet sorteren"

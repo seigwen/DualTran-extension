@@ -197,7 +197,7 @@
     "message": "翻訳キャッシュを削除"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "翻訳文を新しい行に表示"
+    "message": "バイリンガル表示"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "バックアップファイルの設定を読み込みますか？現在の設定はすべて上書きされます。"
@@ -509,7 +509,7 @@
     "message": "マウスオーバー時に原文を表示"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "「翻訳テキストの表示方法」が「元のテキストを翻訳テキストに置き換える」に設定されている場合にのみ有効です。"
+    "message": "「翻訳表示モード」が「原文を翻訳文に置き換える」に設定されている場合にのみ有効です。"
   },
   "lblShowTranslateSelectedButton": {
     "message": "選択したテキストを翻訳するボタンを表示"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "翻訳文の表示場所"
+    "message": "翻訳表示モード"
   },
   "lbldontsortresults": {
     "message": "Google翻訳の結果を並べ替えない"

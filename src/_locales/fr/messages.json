@@ -197,7 +197,7 @@
     "message": "Supprimer le cache de traduction"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "nouvelle ligne sous le texte original"
+    "message": "Vue bilingue"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Voulez-vous écraser tous les paramètres existants en utilisant les données de sauvegarde ?"
@@ -509,7 +509,7 @@
     "message": "Afficher le texte original lors du survol"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Ne prend effet que lorsque « Où afficher le texte traduit » est défini sur « Remplacer le texte original par le texte traduit »."
+    "message": "Ne prend effet que si le « Mode d'affichage de la traduction » est réglé sur « Remplacer le texte original par le texte traduit »."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Afficher un bouton pour traduire le texte sélectionné"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Où afficher le texte traduit"
+    "message": "Mode d'affichage de la traduction"
   },
   "lbldontsortresults": {
     "message": "Ne pas trier les résultats de la traduction Google"

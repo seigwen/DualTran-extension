@@ -193,7 +193,7 @@
     "message": "删除翻译缓存"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "在新行显示译文"
+    "message": "双语对照"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "要使用备份数据覆盖当前所有设置吗？"
@@ -503,7 +503,7 @@
     "message": "悬停显示原文"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "仅当「译文显示位置」设为「用译文替换原文」时生效。"
+    "message": "仅当「译文显示方式」设为「用译文替换原文」时生效。"
   },
   "lblShowTranslateSelectedButton": {
     "message": "显示翻译选中文本的按钮"
@@ -618,7 +618,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "译文显示位置"
+    "message": "译文显示方式"
   },
   "lbldontsortresults": {
     "message": "不对 Google 翻译结果进行排序"

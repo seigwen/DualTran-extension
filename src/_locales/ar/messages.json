@@ -197,7 +197,7 @@
     "message": "حذف ذاكرة التخزين المؤقت للترجمة"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "سطر جديد أسفل النص الأصلي"
+    "message": "عرض ثنائي اللغة"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "هل تريد الكتابة فوق كافة الإعدادات الحالية باستخدام بيانات النسخ الاحتياطي؟"
@@ -509,7 +509,7 @@
     "message": "إظهار النص الأصلي عند تحويله"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "لا يسري هذا إلا عندما يكون \"مكان عرض النص المترجم\" مضبوطًا على \"استبدال النص الأصلي بالنص المترجم\"."
+    "message": "لا يسري إلا عند ضبط \"وضع عرض الترجمة\" على \"استبدال النص الأصلي بالنص المترجم\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "أظهر الزر لترجمة النص المحدد"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "أين يتم عرض النص المترجم"
+    "message": "وضع عرض الترجمة"
   },
   "lbldontsortresults": {
     "message": "لا تفرز نتائج ترجمة جوجل"

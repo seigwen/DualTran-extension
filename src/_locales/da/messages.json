@@ -197,7 +197,7 @@
     "message": "Slet oversættelsescache"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "ny linje under den oprindelige tekst"
+    "message": "Tosproget visning"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Vil du overskrive alle eksisterende indstillinger ved hjælp af backupdatane?"
@@ -509,7 +509,7 @@
     "message": "Vis original tekst ved svævning"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Træder kun i kraft, når \"Hvor skal den oversatte tekst vises\" er indstillet til \"Erstat den oprindelige tekst med den oversatte tekst\"."
+    "message": "Træder kun i kraft, når \"Visningstilstand for oversættelse\" er sat til \"Erstat original tekst med oversat tekst\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Vis knappen til oversættelse af det valgte tekst"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Hvor den oversatte tekst skal vises"
+    "message": "Visningstilstand for oversættelse"
   },
   "lbldontsortresults": {
     "message": "Sortér ikke Google oversæt resultater"

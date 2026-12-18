@@ -197,7 +197,7 @@
     "message": "Vymazat vyrovnávací paměť"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "nový řádek pod původním textem"
+    "message": "Dvojjazyčné zobrazení"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Chcete přepsat všechna existující nastavení pomocí záložních dat?"
@@ -509,7 +509,7 @@
     "message": "Zobrazit původní text při najetí"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Funguje pouze tehdy, když je možnost \"Kam zobrazit přeložený text\" nastavena na \"Nahradit původní text přeloženým textem\"."
+    "message": "Platí pouze při nastavení „Režimu zobrazení překladu“ na „Nahradit původní text přeloženým textem“."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Zobrazit tlačítko pro překlad vybraného textu"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Kde zobrazit přeložený text"
+    "message": "Režim zobrazení překladu"
   },
   "lbldontsortresults": {
     "message": "Netřídit výsledky překladu Google"

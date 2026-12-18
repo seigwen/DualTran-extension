@@ -197,7 +197,7 @@
     "message": "ลบแคชการแปล"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "แสดงข้อความที่แปลแล้วในบรรทัดใหม่"
+    "message": "มุมมองสองภาษา"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "คุณต้องการเขียนทับการตั้งค่าที่มีอยู่ทั้งหมดโดยใช้ข้อมูลสำรองหรือไม่"
@@ -509,7 +509,7 @@
     "message": "แสดงข้อความต้นฉบับเมื่อวางเมาส์เหนือ"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "มีผลเฉพาะเมื่อ \"ตำแหน่งที่จะแสดงข้อความที่แปล\" ถูกตั้งเป็น \"แทนที่ข้อความต้นฉบับด้วยข้อความที่แปล\""
+    "message": "มีผลเฉพาะเมื่อ \"โหมดแสดงคำแปล\" ถูกตั้งเป็น \"แทนที่ข้อความต้นฉบับด้วยคำแปล\" เท่านั้น"
   },
   "lblShowTranslateSelectedButton": {
     "message": "แสดงปุ่มเพื่อแปลข้อความที่เลือก"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "ตำแหน่งที่จะแสดงข้อความที่แปลแล้ว"
+    "message": "โหมดแสดงคำแปล"
   },
   "lbldontsortresults": {
     "message": "อย่าจัดเรียงผลลัพธ์การแปลของ Google"

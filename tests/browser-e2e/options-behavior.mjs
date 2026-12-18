@@ -221,8 +221,10 @@ async function obShowOriginalOnHover(page, serviceWorker, testPageUrl, extension
     );
     if (!note) return { ok: false, reason: "备注元素缺失" };
     return {
-      ok: (note.textContent || "").trim().length > 0,
-      reason: "备注文本为空",
+      ok:
+        (note.textContent || "").trim().length > 0 &&
+        (note.textContent || "").includes("Translation display mode"),
+      reason: "备注文本为空或未引用新的设置项名称",
       text: (note.textContent || "").trim(),
     };
   });
@@ -517,14 +519,30 @@ async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
     const initial = await page.evaluate(() => {
       const sel = document.getElementById("lineBreakMode");
       const container = document.getElementById("lineBreakModeContainer");
+      const displaySel = document.getElementById("whereToDisplayTranslatedText");
       return {
         options: sel instanceof HTMLSelectElement
           ? Array.from(sel.options).map((o) => o.value)
           : null,
         value: sel instanceof HTMLSelectElement ? sel.value : null,
         visible: container ? getComputedStyle(container).display !== "none" : false,
+        displayLabel: (document.querySelector('b[data-i18n="lblWhereToDisplayTranslatedText"]')?.textContent || "").trim(),
+        bilingualOption: displaySel instanceof HTMLSelectElement
+          ? (displaySel.querySelector('option[value="newLine"]')?.textContent || "").trim()
+          : null,
       };
     });
+    if (initial.displayLabel !== "Translation display mode") {
+      throw new Error(
+        `[O-J] 设置项 label 应为 "Translation display mode"，实际为 "${initial.displayLabel}"`
+      );
+    }
+    if (initial.bilingualOption !== "Bilingual view") {
+      throw new Error(
+        `[O-J] newLine 选项文案应为 "Bilingual view"，实际为 "${initial.bilingualOption}"`
+      );
+    }
+    console.log(`  [O-J] 设置文案 = "${initial.displayLabel}" / "${initial.bilingualOption}" ✓`);
     if (JSON.stringify(initial.options) !== JSON.stringify(["always", "smart"])) {
       throw new Error(
         `[O-J] #lineBreakMode 选项应为 ["always","smart"]，实际: ${JSON.stringify(initial.options)}`

@@ -197,7 +197,7 @@
     "message": "Wyczyść pamięć podręczną tłumaczeń"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Wyświetl przetłumaczony tekst w nowej linii"
+    "message": "Widok dwujęzyczny"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Czy chcesz nadpisać wszystkie ustawienia danymi kopii zapasowej?"
@@ -509,7 +509,7 @@
     "message": "Pokaż oryginalny tekst po najechaniu wskaźnikiem"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Działa tylko wtedy, gdy opcja „Gdzie wyświetlać przetłumaczony tekst” jest ustawiona na „Zastąp oryginalny tekst przetłumaczonym tekstem”."
+    "message": "Działa tylko wtedy, gdy opcja „Tryb wyświetlania tłumaczenia” jest ustawiona na „Zamień oryginalny tekst na przetłumaczony tekst”."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Pokaż przycisk, aby przetłumaczyć zaznaczony tekst"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Gdzie wyświetlać przetłumaczony tekst"
+    "message": "Tryb wyświetlania tłumaczenia"
   },
   "lbldontsortresults": {
     "message": "Nie sortuj wyników Tłumacza Google"

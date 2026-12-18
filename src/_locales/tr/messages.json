@@ -197,7 +197,7 @@
     "message": "Çeviri önbelleğini sil"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Çevrilmiş metni yeni bir satırda görüntüle"
+    "message": "Çift dilli görünüm"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Yedekleme verilerini kullanarak mevcut tüm ayarların üzerine yazmak istiyor musunuz?"
@@ -509,7 +509,7 @@
     "message": "Üzerine gelindiğinde orijinal metni göster"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Yalnızca \"Çevrilen metnin gösterileceği yer\" seçeneği \"Orijinal metni çevrilen metinle değiştir\" olarak ayarlandığında geçerlidir."
+    "message": "Yalnızca \"Çeviri görüntüleme modu\" \"Orijinal metni çeviriyle değiştir\" olarak ayarlandığında geçerlidir."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Seçili metni çevirmek için düğmeyi göster"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Çevrilmiş metnin nerede görüntüleneceği"
+    "message": "Çeviri görüntüleme modu"
   },
   "lbldontsortresults": {
     "message": "Google Çeviri sonuçlarını asla sıralama"

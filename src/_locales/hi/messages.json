@@ -197,7 +197,7 @@
     "message": "अनुवाद कैश हटाएं"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "मूल पाठ के नीचे नई पंक्ति"
+    "message": "द्विभाषी दृश्य"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "क्या आप बैकअप डेटा का उपयोग करके सभी मौजूदा सेटिंग्स को अधिलेखित करना चाहते हैं?"
@@ -509,7 +509,7 @@
     "message": "मँडराते समय मूल पाठ दिखाएँ"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "यह केवल तब प्रभावी होता है जब \"अनुवादित पाठ कहाँ प्रदर्शित करें\" को \"मूल पाठ को अनुवादित पाठ से बदलें\" पर सेट किया गया हो।"
+    "message": "केवल तब लागू होता है जब \"अनुवाद प्रदर्शन मोड\" को \"मूल पाठ को अनूदित पाठ से बदलें\" पर सेट किया गया हो।"
   },
   "lblShowTranslateSelectedButton": {
     "message": "चयनित पाठ का अनुवाद करने के लिए बटन दिखाएं"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "अनुवादित पाठ कहाँ प्रदर्शित करें"
+    "message": "अनुवाद प्रदर्शन मोड"
   },
   "lbldontsortresults": {
     "message": "Google अनुवाद परिणामों को क्रमबद्ध न करें"

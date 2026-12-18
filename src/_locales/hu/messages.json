@@ -197,7 +197,7 @@
     "message": "Fordítási cache törlése"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "új sor az eredeti szöveg alatt"
+    "message": "Kétnyelvű nézet"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Felül kívánja írni az összes létező beállítást a mentett adatból?"
@@ -509,7 +509,7 @@
     "message": "Eredeti szöveg mutatása ha fölötte van a kurzor"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Csak akkor lép érvénybe, ha a „Hol jelenjen meg a lefordított szöveg” beállítás értéke „Az eredeti szöveg cseréje a lefordított szövegre”."
+    "message": "Csak akkor érvényes, ha a „Fordítás megjelenítési módja” beállítás „Eredeti szöveg cseréje lefordított szövegre” értékű."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Gomb megjelenítése kijelölt szöveg fordításához"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Hol jelenjen meg a lefordított szöveg"
+    "message": "Fordítás megjelenítési módja"
   },
   "lbldontsortresults": {
     "message": "Ne rendezze sorba a Google fordított eredményeket"

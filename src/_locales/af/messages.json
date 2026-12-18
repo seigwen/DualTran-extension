@@ -197,7 +197,7 @@
     "message": "Vee vertaling kas uit"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "nuwe reëel onder die oorspronklike teks"
+    "message": "Tweedelige aansig"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Wil jy alle bestaande instellings oorskryf deur die rugsteundata te gebruik?"
@@ -509,7 +509,7 @@
     "message": "Wys oorspronklike teks wanneer jy beweeg"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Werk slegs wanneer \"Waar om die vertaalde teks te vertoon\" op \"Vervang oorspronklike teks met vertaalde teks\" gestel is."
+    "message": "Het slegs effek wanneer \"Vertaalmodus\" gestel is op \"Vervang oorspronklike teks met vertaalde teks\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Wys die knoppie om die geselekteerde teks te vertaal"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Waar om die vertaalde teks te vertoon"
+    "message": "Vertaalmodus"
   },
   "lbldontsortresults": {
     "message": "Moenie die google translate-resultate sorteer nie"

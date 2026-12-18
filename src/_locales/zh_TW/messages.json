@@ -193,7 +193,7 @@
     "message": "清除翻譯快取"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "在新行顯示譯文"
+    "message": "雙語對照"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "您要使用備份資料覆蓋所有目前的設定嗎？"
@@ -503,7 +503,7 @@
     "message": "停留時顯示原文"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "僅當「譯文顯示位置」設為「以譯文取代原文」時生效。"
+    "message": "僅當「譯文顯示方式」設為「以譯文取代原文」時生效。"
   },
   "lblShowTranslateSelectedButton": {
     "message": "在選取的文字旁顯示翻譯按鈕"
@@ -618,7 +618,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "譯文顯示位置"
+    "message": "譯文顯示方式"
   },
   "lbldontsortresults": {
     "message": "不要對 Google 翻譯的結果進行排序"

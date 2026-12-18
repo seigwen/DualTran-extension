@@ -197,7 +197,7 @@
     "message": "Poista käännösvälimuisti"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "uusi rivi alkuperäisen tekstin alla"
+    "message": "Kaksikielinen näkymä"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Haluatko korvata kaikki olemassa olevat asetukset käyttämällä varmuuskopiotietoja?"
@@ -509,7 +509,7 @@
     "message": "Näytä alkuperäinen teksti osoitinaktivoinnilla"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Vaikuttaa vain, kun \"Missä käännös näytetään\" -asetuksena on \"Korvaa alkuperäinen teksti käännöksellä\"."
+    "message": "Vaikuttaa vain, kun ”Käännöksen näyttötapa” on asetettu arvoon ”Korvaa alkuperäinen teksti käännetyllä tekstillä”."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Näytä painike, jolla voit kääntää valitun tekstin"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Missä käännetty teksti näytetään"
+    "message": "Käännöksen näyttötapa"
   },
   "lbldontsortresults": {
     "message": "Älä lajittele Google-kääntäjän tuloksia"

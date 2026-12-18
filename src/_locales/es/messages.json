@@ -197,7 +197,7 @@
     "message": "Eliminar la caché de traducciones"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "nueva línea debajo del texto original"
+    "message": "Vista bilingüe"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "¿Quiere sobrescribir los ajustes existentes utilizando en su lugar los de la copia de seguridad?"
@@ -509,7 +509,7 @@
     "message": "Mostrar el texto original al pasar el cursor"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Solo tiene efecto cuando \"Dónde mostrar el texto traducido\" está configurado como \"Reemplazar el texto original con el texto traducido\"."
+    "message": "Solo surte efecto cuando el \"Modo de visualización de la traducción\" está configurado en \"Reemplazar el texto original por el texto traducido\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Mostrar el botón para traducir el texto seleccionado"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Dónde mostrar el texto traducido"
+    "message": "Modo de visualización de la traducción"
   },
   "lbldontsortresults": {
     "message": "No ordenar los resultados del traductor de Google"
