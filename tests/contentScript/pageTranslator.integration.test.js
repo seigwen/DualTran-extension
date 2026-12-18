@@ -459,14 +459,20 @@ describe("getPiecesToTranslate (DOM 解析)", () => {
     expect(hasShortText).toBe(false);
   });
 
-  it("skips code elements", () => {
-    document.body.innerHTML = '<p>Translate this</p><code>skip this code</code>';
+  it("translates <code> outside <pre> and skips code inside <pre>", () => {
+    // gpt-tokenizer is mocked to return 0 tokens, so a non-negative threshold
+    // would drop every piece. -1 keeps pieces so the assertion is about the
+    // documented <code> rule, not the threshold branch.
+    mockState.configValues.translateLongerThan = -1;
+    document.body.innerHTML =
+      '<p>Translate this</p><code>inline code</code><pre><code>block code</code></pre>';
     const pieces = getPiecesToTranslate(document.body);
-    // "<code>" 中的文本不应出现在任何 piece 中
-    const hasCodeText = pieces.some(p =>
-      p.nodes.some(n => n.textContent && n.textContent.includes("skip this code"))
-    );
-    expect(hasCodeText).toBe(false);
+    const texts = pieces.flatMap(p => p.nodes.map(n => n.textContent || "")).join(" ");
+    // <code> outside <pre> is translated (jsdom reports display "" for it; an
+    // empty display must not be treated as a block boundary or the text is lost).
+    expect(texts).toContain("inline code");
+    // <code> inside <pre> stays untranslated.
+    expect(texts).not.toContain("block code");
   });
 
   it("does not query computed style once per text node on large block trees", () => {
@@ -514,12 +520,15 @@ describe("getPiecesToTranslate — 译文块布局（水平 flex/grid 容器不�
     expect(button.contains(piece.translatedElement)).toBe(true);
   });
 
-  it("moves the translated block out of a grid row", () => {
+  it("moves a block anchored directly on a grid container out of the grid", () => {
+    // A grid container that holds text directly (no block-level child) keeps
+    // the grid container itself as the piece anchor — the plan-141 guard still
+    // relocates that block out of the grid so it is not squeezed into a track.
+    // (Grid/flex-item child spans are blockified by the browser and become
+    // their own field paragraphs — covered by the IT parity describe below.)
     document.body.innerHTML = `
       <div id="list">
-        <div id="row" style="display: grid; grid-template-columns: 120px 1fr;">
-          <span>Task title</span><span>DUAA-1</span>
-        </div>
+        <div id="row" style="display: grid; grid-template-columns: 120px 1fr;">Task title direct text</div>
       </div>
     `;
     const pieces = getPiecesToTranslate(document.body);
@@ -540,9 +549,11 @@ describe("getPiecesToTranslate — 译文块布局（水平 flex/grid 容器不�
   });
 
   it("keeps the translated block inside a vertical flex card", () => {
+    // A flex item is blockified by the browser (display:block) — declare it
+    // explicitly so jsdom models the real paragraph boundary.
     document.body.innerHTML = `
       <div id="card" style="display: flex; flex-direction: column;">
-        <span>Card label</span>
+        <span style="display: block;">Card label</span>
       </div>
     `;
     const pieces = getPiecesToTranslate(document.body);
@@ -550,6 +561,7 @@ describe("getPiecesToTranslate — 译文块布局（水平 flex/grid 容器不�
     expect(piece).toBeTruthy();
 
     expect(document.getElementById("card").contains(piece.translatedElement)).toBe(true);
+    expect(piece.layoutInline).toBe(false);
   });
 });
 
@@ -1957,5 +1969,208 @@ describe("bilingual line-break layout — smart mode (M2)", () => {
     translateResults([piece], [["Bonjour le monde"]]);
     expect(document.querySelector("translated")).toBeNull();
     expect(document.querySelector(".dualtran-layout-box")).toBeNull();
+  });
+});
+
+// ──────────────────────────────────────────────────────────────
+// Immersive Translate block-segmentation parity (DUAA-17 follow-up)
+//
+// Real dashboard DOM (Paperclip) styles <a>/<span>/<time> as flex/block.
+// The old HTML_INLINE_TAGS early-return treated every inline-tag element as
+// inline content, so a card title and its task rows collapsed into one
+// translation piece, and sidebar labels were inserted as children of the
+// flex-column menu container (new line) instead of inside their label span.
+// ──────────────────────────────────────────────────────────────
+
+describe("bilingual line-break layout — IT block segmentation parity", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockState.configValues.whereToDisplayTranslatedText = "newLine";
+    mockState.configValues.lineBreakMode = "smart";
+    mockState.configValues.aiImproveForLongerThan = 0;
+    mockState.configValues.translateLongerThan = -1;
+    mockState.configValues.dontSortResults = "yes";
+    document.body.innerHTML = "";
+  });
+
+  afterEach(() => {
+    delete mockState.configValues.lineBreakMode;
+  });
+
+  function pieceTexts(pieces) {
+    return pieces.map((p) =>
+      (p.nodes || []).map((n) => n.textContent || "").join("").trim()
+    );
+  }
+
+  it("splits a Designer-style agent card into separate field pieces", () => {
+    document.body.innerHTML = `
+      <div id="card" class="dashboard-agent-card" style="display: flex; flex-direction: column;">
+        <a id="title-link" style="display: flex;">
+          <span style="display: flex;">
+            <img alt="">
+            <span id="agent-name" style="display: block;">Designer</span>
+          </span>
+        </a>
+        <a id="task-link" style="display: block;">
+          <span style="display: flex;">
+            <span style="display: flex;">
+              <svg></svg>
+              <span id="task-title" style="display: block;">视觉评审巡检（Visual Review Sweep）</span>
+            </span>
+            <span id="task-id" style="display: block;">DUAA-22</span>
+          </span>
+        </a>
+        <time id="task-time" style="display: block;">Finished 3h ago</time>
+      </div>
+    `;
+    const pieces = getPiecesToTranslate(document.body).filter(
+      (p) => p.translatedElement
+    );
+    const texts = pieceTexts(pieces);
+
+    // Each field is its own translation piece (Immersive Translate Dl rule:
+    // computed display that is not inline-level starts a new block).
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        "Designer",
+        "视觉评审巡检（Visual Review Sweep）",
+        "DUAA-22",
+        "Finished 3h ago",
+      ])
+    );
+    expect(
+      texts.some((t) => t.includes("Designer") && t.includes("DUAA-22")),
+      `card title must not be merged with task content: ${JSON.stringify(texts)}`
+    ).toBe(false);
+    expect(
+      texts.some((t) => t.includes("Designer") && t.includes("Finished")),
+      `card title must not be merged with the timestamp: ${JSON.stringify(texts)}`
+    ).toBe(false);
+
+    // Layout classification uses the piece's own anchor display:
+    // short fields inline, the long task title block.
+    const byText = (fragment) =>
+      pieces.find((p) =>
+        (p.nodes || []).some((n) =>
+          (n.textContent || "").includes(fragment)
+        )
+      );
+    expect(byText("Designer").layoutInline).toBe(true);
+    expect(byText("DUAA-22").layoutInline).toBe(true);
+    expect(byText("Finished 3h ago").layoutInline).toBe(true);
+    expect(byText("Visual Review Sweep").layoutInline).toBe(false);
+
+    // Every <translated> stays inside its own field element.
+    expect(document.getElementById("agent-name").contains(byText("Designer").translatedElement)).toBe(true);
+    expect(document.getElementById("task-id").contains(byText("DUAA-22").translatedElement)).toBe(true);
+    expect(document.getElementById("task-time").contains(byText("Finished 3h ago").translatedElement)).toBe(true);
+  });
+
+  it("keeps sidebar nav label translations inside the label span in smart mode", () => {
+    document.body.innerHTML = `
+      <div id="sidebar" style="display: flex; flex-direction: column;">
+        <button id="new-task" style="display: inline-flex;"><span>New task</span></button>
+        <a id="chat" style="display: flex;">
+          <span style="display: flex;">
+            <span style="display: block;">
+              <span id="chat-label" style="display: block;">Chat</span>
+            </span>
+          </span>
+        </a>
+        <a id="inbox" style="display: flex;">
+          <span id="inbox-label" style="display: block;">Inbox</span>
+        </a>
+      </div>
+    `;
+    const pieces = getPiecesToTranslate(document.body).filter(
+      (p) => p.translatedElement
+    );
+    expect(pieces).toHaveLength(3);
+
+    for (const piece of pieces) {
+      expect(piece.layoutInline).toBe(true);
+      expect(piece.translatedElement.dataset.dualtranLayout).toBe("inline");
+      expect(piece.translatedElement.parentElement).not.toBe(
+        document.getElementById("sidebar")
+      );
+    }
+    const byText = (fragment) =>
+      pieces.find((p) =>
+        (p.nodes || []).some((n) =>
+          (n.textContent || "").includes(fragment)
+        )
+      );
+    expect(
+      document
+        .getElementById("chat-label")
+        .contains(byText("Chat").translatedElement)
+    ).toBe(true);
+    expect(
+      document
+        .getElementById("inbox-label")
+        .contains(byText("Inbox").translatedElement)
+    ).toBe(true);
+    expect(
+      document
+        .getElementById("new-task")
+        .contains(byText("New task").translatedElement)
+    ).toBe(true);
+  });
+
+  it("keeps an inline-tag paragraph as a single piece (no over-splitting)", () => {
+    document.body.innerHTML = `
+      <p id="para">Hello <a href="#" style="display: inline;">link</a>,
+      <strong style="display: inline;">bold</strong> and
+      <span style="display: inline-block;">box</span> text.</p>
+    `;
+    const pieces = getPiecesToTranslate(document.body).filter(
+      (p) => p.translatedElement
+    );
+    expect(pieces).toHaveLength(1);
+    const text = (pieces[0].nodes || [])
+      .map((n) => n.textContent || "")
+      .join("");
+    expect(text).toContain("Hello");
+    expect(text).toContain("link");
+    expect(text).toContain("bold");
+    expect(text).toContain("box");
+    expect(pieces[0].translatedElement.parentElement).toBe(
+      document.getElementById("para")
+    );
+  });
+
+  it("splits blockified grid/flex-row cells into one field piece each", () => {
+    // CSS blockifies grid items and flex items in Chromium: their computed
+    // display is "block", so each cell is its own paragraph boundary (IT Dl
+    // parity). An explicit display:block models the browser value in jsdom.
+    document.body.innerHTML = `
+      <div id="list">
+        <div id="row" style="display: grid; grid-template-columns: 120px 1fr;">
+          <span id="cell-title" style="display: block;">Task title</span><span id="cell-id" style="display: block;">DUAA-1</span>
+        </div>
+      </div>
+    `;
+    const pieces = getPiecesToTranslate(document.body).filter(
+      (p) => p.translatedElement
+    );
+    expect(pieces).toHaveLength(2);
+    expect(pieceTexts(pieces)).toEqual(["Task title", "DUAA-1"]);
+
+    const titlePiece = pieces.find((p) =>
+      (p.nodes || []).some((n) => (n.textContent || "").includes("Task title"))
+    );
+    const idPiece = pieces.find((p) =>
+      (p.nodes || []).some((n) => (n.textContent || "").includes("DUAA-1"))
+    );
+    // Each field translation stays inside its own grid cell (the cell is the
+    // paragraph root; the grid row no longer receives a direct <translated>).
+    expect(
+      document.getElementById("cell-title").contains(titlePiece.translatedElement)
+    ).toBe(true);
+    expect(
+      document.getElementById("cell-id").contains(idPiece.translatedElement)
+    ).toBe(true);
+    expect(document.getElementById("row").querySelector(":scope > translated")).toBeNull();
   });
 });

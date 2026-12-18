@@ -74,7 +74,7 @@ import { ENGINE_COLORS } from "../lib/engineColors.js";
 import { showToast } from "./toast.js";
 import { releaseAncestorHeightLimits } from "./heightLimit.js";
 import { relocateTranslatedElementForLayout } from "./translationLayout.js";
-import { resolveLineBreakLayout } from "../lib/lineBreakLayout.js";
+import { isBlockBoundaryDisplay, resolveLineBreakLayout } from "../lib/lineBreakLayout.js";
 import {
   prepareTranslatedLayout,
   getOrCreateEngineSpans,
@@ -3088,14 +3088,6 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       "th", "thead", "tr", "ul", "video",
     ]);
 
-    const HTML_INLINE_TAGS = new Set([
-      "a", "abbr", "b", "bdi", "bdo", "cite", "data", "dfn", "em",
-      "i", "label", "mark", "q", "s", "small", "span", "strong",
-      "sub", "sup", "time", "u", "var", "wbr", "img", "input", "select",
-      "textarea", "svg", "path", "rect", "circle", "ellipse", "line",
-      "polyline", "polygon", "g", "defs", "pattern", "use", "symbol", "source",
-    ]);
-
     /**
      * Detect a flex parent without paying one getComputedStyle per text node.
      *
@@ -3122,29 +3114,34 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
 
     /**
      * Decide whether a node should start a new translation block.
+     *
+     * Mirrors Immersive Translate's `Dl` paragraph boundary rule: a node is a
+     * block boundary when its computed display is not an inline-level display
+     * (inline, inline-block, inline-flex, inline-grid, inline-table, contents,
+     * ruby*, math). This matters for <a>/<span>/<time> elements that sites
+     * style as flex or block (agent cards, sidebar nav items): treating every
+     * inline tag as inline content merged card titles with their task rows.
+     * Children of an inline-flex parent stay in the same paragraph.
+     *
      * @param {*} node
      * @returns {boolean}
      */
     function isNewLineBoundary(node) {
       const nodeName = node?.nodeName?.toLowerCase?.() || "";
-      if (["button", "br"].includes(nodeName) || HTML_BLOCK_TAGS.has(nodeName)) {
+      if (["button", "br", "input"].includes(nodeName) || HTML_BLOCK_TAGS.has(nodeName)) {
         return true;
-      }
-      if (HTML_INLINE_TAGS.has(nodeName)) {
-        return false;
       }
 
       if (!(node instanceof Element)) {
         return false;
       }
 
-      const display = getDisplayValue(node);
       const parentDisplay = getDisplayValue(node.parentElement || node.parentNode);
+      if (parentDisplay === "inline-flex") {
+        return false;
+      }
 
-      return (
-        (!display.includes("inline") && parentDisplay !== "inline-flex") ||
-        parentDisplay === "flex"
-      );
+      return isBlockBoundaryDisplay(getDisplayValue(node));
     }
 
     /**

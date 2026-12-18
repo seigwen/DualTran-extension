@@ -19,6 +19,42 @@ export const SMART_LINE_MIN_TEXT_COUNT = 24;
 export const SMART_LINE_MIN_WORD_COUNT = 4;
 
 /**
+ * Inline-level computed display values (Immersive Translate's `mft` list).
+ * Elements whose computed display is NOT in this list start a new translation
+ * block (IT `Dl` paragraph-boundary rule). `display:none` and empty/unknown
+ * values (jsdom unstyled inline tags) never start a block.
+ */
+export const INLINE_DISPLAY_VALUES = Object.freeze([
+  "inline",
+  "inline-block",
+  "inline-flex",
+  "inline-grid",
+  "inline-table",
+  "contents",
+  "ruby",
+  "ruby-base",
+  "ruby-base-container",
+  "ruby-text",
+  "ruby-text-container",
+  "math",
+  "inline-math",
+]);
+
+/**
+ * Whether a computed display value is block-level (starts a new translation
+ * block). Mirrors Immersive Translate's `!mft.includes(display)` check.
+ *
+ * @param {*} display - computed display value
+ * @returns {boolean}
+ */
+export function isBlockBoundaryDisplay(display) {
+  if (typeof display !== "string" || display === "" || display === "none") {
+    return false;
+  }
+  return !INLINE_DISPLAY_VALUES.includes(display);
+}
+
+/**
  * @param {*} display - computed display value
  * @returns {boolean}
  */
