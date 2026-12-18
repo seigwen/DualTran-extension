@@ -2173,4 +2173,43 @@ describe("bilingual line-break layout — IT block segmentation parity", () => {
     ).toBe(true);
     expect(document.getElementById("row").querySelector(":scope > translated")).toBeNull();
   });
+
+  it("keeps kicker + headline in one piece when CSS makes the heading inline", () => {
+    // elmundo.es renders card headers as <span class="kicker"> + <h2> with
+    // CSS `display:inline` so the two read as one line. IT's Dl rule is
+    // computed-display based (h2 inline → not a boundary), so the kicker and
+    // headline stay in source order as a single block translation. DualTran's
+    // HTML tag fast path used to split them: the kicker became an inline piece
+    // anchored at the end of <header>, placing "文学。" after the headline
+    // translation instead of before it.
+    document.body.innerHTML = `
+      <header id="headline-group" style="display: block;">
+        <span class="kicker" style="display: inline;">Literatura.</span>
+        <h2 id="headline" style="display: inline;">Porno de hadas, la revolución del romantasy: si mis lectoras se han leído el libro</h2>
+      </header>
+    `;
+    const pieces = getPiecesToTranslate(document.body).filter(
+      (p) => p.translatedElement
+    );
+    const texts = pieceTexts(pieces);
+    expect(texts).toHaveLength(1);
+    expect(texts[0]).toContain("Literatura.");
+    expect(texts[0]).toContain("Porno de hadas");
+    expect(pieces[0].layoutInline).toBe(false);
+  });
+
+  it("still splits kicker and headline when the heading is display:block", () => {
+    document.body.innerHTML = `
+      <header id="headline-group" style="display: block;">
+        <span class="kicker" style="display: inline;">Literatura.</span>
+        <h2 id="headline" style="display: block;">Porno de hadas, la revolución del romantasy: si mis lectoras se han leído el libro</h2>
+      </header>
+    `;
+    const pieces = getPiecesToTranslate(document.body).filter(
+      (p) => p.translatedElement
+    );
+    const texts = pieceTexts(pieces);
+    expect(texts.some((t) => t === "Literatura.")).toBe(true);
+    expect(texts.some((t) => t.includes("Porno de hadas") && !t.includes("Literatura"))).toBe(true);
+  });
 });
