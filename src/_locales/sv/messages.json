@@ -197,7 +197,7 @@
     "message": "Rensa översättningscache"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Visa översatt text på en ny rad"
+    "message": "Tvåspråkig vy"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Vill du skriva över alla befintliga inställningar med datan från säkerhetskopian?"
@@ -509,7 +509,7 @@
     "message": "Visa originalspråket när du håller muspekaren över texten"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Träder endast i kraft när \"Var översatt text ska visas\" är inställt på \"Ersätt originaltexten med översatt text\"."
+    "message": "Gäller bara när \"Visningsläge för översättning\" är inställt på \"Ersätt originaltext med översatt text\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Visa knappen för att översätta markerad text"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Var den översatta texten ska visas"
+    "message": "Visningsläge för översättning"
   },
   "lbldontsortresults": {
     "message": "Sortera inte resultaten från Google Översätt"

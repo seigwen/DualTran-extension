@@ -197,7 +197,7 @@
     "message": "تەرجىمە ساقلانمىسىنى ئۆچۈرۈڭ"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "تەرجىمە قىلىنغان تېكىستنى يېڭى قۇردا كۆرسىتىش"
+    "message": "ئىككى تىللىق كۆرۈنۈش"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "زاپاس سانلىق مەلۇمات ئارقىلىق بارلىق تەڭشەكلەرنى قاپلىماقچىمۇ؟"
@@ -509,7 +509,7 @@
     "message": "يۆتكىگەندە ئەسلى تېكىستنى كۆرسىتىڭ"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "پەقەت «تەرجىمە قىلىنغان تېكىستنى قەيەردە كۆرسىتىش» تاللانمىسى «ئەسلى تېكىستنى تەرجىمە قىلىنغان تېكىست بىلەن ئالماشتۇرۇش» قىلىپ تەڭشەلگەندە ئىشلەيدۇ."
+    "message": "پەقەت «تەرجىمە كۆرسىتىش ئۇسۇلى» «ئەسلى تېكىستنى تەرجىمە تېكىستى بىلەن ئالماشتۇرۇش» قىلىپ بەلگىلەنگەندە ئۈنۈملۈك بولىدۇ."
   },
   "lblShowTranslateSelectedButton": {
     "message": "تاللانغان تېكىستنى تەرجىمە قىلىش ئۈچۈن كۇنۇپكىنى كۆرسىتىڭ"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "تەرجىمە قىلىنغان تېكىستنى قەيەردە كۆرسىتىش"
+    "message": "تەرجىمە كۆرسىتىش ئۇسۇلى"
   },
   "lbldontsortresults": {
     "message": "Google تەرجىمە نەتىجىسىنى رەتلىمەڭ"

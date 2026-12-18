@@ -197,7 +197,7 @@
     "message": "מחק תרגום מוטמן"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "שורה חדשה"
+    "message": "תצוגה דו-לשונית"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "האם ברצונך לכתוב על כל ההגדרות הקיימים דרך הגיבוי מידע?"
@@ -509,7 +509,7 @@
     "message": "הראה טקסט מקורי בעת ריחוף"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "חל רק כאשר \"היכן להציג את הטקסט המתורגם\" מוגדר ל\"החלף את הטקסט המקורי בטקסט המתורגם\"."
+    "message": "תקף רק כאשר \"מצב תצוגת תרגום\" מוגדר ל\"החלפת הטקסט המקורי בטקסט מתורגם\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "הראה את הלחצן לתרגום הטקסט שנבחר"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "איפה להציג את התרגום"
+    "message": "מצב תצוגת תרגום"
   },
   "lbldontsortresults": {
     "message": "אל תציג תוצאות תרגום מאת google"

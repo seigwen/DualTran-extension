@@ -197,7 +197,7 @@
     "message": "Delete translation cache"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Display translated text in a new line"
+    "message": "Bilingual view"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Do you want to overwrite all existing settings using the backup data?"
@@ -512,7 +512,7 @@
     "message": "Show original text when hovering"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Only takes effect when \"Where to display the translated text\" is set to \"Replace original text with translated text\"."
+    "message": "Only takes effect when \"Translation display mode\" is set to \"Replace original text with translated text\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Show the button to translate the selected text"
@@ -627,7 +627,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Where to display translated text"
+    "message": "Translation display mode"
   },
   "lbldontsortresults": {
     "message": "Do not sort the google translate results"

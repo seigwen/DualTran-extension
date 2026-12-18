@@ -197,7 +197,7 @@
     "message": "Видалити кеш перекладів"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Відображати перекладений текст у новому рядку"
+    "message": "Двомовний режим"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Ви бажаєте перезаписати всі існуючі налаштування, використовуючи резервні дані?"
@@ -509,7 +509,7 @@
     "message": "Показувати оригінальний текст при наведенні"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Діє лише коли для параметра \"Де показувати перекладений текст\" вибрано \"Замінити оригінальний текст перекладеним\"."
+    "message": "Діє лише, коли «Режим показу перекладу» встановлено на «Замінити оригінальний текст перекладеним»."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Відображати кнопку для перекладу виділеного тексту"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Де відображати перекладений текст"
+    "message": "Режим показу перекладу"
   },
   "lbldontsortresults": {
     "message": "Не сортувати результати Google Translate"

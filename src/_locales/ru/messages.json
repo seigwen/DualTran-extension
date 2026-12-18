@@ -197,7 +197,7 @@
     "message": "Удалить кэш переводов"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Отображать переведенный текст на новой строке"
+    "message": "Двуязычный режим"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Перезаписать все существующие настройки, используя данные резервной копии?"
@@ -509,7 +509,7 @@
     "message": "При наведении курсора показывать исходный текст"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Действует только если для параметра «Где отображать переведённый текст» выбрано «Заменять оригинальный текст переводом»."
+    "message": "Действует только если «Режим отображения перевода» установлен в «Заменить исходный текст переводом»."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Показывать кнопку перевода выделенного текста"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Где отображать переведенный текст"
+    "message": "Режим отображения перевода"
   },
   "lbldontsortresults": {
     "message": "Не сортировать результаты Google Translate"

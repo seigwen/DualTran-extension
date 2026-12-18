@@ -788,6 +788,25 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   }
   console.log("  [P7] #whereToDisplayTranslatedText 存在 ✓");
 
+  // 设置项文案：label 与 newLine 选项文本（英文源文案）
+  const displayModeCopy = await page.evaluate(() => ({
+    label: (document.querySelector('[data-i18n="lblWhereToDisplayTranslatedText"]')?.textContent ?? "").trim(),
+    bilingualOption: (
+      document.querySelector('#whereToDisplayTranslatedText option[value="newLine"]')?.textContent ?? ""
+    ).trim(),
+  }));
+  if (displayModeCopy.label !== "Translation display mode") {
+    throw new Error(
+      `[P7] 设置项 label 应为 "Translation display mode"，实际为 "${displayModeCopy.label}"`
+    );
+  }
+  if (displayModeCopy.bilingualOption !== "Bilingual view") {
+    throw new Error(
+      `[P7] newLine 选项文案应为 "Bilingual view"，实际为 "${displayModeCopy.bilingualOption}"`
+    );
+  }
+  console.log(`  [P7] 设置文案 = "${displayModeCopy.label}" / "${displayModeCopy.bilingualOption}" ✓`);
+
   const lineBreakExists = await page.evaluate(() => {
     const sel = document.getElementById("lineBreakMode");
     return sel instanceof HTMLSelectElement;

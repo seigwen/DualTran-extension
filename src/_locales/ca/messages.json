@@ -197,7 +197,7 @@
     "message": "Suprimeix la memòria cau de traduccions"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "línia nova sota el text original"
+    "message": "Vista bilingüe"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Voleu sobreescriure els paràmetres actuals amb els de la còpia de seguretat?"
@@ -509,7 +509,7 @@
     "message": "Mostra el text original en passar el cursor"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Només té efecte quan \"On mostrar el text traduït\" està definit com a \"Substitueix el text original pel text traduït\"."
+    "message": "Només té efecte quan el «Mode de visualització de la traducció» està definit com a «Substitueix el text original pel text traduït»."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Mostra el botó per traduir el text seleccionat"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "On mostrar el text traduït"
+    "message": "Mode de visualització de la traducció"
   },
   "lbldontsortresults": {
     "message": "No ordenis els resultats del traductor de Google"

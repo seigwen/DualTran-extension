@@ -197,7 +197,7 @@
     "message": "Șterge memoria cache a traducerii"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Afișează textul tradus pe o linie nouă"
+    "message": "Vizualizare bilingvă"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Vrei să schimbi preferințele actuale cu cele din copia de rezervă?"
@@ -509,7 +509,7 @@
     "message": "Arată textul original dacă se pune săgeata pe el"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Are efect doar când „Unde să fie afișat textul tradus” este setat la „Înlocuiește textul original cu textul tradus”."
+    "message": "Are efect doar când „Modul de afișare a traducerii\" este setat pe „Înlocuiește textul original cu textul tradus\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Arată butonul pentru traducerea textului selecționat"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Unde să se afișeze textul tradus"
+    "message": "Modul de afișare a traducerii"
   },
   "lbldontsortresults": {
     "message": "Nu aranja rezultatele traducerii Google"

@@ -197,7 +197,7 @@
     "message": "Dzēst tulkojuma kešatmiņu"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Parādīt tulkoto tekstu jaunā rindā"
+    "message": "Divvalodu skats"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Vai pārrakstīt visus esošos iestatījumus, izmantojot dublējuma datus?"
@@ -509,7 +509,7 @@
     "message": "Rādīt oriģinālo tekstu, virzot peles kursoru"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Darbojas tikai tad, ja \"Kur rādīt tulkoto tekstu\" ir iestatīts uz \"Aizstāt oriģinālo tekstu ar tulkoto tekstu\"."
+    "message": "Darbojas tikai tad, ja \"Tulkojuma rādīšanas režīms\" ir iestatīts uz \"Aizstāt oriģinālo tekstu ar tulkojumu\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Rādīt pogu, lai tulkotu atlasīto tekstu"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Kur parādīt tulkoto tekstu"
+    "message": "Tulkojuma rādīšanas režīms"
   },
   "lbldontsortresults": {
     "message": "Nekārtot Google tulkotāja rezultātus"

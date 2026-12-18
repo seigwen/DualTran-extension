@@ -197,7 +197,7 @@
     "message": "Xóa bộ nhớ dịch đệm"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Hiển thị văn bản đã dịch trên dòng mới"
+    "message": "Chế độ hai ngôn ngữ"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Bạn có muốn ghi đè tất cả các cài đặt hiện có bằng cách sử dụng dữ liệu sao lưu không?"
@@ -509,7 +509,7 @@
     "message": "Hiển thị văn bản gốc khi di chuột đến nó"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Chỉ có hiệu lực khi \"Nơi hiển thị văn bản đã dịch\" được đặt thành \"Thay thế văn bản gốc bằng văn bản đã dịch\"."
+    "message": "Chỉ có hiệu lực khi \"Chế độ hiển thị bản dịch\" được đặt thành \"Thay văn bản gốc bằng văn bản dịch\"."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Hiển thị nút để dịch văn bản được chọn"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Nơi hiển thị văn bản đã dịch"
+    "message": "Chế độ hiển thị bản dịch"
   },
   "lbldontsortresults": {
     "message": "Không sắp xếp các kết quả của Google Dịch"

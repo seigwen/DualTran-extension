@@ -197,7 +197,7 @@
     "message": "Izbriši predmemoriju prijevoda"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "novi red ispod izvornog teksta"
+    "message": "Dvojezični prikaz"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Želite li prebrisati sve postojeće postavke pomoću podataka sigurnosne kopije?"
@@ -509,7 +509,7 @@
     "message": "Prikaži izvorni tekst prilikom lebdenja"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Primjenjuje se samo kada je \"Gdje prikazati prevedeni tekst\" postavljeno na \"Zamijeni izvorni tekst prevedenim tekstom\"."
+    "message": "Djeluje samo kada je „Način prikaza prijevoda” postavljen na „Zamijeni izvorni tekst prevedenim tekstom”."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Pokažite gumb za prijevod označenog teksta"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Gdje prikazati prevedeni tekst"
+    "message": "Način prikaza prijevoda"
   },
   "lbldontsortresults": {
     "message": "Nemojte sortirati rezultate google prevoditelja"

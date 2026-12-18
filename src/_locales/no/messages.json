@@ -197,7 +197,7 @@
     "message": "Slett oversettelsesbuffer"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "Vis oversatt tekst på en ny linje"
+    "message": "Tospråklig visning"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Vil du overskrive alle eksisterende innstillinger ved å bruke sikkerhetskopidataene?"
@@ -509,7 +509,7 @@
     "message": "Vis originaltekst når du holder musepekeren"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Trer bare i kraft når «Hvor skal den oversatte teksten vises» er satt til «Erstatt originalteksten med oversatt tekst»."
+    "message": "Gjelder bare når «Visningsmodus for oversettelse» er satt til «Erstatt originaltekst med oversatt tekst»."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Vis knappen for å oversette den valgte teksten"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Hvor oversatt tekst skal vises"
+    "message": "Visningsmodus for oversettelse"
   },
   "lbldontsortresults": {
     "message": "Ikke sorter google translate-resultatene"

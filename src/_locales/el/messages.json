@@ -197,7 +197,7 @@
     "message": "Διαγραφή cache μετάφρασης"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "νέα γραμμή κάτω από το αρχικό κείμενο"
+    "message": "Δίγλωσση προβολή"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Θέλετε να αντικαταστήσετε όλες τις υπάρχουσες ρυθμίσεις χρησιμοποιώντας τα δεδομένα αντιγράφου;"
@@ -509,7 +509,7 @@
     "message": "Εμφάνιση αρχικού κειμένου όταν αιωρείται το ποντίκι"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Ισχύει μόνο όταν η επιλογή \"Πού να εμφανίζεται το μεταφρασμένο κείμενο\" έχει οριστεί σε \"Αντικατάσταση του αρχικού κειμένου με το μεταφρασμένο κείμενο\"."
+    "message": "Ισχύει μόνο όταν η «Λειτουργία εμφάνισης μετάφρασης» έχει οριστεί σε «Αντικατάσταση αρχικού κειμένου με μεταφρασμένο κείμενο»."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Εμφάνιση κουμπιού μετάφρασης επιλεγμένου κειμένου"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Πού να εμφανίζεται το μεταφρασμένο κείμενο"
+    "message": "Λειτουργία εμφάνισης μετάφρασης"
   },
   "lbldontsortresults": {
     "message": "Χωρίς ταξινόμηση αποτελεσμάτων μετάφρασης Google"

@@ -197,7 +197,7 @@
     "message": "حذف حافظه‌ی پنهان ترجمه"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "سطر جدیدی در زیر متن اصلی"
+    "message": "نمای دوزبانه"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "آیا می خواهید همه تنظیمات موجود را با استفاده از داده های پشتیبان بازنویسی کنید؟"
@@ -509,7 +509,7 @@
     "message": "نمایش متن اصلی هنگام نگه داشتن ماوس"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "فقط زمانی اعمال می‌شود که «محل نمایش متن ترجمه‌شده» روی «جایگزینی متن اصلی با متن ترجمه‌شده» تنظیم شده باشد."
+    "message": "فقط وقتی «حالت نمایش ترجمه» روی «جایگزینی متن اصلی با ترجمه» تنظیم شده باشد اعمال می‌شود."
   },
   "lblShowTranslateSelectedButton": {
     "message": "نمایش دکمه‌ ای جهت ترجمه‌ متن انتخاب شده"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "محل نمایش متن ترجمه‌شده"
+    "message": "حالت نمایش ترجمه"
   },
   "lbldontsortresults": {
     "message": "نتایج گوگل ترنسلیت را مرتب نکن"

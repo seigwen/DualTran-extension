@@ -197,7 +197,7 @@
     "message": "Eyða þýðingarskyndiminni"
   },
   "displayTranslatedTextInNewLine": {
-    "message": "ný lína fyrir neðan upprunalega textann"
+    "message": "Tvítyngd sýn"
   },
   "doYouWantOverwriteAllSettings": {
     "message": "Viltu yfirskrifa allar núverandi stillingar með því að nota öryggisafritsgögnin?"
@@ -509,7 +509,7 @@
     "message": "Sýna upprunalegan texta þegar þú sveimar yfir"
   },
   "lblShowOriginalTextWhenHoveringNote": {
-    "message": "Tekur aðeins gildi þegar \"Hvar á að birta þýddan texta\" er stillt á \"Skipta út upprunalegum texta fyrir þýddan texta\"."
+    "message": "Tekur aðeins gildi þegar „Birtistilling þýðingar“ er stillt á „Skipta út upprunatexta fyrir þýðan texta“."
   },
   "lblShowTranslateSelectedButton": {
     "message": "Sýna hnappinn til að þýða valda textann"
@@ -624,7 +624,7 @@
     "description": "Line-break mode option: short paragraphs show the translation inline, longer paragraphs on a new line"
   },
   "lblWhereToDisplayTranslatedText": {
-    "message": "Hvar á að birta þýdda textann"
+    "message": "Birtistilling þýðingar"
   },
   "lbldontsortresults": {
     "message": "Ekki flokka niðurstöður Google Þýðingar"

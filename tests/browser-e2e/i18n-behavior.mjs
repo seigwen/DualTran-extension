@@ -59,10 +59,14 @@ const EXPECTED_TEXTS = {
   "zh-CN": {
     lblSettings: "设置",
     lblAiProvider: "AI 提供商",
+    displayModeLabel: "译文显示方式",
+    bilingualOption: "双语对照",
   },
   "en": {
     lblSettings: "Settings",
     lblAiProvider: "AI provider",
+    displayModeLabel: "Translation display mode",
+    bilingualOption: "Bilingual view",
   },
 };
 
@@ -89,6 +93,29 @@ const EXPECTED_AI_PANEL = {
     addModelTitle: "Add a custom model",
   },
 };
+
+/** 读取「译文显示方式」设置项的 label 与 newLine 选项文案（i18n 渲染后的真实文本）。 */
+async function readDisplayModeCopy(page) {
+  return page.evaluate(() => ({
+    label: (document.querySelector('[data-i18n="lblWhereToDisplayTranslatedText"]')?.textContent ?? "").trim(),
+    bilingualOption: (document.querySelector('#whereToDisplayTranslatedText option[value="newLine"]')?.textContent ?? "").trim(),
+  }));
+}
+
+/** 断言「译文显示方式」/「双语对照」文案（用户指定中文 + 英文源文案）。 */
+function assertDisplayModeCopy(actual, expected, stepPrefix) {
+  if (actual.label !== expected.displayModeLabel) {
+    throw new Error(
+      `${stepPrefix} lblWhereToDisplayTranslatedText 应为 "${expected.displayModeLabel}"，实际为 "${actual.label}"`
+    );
+  }
+  if (actual.bilingualOption !== expected.bilingualOption) {
+    throw new Error(
+      `${stepPrefix} displayTranslatedTextInNewLine 应为 "${expected.bilingualOption}"，实际为 "${actual.bilingualOption}"`
+    );
+  }
+  console.log(`  ${stepPrefix} 设置文案 = "${actual.label}" / "${actual.bilingualOption}" ✓`);
+}
 
 /**
  * 等待 AI 面板的动态 label 离开静态初始值（provider 面板就绪）。
@@ -198,6 +225,9 @@ async function i1ChineseLocale(scope) {
     }
     console.log(`  [I1] lblAiProvider 中文正确 ✓`);
 
+    // 设置项文案：译文显示方式 / 双语对照（用户指定中文）
+    assertDisplayModeCopy(await readDisplayModeCopy(page), EXPECTED_TEXTS["zh-CN"], "[I1]");
+
     // #155：AI 面板动态文案（$PROVIDER_NAME$ 替换后的 label / 帮助链接 / tooltip）
     await seedOpenAiProvider(page);
     await waitForAiPanelReady(page);
@@ -257,6 +287,9 @@ async function i2EnglishLocale(scope) {
       );
     }
     console.log(`  [I2] lblAiProvider 英文正确 ✓`);
+
+    // 设置项文案（英文源）：Translation display mode / Bilingual view
+    assertDisplayModeCopy(await readDisplayModeCopy(page), EXPECTED_TEXTS.en, "[I2]");
 
     // #155：en 断言兼防 $PROVIDER_NAME$ 字面泄漏（相等断言天然覆盖）
     await seedOpenAiProvider(page);
