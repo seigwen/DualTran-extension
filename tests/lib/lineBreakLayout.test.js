@@ -14,6 +14,8 @@ import {
   LINE_BREAK_MODE_SMART,
   SMART_LINE_MIN_TEXT_COUNT,
   SMART_LINE_MIN_WORD_COUNT,
+  INLINE_DISPLAY_VALUES,
+  isBlockBoundaryDisplay,
   isFlexDisplay,
   isSmartLineInline,
   resolveLineBreakLayout,
@@ -25,6 +27,49 @@ describe("lineBreakLayout constants", () => {
     expect(SMART_LINE_MIN_WORD_COUNT).toBe(4);
     expect(LINE_BREAK_MODE_ALWAYS).toBe("always");
     expect(LINE_BREAK_MODE_SMART).toBe("smart");
+  });
+});
+
+describe("isBlockBoundaryDisplay (Immersive Translate paragraph boundary rule)", () => {
+  it("treats block-level computed displays as translation block boundaries", () => {
+    for (const display of [
+      "block",
+      "flex",
+      "grid",
+      "list-item",
+      "table",
+      "table-cell",
+      "flow-root",
+      "-webkit-box",
+    ]) {
+      expect(isBlockBoundaryDisplay(display)).toBe(true);
+    }
+  });
+
+  it("treats inline-level computed displays as non-boundaries", () => {
+    for (const display of [
+      "inline",
+      "inline-block",
+      "inline-flex",
+      "inline-grid",
+      "inline-table",
+      "contents",
+      "ruby",
+      "math",
+      "inline-math",
+    ]) {
+      expect(isBlockBoundaryDisplay(display)).toBe(false);
+    }
+    expect(INLINE_DISPLAY_VALUES).toContain("inline-block");
+    expect(INLINE_DISPLAY_VALUES).toContain("contents");
+  });
+
+  it("treats display:none, empty and non-string values as non-boundaries", () => {
+    expect(isBlockBoundaryDisplay("none")).toBe(false);
+    expect(isBlockBoundaryDisplay("")).toBe(false);
+    expect(isBlockBoundaryDisplay(null)).toBe(false);
+    expect(isBlockBoundaryDisplay(undefined)).toBe(false);
+    expect(isBlockBoundaryDisplay(42)).toBe(false);
   });
 });
 

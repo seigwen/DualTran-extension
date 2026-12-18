@@ -22,12 +22,42 @@
       background: #fff;
     }
     #nav-dot { width: 12px; height: 12px; border-radius: 50%; background: #2563eb; flex: 0 0 auto; }
+    #sidebar-link-panel { width: 300px; }
+    #nav-link {
+      display: flex;
+      box-sizing: border-box;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      width: 240px;
+      padding: 0 12px;
+      font-size: 12px;
+      border: 1px solid #888;
+      text-decoration: none;
+      color: #111;
+    }
+    #nav-link-label {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     #grid-panel { width: 360px; }
     #grid-row {
       display: grid;
       grid-template-columns: 140px 1fr;
       gap: 8px;
       height: 32px;
+      font-size: 12px;
+      align-items: center;
+    }
+    #grid-direct-panel { width: 360px; }
+    #grid-direct {
+      display: grid;
+      grid-template-columns: 1fr;
+      height: 24px;
       font-size: 12px;
       align-items: center;
     }
@@ -71,11 +101,25 @@
   </div>
 
   <div class="section">
+    <div id="sidebar-link-panel">
+      <a id="nav-link" href="#">
+        <span id="nav-link-label">Tasks</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
     <div id="grid-panel">
       <div id="grid-row">
         <span>Grid task title</span>
         <span>DUAA-7</span>
       </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div id="grid-direct-panel">
+      <div id="grid-direct">Direct grid text must still be relocated out of the grid.</div>
     </div>
   </div>
 
