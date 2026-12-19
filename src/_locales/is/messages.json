@@ -912,5 +912,289 @@
   },
   "uiDirection": {
     "message": "ltr"
+  },
+  "navVideoSubtitles": {
+    "message": "Myndatextar",
+    "description": "Settings sidebar entry: the video subtitle settings page"
+  },
+  "videoSubtitlePageTitle": {
+    "message": "Myndatextar",
+    "description": "Heading of the video subtitle settings page"
+  },
+  "videoSubtitlePageDesc": {
+    "message": "Birtir tvítyngda myndatexta inni í myndspilaranum. Sjálfgefið er að hann sé óvirkur.",
+    "description": "Intro text of the video subtitle settings page"
+  },
+  "videoSubtitleEnabled": {
+    "message": "Virkja myndatexta",
+    "description": "Master switch for the video subtitle feature"
+  },
+  "videoSubtitleGroupAutoEnable": {
+    "message": "Sjálfvirk virkjun",
+    "description": "Settings group heading for automatic subtitle translation toggles"
+  },
+  "videoSubtitleAutoEnable": {
+    "message": "Þýða myndatexta sjálfkrafa þegar þeir eru greindir",
+    "description": "Toggle: start translating automatically when subtitles are detected"
+  },
+  "videoSubtitleQuickButton": {
+    "message": "Sýna flýtihnapp fyrir stillingar myndatexta",
+    "description": "Toggle: show the in-player subtitle quick button"
+  },
+  "videoSubtitleYoutubeAutoEnable": {
+    "message": "Virkja sjálfkrafa myndatextaþýðingu á YouTube",
+    "description": "Toggle: YouTube-specific override of auto-enable"
+  },
+  "videoSubtitleGroupService": {
+    "message": "Þýðingarþjónusta myndatexta",
+    "description": "Settings group heading for the subtitle translation service"
+  },
+  "videoSubtitleService": {
+    "message": "Þýðingarþjónusta myndatexta",
+    "description": "Label for the subtitle translation service selector"
+  },
+  "videoSubtitleServiceGoogle": {
+    "message": "Google Translate (ókeypis)",
+    "description": "Service option: free Google translation"
+  },
+  "videoSubtitleServiceAi": {
+    "message": "AI-þýðing (núverandi AI-stillingar)",
+    "description": "Service option: use the configured AI provider"
+  },
+  "videoSubtitleOpenAiSettings": {
+    "message": "Opna AI-stillingar",
+    "description": "Link to the AI settings section"
+  },
+  "videoSubtitleAiCurrent": {
+    "message": "Núverandi AI-þjónusta",
+    "description": "Label shown before the configured provider/model name"
+  },
+  "videoSubtitleAiNotConfigured": {
+    "message": "Enginn AI-veitandi er stilltur ennþá.",
+    "description": "Hint shown when the AI service is selected but no provider is configured"
+  },
+  "videoSubtitleGroupDisplay": {
+    "message": "Birting myndatexta",
+    "description": "Settings group heading for subtitle display options"
+  },
+  "videoSubtitleDisplayMode": {
+    "message": "Birtingastillmynd myndatexta",
+    "description": "Label for the subtitle display mode selector"
+  },
+  "videoSubtitleDisplayModeDual": {
+    "message": "Tvítyngdir myndatextar",
+    "description": "Display option: show original and translation"
+  },
+  "videoSubtitleDisplayModeTranslation": {
+    "message": "Aðeins þýðing",
+    "description": "Display option: show translation only"
+  },
+  "videoSubtitleDisplayModeInherit": {
+    "message": "Fylgja birtingarstillingu síðuþýðingar",
+    "description": "Display option: use the page translation display mode"
+  },
+  "videoSubtitleTranslationPosition": {
+    "message": "Röð skýringartexta",
+    "description": "Label for the subtitle line order selector"
+  },
+  "videoSubtitleSourceFirst": {
+    "message": "Upprunalegur texti fyrir ofan þýðingu",
+    "description": "Order option: original line first"
+  },
+  "videoSubtitleTranslationFirst": {
+    "message": "Þýðing fyrir ofan upprunalegan texta",
+    "description": "Order option: translation line first"
+  },
+  "videoSubtitleLearningMode": {
+    "message": "Virkja námsham (svæfdu skýringartextana til að sýna þýðingu)",
+    "description": "Toggle: hide translation until hover"
+  },
+  "videoSubtitleGroupSource": {
+    "message": "Þýðingar og uppruni skýringartexta",
+    "description": "Settings group heading for subtitle source options"
+  },
+  "videoSubtitleHumanPreferred": {
+    "message": "Valkjast skýringartexta skrifaða af mönnum",
+    "description": "Toggle: prefer a human track over ASR when both exist"
+  },
+  "videoSubtitleFilterAmbient": {
+    "message": "Einbeita skýringartextum að samtölum (fjarlægja merki um umhverfishljóð)",
+    "description": "Toggle: filter ambient annotations like (music) from subtitles"
+  },
+  "videoSubtitleGroupYoutube": {
+    "message": "YouTube-kjörstillingar",
+    "description": "Settings group heading for YouTube-only options"
+  },
+  "videoSubtitleYoutubePreTranslate": {
+    "message": "Nota DualTran til að þýða YouTube-skýringartexta",
+    "description": "Toggle: prefer DualTran translation over YouTube platform translation"
+  },
+  "videoSubtitleYoutubeMergeAsr": {
+    "message": "Sameina stuttar sjálfvirkt búna YouTube-skýringartextalínur",
+    "description": "Toggle: merge fragmented ASR cues before translating"
+  },
+  "videoSubtitleGroupStyles": {
+    "message": "Stíll skýringartexta",
+    "description": "Settings group heading for subtitle style editors"
+  },
+  "videoSubtitleStylesNote": {
+    "message": "Stílnum er beitt á öll studd myndsíðukerfi.",
+    "description": "Hint under the subtitle style heading"
+  },
+  "videoSubtitleSourceStyle": {
+    "message": "Stíll upprunalega texta",
+    "description": "Panel title: style of the original subtitle line"
+  },
+  "videoSubtitleTranslationStyle": {
+    "message": "Stíll þýðingar",
+    "description": "Panel title: style of the translation subtitle line"
+  },
+  "videoSubtitleBackgroundStyle": {
+    "message": "Bakgrundsstíll",
+    "description": "Panel title: subtitle background style"
+  },
+  "videoSubtitleFontFamily": {
+    "message": "Letur",
+    "description": "Label for a font family selector"
+  },
+  "videoSubtitleFontSize": {
+    "message": "Leturstærð",
+    "description": "Label for a font size slider"
+  },
+  "videoSubtitleFontWeight": {
+    "message": "Þyngd leturs",
+    "description": "Label for a font weight selector"
+  },
+  "videoSubtitleTextColor": {
+    "message": "Litur texta",
+    "description": "Label for a text color input"
+  },
+  "videoSubtitleBackgroundColor": {
+    "message": "Bakgrunslitur",
+    "description": "Label for the subtitle background color input"
+  },
+  "videoSubtitleBackgroundOpacity": {
+    "message": "Ógagnsæi bakgrunns",
+    "description": "Label for the subtitle background opacity slider"
+  },
+  "videoSubtitleTextShadow": {
+    "message": "Stíll á leturbrún",
+    "description": "Label for the character edge style selector"
+  },
+  "videoSubtitleTextShadowNone": {
+    "message": "Ekkert",
+    "description": "Character edge option: no edge"
+  },
+  "videoSubtitleTextShadowShadow": {
+    "message": "Skuggi",
+    "description": "Character edge option: drop shadow"
+  },
+  "videoSubtitleTextShadowRaised": {
+    "message": "Hækkað",
+    "description": "Character edge option: raised"
+  },
+  "videoSubtitleTextShadowDepressed": {
+    "message": "Niðursokkið",
+    "description": "Character edge option: depressed"
+  },
+  "videoSubtitleTextShadowOutline": {
+    "message": "Útlína",
+    "description": "Character edge option: outline"
+  },
+  "videoSubtitleResetStyle": {
+    "message": "Endurstilla stíl",
+    "description": "Button: restore default style for a style panel"
+  },
+  "videoSubtitleFontSerif": {
+    "message": "Serif",
+    "description": "Font family option: serif"
+  },
+  "videoSubtitleFontSansSerif": {
+    "message": "Sans-serif",
+    "description": "Font family option: sans-serif"
+  },
+  "videoSubtitleFontMonospace": {
+    "message": "Jafnbreitt letur",
+    "description": "Font family option: monospace"
+  },
+  "videoSubtitlePreview": {
+    "message": "Forskoðun",
+    "description": "Label for the live subtitle style preview"
+  },
+  "videoSubtitlePreviewSourceText": {
+    "message": "Svona munu textaskýringarnar þínar líta út.",
+    "description": "Sample original subtitle text in the style preview"
+  },
+  "videoSubtitlePreviewTranslationText": {
+    "message": "Þetta er forskoðun þýðingarinnar.",
+    "description": "Sample translated subtitle text in the style preview"
+  },
+  "videoSubtitleGroupSites": {
+    "message": "Studdir vefir",
+    "description": "Settings group heading for the supported video site list"
+  },
+  "videoSubtitleSupportedSites": {
+    "message": "Studdir myndefnisvefir",
+    "description": "Heading of the supported video site list"
+  },
+  "videoSubtitleSiteYouTube": {
+    "message": "YouTube",
+    "description": "Supported site name: YouTube (brand name)"
+  },
+  "videoSubtitleSiteTypeVideo": {
+    "message": "Myndefni",
+    "description": "Site type column value for video sites"
+  },
+  "videoSubtitleRequestSite": {
+    "message": "Beiðni um nýtt myndefnisvef",
+    "description": "Button: open a prefilled GitHub issue to request a site"
+  },
+  "videoSubtitleRequestSiteBody": {
+    "message": "Ég óskaði eftir að DualTran textaskýringar styðji þennan vef:",
+    "description": "Prefilled GitHub issue body for requesting a new video site"
+  },
+  "videoSubtitleQuickTitle": {
+    "message": "Stillingar á texta myndbands",
+    "description": "Tooltip of the in-player quick subtitle button"
+  },
+  "videoSubtitleQuickButtonLabel": {
+    "message": "Texti",
+    "description": "Label of the in-player quick subtitle button"
+  },
+  "videoSubtitleQuickSettings": {
+    "message": "Stillingar á texta...",
+    "description": "Quick panel button: open the video subtitle settings page"
+  },
+  "videoSubtitleQuickNeverShow": {
+    "message": "Ekki sýna þennan hnapp",
+    "description": "Quick panel button: hide the quick subtitle button"
+  },
+  "videoSubtitleQuickDisableThisTime": {
+    "message": "Slökkva á þessu myndbandi",
+    "description": "Quick panel button: disable subtitles for this video only"
+  },
+  "videoSubtitleQuickEnableThisTime": {
+    "message": "Kveikja á þessu myndbandi",
+    "description": "Quick panel button: enable subtitles for this video only"
+  },
+  "videoSubtitleTranslationFontSize": {
+    "message": "Leturstærð þýðingar",
+    "description": "Quick panel label: translation font size slider"
+  },
+  "videoSubtitleNoSubtitles": {
+    "message": "Þetta myndband er ekki með texta",
+    "description": "Status shown when the current video has no subtitle track"
+  },
+  "videoSubtitleLiveUnsupported": {
+    "message": "Bein útsendingar eru ekki studdar ennþá",
+    "description": "Status shown for live videos"
+  },
+  "videoSubtitleTranslationError": {
+    "message": "Þýðing á texta mistekst",
+    "description": "Generic subtitle translation failure message"
+  },
+  "videoSubtitleAiProviderMissing": {
+    "message": "Veldu AI-veitu í stillingum áður en þýtt er.",
+    "description": "Error shown when AI subtitle translation runs without a provider"
   }
 }

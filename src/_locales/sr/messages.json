@@ -912,5 +912,289 @@
   },
   "uiDirection": {
     "message": "ltr"
+  },
+  "navVideoSubtitles": {
+    "message": "Титлови на видеу",
+    "description": "Settings sidebar entry: the video subtitle settings page"
+  },
+  "videoSubtitlePageTitle": {
+    "message": "Титлови на видеу",
+    "description": "Heading of the video subtitle settings page"
+  },
+  "videoSubtitlePageDesc": {
+    "message": "Приказ двојезичних титлова унутар видео плејера. Подразумевано искључено.",
+    "description": "Intro text of the video subtitle settings page"
+  },
+  "videoSubtitleEnabled": {
+    "message": "Омогући титлове на видеу",
+    "description": "Master switch for the video subtitle feature"
+  },
+  "videoSubtitleGroupAutoEnable": {
+    "message": "Аутоматско омогућавање",
+    "description": "Settings group heading for automatic subtitle translation toggles"
+  },
+  "videoSubtitleAutoEnable": {
+    "message": "Аутоматски преводи титлове када се детектују",
+    "description": "Toggle: start translating automatically when subtitles are detected"
+  },
+  "videoSubtitleQuickButton": {
+    "message": "Прикажи брзо дугме за подешавања титлова",
+    "description": "Toggle: show the in-player subtitle quick button"
+  },
+  "videoSubtitleYoutubeAutoEnable": {
+    "message": "Аутоматски омогући превођење титлова на YouTube-у",
+    "description": "Toggle: YouTube-specific override of auto-enable"
+  },
+  "videoSubtitleGroupService": {
+    "message": "Услуга превођења титлова",
+    "description": "Settings group heading for the subtitle translation service"
+  },
+  "videoSubtitleService": {
+    "message": "Услуга превођења титлова",
+    "description": "Label for the subtitle translation service selector"
+  },
+  "videoSubtitleServiceGoogle": {
+    "message": "Google Преводилац (бесплатно)",
+    "description": "Service option: free Google translation"
+  },
+  "videoSubtitleServiceAi": {
+    "message": "AI превођење (текућа AI подешавања)",
+    "description": "Service option: use the configured AI provider"
+  },
+  "videoSubtitleOpenAiSettings": {
+    "message": "Отвори AI подешавања",
+    "description": "Link to the AI settings section"
+  },
+  "videoSubtitleAiCurrent": {
+    "message": "Текући AI сервис",
+    "description": "Label shown before the configured provider/model name"
+  },
+  "videoSubtitleAiNotConfigured": {
+    "message": "Још није подешен ниједан AI провајдер.",
+    "description": "Hint shown when the AI service is selected but no provider is configured"
+  },
+  "videoSubtitleGroupDisplay": {
+    "message": "Приказ титлова",
+    "description": "Settings group heading for subtitle display options"
+  },
+  "videoSubtitleDisplayMode": {
+    "message": "Режим приказа титлова",
+    "description": "Label for the subtitle display mode selector"
+  },
+  "videoSubtitleDisplayModeDual": {
+    "message": "Двојезични титлови",
+    "description": "Display option: show original and translation"
+  },
+  "videoSubtitleDisplayModeTranslation": {
+    "message": "Само превод",
+    "description": "Display option: show translation only"
+  },
+  "videoSubtitleDisplayModeInherit": {
+    "message": "Прати режим превођења странице",
+    "description": "Display option: use the page translation display mode"
+  },
+  "videoSubtitleTranslationPosition": {
+    "message": "Редослед титлова",
+    "description": "Label for the subtitle line order selector"
+  },
+  "videoSubtitleSourceFirst": {
+    "message": "Оригинал изнад превода",
+    "description": "Order option: original line first"
+  },
+  "videoSubtitleTranslationFirst": {
+    "message": "Превод изнад оригинала",
+    "description": "Order option: translation line first"
+  },
+  "videoSubtitleLearningMode": {
+    "message": "Омогући режим учења (прелазом преко титлова се открива превод)",
+    "description": "Toggle: hide translation until hover"
+  },
+  "videoSubtitleGroupSource": {
+    "message": "Превод и извор титлова",
+    "description": "Settings group heading for subtitle source options"
+  },
+  "videoSubtitleHumanPreferred": {
+    "message": "Дај предност људским титловима",
+    "description": "Toggle: prefer a human track over ASR when both exist"
+  },
+  "videoSubtitleFilterAmbient": {
+    "message": "Фокусирај титлове на дијалог (уклони ознаке амбијенталних звукова)",
+    "description": "Toggle: filter ambient annotations like (music) from subtitles"
+  },
+  "videoSubtitleGroupYoutube": {
+    "message": "Посебне поставке за YouTube",
+    "description": "Settings group heading for YouTube-only options"
+  },
+  "videoSubtitleYoutubePreTranslate": {
+    "message": "Користи DualTran за превод YouTube титлова",
+    "description": "Toggle: prefer DualTran translation over YouTube platform translation"
+  },
+  "videoSubtitleYoutubeMergeAsr": {
+    "message": "Споји кратке аутоматски генерисане линије YouTube титлова",
+    "description": "Toggle: merge fragmented ASR cues before translating"
+  },
+  "videoSubtitleGroupStyles": {
+    "message": "Стил титлова",
+    "description": "Settings group heading for subtitle style editors"
+  },
+  "videoSubtitleStylesNote": {
+    "message": "Стилови се примењују на све подржане видео сајтове.",
+    "description": "Hint under the subtitle style heading"
+  },
+  "videoSubtitleSourceStyle": {
+    "message": "Стил оригиналног текста",
+    "description": "Panel title: style of the original subtitle line"
+  },
+  "videoSubtitleTranslationStyle": {
+    "message": "Стил превода",
+    "description": "Panel title: style of the translation subtitle line"
+  },
+  "videoSubtitleBackgroundStyle": {
+    "message": "Стил позадине",
+    "description": "Panel title: subtitle background style"
+  },
+  "videoSubtitleFontFamily": {
+    "message": "Фонт",
+    "description": "Label for a font family selector"
+  },
+  "videoSubtitleFontSize": {
+    "message": "Величина фонта",
+    "description": "Label for a font size slider"
+  },
+  "videoSubtitleFontWeight": {
+    "message": "Дебљина фонта",
+    "description": "Label for a font weight selector"
+  },
+  "videoSubtitleTextColor": {
+    "message": "Боја текста",
+    "description": "Label for a text color input"
+  },
+  "videoSubtitleBackgroundColor": {
+    "message": "Боја позадине",
+    "description": "Label for the subtitle background color input"
+  },
+  "videoSubtitleBackgroundOpacity": {
+    "message": "Непровидност позадине",
+    "description": "Label for the subtitle background opacity slider"
+  },
+  "videoSubtitleTextShadow": {
+    "message": "Стил ивице знакова",
+    "description": "Label for the character edge style selector"
+  },
+  "videoSubtitleTextShadowNone": {
+    "message": "Без",
+    "description": "Character edge option: no edge"
+  },
+  "videoSubtitleTextShadowShadow": {
+    "message": "Сенка",
+    "description": "Character edge option: drop shadow"
+  },
+  "videoSubtitleTextShadowRaised": {
+    "message": "Изразито",
+    "description": "Character edge option: raised"
+  },
+  "videoSubtitleTextShadowDepressed": {
+    "message": "Удубљено",
+    "description": "Character edge option: depressed"
+  },
+  "videoSubtitleTextShadowOutline": {
+    "message": "Контура",
+    "description": "Character edge option: outline"
+  },
+  "videoSubtitleResetStyle": {
+    "message": "Ресетуј стил",
+    "description": "Button: restore default style for a style panel"
+  },
+  "videoSubtitleFontSerif": {
+    "message": "Serif",
+    "description": "Font family option: serif"
+  },
+  "videoSubtitleFontSansSerif": {
+    "message": "Sans-serif",
+    "description": "Font family option: sans-serif"
+  },
+  "videoSubtitleFontMonospace": {
+    "message": "Monospace",
+    "description": "Font family option: monospace"
+  },
+  "videoSubtitlePreview": {
+    "message": "Преглед",
+    "description": "Label for the live subtitle style preview"
+  },
+  "videoSubtitlePreviewSourceText": {
+    "message": "Овако ће изгледати ваши титлови.",
+    "description": "Sample original subtitle text in the style preview"
+  },
+  "videoSubtitlePreviewTranslationText": {
+    "message": "Ово је преглед превода.",
+    "description": "Sample translated subtitle text in the style preview"
+  },
+  "videoSubtitleGroupSites": {
+    "message": "Подржани сајтови",
+    "description": "Settings group heading for the supported video site list"
+  },
+  "videoSubtitleSupportedSites": {
+    "message": "Подржани видео сајтови",
+    "description": "Heading of the supported video site list"
+  },
+  "videoSubtitleSiteYouTube": {
+    "message": "YouTube",
+    "description": "Supported site name: YouTube (brand name)"
+  },
+  "videoSubtitleSiteTypeVideo": {
+    "message": "Видео",
+    "description": "Site type column value for video sites"
+  },
+  "videoSubtitleRequestSite": {
+    "message": "Захтевајте нови видео сајт",
+    "description": "Button: open a prefilled GitHub issue to request a site"
+  },
+  "videoSubtitleRequestSiteBody": {
+    "message": "Желео бих да DualTran видео титлови подрже овај сајт:",
+    "description": "Prefilled GitHub issue body for requesting a new video site"
+  },
+  "videoSubtitleQuickTitle": {
+    "message": "Подешавања титлова видеа",
+    "description": "Tooltip of the in-player quick subtitle button"
+  },
+  "videoSubtitleQuickButtonLabel": {
+    "message": "Титлови",
+    "description": "Label of the in-player quick subtitle button"
+  },
+  "videoSubtitleQuickSettings": {
+    "message": "Подешавања титлова...",
+    "description": "Quick panel button: open the video subtitle settings page"
+  },
+  "videoSubtitleQuickNeverShow": {
+    "message": "Не приказуј ово дугме",
+    "description": "Quick panel button: hide the quick subtitle button"
+  },
+  "videoSubtitleQuickDisableThisTime": {
+    "message": "Искључи за овај видео",
+    "description": "Quick panel button: disable subtitles for this video only"
+  },
+  "videoSubtitleQuickEnableThisTime": {
+    "message": "Укључи за овај видео",
+    "description": "Quick panel button: enable subtitles for this video only"
+  },
+  "videoSubtitleTranslationFontSize": {
+    "message": "Величина фонта превода",
+    "description": "Quick panel label: translation font size slider"
+  },
+  "videoSubtitleNoSubtitles": {
+    "message": "Овај видео нема титлове",
+    "description": "Status shown when the current video has no subtitle track"
+  },
+  "videoSubtitleLiveUnsupported": {
+    "message": "Преноси уживо још нису подржани",
+    "description": "Status shown for live videos"
+  },
+  "videoSubtitleTranslationError": {
+    "message": "Превођење титлова није успело",
+    "description": "Generic subtitle translation failure message"
+  },
+  "videoSubtitleAiProviderMissing": {
+    "message": "Изаберите AI добављача у подешавањима пре превођења.",
+    "description": "Error shown when AI subtitle translation runs without a provider"
   }
 }

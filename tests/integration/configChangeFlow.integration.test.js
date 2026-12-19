@@ -87,6 +87,20 @@ const expectedConfigKeys = [
   "googleGeminiApiBase",
   "deepSeekApiBase",
   "grokApiBase",
+  "videoSubtitleEnabled",
+  "videoSubtitleAutoEnable",
+  "videoSubtitleQuickButton",
+  "videoSubtitleYoutubeAutoEnable",
+  "videoSubtitleService",
+  "videoSubtitleDisplayMode",
+  "videoSubtitleTranslationPosition",
+  "videoSubtitleLearningMode",
+  "videoSubtitleHumanPreferred",
+  "videoSubtitleFilterAmbient",
+  "videoSubtitleYoutubePreTranslate",
+  "videoSubtitleYoutubeMergeAsr",
+  "videoSubtitleStyle",
+  "videoSubtitleSiteOverrides",
 ];
 
 const mockState = vi.hoisted(() => ({

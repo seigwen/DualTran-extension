@@ -359,6 +359,15 @@ select {
     min-height: 44px;
   }
 
+  #videoSubtitles input[type="color"] {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  #videoSubtitles .w3-button {
+    min-height: 44px;
+  }
+
   .dt-color-row {
     display: flex;
     flex-direction: column;
@@ -569,6 +578,14 @@ select {
   #feedback button {
     min-height: 48px;
     margin: 8px 0 0;
+  }
+
+  #videoSubtitles input[type="color"] {
+    min-height: 48px;
+  }
+
+  #videoSubtitles .w3-button {
+    min-height: 48px;
   }
 
   #deleteTranslationCache,

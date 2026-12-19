@@ -164,6 +164,13 @@ newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md�
 - **replaceOriginal：** 不生成 `<translated>` / layout 结构（负向）。
 - **参考实现：** `tests/lib/lineBreakLayout.test.js`（含 `isBlockBoundaryDisplay`）、`tests/contentScript/translatedLayout.test.js`、`tests/contentScript/bilingualLayout.aiUiState.test.js`、`tests/contentScript/pageTranslator.integration.test.js`「bilingual line-break layout — always/smart mode」+「IT block segmentation parity」、E2E `tests/browser-e2e/bilingual-linebreak.mjs` + `tests/browser-e2e/translation-layout.mjs`（独立分段 + 141 grid-direct 迁移 + inline-flex inline）。
 
+### 视频字幕（Video Subtitles，plan 148 / DUAA-26）
+
+- **单元（纯函数，`src/core/videoSubtitle/*`）：** `tests/videoSubtitle/parsers.test.js` / `cues.test.js` / `batch.test.js` / `style.test.js` / `sites.test.js`。
+- **jsdom 集成（控制器）：** `tests/videoSubtitle/content.integration.test.js` — opt-in 生命周期、双语/仅译文/跟随网页翻译、顺序/学习模式/样式变量、ASR 合并/环境音过滤/人工字幕优先、目标语言同语不翻译、SPA 换视频、平台机翻 tlang 对齐、AI `<译泽>` 协议 + 拆半重试、Google 失败冷却、快捷面板。
+- **E2E：** `tests/browser-e2e/video-subtitle.mjs`（fixture `extra/e2e/video-subtitle.html`，`page.route` 挂到 `https://www.youtube.com/video-subtitle-fixture`；`needsMock=false`，Google 用 SW fetch mock）— 默认关零请求、覆盖层/原生字幕隐藏、显示模式/顺序/样式实时生效、快捷面板、总开关关恢复、options 持久化 + 预览 + 重置。**注意：** fixture 的 `targetLanguages` 必须包含目标语言（`twpConfig` 加载时会把不在 `targetLanguages` 里的 `targetLanguage` 重置为 `targetLanguages[0]`，否则会误判为同语轨而跳过翻译）。
+- **不变量：** 默认关时零 host / 零 timedtext 请求；`videoSubtitleStyle` 写回必须经 `normalizeVideoSubtitleStyle`（存储恒为规范化值）；覆盖层文本只走 `textContent`；同语言字幕轨 `skipTranslation=true` 不发翻译请求。
+
 ### 空译文失败不变量（Blank Translation Result Invariants，#259）
 
 非空源文（trim 后非空）的空/纯空白译文是**引擎失败**，不是成功译文——负向不变量：禁止把空串写入 `.dualtran-google` / 显示空 `<translated>` 块（newLine 的 `<translated>` 必须保持 `display:none` 且探针高度不增加）、禁止清空 replaceOriginal 源文或属性值、禁止写入持久缓存、禁止把空行 outcome 报成 complete。
@@ -524,6 +531,8 @@ newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md�
 | singletonBtnGroup | shell | 单元 + E2E ×2 触发 | `singletonBtnGroup.test.js`「快照空壳 shell」+「lazy trigger: shell host + NO interaction」；`self-heal-matrix.mjs` shell 行 |
 | singletonBtnGroup | healthy | 单元（负向对照）+ E2E（同实例标记法） | `singletonBtnGroup.test.js`「healthy host + 悬停 → 不重建」；`self-heal-matrix.mjs` healthy 对照行 |
 | singletonBtnGroup | duplicate | 单元（双 flavor + 懒触发保持）+ E2E ×2 触发 | `singletonBtnGroup.test.js`「duplicate hosts」3 个（健康优先 / 空壳优先 / NO interaction 保持）；`self-heal-matrix.mjs` duplicate 行 |
+| controller | absent | 单元 + E2E | `content.integration.test.js`「does nothing at all when videoSubtitleEnabled is false」+「deactivates cleanly: removes host, native hiding and restores DOM」；`video-subtitle.mjs` 第 1/5 步 |
+| controller | healthy | 单元 + E2E | `content.integration.test.js`「activates on enable, mounts the overlay and hides native captions once cues exist」及同文件其余 18 格；`video-subtitle.mjs` 第 2–4/6 步 |
 
 **注入器（S2, issue #49）：** `injectHostState(page, component, state)` / `readHostState(page, component)` 落 `tests/browser-e2e/setup.mjs`——DOM 形状直造失败态，不复现旅程。复用 2 处：`self-heal-matrix.mjs`（主矩阵）+ `navigation-recovery.mjs`（Scene 1 Step 5）。
 

@@ -76,6 +76,31 @@ const state = vi.hoisted(() => {
     deepSeekModel: "",
     apiKeyGrok: "",
     grokModel: "",
+    videoSubtitleEnabled: false,
+    videoSubtitleAutoEnable: true,
+    videoSubtitleQuickButton: true,
+    videoSubtitleYoutubeAutoEnable: true,
+    videoSubtitleService: "google",
+    videoSubtitleDisplayMode: "dual",
+    videoSubtitleTranslationPosition: "bottom",
+    videoSubtitleLearningMode: false,
+    videoSubtitleHumanPreferred: true,
+    videoSubtitleFilterAmbient: true,
+    videoSubtitleYoutubePreTranslate: true,
+    videoSubtitleYoutubeMergeAsr: true,
+    videoSubtitleStyle: {
+      sourceFontFamily: "none",
+      sourceFontSize: 100,
+      sourceFontWeight: "400",
+      sourceTextColor: "#FFFFFF",
+      translationFontFamily: "none",
+      translationFontSize: 100,
+      translationFontWeight: "400",
+      translationTextColor: "#FFFFFF",
+      backgroundColor: "#080808",
+      backgroundOpacity: 75,
+      textShadowType: "shadow",
+    },
   });
 
   const configValues = defaultConfigValues();
@@ -404,6 +429,7 @@ function createOptionsDom() {
       <a href="#languages">Languages</a>
       <a href="#sites">Sites</a>
       <a href="#translations">Translations</a>
+      <a href="#videoSubtitles">Video subtitles</a>
       <a href="#ai">AI</a>
       <a href="#style">Style</a>
       <a href="#hotkeys">Hotkeys</a>
@@ -414,6 +440,7 @@ function createOptionsDom() {
     <section id="languages"></section>
     <section id="sites"></section>
     <section id="translations"></section>
+    <section id="videoSubtitles"></section>
     <section id="ai"></section>
     <section id="style"></section>
     <section id="hotkeys"></section>
@@ -545,6 +572,54 @@ function createOptionsDom() {
     <input id="openRouterApiBase" />
     <input id="openRouterReferer" />
     <input id="openRouterTitle" />
+
+    <input id="videoSubtitleEnabled" type="checkbox" />
+    <input id="videoSubtitleAutoEnable" type="checkbox" />
+    <input id="videoSubtitleQuickButton" type="checkbox" />
+    <input id="videoSubtitleYoutubeAutoEnable" type="checkbox" />
+    <select id="videoSubtitleService">
+      <option value="google">google</option>
+      <option value="ai">ai</option>
+    </select>
+    <p id="videoSubtitleAiInfo"></p>
+    <p id="videoSubtitleAiSettingsRow"><a id="videoSubtitleOpenAiSettings" href="#ai">AI settings</a></p>
+    <select id="videoSubtitleDisplayMode">
+      <option value="dual">dual</option>
+      <option value="translation">translation</option>
+      <option value="inherit">inherit</option>
+    </select>
+    <select id="videoSubtitleTranslationPosition">
+      <option value="bottom">bottom</option>
+      <option value="top">top</option>
+    </select>
+    <select id="videoSubtitleTranslationPositionStyle">
+      <option value="bottom">bottom</option>
+      <option value="top">top</option>
+    </select>
+    <input id="videoSubtitleLearningMode" type="checkbox" />
+    <input id="videoSubtitleHumanPreferred" type="checkbox" />
+    <input id="videoSubtitleFilterAmbient" type="checkbox" />
+    <input id="videoSubtitleYoutubePreTranslate" type="checkbox" />
+    <input id="videoSubtitleYoutubeMergeAsr" type="checkbox" />
+    <select id="videoSubtitleSourceFontFamily"><option value="none">none</option><option value="serif">serif</option></select>
+    <input id="videoSubtitleSourceFontSize" type="range" min="50" max="200" />
+    <output id="videoSubtitleSourceFontSizeValue"></output>
+    <select id="videoSubtitleSourceFontWeight"><option value="400">400</option><option value="700">700</option></select>
+    <input id="videoSubtitleSourceTextColor" type="color" />
+    <select id="videoSubtitleTranslationFontFamily"><option value="none">none</option><option value="serif">serif</option></select>
+    <input id="videoSubtitleTranslationFontSize" type="range" min="50" max="200" />
+    <output id="videoSubtitleTranslationFontSizeValue"></output>
+    <select id="videoSubtitleTranslationFontWeight"><option value="400">400</option><option value="700">700</option></select>
+    <input id="videoSubtitleTranslationTextColor" type="color" />
+    <input id="videoSubtitleBackgroundColor" type="color" />
+    <input id="videoSubtitleBackgroundOpacity" type="range" min="0" max="100" />
+    <output id="videoSubtitleBackgroundOpacityValue"></output>
+    <select id="videoSubtitleTextShadowType"><option value="shadow">shadow</option><option value="none">none</option></select>
+    <button id="videoSubtitleResetSourceStyle"></button>
+    <button id="videoSubtitleResetTranslationStyle"></button>
+    <button id="videoSubtitleResetBackgroundStyle"></button>
+    <div id="videoSubtitleStylePreview"><div class="dt-sub-line dt-source"></div><div class="dt-sub-line dt-translation"></div></div>
+    <button id="videoSubtitleRequestSite"></button>
   `;
 
   document.querySelectorAll("#aiProvider, #apiKeyOpenAI, #apiKeyOpenRouter, #apiKeyAnthropic, #apiKeyGoogleGemini, #apiKeyAzureOpenAI, #apiKeyDeepSeek, #apiKeyGrok").forEach((element) => {
@@ -2363,3 +2438,124 @@ describe("host conformance (SPEC 2.1.0)", () => {
 //   options page). Pinned by the missing-element cell above and the
 //   present-element negative; artifact level by
 //   tests/manifest/buildArtifactGuards.test.js N1.
+
+// ── Video subtitles section (plan 148 P1) ──────────────────────────────
+describe("video subtitle options (plan 148 P1)", () => {
+  it("initializes every control from config defaults and renders the style preview", async () => {
+    await loadOptionsModule();
+    expect(document.getElementById("videoSubtitleEnabled").checked).toBe(false);
+    expect(document.getElementById("videoSubtitleAutoEnable").checked).toBe(true);
+    expect(document.getElementById("videoSubtitleQuickButton").checked).toBe(true);
+    expect(document.getElementById("videoSubtitleYoutubeAutoEnable").checked).toBe(true);
+    expect(document.getElementById("videoSubtitleService").value).toBe("google");
+    expect(document.getElementById("videoSubtitleDisplayMode").value).toBe("dual");
+    expect(document.getElementById("videoSubtitleTranslationPosition").value).toBe("bottom");
+    expect(document.getElementById("videoSubtitleTranslationPositionStyle").value).toBe("bottom");
+    expect(document.getElementById("videoSubtitleFilterAmbient").checked).toBe(true);
+    expect(document.getElementById("videoSubtitleSourceFontSize").value).toBe("100");
+    expect(document.getElementById("videoSubtitleBackgroundOpacityValue").textContent).toBe("75%");
+    const preview = document.getElementById("videoSubtitleStylePreview");
+    expect(preview.style.getPropertyValue("--dt-sub-bg")).toBe("rgba(8, 8, 8, 0.75)");
+    expect(preview.style.getPropertyValue("--dt-sub-source-size")).toBe("20px");
+    expect(preview.classList.contains("dt-translation-first")).toBe(false);
+  });
+
+  it("persists toggles, service and display mode changes", async () => {
+    await loadOptionsModule();
+    const enabled = document.getElementById("videoSubtitleEnabled");
+    enabled.checked = true;
+    enabled.onchange({ target: enabled });
+    expect(state.configValues.videoSubtitleEnabled).toBe(true);
+
+    const service = document.getElementById("videoSubtitleService");
+    service.value = "ai";
+    service.onchange({ target: service });
+    expect(state.configValues.videoSubtitleService).toBe("ai");
+
+    const display = document.getElementById("videoSubtitleDisplayMode");
+    display.value = "translation";
+    display.onchange({ target: display });
+    expect(state.configValues.videoSubtitleDisplayMode).toBe("translation");
+  });
+
+  it("keeps both order selects in sync and toggles the preview class", async () => {
+    await loadOptionsModule();
+    const position = document.getElementById("videoSubtitleTranslationPosition");
+    position.value = "top";
+    position.onchange({ target: position });
+    expect(state.configValues.videoSubtitleTranslationPosition).toBe("top");
+    expect(document.getElementById("videoSubtitleTranslationPositionStyle").value).toBe("top");
+    expect(document.getElementById("videoSubtitleStylePreview").classList.contains("dt-translation-first")).toBe(true);
+
+    const styleSelect = document.getElementById("videoSubtitleTranslationPositionStyle");
+    styleSelect.value = "bottom";
+    styleSelect.onchange({ target: styleSelect });
+    expect(state.configValues.videoSubtitleTranslationPosition).toBe("bottom");
+    expect(position.value).toBe("bottom");
+    expect(document.getElementById("videoSubtitleStylePreview").classList.contains("dt-translation-first")).toBe(false);
+  });
+
+  it("merges style control edits into videoSubtitleStyle and resets one panel only", async () => {
+    await loadOptionsModule();
+    const size = document.getElementById("videoSubtitleSourceFontSize");
+    size.value = "150";
+    size.oninput({ target: size });
+    expect(state.configValues.videoSubtitleStyle.sourceFontSize).toBe(150);
+    expect(document.getElementById("videoSubtitleSourceFontSizeValue").textContent).toBe("150%");
+    expect(document.getElementById("videoSubtitleStylePreview").style.getPropertyValue("--dt-sub-source-size")).toBe("30px");
+
+    const color = document.getElementById("videoSubtitleSourceTextColor");
+    color.value = "#ff0000";
+    color.onchange({ target: color });
+    expect(state.configValues.videoSubtitleStyle.sourceTextColor).toBe("#FF0000");
+    expect(document.getElementById("videoSubtitleStylePreview").style.getPropertyValue("--dt-sub-source-color")).toBe("#FF0000");
+
+    const opacity = document.getElementById("videoSubtitleBackgroundOpacity");
+    opacity.value = "40";
+    opacity.oninput({ target: opacity });
+    expect(state.configValues.videoSubtitleStyle.backgroundOpacity).toBe(40);
+    expect(document.getElementById("videoSubtitleBackgroundOpacityValue").textContent).toBe("40%");
+    expect(document.getElementById("videoSubtitleStylePreview").style.getPropertyValue("--dt-sub-bg")).toBe("rgba(8, 8, 8, 0.4)");
+
+    const shadow = document.getElementById("videoSubtitleTextShadowType");
+    shadow.value = "none";
+    shadow.onchange({ target: shadow });
+    expect(state.configValues.videoSubtitleStyle.textShadowType).toBe("none");
+
+    document.getElementById("videoSubtitleResetSourceStyle").onclick();
+    expect(state.configValues.videoSubtitleStyle.sourceFontSize).toBe(100);
+    expect(state.configValues.videoSubtitleStyle.sourceTextColor).toBe("#FFFFFF");
+    expect(state.configValues.videoSubtitleStyle.backgroundOpacity).toBe(40);
+
+    document.getElementById("videoSubtitleResetBackgroundStyle").onclick();
+    expect(state.configValues.videoSubtitleStyle.backgroundOpacity).toBe(75);
+    expect(state.configValues.videoSubtitleStyle.textShadowType).toBe("shadow");
+  });
+
+  it("shows the AI status row for the AI service and reflects provider configuration", async () => {
+    await loadOptionsModule({ videoSubtitleService: "ai", aiProvider: "" });
+    expect(document.getElementById("videoSubtitleService").value).toBe("ai");
+    expect(document.getElementById("videoSubtitleAiInfo").style.display).toBe("");
+    expect(document.getElementById("videoSubtitleAiInfo").textContent).toBe("No AI provider is configured yet.");
+    expect(document.getElementById("videoSubtitleAiSettingsRow").style.display).toBe("");
+
+    await loadOptionsModule({
+      videoSubtitleService: "ai",
+      aiProvider: "openai",
+      providerConfigs: { openai: { name: "OpenAI", apiBase: "", model: "gpt-4o-mini", apiKey: "" } },
+    });
+    expect(document.getElementById("videoSubtitleAiInfo").textContent).toBe("Current AI service: OpenAI / gpt-4o-mini");
+
+    await loadOptionsModule({ videoSubtitleService: "google" });
+    expect(document.getElementById("videoSubtitleAiInfo").style.display).toBe("none");
+    expect(document.getElementById("videoSubtitleAiSettingsRow").style.display).toBe("none");
+  });
+
+  it("opens the prefilled GitHub issue link from the request-site button", async () => {
+    await loadOptionsModule();
+    document.getElementById("videoSubtitleRequestSite").onclick();
+    expect(globalThis.chrome.tabs.create).toHaveBeenCalledTimes(1);
+    const url = globalThis.chrome.tabs.create.mock.calls[0][0].url;
+    expect(url).toContain("https://github.com/seigwen/DualTran-extension/issues/new?title=");
+  });
+});

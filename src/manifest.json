@@ -175,6 +175,13 @@
       "run_at": "document_end",
       "all_frames": false,
       "js": ["/contentScript/deepl.js"]
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN",
+      "js": ["/videoSubtitle/pageHook.js"]
     }
   ],
 

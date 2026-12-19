@@ -426,6 +426,12 @@ import { buildReasoningDepthOptions, LOWEST_REASONING } from "../lib/ai/reasonin
 import { sortProvidersByLabel, ensureProviderPlaceholderOption, renderModelProviderRequiredState, renderReasoningDisabledState } from "./aiProviderUI.js";
 import { endpointOriginPattern } from "../lib/ai/endpointPermission.js";
 import { buildIssueUrl, buildMailtoUrl, formatDiagnosticsBlock, resolveProviderDisplayName } from "../lib/feedbackLink.js";
+import {
+  DEFAULT_VIDEO_SUBTITLE_STYLE,
+  buildSubtitleCssVariables,
+  normalizeVideoSubtitleStyle,
+  resolveTranslationPosition,
+} from "../core/videoSubtitle/style.js";
 import 'toolcool-color-picker'; // Import third-party color picker component (custom element)
 
 // Execute main initialization logic after config is loaded
@@ -442,6 +448,7 @@ twpConfig.onReady(function () {
     "languages",
     "sites",
     "translations",
+    "videoSubtitles",
     "ai",
     "style",
     "hotkeys",
@@ -3183,6 +3190,172 @@ twpConfig.onReady(function () {
       }
     );
   };
+
+  // ── Video subtitles section (plan 148 P1) ──────────────────────────
+  (function wireVideoSubtitleOptions() {
+    const BOOL_KEYS = [
+      "videoSubtitleEnabled",
+      "videoSubtitleAutoEnable",
+      "videoSubtitleQuickButton",
+      "videoSubtitleYoutubeAutoEnable",
+      "videoSubtitleLearningMode",
+      "videoSubtitleHumanPreferred",
+      "videoSubtitleFilterAmbient",
+      "videoSubtitleYoutubePreTranslate",
+      "videoSubtitleYoutubeMergeAsr",
+    ];
+    for (const key of BOOL_KEYS) {
+      const el = $(`#${key}`);
+      el.checked = twpConfig.get(key) === true;
+      el.onchange = (event) => {
+        twpConfig.set(key, event.target.checked === true);
+        if (key === "videoSubtitleEnabled") updateAiInfo();
+      };
+    }
+
+    const serviceSelect = $("#videoSubtitleService");
+    const displayModeSelect = $("#videoSubtitleDisplayMode");
+    const positionSelect = $("#videoSubtitleTranslationPosition");
+    const positionStyleSelect = $("#videoSubtitleTranslationPositionStyle");
+    const preview = $("#videoSubtitleStylePreview");
+    const aiInfo = $("#videoSubtitleAiInfo");
+    const aiSettingsRow = $("#videoSubtitleAiSettingsRow");
+
+    const styleControlDefs = [
+      { id: "videoSubtitleSourceFontFamily", key: "sourceFontFamily", kind: "value" },
+      { id: "videoSubtitleSourceFontSize", key: "sourceFontSize", kind: "range", outputId: "videoSubtitleSourceFontSizeValue" },
+      { id: "videoSubtitleSourceFontWeight", key: "sourceFontWeight", kind: "value" },
+      { id: "videoSubtitleSourceTextColor", key: "sourceTextColor", kind: "value" },
+      { id: "videoSubtitleTranslationFontFamily", key: "translationFontFamily", kind: "value" },
+      { id: "videoSubtitleTranslationFontSize", key: "translationFontSize", kind: "range", outputId: "videoSubtitleTranslationFontSizeValue" },
+      { id: "videoSubtitleTranslationFontWeight", key: "translationFontWeight", kind: "value" },
+      { id: "videoSubtitleTranslationTextColor", key: "translationTextColor", kind: "value" },
+      { id: "videoSubtitleBackgroundColor", key: "backgroundColor", kind: "value" },
+      { id: "videoSubtitleBackgroundOpacity", key: "backgroundOpacity", kind: "range", outputId: "videoSubtitleBackgroundOpacityValue" },
+      { id: "videoSubtitleTextShadowType", key: "textShadowType", kind: "value" },
+    ];
+
+    function readStyle() {
+      return normalizeVideoSubtitleStyle(twpConfig.get("videoSubtitleStyle"));
+    }
+
+    function writeStyle(patch) {
+      twpConfig.set("videoSubtitleStyle", normalizeVideoSubtitleStyle({ ...readStyle(), ...patch }));
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const style = readStyle();
+      const vars = buildSubtitleCssVariables(style, 20);
+      for (const [name, value] of Object.entries(vars)) {
+        preview.style.setProperty(name, value);
+      }
+      preview.classList.toggle(
+        "dt-translation-first",
+        resolveTranslationPosition(positionSelect.value) === "top"
+      );
+    }
+
+    function applyStyleControls() {
+      const style = readStyle();
+      for (const def of styleControlDefs) {
+        const el = $(`#${def.id}`);
+        el.value = String(style[def.key]);
+        if (def.outputId) {
+          $(`#${def.outputId}`).textContent = `${style[def.key]}%`;
+        }
+      }
+      updatePreview();
+    }
+
+    for (const def of styleControlDefs) {
+      const el = $(`#${def.id}`);
+      const handler = () => {
+        const value = def.kind === "range" ? Number(el.value) : el.value;
+        if (def.outputId) $(`#${def.outputId}`).textContent = `${value}%`;
+        writeStyle({ [def.key]: value });
+      };
+      el.oninput = handler;
+      el.onchange = handler;
+    }
+
+    const RESET_GROUPS = {
+      videoSubtitleResetSourceStyle: ["sourceFontFamily", "sourceFontSize", "sourceFontWeight", "sourceTextColor"],
+      videoSubtitleResetTranslationStyle: ["translationFontFamily", "translationFontSize", "translationFontWeight", "translationTextColor"],
+      videoSubtitleResetBackgroundStyle: ["backgroundColor", "backgroundOpacity", "textShadowType"],
+    };
+    for (const [buttonId, keys] of Object.entries(RESET_GROUPS)) {
+      $(`#${buttonId}`).onclick = () => {
+        const patch = {};
+        for (const key of keys) patch[key] = DEFAULT_VIDEO_SUBTITLE_STYLE[key];
+        writeStyle(patch);
+        applyStyleControls();
+      };
+    }
+
+    function syncPosition(value) {
+      const normalized = resolveTranslationPosition(value);
+      positionSelect.value = normalized;
+      positionStyleSelect.value = normalized;
+      updatePreview();
+    }
+    positionSelect.onchange = (event) => {
+      twpConfig.set("videoSubtitleTranslationPosition", resolveTranslationPosition(event.target.value));
+      syncPosition(event.target.value);
+    };
+    positionStyleSelect.onchange = (event) => {
+      twpConfig.set("videoSubtitleTranslationPosition", resolveTranslationPosition(event.target.value));
+      syncPosition(event.target.value);
+    };
+
+    function updateAiInfo() {
+      const isAi = serviceSelect.value === "ai";
+      if (aiSettingsRow) aiSettingsRow.style.display = isAi ? "" : "none";
+      if (!aiInfo) return;
+      if (!isAi) {
+        aiInfo.textContent = "";
+        aiInfo.style.display = "none";
+        return;
+      }
+      aiInfo.style.display = "";
+      const providerId = twpConfig.get("aiProvider");
+      if (!providerId) {
+        aiInfo.textContent = i18nOrDefault("videoSubtitleAiNotConfigured", "No AI provider is configured yet.");
+        return;
+      }
+      const providerName = resolveProviderDisplayName(providerId);
+      const providerConfigs = twpConfig.get("providerConfigs") || {};
+      const providerConfig = providerConfigs[providerId] || {};
+      const model = providerConfig.model || "";
+      const label = i18nOrDefault("videoSubtitleAiCurrent", "Current AI service");
+      aiInfo.textContent = `${label}: ${model ? `${providerName} / ${model}` : providerName}`;
+    }
+
+    serviceSelect.value = twpConfig.get("videoSubtitleService") === "ai" ? "ai" : "google";
+    serviceSelect.onchange = (event) => {
+      twpConfig.set("videoSubtitleService", event.target.value === "ai" ? "ai" : "google");
+      updateAiInfo();
+    };
+
+    const displayMode = twpConfig.get("videoSubtitleDisplayMode");
+    displayModeSelect.value = ["dual", "translation", "inherit"].includes(displayMode) ? displayMode : "dual";
+    displayModeSelect.onchange = (event) => {
+      twpConfig.set("videoSubtitleDisplayMode", event.target.value);
+    };
+
+    syncPosition(twpConfig.get("videoSubtitleTranslationPosition"));
+    applyStyleControls();
+    updateAiInfo();
+
+    const btnRequestSite = $("#videoSubtitleRequestSite");
+    btnRequestSite.onclick = () => {
+      const title = encodeURIComponent(i18nOrDefault("videoSubtitleRequestSite", "Request a new video site"));
+      const body = encodeURIComponent(i18nOrDefault("videoSubtitleRequestSiteBody", "I would like DualTran video subtitles to support this site: "));
+      chrome.tabs.create({
+        url: `https://github.com/seigwen/DualTran-extension/issues/new?title=${title}&body=${body}`,
+      });
+    };
+  })();
 
   // ── Feedback section (plan 35 — user feedback channel) ──────────────
   // Static entry: the options page cannot know the page a bug happened on,
