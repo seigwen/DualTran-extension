@@ -1196,5 +1196,125 @@
   "videoSubtitleAiProviderMissing": {
     "message": "अनुवाद से पहले सेटिंग में एक AI प्रदाता चुनें।",
     "description": "Error shown when AI subtitle translation runs without a provider"
+  },
+  "videoSubtitleSiteNetflix": {
+    "message": "Netflix",
+    "description": "Supported site name: Netflix (brand name)"
+  },
+  "videoSubtitleSiteDisneyPlus": {
+    "message": "Disney+",
+    "description": "Supported site name: Disney+ (brand name)"
+  },
+  "videoSubtitleSiteUdemy": {
+    "message": "Udemy",
+    "description": "Supported site name: Udemy (brand name)"
+  },
+  "videoSubtitleSiteCoursera": {
+    "message": "Coursera",
+    "description": "Supported site name: Coursera (brand name)"
+  },
+  "videoSubtitleSiteBilibili": {
+    "message": "Bilibili",
+    "description": "Supported site name: Bilibili (brand name)"
+  },
+  "videoSubtitleSiteHulu": {
+    "message": "Hulu",
+    "description": "Supported site name: Hulu (brand name)"
+  },
+  "videoSubtitleSiteTed": {
+    "message": "TED",
+    "description": "Supported site name: TED (brand name)"
+  },
+  "videoSubtitleSiteKhanAcademy": {
+    "message": "Khan Academy",
+    "description": "Supported site name: Khan Academy (brand name)"
+  },
+  "videoSubtitleSiteGeneric": {
+    "message": "अन्य HTML5 वीडियो प्लेयर",
+    "description": "Supported site row label for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleSiteColumnSite": {
+    "message": "साइट",
+    "description": "Supported sites table column header: website"
+  },
+  "videoSubtitleSiteColumnType": {
+    "message": "प्रकार",
+    "description": "Supported sites table column header: site type"
+  },
+  "videoSubtitleSiteColumnRegion": {
+    "message": "क्षेत्र",
+    "description": "Supported sites table column header: availability region"
+  },
+  "videoSubtitleSiteColumnNotes": {
+    "message": "टिप्पणियाँ",
+    "description": "Supported sites table column header: notes"
+  },
+  "videoSubtitleRegionGlobal": {
+    "message": "ग्लोबल",
+    "description": "Site region value: available worldwide"
+  },
+  "videoSubtitleRegionUs": {
+    "message": "संयुक्त राज्य अमेरिका",
+    "description": "Site region value: available in the United States"
+  },
+  "videoSubtitleRegionCn": {
+    "message": "मुख्यभूमि चीन",
+    "description": "Site region value: available in mainland China"
+  },
+  "videoSubtitleSiteDescYouTube": {
+    "message": "YouTube timedtext कैप्शन (मैनुअल, स्वतः-जनित और अनुवादित ट्रैक)।",
+    "description": "Supported sites table note for YouTube"
+  },
+  "videoSubtitleSiteDescNetflix": {
+    "message": "Netflix TTML/DFXP सबटाइटल प्रतिक्रियाएँ।",
+    "description": "Supported sites table note for Netflix"
+  },
+  "videoSubtitleSiteDescDisneyPlus": {
+    "message": "Disney+ JSON सबटाइटल प्रतिक्रियाएँ।",
+    "description": "Supported sites table note for Disney+"
+  },
+  "videoSubtitleSiteDescUdemy": {
+    "message": "Udemy कोर्स कैप्शन JSON प्रतिक्रियाएँ।",
+    "description": "Supported sites table note for Udemy"
+  },
+  "videoSubtitleSiteDescCoursera": {
+    "message": "Coursera WebVTT सबटाइटल प्रतिक्रियाएँ।",
+    "description": "Supported sites table note for Coursera"
+  },
+  "videoSubtitleSiteDescBilibili": {
+    "message": "Bilibili सबटाइटल JSON (मैनुअल और AI कैप्शन)।",
+    "description": "Supported sites table note for Bilibili"
+  },
+  "videoSubtitleSiteDescHulu": {
+    "message": "Hulu WebVTT सबटाइटल प्रतिक्रियाएँ।",
+    "description": "Supported sites table note for Hulu"
+  },
+  "videoSubtitleSiteDescTed": {
+    "message": "TED HTML5 टेक्स्ट ट्रैक।",
+    "description": "Supported sites table note for TED"
+  },
+  "videoSubtitleSiteDescKhanAcademy": {
+    "message": "Khan Academy HTML5 टेक्स्ट ट्रैक।",
+    "description": "Supported sites table note for Khan Academy"
+  },
+  "videoSubtitleSiteDescGeneric": {
+    "message": "कोई भी अन्य साइट जिसमें पढ़ने योग्य HTML5 <track> सबटाइटल हों।",
+    "description": "Supported sites table note for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleGroupSiteOverrides": {
+    "message": "साइट स्वतः-सक्रिय ओवरराइड",
+    "description": "Settings group heading for per-site auto-enable overrides"
+  },
+  "videoSubtitleSiteOverridesNote": {
+    "message": "प्रत्येक साइट के लिए निर्धारित करें कि सबटाइटल स्वतः चालू हों या नहीं। बिना ओवरराइड वाली साइटें ग्लोबल स्वतः-सक्रिय विकल्प का पालन करती हैं।",
+    "description": "Explanation under the per-site auto-enable overrides list"
+  },
+  "videoSubtitleResetSiteOverrides": {
+    "message": "सभी साइट ओवरराइड रीसेट करें",
+    "description": "Button: clear every per-site auto-enable override"
+  },
+  "videoSubtitleSubtitlesUnreadable": {
+    "message": "इस वीडियो पर सबटाइटल पढ़ने योग्य नहीं हैं।",
+    "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
   }
 }

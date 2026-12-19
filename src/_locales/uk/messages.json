@@ -1196,5 +1196,125 @@
   "videoSubtitleAiProviderMissing": {
     "message": "Перед перекладом оберіть постачальника AI у налаштуваннях.",
     "description": "Error shown when AI subtitle translation runs without a provider"
+  },
+  "videoSubtitleSiteNetflix": {
+    "message": "Netflix",
+    "description": "Supported site name: Netflix (brand name)"
+  },
+  "videoSubtitleSiteDisneyPlus": {
+    "message": "Disney+",
+    "description": "Supported site name: Disney+ (brand name)"
+  },
+  "videoSubtitleSiteUdemy": {
+    "message": "Udemy",
+    "description": "Supported site name: Udemy (brand name)"
+  },
+  "videoSubtitleSiteCoursera": {
+    "message": "Coursera",
+    "description": "Supported site name: Coursera (brand name)"
+  },
+  "videoSubtitleSiteBilibili": {
+    "message": "Bilibili",
+    "description": "Supported site name: Bilibili (brand name)"
+  },
+  "videoSubtitleSiteHulu": {
+    "message": "Hulu",
+    "description": "Supported site name: Hulu (brand name)"
+  },
+  "videoSubtitleSiteTed": {
+    "message": "TED",
+    "description": "Supported site name: TED (brand name)"
+  },
+  "videoSubtitleSiteKhanAcademy": {
+    "message": "Khan Academy",
+    "description": "Supported site name: Khan Academy (brand name)"
+  },
+  "videoSubtitleSiteGeneric": {
+    "message": "Інші HTML5-відеоплеєри",
+    "description": "Supported site row label for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleSiteColumnSite": {
+    "message": "Сайт",
+    "description": "Supported sites table column header: website"
+  },
+  "videoSubtitleSiteColumnType": {
+    "message": "Тип",
+    "description": "Supported sites table column header: site type"
+  },
+  "videoSubtitleSiteColumnRegion": {
+    "message": "Регіон",
+    "description": "Supported sites table column header: availability region"
+  },
+  "videoSubtitleSiteColumnNotes": {
+    "message": "Примітки",
+    "description": "Supported sites table column header: notes"
+  },
+  "videoSubtitleRegionGlobal": {
+    "message": "Глобально",
+    "description": "Site region value: available worldwide"
+  },
+  "videoSubtitleRegionUs": {
+    "message": "США",
+    "description": "Site region value: available in the United States"
+  },
+  "videoSubtitleRegionCn": {
+    "message": "Континентальний Китай",
+    "description": "Site region value: available in mainland China"
+  },
+  "videoSubtitleSiteDescYouTube": {
+    "message": "Субтитри YouTube timedtext (ручні, автоматично згенеровані та перекладені доріжки).",
+    "description": "Supported sites table note for YouTube"
+  },
+  "videoSubtitleSiteDescNetflix": {
+    "message": "Відповіді субтитрів Netflix TTML/DFXP.",
+    "description": "Supported sites table note for Netflix"
+  },
+  "videoSubtitleSiteDescDisneyPlus": {
+    "message": "Відповіді субтитрів Disney+ у форматі JSON.",
+    "description": "Supported sites table note for Disney+"
+  },
+  "videoSubtitleSiteDescUdemy": {
+    "message": "Відповіді субтитрів курсів Udemy у форматі JSON.",
+    "description": "Supported sites table note for Udemy"
+  },
+  "videoSubtitleSiteDescCoursera": {
+    "message": "Відповіді субтитрів Coursera WebVTT.",
+    "description": "Supported sites table note for Coursera"
+  },
+  "videoSubtitleSiteDescBilibili": {
+    "message": "Субтитри Bilibili у форматі JSON (ручні та AI-субтитри).",
+    "description": "Supported sites table note for Bilibili"
+  },
+  "videoSubtitleSiteDescHulu": {
+    "message": "Відповіді субтитрів Hulu WebVTT.",
+    "description": "Supported sites table note for Hulu"
+  },
+  "videoSubtitleSiteDescTed": {
+    "message": "Текстові доріжки HTML5 на TED.",
+    "description": "Supported sites table note for TED"
+  },
+  "videoSubtitleSiteDescKhanAcademy": {
+    "message": "Текстові доріжки HTML5 на Khan Academy.",
+    "description": "Supported sites table note for Khan Academy"
+  },
+  "videoSubtitleSiteDescGeneric": {
+    "message": "Будь-який інший сайт із читабельними субтитрами HTML5 <track>.",
+    "description": "Supported sites table note for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleGroupSiteOverrides": {
+    "message": "Виключення автоувімкнення для сайтів",
+    "description": "Settings group heading for per-site auto-enable overrides"
+  },
+  "videoSubtitleSiteOverridesNote": {
+    "message": "Визначте, чи вмикати субтитри автоматично для кожного сайту. Сайти без явного виключення підпорядковуються глобальному перемикачу автоувімкнення.",
+    "description": "Explanation under the per-site auto-enable overrides list"
+  },
+  "videoSubtitleResetSiteOverrides": {
+    "message": "Скинути всі винятки для сайтів",
+    "description": "Button: clear every per-site auto-enable override"
+  },
+  "videoSubtitleSubtitlesUnreadable": {
+    "message": "Субтитри на цьому відео недоступні для читання.",
+    "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
   }
 }

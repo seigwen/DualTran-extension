@@ -101,6 +101,7 @@ const state = vi.hoisted(() => {
       backgroundOpacity: 75,
       textShadowType: "shadow",
     },
+    videoSubtitleSiteOverrides: {},
   });
 
   const configValues = defaultConfigValues();
@@ -619,6 +620,9 @@ function createOptionsDom() {
     <button id="videoSubtitleResetTranslationStyle"></button>
     <button id="videoSubtitleResetBackgroundStyle"></button>
     <div id="videoSubtitleStylePreview"><div class="dt-sub-line dt-source"></div><div class="dt-sub-line dt-translation"></div></div>
+    <table id="videoSubtitleSupportedSitesTable"><tbody id="videoSubtitleSupportedSitesBody"></tbody></table>
+    <div id="videoSubtitleSiteOverridesList"></div>
+    <button id="videoSubtitleResetSiteOverrides"></button>
     <button id="videoSubtitleRequestSite"></button>
   `;
 
@@ -2557,5 +2561,93 @@ describe("video subtitle options (plan 148 P1)", () => {
     expect(globalThis.chrome.tabs.create).toHaveBeenCalledTimes(1);
     const url = globalThis.chrome.tabs.create.mock.calls[0][0].url;
     expect(url).toContain("https://github.com/seigwen/DualTran-extension/issues/new?title=");
+  });
+
+  it("renders the P2 supported-sites table from the adapter registry", async () => {
+    await loadOptionsModule();
+    const rows = Array.from(document.querySelectorAll("#videoSubtitleSupportedSitesBody tr"));
+    expect(rows.map((row) => row.getAttribute("data-site-id"))).toEqual([
+      "youtube",
+      "netflix",
+      "disneyplus",
+      "udemy",
+      "coursera",
+      "bilibili",
+      "hulu",
+      "ted",
+      "khanacademy",
+      "generic-track",
+    ]);
+    const firstCells = Array.from(rows[0].children).map((cell) => cell.textContent);
+    expect(firstCells[0]).toBe("YouTube");
+    expect(firstCells[1]).toBe("Video");
+    expect(firstCells[2]).toBe("Global");
+    expect(firstCells[3]).toContain("YouTube");
+    const netflix = rows.find((row) => row.getAttribute("data-site-id") === "netflix");
+    const netflixCells = Array.from(netflix.children).map((cell) => cell.textContent);
+    expect(netflixCells[0]).toBe("Netflix");
+    expect(netflixCells[3]).toContain("TTML");
+    const generic = rows.find((row) => row.getAttribute("data-site-id") === "generic-track");
+    expect(Array.from(generic.children).map((cell) => cell.textContent)[0]).toBe("Other HTML5 video players");
+  });
+
+  it("renders per-site auto-enable overrides, persists explicit booleans and resets", async () => {
+    await loadOptionsModule();
+    const ids = Array.from(document.querySelectorAll("#videoSubtitleSiteOverridesList input[type='checkbox']")).map(
+      (input) => input.id
+    );
+    expect(ids).toEqual([
+      "videoSubtitleSiteOverride-netflix",
+      "videoSubtitleSiteOverride-disneyplus",
+      "videoSubtitleSiteOverride-udemy",
+      "videoSubtitleSiteOverride-coursera",
+      "videoSubtitleSiteOverride-bilibili",
+      "videoSubtitleSiteOverride-hulu",
+      "videoSubtitleSiteOverride-ted",
+      "videoSubtitleSiteOverride-khanacademy",
+    ]);
+    const netflix = document.getElementById("videoSubtitleSiteOverride-netflix");
+    expect(netflix.checked).toBe(true);
+    expect(netflix.indeterminate).toBe(true);
+    expect(netflix.getAttribute("data-hostname")).toBe("www.netflix.com");
+
+    netflix.checked = false;
+    netflix.dispatchEvent(new Event("change"));
+    expect(state.configValues.videoSubtitleSiteOverrides).toEqual({ "www.netflix.com": false });
+    expect(netflix.indeterminate).toBe(false);
+
+    const autoEnable = document.getElementById("videoSubtitleAutoEnable");
+    autoEnable.checked = false;
+    autoEnable.onchange({ target: autoEnable });
+    const hulu = document.getElementById("videoSubtitleSiteOverride-hulu");
+    expect(hulu.checked).toBe(false);
+    expect(hulu.indeterminate).toBe(true);
+    expect(netflix.checked).toBe(false);
+    expect(netflix.indeterminate).toBe(false);
+
+    hulu.checked = true;
+    hulu.dispatchEvent(new Event("change"));
+    expect(state.configValues.videoSubtitleSiteOverrides).toEqual({
+      "www.netflix.com": false,
+      "www.hulu.com": true,
+    });
+
+    document.getElementById("videoSubtitleResetSiteOverrides").onclick();
+    expect(state.configValues.videoSubtitleSiteOverrides).toEqual({});
+    expect(hulu.checked).toBe(false);
+    expect(hulu.indeterminate).toBe(true);
+  });
+
+  it("reflects stored per-site overrides and the global auto-enable switch on load", async () => {
+    await loadOptionsModule({
+      videoSubtitleAutoEnable: false,
+      videoSubtitleSiteOverrides: { "www.ted.com": true },
+    });
+    const ted = document.getElementById("videoSubtitleSiteOverride-ted");
+    expect(ted.checked).toBe(true);
+    expect(ted.indeterminate).toBe(false);
+    const khan = document.getElementById("videoSubtitleSiteOverride-khanacademy");
+    expect(khan.checked).toBe(false);
+    expect(khan.indeterminate).toBe(true);
   });
 });

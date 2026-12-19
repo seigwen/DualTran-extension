@@ -8,6 +8,7 @@ import {
   joinCueText,
   mergeAsrCues,
   normalizeLanguageCode,
+  pickTextTrackIndex,
   selectTrack,
   toYouTubeLanguageCode,
 } from "../../src/core/videoSubtitle/cues.js";
@@ -182,5 +183,36 @@ describe("videoSubtitle cues — platform translation alignment", () => {
       [{ id: "t0", start: 0, end: 1, text: "甲" }]
     );
     expect(map.size).toBe(0);
+  });
+});
+
+describe("videoSubtitle cues — HTML5 text track selection", () => {
+  const track = (kind, extra = {}) => ({
+    kind,
+    language: "en",
+    label: "",
+    mode: "disabled",
+    default: false,
+    ...extra,
+  });
+
+  it("prefers subtitles tracks over captions and ignores metadata/chapters", () => {
+    expect(pickTextTrackIndex([track("metadata"), track("chapters"), track("captions"), track("subtitles")])).toBe(3);
+    expect(pickTextTrackIndex([track("metadata"), track("captions"), track("subtitles")])).toBe(2);
+  });
+
+  it("prefers the default track inside the preferred kind, then the first usable", () => {
+    expect(pickTextTrackIndex([track("subtitles"), track("subtitles", { default: true, language: "fr" })])).toBe(1);
+    expect(pickTextTrackIndex([track("captions"), track("captions", { default: true })])).toBe(1);
+    expect(pickTextTrackIndex([track("subtitles", { default: true }), track("captions")])).toBe(0);
+    expect(pickTextTrackIndex([track("subtitles"), track("subtitles")])).toBe(0);
+  });
+
+  it("falls back to captions when no subtitles track exists, and returns -1 when unusable", () => {
+    expect(pickTextTrackIndex([track("captions"), track("captions")])).toBe(0);
+    expect(pickTextTrackIndex([track(""), track("subtitles")])).toBe(1);
+    expect(pickTextTrackIndex([])).toBe(-1);
+    expect(pickTextTrackIndex([track("metadata"), track("chapters")])).toBe(-1);
+    expect(pickTextTrackIndex(null)).toBe(-1);
   });
 });

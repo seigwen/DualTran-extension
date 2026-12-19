@@ -1196,5 +1196,125 @@
   "videoSubtitleAiProviderMissing": {
     "message": "Fordítás előtt válasszon AI-szolgáltatót a beállításokban.",
     "description": "Error shown when AI subtitle translation runs without a provider"
+  },
+  "videoSubtitleSiteNetflix": {
+    "message": "Netflix",
+    "description": "Supported site name: Netflix (brand name)"
+  },
+  "videoSubtitleSiteDisneyPlus": {
+    "message": "Disney+",
+    "description": "Supported site name: Disney+ (brand name)"
+  },
+  "videoSubtitleSiteUdemy": {
+    "message": "Udemy",
+    "description": "Supported site name: Udemy (brand name)"
+  },
+  "videoSubtitleSiteCoursera": {
+    "message": "Coursera",
+    "description": "Supported site name: Coursera (brand name)"
+  },
+  "videoSubtitleSiteBilibili": {
+    "message": "Bilibili",
+    "description": "Supported site name: Bilibili (brand name)"
+  },
+  "videoSubtitleSiteHulu": {
+    "message": "Hulu",
+    "description": "Supported site name: Hulu (brand name)"
+  },
+  "videoSubtitleSiteTed": {
+    "message": "TED",
+    "description": "Supported site name: TED (brand name)"
+  },
+  "videoSubtitleSiteKhanAcademy": {
+    "message": "Khan Academy",
+    "description": "Supported site name: Khan Academy (brand name)"
+  },
+  "videoSubtitleSiteGeneric": {
+    "message": "Egyéb HTML5 videolejátszók",
+    "description": "Supported site row label for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleSiteColumnSite": {
+    "message": "Webhely",
+    "description": "Supported sites table column header: website"
+  },
+  "videoSubtitleSiteColumnType": {
+    "message": "Típus",
+    "description": "Supported sites table column header: site type"
+  },
+  "videoSubtitleSiteColumnRegion": {
+    "message": "Régió",
+    "description": "Supported sites table column header: availability region"
+  },
+  "videoSubtitleSiteColumnNotes": {
+    "message": "Megjegyzések",
+    "description": "Supported sites table column header: notes"
+  },
+  "videoSubtitleRegionGlobal": {
+    "message": "Globális",
+    "description": "Site region value: available worldwide"
+  },
+  "videoSubtitleRegionUs": {
+    "message": "Egyesült Államok",
+    "description": "Site region value: available in the United States"
+  },
+  "videoSubtitleRegionCn": {
+    "message": "Kancellári Kína",
+    "description": "Site region value: available in mainland China"
+  },
+  "videoSubtitleSiteDescYouTube": {
+    "message": "YouTube timedtext feliratok (kézi, automatikusan generált és fordított sávok).",
+    "description": "Supported sites table note for YouTube"
+  },
+  "videoSubtitleSiteDescNetflix": {
+    "message": "Netflix TTML/DFXP feliratválaszok.",
+    "description": "Supported sites table note for Netflix"
+  },
+  "videoSubtitleSiteDescDisneyPlus": {
+    "message": "Disney+ JSON feliratválaszok.",
+    "description": "Supported sites table note for Disney+"
+  },
+  "videoSubtitleSiteDescUdemy": {
+    "message": "Udemy tanfolyami felirat JSON-válaszok.",
+    "description": "Supported sites table note for Udemy"
+  },
+  "videoSubtitleSiteDescCoursera": {
+    "message": "Coursera WebVTT feliratválaszok.",
+    "description": "Supported sites table note for Coursera"
+  },
+  "videoSubtitleSiteDescBilibili": {
+    "message": "Bilibili felirat JSON (kézi és AI-feliratok).",
+    "description": "Supported sites table note for Bilibili"
+  },
+  "videoSubtitleSiteDescHulu": {
+    "message": "Hulu WebVTT feliratválaszok.",
+    "description": "Supported sites table note for Hulu"
+  },
+  "videoSubtitleSiteDescTed": {
+    "message": "TED HTML5 szövegsávok.",
+    "description": "Supported sites table note for TED"
+  },
+  "videoSubtitleSiteDescKhanAcademy": {
+    "message": "Khan Academy HTML5 szövegsávok.",
+    "description": "Supported sites table note for Khan Academy"
+  },
+  "videoSubtitleSiteDescGeneric": {
+    "message": "Bármely más webhely olvasható HTML5 <track> feliratokkal.",
+    "description": "Supported sites table note for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleGroupSiteOverrides": {
+    "message": "Webhelyenkénti automatikus engedélyezés felülírásai",
+    "description": "Settings group heading for per-site auto-enable overrides"
+  },
+  "videoSubtitleSiteOverridesNote": {
+    "message": "Webhelyenként felülírhatja, hogy a feliratok automatikusan bekapcsoljanak-e. A explicit felülírás nélküli webhelyek a globális automatikus engedélyezési kapcsolót követik.",
+    "description": "Explanation under the per-site auto-enable overrides list"
+  },
+  "videoSubtitleResetSiteOverrides": {
+    "message": "Webhely-felülbírálások visszaállítása",
+    "description": "Button: clear every per-site auto-enable override"
+  },
+  "videoSubtitleSubtitlesUnreadable": {
+    "message": "A feliratok nem olvashatók ezen a videón.",
+    "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
   }
 }

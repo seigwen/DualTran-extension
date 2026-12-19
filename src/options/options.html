@@ -584,13 +584,23 @@
 
         <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupSites">Supported sites</h4>
         <p><b data-i18n="videoSubtitleSupportedSites">Supported video sites</b></p>
-        <ul class="w3-ul w3-card-4 w3-margin-bottom">
-          <li class="w3-row">
-            <span class="w3-half" data-i18n="videoSubtitleSiteYouTube">YouTube</span>
-            <span class="w3-half" data-i18n="videoSubtitleSiteTypeVideo">Video</span>
-          </li>
-        </ul>
+        <table class="w3-table w3-card w3-margin-bottom" id="videoSubtitleSupportedSitesTable">
+          <thead>
+            <tr>
+              <th data-i18n="videoSubtitleSiteColumnSite">Site</th>
+              <th data-i18n="videoSubtitleSiteColumnType">Type</th>
+              <th data-i18n="videoSubtitleSiteColumnRegion">Region</th>
+              <th data-i18n="videoSubtitleSiteColumnNotes">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="videoSubtitleSupportedSitesBody"></tbody>
+        </table>
         <p><button id="videoSubtitleRequestSite" class="w3-button w3-round w3-light-grey" data-i18n="videoSubtitleRequestSite">Request a new video site</button></p>
+
+        <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupSiteOverrides">Site auto-enable overrides</h4>
+        <p class="w3-small w3-text-grey" data-i18n="videoSubtitleSiteOverridesNote">Override whether subtitles turn on automatically for each site. Sites without an explicit override follow the global auto-enable switch.</p>
+        <div id="videoSubtitleSiteOverridesList" class="w3-card w3-padding w3-margin-bottom"></div>
+        <p><button id="videoSubtitleResetSiteOverrides" class="w3-button w3-round w3-light-grey" data-i18n="videoSubtitleResetSiteOverrides">Reset all site overrides</button></p>
       </div>
 
       <div id="ai" class="w3-container">

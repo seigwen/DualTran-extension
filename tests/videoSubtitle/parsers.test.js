@@ -3,8 +3,12 @@ import {
   cleanCueText,
   decodeHtmlEntities,
   detectSubtitleFormat,
+  parseBilibiliJson,
+  parseCueJson,
   parseJson3,
   parseSubtitleResponse,
+  parseTextTrackCues,
+  parseTtml,
   parseVtt,
   parseVttTimestamp,
   parseXml,
@@ -125,5 +129,125 @@ describe("videoSubtitle parsers — format detection + auto parse", () => {
     expect(parseSubtitleResponse(xml)[0].text).toBe("xml text");
     expect(parseSubtitleResponse("not a subtitle payload")).toEqual([]);
     expect(parseSubtitleResponse("")).toEqual([]);
+  });
+});
+
+describe("videoSubtitle parsers — TTML / DFXP", () => {
+  const TTML = `<?xml version="1.0" encoding="utf-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:tt="http://www.w3.org/ns/ttml" xml:lang="en">
+  <body><div>
+    <p begin="00:00:01.000" end="00:00:03.500">Hello <span ttm:role="x-tt">world</span><br/>second line</p>
+    <p begin="4.5s" end="6s">Offset <i>cue</i> &amp; more</p>
+    <p begin="00:00:07.000" dur="2s">Duration only</p>
+  </div></body>
+</tt>`;
+
+  it("parses clock, offset and duration timing with nested markup", () => {
+    expect(parseTtml(TTML)).toEqual([
+      { id: "cue-0", start: 1, end: 3.5, text: "Hello world second line" },
+      { id: "cue-1", start: 4.5, end: 6, text: "Offset cue & more" },
+      { id: "cue-2", start: 7, end: 9, text: "Duration only" },
+    ]);
+  });
+
+  it("supports tick timestamps and returns partial cues for truncated XML", () => {
+    const ticks = '<tt><body><p begin="100000000t" end="200000000t">Ticks</p></body></tt>';
+    expect(parseTtml(ticks)).toEqual([{ id: "cue-0", start: 10, end: 20, text: "Ticks" }]);
+    const truncated = "<tt><body><p begin=\"1\" end=\"2\">Kept</p><p begin=\"3\"";
+    expect(parseTtml(truncated)).toEqual([{ id: "cue-0", start: 1, end: 2, text: "Kept" }]);
+    expect(parseTtml("not xml at all")).toEqual([]);
+  });
+});
+
+describe("videoSubtitle parsers — Bilibili JSON", () => {
+  it("parses body[].from/to/content and drops empty entries", () => {
+    const body = JSON.stringify({
+      body: [
+        { from: 0.5, to: 2, content: "你好 <b>世界</b>" },
+        { from: 2, to: 3, content: "  " },
+        { from: 3, to: 4.5, content: "Second line" },
+      ],
+    });
+    expect(parseBilibiliJson(body)).toEqual([
+      { id: "cue-0", start: 0.5, end: 2, text: "你好 世界" },
+      { id: "cue-1", start: 3, end: 4.5, text: "Second line" },
+    ]);
+  });
+
+  it("returns [] for truncated or unrelated JSON", () => {
+    expect(parseBilibiliJson('{"body":[{"from":0,"to":1,"content":"ok"')).toEqual([]);
+    expect(parseBilibiliJson('{"code":0,"data":{}}')).toEqual([]);
+    expect(parseBilibiliJson("WEBVTT")).toEqual([]);
+  });
+});
+
+describe("videoSubtitle parsers — generic cue JSON (Disney+/Udemy shapes)", () => {
+  it("parses array and keyed cue lists with seconds or millisecond fields", () => {
+    expect(parseCueJson(JSON.stringify({ cues: [{ start: 0, end: 1.5, text: "A" }] }))).toEqual([
+      { id: "cue-0", start: 0, end: 1.5, text: "A" },
+    ]);
+    expect(parseCueJson(JSON.stringify({ captions: [{ startTime: 2, endTime: 3, text: "B" }] }))).toEqual([
+      { id: "cue-0", start: 2, end: 3, text: "B" },
+    ]);
+    expect(parseCueJson(JSON.stringify({ results: [{ text: "C", start_time: 4, end_time: 5.5 }] }))).toEqual([
+      { id: "cue-0", start: 4, end: 5.5, text: "C" },
+    ]);
+    expect(parseCueJson(JSON.stringify([{ from: 6, to: 7, content: "D" }]))).toEqual([
+      { id: "cue-0", start: 6, end: 7, text: "D" },
+    ]);
+    expect(parseCueJson(JSON.stringify({ subtitles: [{ startMs: 8000, endMs: 9000, text: "E" }] }))).toEqual([
+      { id: "cue-0", start: 8, end: 9, text: "E" },
+    ]);
+  });
+
+  it("returns [] for malformed, truncated or unrelated JSON", () => {
+    expect(parseCueJson('{"cues":[{"start":0,"end":1,"text":"cut')).toEqual([]);
+    expect(parseCueJson('{"status":"ok"}')).toEqual([]);
+    expect(parseCueJson('{"events":[{"tStartMs":0,"segs":[{"utf8":"x"}]}]}')).toEqual([]);
+    expect(parseCueJson("")).toEqual([]);
+  });
+});
+
+describe("videoSubtitle parsers — HTML5 textTracks", () => {
+  it("normalizes track cue objects, strips markup/entities and sorts by start", () => {
+    const raw = [
+      { startTime: 1.5, endTime: 3, text: "<c.yellow>Hello</c> &amp; <v Bob>world</v>" },
+      { startTime: 0, endTime: 1, text: "<i>First</i>" },
+      { startTime: NaN, endTime: 2, text: "skip" },
+      { startTime: 4, text: "<c>No end</c>" },
+    ];
+    expect(parseTextTrackCues(raw)).toEqual([
+      { id: "cue-0", start: 0, end: 1, text: "First" },
+      { id: "cue-1", start: 1.5, end: 3, text: "Hello & world" },
+      { id: "cue-2", start: 4, end: 6, text: "No end" },
+    ]);
+  });
+
+  it("tolerates null or empty cue lists", () => {
+    expect(parseTextTrackCues(null)).toEqual([]);
+    expect(parseTextTrackCues(undefined)).toEqual([]);
+    expect(parseTextTrackCues([])).toEqual([]);
+  });
+});
+
+describe("videoSubtitle parsers — P2 format detection and hints", () => {
+  const TTML = '<?xml version="1.0"?><tt xmlns="http://www.w3.org/ns/ttml"><body><p begin="1" end="2">Hi</p></body></tt>';
+  const BILIBILI = JSON.stringify({ body: [{ from: 0, to: 1, content: "Bili" }] });
+  const CUE_JSON = JSON.stringify({ cues: [{ start: 0, end: 1, text: "Cue" }] });
+
+  it("detects TTML while keeping transcript XML detection intact", () => {
+    expect(detectSubtitleFormat(TTML)).toBe("ttml");
+    expect(detectSubtitleFormat("<tt><body></body></tt>")).toBe("ttml");
+    expect(detectSubtitleFormat("<transcript>")).toBe("xml");
+    expect(detectSubtitleFormat('{"events":[]}')).toBe("json3");
+  });
+
+  it("parses TTML/Bilibili/cue-JSON bodies automatically or with a format hint", () => {
+    expect(parseSubtitleResponse(TTML)[0].text).toBe("Hi");
+    expect(parseSubtitleResponse(BILIBILI, { format: "bilibili" })[0].text).toBe("Bili");
+    expect(parseSubtitleResponse(BILIBILI)[0].text).toBe("Bili");
+    expect(parseSubtitleResponse(CUE_JSON, { format: "cue-json" })[0].text).toBe("Cue");
+    expect(parseSubtitleResponse(CUE_JSON)[0].text).toBe("Cue");
+    expect(parseSubtitleResponse(TTML, { format: "ttml" })[0].text).toBe("Hi");
   });
 });

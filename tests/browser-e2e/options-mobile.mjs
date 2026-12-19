@@ -249,6 +249,14 @@ export async function run(scope) {
           assert(m.picker && m.picker.h >= 44, `360 style: color picker ${JSON.stringify(m.picker)}`);
           assert(m.pickerButton && m.pickerButton.w >= 44 && m.pickerButton.h >= 44, `360 style: picker button ${JSON.stringify(m.pickerButton)}`);
         }
+        if (id === "videoSubtitles") {
+          const p2 = await page.evaluate(() => ({
+            rows: document.querySelectorAll("#videoSubtitleSupportedSitesBody tr").length,
+            overrideRows: document.querySelectorAll("#videoSubtitleSiteOverridesList .dt-sub-site-override-row").length,
+          }));
+          assert(p2.rows === 10, `360 videoSubtitles: supported sites rows ${p2.rows}`);
+          assert(p2.overrideRows === 8, `360 videoSubtitles: site override rows ${p2.overrideRows}`);
+        }
         if (id === "ai") {
           assert(m.iconButton, "360 ai: provider add button missing");
           assert(m.iconButton.w >= 44 && m.iconButton.h >= 44, `360 ai: provider add button ${JSON.stringify(m.iconButton)}`);

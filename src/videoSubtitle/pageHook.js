@@ -1,17 +1,23 @@
 /**
- * MAIN-world page hook for the YouTube video-subtitle adapter (plan 148 P1).
+ * MAIN-world page hook for video-subtitle adapters (plan 148 P1/P2).
  *
- * Loaded only on YouTube (manifest content_scripts, world: "MAIN",
+ * Loaded only on adapted hosts (manifest content_scripts, world: "MAIN",
  * document_start). Responsibilities:
- *   - hook XMLHttpRequest / fetch to observe `/api/timedtext` responses
- *   - poll `#movie_player.getPlayerResponse()` for the caption track list
- *   - answer `requestTracks` / `fetchTrack` messages from the isolated
- *     content script (fetchTrack runs in the page world so the timedtext
- *     request is same-origin and carries the user's cookies)
+ *   - YouTube: hook XHR/fetch `/api/timedtext`, poll
+ *     `#movie_player.getPlayerResponse()` for the caption track list, answer
+ *     `requestTracks` / `fetchTrack` messages from the isolated content script
+ *   - hook sites (Netflix/Disney+/Udemy/Coursera/Bilibili/Hulu): hook
+ *     XHR/fetch responses matching the adapter capture rule from
+ *     `src/core/videoSubtitle/sites.js` (URL regex + content-type/magic) and
+ *     forward the body via `subtitleResponse` messages
+ *   - answer `fetchTrack` in the page world so requests are same-origin and
+ *     carry the user's cookies
  *
  * The script never reads or sends anything: messages stay inside the page's
  * own window via postMessage and the isolated content script owns all logic.
  */
+import { captureBodyMatches, captureUrlMatches, getSiteAdapter } from "../core/videoSubtitle/sites.js";
+
 (function installDualTranVideoSubtitlePageHook() {
   "use strict";
 
@@ -26,6 +32,15 @@
     return;
   }
 
+  var adapter = null;
+  try {
+    adapter = getSiteAdapter(window.location.hostname);
+  } catch (_) {
+    adapter = null;
+  }
+  var isYouTube = Boolean(adapter && adapter.id === "youtube");
+  var isHookSite = Boolean(adapter && adapter.strategy === "hook" && adapter.capture);
+
   function post(type, payload) {
     try {
       window.postMessage({ __dualtranVideoSubtitle: 1, type: type, payload: payload }, "*");
@@ -38,9 +53,32 @@
     return typeof url === "string" && url.indexOf("/api/timedtext") !== -1;
   }
 
+  function isCaptureUrl(url) {
+    if (isYouTube) return isTimedTextUrl(url);
+    if (!isHookSite) return false;
+    return captureUrlMatches(adapter, url);
+  }
+
+  function captureBodyOk(body, contentType) {
+    if (isYouTube) return true;
+    if (!isHookSite) return false;
+    return captureBodyMatches(adapter, body, contentType || "");
+  }
+
   function readUrl(input) {
     if (typeof input === "string") return input;
     if (input && typeof input.url === "string") return input.url;
+    return "";
+  }
+
+  function readContentType(xhr) {
+    try {
+      if (xhr && typeof xhr.getResponseHeader === "function") {
+        return xhr.getResponseHeader("content-type") || "";
+      }
+    } catch (_) {
+      /* ignore */
+    }
     return "";
   }
 
@@ -60,15 +98,16 @@
     xhrProto.send = function dualtranSend() {
       try {
         var url = this.__dtVideoSubtitleUrl || "";
-        if (isTimedTextUrl(url)) {
-          this.addEventListener("load", function onTimedTextLoad() {
+        if (isCaptureUrl(url)) {
+          this.addEventListener("load", function onSubtitleLoad() {
             try {
               var responseType = this.responseType;
               if (responseType && responseType !== "text") return;
               var body = typeof this.responseText === "string" ? this.responseText : "";
-              if (body && body.length <= MAX_BODY_LENGTH) {
-                post("subtitleResponse", { url: url, body: body, ok: true });
-              }
+              if (!body || body.length > MAX_BODY_LENGTH) return;
+              var contentType = readContentType(this);
+              if (!captureBodyOk(body, contentType)) return;
+              post("subtitleResponse", { url: url, body: body, ok: true, contentType: contentType });
             } catch (_) {
               /* ignore */
             }
@@ -83,7 +122,7 @@
     /* ignore */
   }
 
-  // ── fetch hook: clone and read timedtext responses ────────────────────
+  // ── fetch hook: clone and read captured subtitle responses ────────────
   var originalFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
   if (originalFetch) {
     try {
@@ -91,18 +130,26 @@
         var url = readUrl(input);
         var promise = originalFetch(input, init);
         try {
-          if (isTimedTextUrl(url)) {
+          if (isCaptureUrl(url)) {
             promise
               .then(function (response) {
                 try {
                   if (!response || !response.ok) return;
+                  var contentType = "";
+                  try {
+                    contentType = response.headers && typeof response.headers.get === "function"
+                      ? response.headers.get("content-type") || ""
+                      : "";
+                  } catch (_) {
+                    contentType = "";
+                  }
                   response
                     .clone()
                     .text()
                     .then(function (body) {
-                      if (body && body.length <= MAX_BODY_LENGTH) {
-                        post("subtitleResponse", { url: url, body: body, ok: true });
-                      }
+                      if (!body || body.length > MAX_BODY_LENGTH) return;
+                      if (!captureBodyOk(body, contentType)) return;
+                      post("subtitleResponse", { url: url, body: body, ok: true, contentType: contentType });
                     })
                     .catch(function () {});
                 } catch (_) {
@@ -121,7 +168,7 @@
     }
   }
 
-  // ── track discovery from the player response ──────────────────────────
+  // ── YouTube track discovery from the player response ──────────────────
   function trackName(track) {
     try {
       if (track && track.name && typeof track.name.simpleText === "string") return track.name.simpleText;
@@ -166,6 +213,7 @@
 
   var lastSignature = "";
   function pollTracks(force) {
+    if (!isYouTube) return;
     var payload = readTracksPayload();
     if (!payload) return;
     var signature = payload.videoId + "|" + (payload.isLive ? "1" : "0") + "|" + payload.tracks
@@ -176,10 +224,12 @@
     post("tracks", payload);
   }
 
-  try {
-    setInterval(function () { pollTracks(false); }, 700);
-  } catch (_) {
-    /* ignore */
+  if (isYouTube) {
+    try {
+      setInterval(function () { pollTracks(false); }, 700);
+    } catch (_) {
+      /* ignore */
+    }
   }
 
   // ── messages from the isolated content script ─────────────────────────
@@ -190,7 +240,7 @@
         var data = event.data;
         if (!data || data.__dualtranVideoSubtitle !== 1) return;
         if (data.type === "requestTracks") {
-          pollTracks(true);
+          if (isYouTube) pollTracks(true);
           return;
         }
         if (data.type === "fetchTrack" && originalFetch) {
@@ -225,16 +275,18 @@
     /* ignore */
   }
 
-  try {
-    window.addEventListener("yt-navigate-finish", function onNavigate() {
-      lastSignature = "";
-      pollTracks(true);
-    });
-  } catch (_) {
-    /* ignore */
-  }
+  if (isYouTube) {
+    try {
+      window.addEventListener("yt-navigate-finish", function onNavigate() {
+        lastSignature = "";
+        pollTracks(true);
+      });
+    } catch (_) {
+      /* ignore */
+    }
 
-  pollTracks(true);
+    pollTracks(true);
+  }
 
   // Marker for diagnostics/tests only (never read by the content script).
   try {

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>DualTran generic video subtitle fixture (HTML5 track)</title>
+  <style>
+    body { margin: 0; background: #111; font-family: sans-serif; }
+    .player-wrap { position: relative; width: 640px; height: 360px; background: #000; overflow: hidden; }
+    video { width: 100%; height: 100%; display: block; background: #000; }
+  </style>
+</head>
+<body>
+  <div class="player-wrap" id="generic-player">
+    <video id="dt-track-video" muted></video>
+  </div>
+  <script>
+    const video = document.getElementById("dt-track-video");
+    let fakeTime = 0;
+    Object.defineProperty(video, "currentTime", {
+      configurable: true,
+      get: () => fakeTime,
+      set: (value) => { fakeTime = Number(value) || 0; }
+    });
+    window.__dtSetTime = (time) => {
+      fakeTime = Number(time) || 0;
+      video.dispatchEvent(new Event("timeupdate"));
+    };
+    window.__dtAddTrack = (label, lang, src, isDefault) => {
+      const el = document.createElement("track");
+      el.kind = "subtitles";
+      el.label = label;
+      el.srclang = lang;
+      el.src = src;
+      if (isDefault) el.default = true;
+      video.appendChild(el);
+      return el;
+    };
+    window.__dtTrackModes = () => Array.from(video.textTracks).map((track) => track.mode);
+  </script>
+</body>
+</html>

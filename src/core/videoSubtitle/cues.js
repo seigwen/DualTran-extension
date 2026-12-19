@@ -157,6 +157,27 @@ export function selectTrack(tracks, { targetLanguage, humanPreferred = true } = 
 }
 
 /**
+ * Pick the HTML5 text track index to use for a generic/specialized
+ * <track> site: subtitles kind first, then the `default` track, then the
+ * first usable track. Chapters/metadata tracks are never selected.
+ */
+export function pickTextTrackIndex(tracks) {
+  const list = Array.isArray(tracks) ? tracks : [];
+  const usable = [];
+  list.forEach((track, index) => {
+    if (!track) return;
+    const kind = String(track.kind || "");
+    if (kind === "chapters" || kind === "metadata") return;
+    usable.push(index);
+  });
+  if (usable.length === 0) return -1;
+  const subtitles = usable.filter((index) => String(list[index].kind || "") === "subtitles");
+  const pool = subtitles.length > 0 ? subtitles : usable;
+  const preferred = pool.find((index) => list[index].default === true || list[index]["default"] === true);
+  return preferred !== undefined ? preferred : pool[0];
+}
+
+/**
  * Align a platform-translated track to the source cues (used when
  * "Use DualTran to translate YouTube subtitles" is off and YouTube offers a
  * platform machine-translated timedtext via `tlang`). Picks the translated
