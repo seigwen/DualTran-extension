@@ -912,5 +912,289 @@
   },
   "uiDirection": {
     "message": "ltr"
+  },
+  "navVideoSubtitles": {
+    "message": "Sottotitoli video",
+    "description": "Settings sidebar entry: the video subtitle settings page"
+  },
+  "videoSubtitlePageTitle": {
+    "message": "Sottotitoli video",
+    "description": "Heading of the video subtitle settings page"
+  },
+  "videoSubtitlePageDesc": {
+    "message": "Mostra sottotitoli bilingfi sovrapposti nel lettore video. Disattivato per impostazione predefinita.",
+    "description": "Intro text of the video subtitle settings page"
+  },
+  "videoSubtitleEnabled": {
+    "message": "Attiva sottotitoli video",
+    "description": "Master switch for the video subtitle feature"
+  },
+  "videoSubtitleGroupAutoEnable": {
+    "message": "Attivazione automatica",
+    "description": "Settings group heading for automatic subtitle translation toggles"
+  },
+  "videoSubtitleAutoEnable": {
+    "message": "Traduci automaticamente i sottotitoli quando rilevati",
+    "description": "Toggle: start translating automatically when subtitles are detected"
+  },
+  "videoSubtitleQuickButton": {
+    "message": "Mostra pulsante rapido delle impostazioni sottotitoli",
+    "description": "Toggle: show the in-player subtitle quick button"
+  },
+  "videoSubtitleYoutubeAutoEnable": {
+    "message": "Attiva automaticamente la traduzione dei sottotitoli su YouTube",
+    "description": "Toggle: YouTube-specific override of auto-enable"
+  },
+  "videoSubtitleGroupService": {
+    "message": "Servizio di traduzione dei sottotitoli",
+    "description": "Settings group heading for the subtitle translation service"
+  },
+  "videoSubtitleService": {
+    "message": "Servizio di traduzione dei sottotitoli",
+    "description": "Label for the subtitle translation service selector"
+  },
+  "videoSubtitleServiceGoogle": {
+    "message": "Google Translate (gratuito)",
+    "description": "Service option: free Google translation"
+  },
+  "videoSubtitleServiceAi": {
+    "message": "Traduzione AI (impostazioni AI attuali)",
+    "description": "Service option: use the configured AI provider"
+  },
+  "videoSubtitleOpenAiSettings": {
+    "message": "Apri impostazioni AI",
+    "description": "Link to the AI settings section"
+  },
+  "videoSubtitleAiCurrent": {
+    "message": "Servizio AI attuale",
+    "description": "Label shown before the configured provider/model name"
+  },
+  "videoSubtitleAiNotConfigured": {
+    "message": "Nessun provider AI ancora configurato.",
+    "description": "Hint shown when the AI service is selected but no provider is configured"
+  },
+  "videoSubtitleGroupDisplay": {
+    "message": "Visualizzazione sottotitoli",
+    "description": "Settings group heading for subtitle display options"
+  },
+  "videoSubtitleDisplayMode": {
+    "message": "Modalità di visualizzazione sottotitoli",
+    "description": "Label for the subtitle display mode selector"
+  },
+  "videoSubtitleDisplayModeDual": {
+    "message": "Sottotitoli bilingue",
+    "description": "Display option: show original and translation"
+  },
+  "videoSubtitleDisplayModeTranslation": {
+    "message": "Solo traduzione",
+    "description": "Display option: show translation only"
+  },
+  "videoSubtitleDisplayModeInherit": {
+    "message": "Segui modalità di traduzione della pagina",
+    "description": "Display option: use the page translation display mode"
+  },
+  "videoSubtitleTranslationPosition": {
+    "message": "Ordine dei sottotitoli",
+    "description": "Label for the subtitle line order selector"
+  },
+  "videoSubtitleSourceFirst": {
+    "message": "Originale sopra la traduzione",
+    "description": "Order option: original line first"
+  },
+  "videoSubtitleTranslationFirst": {
+    "message": "Traduzione sopra l'originale",
+    "description": "Order option: translation line first"
+  },
+  "videoSubtitleLearningMode": {
+    "message": "Attiva la modalità apprendimento (passa il mouse sui sottotitoli per vedere la traduzione)",
+    "description": "Toggle: hide translation until hover"
+  },
+  "videoSubtitleGroupSource": {
+    "message": "Fonte della traduzione e dei sottotitoli",
+    "description": "Settings group heading for subtitle source options"
+  },
+  "videoSubtitleHumanPreferred": {
+    "message": "Preferisci sottotitoli scritti da persone",
+    "description": "Toggle: prefer a human track over ASR when both exist"
+  },
+  "videoSubtitleFilterAmbient": {
+    "message": "Concentra i sottotitoli sul dialogo (rimuovi le etichette dei suoni ambientali)",
+    "description": "Toggle: filter ambient annotations like (music) from subtitles"
+  },
+  "videoSubtitleGroupYoutube": {
+    "message": "Impostazioni specifiche per YouTube",
+    "description": "Settings group heading for YouTube-only options"
+  },
+  "videoSubtitleYoutubePreTranslate": {
+    "message": "Usa DualTran per tradurre i sottotitoli di YouTube",
+    "description": "Toggle: prefer DualTran translation over YouTube platform translation"
+  },
+  "videoSubtitleYoutubeMergeAsr": {
+    "message": "Unisci le brevi righe dei sottotitoli generati automaticamente da YouTube",
+    "description": "Toggle: merge fragmented ASR cues before translating"
+  },
+  "videoSubtitleGroupStyles": {
+    "message": "Stile dei sottotitoli",
+    "description": "Settings group heading for subtitle style editors"
+  },
+  "videoSubtitleStylesNote": {
+    "message": "Gli stili si applicano a tutti i siti video supportati.",
+    "description": "Hint under the subtitle style heading"
+  },
+  "videoSubtitleSourceStyle": {
+    "message": "Stile del testo originale",
+    "description": "Panel title: style of the original subtitle line"
+  },
+  "videoSubtitleTranslationStyle": {
+    "message": "Stile della traduzione",
+    "description": "Panel title: style of the translation subtitle line"
+  },
+  "videoSubtitleBackgroundStyle": {
+    "message": "Stile dello sfondo",
+    "description": "Panel title: subtitle background style"
+  },
+  "videoSubtitleFontFamily": {
+    "message": "Carattere",
+    "description": "Label for a font family selector"
+  },
+  "videoSubtitleFontSize": {
+    "message": "Dimensione carattere",
+    "description": "Label for a font size slider"
+  },
+  "videoSubtitleFontWeight": {
+    "message": "Peso carattere",
+    "description": "Label for a font weight selector"
+  },
+  "videoSubtitleTextColor": {
+    "message": "Colore testo",
+    "description": "Label for a text color input"
+  },
+  "videoSubtitleBackgroundColor": {
+    "message": "Colore sfondo",
+    "description": "Label for the subtitle background color input"
+  },
+  "videoSubtitleBackgroundOpacity": {
+    "message": "Opacità dello sfondo",
+    "description": "Label for the subtitle background opacity slider"
+  },
+  "videoSubtitleTextShadow": {
+    "message": "Stile del bordo del testo",
+    "description": "Label for the character edge style selector"
+  },
+  "videoSubtitleTextShadowNone": {
+    "message": "Nessuno",
+    "description": "Character edge option: no edge"
+  },
+  "videoSubtitleTextShadowShadow": {
+    "message": "Ombra",
+    "description": "Character edge option: drop shadow"
+  },
+  "videoSubtitleTextShadowRaised": {
+    "message": "In rilievo",
+    "description": "Character edge option: raised"
+  },
+  "videoSubtitleTextShadowDepressed": {
+    "message": "Incassato",
+    "description": "Character edge option: depressed"
+  },
+  "videoSubtitleTextShadowOutline": {
+    "message": "Contorno",
+    "description": "Character edge option: outline"
+  },
+  "videoSubtitleResetStyle": {
+    "message": "Ripristina stile",
+    "description": "Button: restore default style for a style panel"
+  },
+  "videoSubtitleFontSerif": {
+    "message": "Serif",
+    "description": "Font family option: serif"
+  },
+  "videoSubtitleFontSansSerif": {
+    "message": "Sans-serif",
+    "description": "Font family option: sans-serif"
+  },
+  "videoSubtitleFontMonospace": {
+    "message": "Monospace",
+    "description": "Font family option: monospace"
+  },
+  "videoSubtitlePreview": {
+    "message": "Anteprima",
+    "description": "Label for the live subtitle style preview"
+  },
+  "videoSubtitlePreviewSourceText": {
+    "message": "Ecco come appariranno i tuoi sottotitoli.",
+    "description": "Sample original subtitle text in the style preview"
+  },
+  "videoSubtitlePreviewTranslationText": {
+    "message": "Questa è l'anteprima della traduzione.",
+    "description": "Sample translated subtitle text in the style preview"
+  },
+  "videoSubtitleGroupSites": {
+    "message": "Siti supportati",
+    "description": "Settings group heading for the supported video site list"
+  },
+  "videoSubtitleSupportedSites": {
+    "message": "Siti video supportati",
+    "description": "Heading of the supported video site list"
+  },
+  "videoSubtitleSiteYouTube": {
+    "message": "YouTube",
+    "description": "Supported site name: YouTube (brand name)"
+  },
+  "videoSubtitleSiteTypeVideo": {
+    "message": "Video",
+    "description": "Site type column value for video sites"
+  },
+  "videoSubtitleRequestSite": {
+    "message": "Richiedi un nuovo sito video",
+    "description": "Button: open a prefilled GitHub issue to request a site"
+  },
+  "videoSubtitleRequestSiteBody": {
+    "message": "Vorrei che DualTran supportasse i sottotitoli video su questo sito:",
+    "description": "Prefilled GitHub issue body for requesting a new video site"
+  },
+  "videoSubtitleQuickTitle": {
+    "message": "Impostazioni dei sottotitoli video",
+    "description": "Tooltip of the in-player quick subtitle button"
+  },
+  "videoSubtitleQuickButtonLabel": {
+    "message": "Sottotitoli",
+    "description": "Label of the in-player quick subtitle button"
+  },
+  "videoSubtitleQuickSettings": {
+    "message": "Impostazioni sottotitoli...",
+    "description": "Quick panel button: open the video subtitle settings page"
+  },
+  "videoSubtitleQuickNeverShow": {
+    "message": "Non mostrare questo pulsante",
+    "description": "Quick panel button: hide the quick subtitle button"
+  },
+  "videoSubtitleQuickDisableThisTime": {
+    "message": "Disattiva per questo video",
+    "description": "Quick panel button: disable subtitles for this video only"
+  },
+  "videoSubtitleQuickEnableThisTime": {
+    "message": "Attiva per questo video",
+    "description": "Quick panel button: enable subtitles for this video only"
+  },
+  "videoSubtitleTranslationFontSize": {
+    "message": "Dimensione carattere traduzione",
+    "description": "Quick panel label: translation font size slider"
+  },
+  "videoSubtitleNoSubtitles": {
+    "message": "Questo video non ha sottotitoli",
+    "description": "Status shown when the current video has no subtitle track"
+  },
+  "videoSubtitleLiveUnsupported": {
+    "message": "I video in diretta non sono ancora supportati",
+    "description": "Status shown for live videos"
+  },
+  "videoSubtitleTranslationError": {
+    "message": "Traduzione dei sottotitoli non riuscita",
+    "description": "Generic subtitle translation failure message"
+  },
+  "videoSubtitleAiProviderMissing": {
+    "message": "Scegli un provider AI nelle impostazioni prima di tradurre.",
+    "description": "Error shown when AI subtitle translation runs without a provider"
   }
 }

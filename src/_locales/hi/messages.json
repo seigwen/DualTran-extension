@@ -912,5 +912,289 @@
   },
   "uiDirection": {
     "message": "ltr"
+  },
+  "navVideoSubtitles": {
+    "message": "वीडियो उपशीर्षक",
+    "description": "Settings sidebar entry: the video subtitle settings page"
+  },
+  "videoSubtitlePageTitle": {
+    "message": "वीडियो उपशीर्षक",
+    "description": "Heading of the video subtitle settings page"
+  },
+  "videoSubtitlePageDesc": {
+    "message": "वीडियो प्लेयर के भीतर द्विभाषी उपशीर्षक ओवरले करें। डिफ़ॉल्ट रूप से अक्षम।",
+    "description": "Intro text of the video subtitle settings page"
+  },
+  "videoSubtitleEnabled": {
+    "message": "वीडियो उपशीर्षक सक्षम करें",
+    "description": "Master switch for the video subtitle feature"
+  },
+  "videoSubtitleGroupAutoEnable": {
+    "message": "स्वतः सक्षम करें",
+    "description": "Settings group heading for automatic subtitle translation toggles"
+  },
+  "videoSubtitleAutoEnable": {
+    "message": "पहचाने जाने पर स्वतः उपशीर्षक अनुवाद करें",
+    "description": "Toggle: start translating automatically when subtitles are detected"
+  },
+  "videoSubtitleQuickButton": {
+    "message": "उपशीर्षक सेटिंग्स का क्विक बटन दिखाएँ",
+    "description": "Toggle: show the in-player subtitle quick button"
+  },
+  "videoSubtitleYoutubeAutoEnable": {
+    "message": "YouTube पर उपशीर्षक अनुवाद स्वतः सक्षम करें",
+    "description": "Toggle: YouTube-specific override of auto-enable"
+  },
+  "videoSubtitleGroupService": {
+    "message": "उपशीर्षक अनुवाद सेवा",
+    "description": "Settings group heading for the subtitle translation service"
+  },
+  "videoSubtitleService": {
+    "message": "उपशीर्षक अनुवाद सेवा",
+    "description": "Label for the subtitle translation service selector"
+  },
+  "videoSubtitleServiceGoogle": {
+    "message": "Google Translate (निःशुल्क)",
+    "description": "Service option: free Google translation"
+  },
+  "videoSubtitleServiceAi": {
+    "message": "AI अनुवाद (वर्तमान AI सेटिंग्स)",
+    "description": "Service option: use the configured AI provider"
+  },
+  "videoSubtitleOpenAiSettings": {
+    "message": "AI सेटिंग्स खोलें",
+    "description": "Link to the AI settings section"
+  },
+  "videoSubtitleAiCurrent": {
+    "message": "वर्तमान AI सेवा",
+    "description": "Label shown before the configured provider/model name"
+  },
+  "videoSubtitleAiNotConfigured": {
+    "message": "अभी कोई AI प्रदाता कॉन्फ़िगर नहीं किया गया है।",
+    "description": "Hint shown when the AI service is selected but no provider is configured"
+  },
+  "videoSubtitleGroupDisplay": {
+    "message": "उपशीर्षक प्रदर्शन",
+    "description": "Settings group heading for subtitle display options"
+  },
+  "videoSubtitleDisplayMode": {
+    "message": "उपशीर्षक प्रदर्शन मोड",
+    "description": "Label for the subtitle display mode selector"
+  },
+  "videoSubtitleDisplayModeDual": {
+    "message": "द्विभाषी उपशीर्षक",
+    "description": "Display option: show original and translation"
+  },
+  "videoSubtitleDisplayModeTranslation": {
+    "message": "केवल अनुवाद",
+    "description": "Display option: show translation only"
+  },
+  "videoSubtitleDisplayModeInherit": {
+    "message": "पेज अनुवाद मोड का पालन करें",
+    "description": "Display option: use the page translation display mode"
+  },
+  "videoSubtitleTranslationPosition": {
+    "message": "उपशीर्षक क्रम",
+    "description": "Label for the subtitle line order selector"
+  },
+  "videoSubtitleSourceFirst": {
+    "message": "मूल अनुवाद के ऊपर",
+    "description": "Order option: original line first"
+  },
+  "videoSubtitleTranslationFirst": {
+    "message": "अनुवाद मूल के ऊपर",
+    "description": "Order option: translation line first"
+  },
+  "videoSubtitleLearningMode": {
+    "message": "लर्निंग मोड सक्षम करें (अनुवाद देखने के लिए उपशीर्षक पर होवर करें)",
+    "description": "Toggle: hide translation until hover"
+  },
+  "videoSubtitleGroupSource": {
+    "message": "अनुवाद और उपशीर्षक स्रोत",
+    "description": "Settings group heading for subtitle source options"
+  },
+  "videoSubtitleHumanPreferred": {
+    "message": "मानव-लिखित उपशीर्षक प्राथमिकता दें",
+    "description": "Toggle: prefer a human track over ASR when both exist"
+  },
+  "videoSubtitleFilterAmbient": {
+    "message": "संवाद पर उपशीर्षक केंद्रित करें (परिवेशी ध्वनि लेबल हटाएँ)",
+    "description": "Toggle: filter ambient annotations like (music) from subtitles"
+  },
+  "videoSubtitleGroupYoutube": {
+    "message": "YouTube विशिष्ट सेटिंग्स",
+    "description": "Settings group heading for YouTube-only options"
+  },
+  "videoSubtitleYoutubePreTranslate": {
+    "message": "YouTube उपशीर्षकों का अनुवाद करने के लिए DualTran का उपयोग करें",
+    "description": "Toggle: prefer DualTran translation over YouTube platform translation"
+  },
+  "videoSubtitleYoutubeMergeAsr": {
+    "message": "YouTube की छोटी स्वतः-जनित उपशीर्षक पंक्तियाँ मिलाएँ",
+    "description": "Toggle: merge fragmented ASR cues before translating"
+  },
+  "videoSubtitleGroupStyles": {
+    "message": "उपशीर्षक शैली",
+    "description": "Settings group heading for subtitle style editors"
+  },
+  "videoSubtitleStylesNote": {
+    "message": "शैलियाँ सभी समर्थित वीडियो साइटों पर लागू होती हैं।",
+    "description": "Hint under the subtitle style heading"
+  },
+  "videoSubtitleSourceStyle": {
+    "message": "मूल पाठ शैली",
+    "description": "Panel title: style of the original subtitle line"
+  },
+  "videoSubtitleTranslationStyle": {
+    "message": "अनुवाद शैली",
+    "description": "Panel title: style of the translation subtitle line"
+  },
+  "videoSubtitleBackgroundStyle": {
+    "message": "पृष्ठभूमि शैली",
+    "description": "Panel title: subtitle background style"
+  },
+  "videoSubtitleFontFamily": {
+    "message": "फ़ॉन्ट",
+    "description": "Label for a font family selector"
+  },
+  "videoSubtitleFontSize": {
+    "message": "फ़ॉन्ट आकार",
+    "description": "Label for a font size slider"
+  },
+  "videoSubtitleFontWeight": {
+    "message": "फ़ॉन्ट मोटाई",
+    "description": "Label for a font weight selector"
+  },
+  "videoSubtitleTextColor": {
+    "message": "पाठ का रंग",
+    "description": "Label for a text color input"
+  },
+  "videoSubtitleBackgroundColor": {
+    "message": "पृष्ठभूमि का रंग",
+    "description": "Label for the subtitle background color input"
+  },
+  "videoSubtitleBackgroundOpacity": {
+    "message": "पृष्ठभूमि अपारदर्शिता",
+    "description": "Label for the subtitle background opacity slider"
+  },
+  "videoSubtitleTextShadow": {
+    "message": "अक्षर किनारा शैली",
+    "description": "Label for the character edge style selector"
+  },
+  "videoSubtitleTextShadowNone": {
+    "message": "कोई नहीं",
+    "description": "Character edge option: no edge"
+  },
+  "videoSubtitleTextShadowShadow": {
+    "message": "छाया",
+    "description": "Character edge option: drop shadow"
+  },
+  "videoSubtitleTextShadowRaised": {
+    "message": "उठा हुआ",
+    "description": "Character edge option: raised"
+  },
+  "videoSubtitleTextShadowDepressed": {
+    "message": "दबा हुआ",
+    "description": "Character edge option: depressed"
+  },
+  "videoSubtitleTextShadowOutline": {
+    "message": "रूपरेखा",
+    "description": "Character edge option: outline"
+  },
+  "videoSubtitleResetStyle": {
+    "message": "शैली रीसेट करें",
+    "description": "Button: restore default style for a style panel"
+  },
+  "videoSubtitleFontSerif": {
+    "message": "सेरिफ़",
+    "description": "Font family option: serif"
+  },
+  "videoSubtitleFontSansSerif": {
+    "message": "सैंस-सेरिफ़",
+    "description": "Font family option: sans-serif"
+  },
+  "videoSubtitleFontMonospace": {
+    "message": "मोनोस्पेस",
+    "description": "Font family option: monospace"
+  },
+  "videoSubtitlePreview": {
+    "message": "पूर्वावलोकन",
+    "description": "Label for the live subtitle style preview"
+  },
+  "videoSubtitlePreviewSourceText": {
+    "message": "आपके उपशीर्षक इस प्रकार दिखेंगे।",
+    "description": "Sample original subtitle text in the style preview"
+  },
+  "videoSubtitlePreviewTranslationText": {
+    "message": "यह अनुवाद का पूर्वावलोकन है।",
+    "description": "Sample translated subtitle text in the style preview"
+  },
+  "videoSubtitleGroupSites": {
+    "message": "समर्थित साइटें",
+    "description": "Settings group heading for the supported video site list"
+  },
+  "videoSubtitleSupportedSites": {
+    "message": "समर्थित वीडियो साइटें",
+    "description": "Heading of the supported video site list"
+  },
+  "videoSubtitleSiteYouTube": {
+    "message": "YouTube",
+    "description": "Supported site name: YouTube (brand name)"
+  },
+  "videoSubtitleSiteTypeVideo": {
+    "message": "वीडियो",
+    "description": "Site type column value for video sites"
+  },
+  "videoSubtitleRequestSite": {
+    "message": "नई वीडियो साइट का अनुरोध करें",
+    "description": "Button: open a prefilled GitHub issue to request a site"
+  },
+  "videoSubtitleRequestSiteBody": {
+    "message": "मैं चाहता/चाहती हूँ कि DualTran वीडियो उपशीर्षक इस साइट का समर्थन करें:",
+    "description": "Prefilled GitHub issue body for requesting a new video site"
+  },
+  "videoSubtitleQuickTitle": {
+    "message": "वीडियो सबटाइटल सेटिंग",
+    "description": "Tooltip of the in-player quick subtitle button"
+  },
+  "videoSubtitleQuickButtonLabel": {
+    "message": "सबटाइटल",
+    "description": "Label of the in-player quick subtitle button"
+  },
+  "videoSubtitleQuickSettings": {
+    "message": "सबटाइटल सेटिंग...",
+    "description": "Quick panel button: open the video subtitle settings page"
+  },
+  "videoSubtitleQuickNeverShow": {
+    "message": "यह बटन न दिखाएँ",
+    "description": "Quick panel button: hide the quick subtitle button"
+  },
+  "videoSubtitleQuickDisableThisTime": {
+    "message": "इस वीडियो के लिए बंद करें",
+    "description": "Quick panel button: disable subtitles for this video only"
+  },
+  "videoSubtitleQuickEnableThisTime": {
+    "message": "इस वीडियो के लिए चालू करें",
+    "description": "Quick panel button: enable subtitles for this video only"
+  },
+  "videoSubtitleTranslationFontSize": {
+    "message": "अनुवाद फ़ॉन्ट आकार",
+    "description": "Quick panel label: translation font size slider"
+  },
+  "videoSubtitleNoSubtitles": {
+    "message": "इस वीडियो में कोई सबटाइटल नहीं है",
+    "description": "Status shown when the current video has no subtitle track"
+  },
+  "videoSubtitleLiveUnsupported": {
+    "message": "लाइव वीडियो अभी समर्थित नहीं हैं",
+    "description": "Status shown for live videos"
+  },
+  "videoSubtitleTranslationError": {
+    "message": "सबटाइटल अनुवाद विफल रहा",
+    "description": "Generic subtitle translation failure message"
+  },
+  "videoSubtitleAiProviderMissing": {
+    "message": "अनुवाद से पहले सेटिंग में एक AI प्रदाता चुनें।",
+    "description": "Error shown when AI subtitle translation runs without a provider"
   }
 }

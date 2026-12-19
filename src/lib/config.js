@@ -5,6 +5,7 @@ console.log("config.js is running")
 import twpLang from "../lib/languages.js"
 import { GOOGLE_ENGINE_COLORS, AI_ENGINE_COLORS } from "../lib/engineColors.js"
 import { DEFAULT_LINE_BREAK_MODE } from "./lineBreakLayout.js"
+import { DEFAULT_VIDEO_SUBTITLE_STYLE } from "../core/videoSubtitle/style.js"
 
 const twpConfig = (function () {
   /**
@@ -53,6 +54,22 @@ const twpConfig = (function () {
     translateLongerThan: 0,
     whereToDisplayTranslatedText: "newLine", // newLine replaceOriginal 
     lineBreakMode: DEFAULT_LINE_BREAK_MODE, // smart always — bilingual line-break strategy for newLine mode
+    // Video subtitles (plan 148 P1). Disabled by default: no subtitle fetch,
+    // translation or overlay until the user enables it in the "Video subtitles" page.
+    videoSubtitleEnabled: false,
+    videoSubtitleAutoEnable: true,
+    videoSubtitleQuickButton: true,
+    videoSubtitleYoutubeAutoEnable: true,
+    videoSubtitleService: "google", // google ai
+    videoSubtitleDisplayMode: "dual", // dual translation inherit
+    videoSubtitleTranslationPosition: "bottom", // bottom = source above | top = translation above
+    videoSubtitleLearningMode: false,
+    videoSubtitleHumanPreferred: true,
+    videoSubtitleFilterAmbient: true,
+    videoSubtitleYoutubePreTranslate: true,
+    videoSubtitleYoutubeMergeAsr: true,
+    videoSubtitleStyle: { ...DEFAULT_VIDEO_SUBTITLE_STYLE },
+    videoSubtitleSiteOverrides: {}, // P2: hostname -> boolean
     pageTranslatorService: "google", // google yandex microsoft
     googleTransport: "batch", // batch | legacy — hidden rollback switch, no options UI
     textTranslatorService: "google", // google yandex bing deepl microsoft

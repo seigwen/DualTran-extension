@@ -14,6 +14,7 @@ module.exports = {
     // 之前用 'import-scripts' 会在 ESM 上下文中触发 "Module scripts don't support importScripts()"。
     "/background/sw.js": { import: '/src/background/sw.js', chunkLoading: 'import' },
     "/contentScript/contentScript.js": '/src/contentScript/contentScript.js',
+    "/videoSubtitle/pageHook.js": '/src/videoSubtitle/pageHook.js',
     "/popup/old-popup.js": '/src/popup/old-popup.js',
     "/popup/popup-change-language.js": '/src/popup/popup-change-language.js',
     "/popup/popup-translate-document.js": '/src/popup/popup-translate-document.js',

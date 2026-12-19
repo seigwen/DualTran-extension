@@ -8,6 +8,13 @@
   <link rel="stylesheet" href="/w3css/4/w3.css" />
   <link rel="stylesheet" href="options.css" />
   <style>
+    .dt-sub-preview-window { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 8px; border-radius: 8px; background: #2b2b2b; text-align: center; margin: 8px 0; }
+    .dt-sub-preview-window .dt-sub-line { max-width: 100%; padding: 4px 12px; border-radius: 10px; background: var(--dt-sub-bg, rgba(8, 8, 8, 0.75)); text-shadow: var(--dt-sub-text-shadow, 0 2px 4px rgba(0, 0, 0, 0.9)); line-height: 1.35; white-space: pre-wrap; word-break: break-word; box-sizing: border-box; }
+    .dt-sub-preview-window .dt-source { color: var(--dt-sub-source-color, #ffffff); font-size: var(--dt-sub-source-size, 20px); font-weight: var(--dt-sub-source-weight, 400); font-family: var(--dt-sub-source-family, inherit); order: 1; }
+    .dt-sub-preview-window .dt-translation { color: var(--dt-sub-translation-color, #ffffff); font-size: var(--dt-sub-translation-size, 20px); font-weight: var(--dt-sub-translation-weight, 400); font-family: var(--dt-sub-translation-family, inherit); order: 2; }
+    .dt-sub-preview-window.dt-translation-first .dt-source { order: 2; }
+    .dt-sub-preview-window.dt-translation-first .dt-translation { order: 1; }
+    .dt-sub-group-title { margin-top: 18px; }
     .dualtran-input-highlight {
       box-shadow: 0 0 0 3px rgba(254, 52, 17, 0.35) !important;
       border-color: #f6603b !important;
@@ -25,6 +32,7 @@
       <a href="#languages" class="w3-bar-item " data-i18n="msgLanguages">Languages</a>
       <a href="#sites" class="w3-bar-item " data-i18n="msgSites">Sites</a>
       <a href="#translations" class="w3-bar-item " data-i18n="msgTranslations">Translations</a>
+      <a href="#videoSubtitles" class="w3-bar-item " data-i18n="navVideoSubtitles">Video subtitles</a>
       <a href="#ai" class="w3-bar-item " data-i18n="msgAi">AI</a>
       <a href="#style" class="w3-bar-item " data-i18n="msgStyle">Style</a>
       <a href="#hotkeys" class="w3-bar-item  desktopOnly" data-i18n="msgHotkeys">Hotkeys</a>
@@ -423,6 +431,166 @@
             <option value="no" data-i18n="msgNo">No</option>
           </select>
         </div> -->
+      </div>
+
+      <div id="videoSubtitles" class="w3-container">
+        <p><b data-i18n="videoSubtitlePageTitle">Video subtitles</b></p>
+        <p class="w3-small w3-text-grey" data-i18n="videoSubtitlePageDesc">Overlay bilingual subtitles inside the video player. Disabled by default.</p>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleEnabled" />
+          <label for="videoSubtitleEnabled" data-i18n="videoSubtitleEnabled">Enable video subtitles</label>
+        </p>
+
+        <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupAutoEnable">Auto-enable</h4>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleAutoEnable" />
+          <label for="videoSubtitleAutoEnable" data-i18n="videoSubtitleAutoEnable">Automatically translate subtitles when detected</label>
+        </p>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleQuickButton" />
+          <label for="videoSubtitleQuickButton" data-i18n="videoSubtitleQuickButton">Show subtitle settings quick button</label>
+        </p>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleYoutubeAutoEnable" />
+          <label for="videoSubtitleYoutubeAutoEnable" data-i18n="videoSubtitleYoutubeAutoEnable">Auto-enable subtitle translation on YouTube</label>
+        </p>
+
+        <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupService">Subtitle translation service</h4>
+        <p><b data-i18n="videoSubtitleService">Subtitle translation service</b></p>
+        <select id="videoSubtitleService" class="w3-select w3-margin">
+          <option value="google" data-i18n="videoSubtitleServiceGoogle">Google Translate (free)</option>
+          <option value="ai" data-i18n="videoSubtitleServiceAi">AI translation (current AI settings)</option>
+        </select>
+        <p id="videoSubtitleAiInfo" class="w3-small w3-text-grey"></p>
+        <p id="videoSubtitleAiSettingsRow"><a href="#ai" id="videoSubtitleOpenAiSettings" data-i18n="videoSubtitleOpenAiSettings">Open AI settings</a></p>
+
+        <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupDisplay">Subtitle display</h4>
+        <p><b data-i18n="videoSubtitleDisplayMode">Subtitle display mode</b></p>
+        <select id="videoSubtitleDisplayMode" class="w3-select w3-margin">
+          <option value="dual" data-i18n="videoSubtitleDisplayModeDual">Bilingual subtitles</option>
+          <option value="translation" data-i18n="videoSubtitleDisplayModeTranslation">Translation only</option>
+          <option value="inherit" data-i18n="videoSubtitleDisplayModeInherit">Follow page translation mode</option>
+        </select>
+        <p><b data-i18n="videoSubtitleTranslationPosition">Subtitle order</b></p>
+        <select id="videoSubtitleTranslationPosition" class="w3-select w3-margin">
+          <option value="bottom" data-i18n="videoSubtitleSourceFirst">Original above translation</option>
+          <option value="top" data-i18n="videoSubtitleTranslationFirst">Translation above original</option>
+        </select>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleLearningMode" />
+          <label for="videoSubtitleLearningMode" data-i18n="videoSubtitleLearningMode">Enable learning mode (hover subtitles to reveal translation)</label>
+        </p>
+
+        <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupSource">Translation and subtitle source</h4>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleHumanPreferred" />
+          <label for="videoSubtitleHumanPreferred" data-i18n="videoSubtitleHumanPreferred">Prefer human-written subtitles</label>
+        </p>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleFilterAmbient" />
+          <label for="videoSubtitleFilterAmbient" data-i18n="videoSubtitleFilterAmbient">Focus subtitles on dialogue (remove ambient sound labels)</label>
+        </p>
+
+        <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupYoutube">YouTube specific settings</h4>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleYoutubePreTranslate" />
+          <label for="videoSubtitleYoutubePreTranslate" data-i18n="videoSubtitleYoutubePreTranslate">Use DualTran to translate YouTube subtitles</label>
+        </p>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleYoutubeMergeAsr" />
+          <label for="videoSubtitleYoutubeMergeAsr" data-i18n="videoSubtitleYoutubeMergeAsr">Merge short YouTube auto-generated subtitle lines</label>
+        </p>
+
+        <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupStyles">Subtitle style</h4>
+        <p class="w3-small w3-text-grey" data-i18n="videoSubtitleStylesNote">Styles apply to every supported video site.</p>
+
+        <div class="w3-card w3-padding w3-margin-bottom">
+          <p><b data-i18n="videoSubtitleSourceStyle">Original text style</b></p>
+          <p><label for="videoSubtitleSourceFontFamily" data-i18n="videoSubtitleFontFamily">Font</label></p>
+          <select id="videoSubtitleSourceFontFamily" class="w3-select w3-margin">
+            <option value="none" data-i18n="msgDefault">Default</option>
+            <option value="serif" data-i18n="videoSubtitleFontSerif">Serif</option>
+            <option value="sans-serif" data-i18n="videoSubtitleFontSansSerif">Sans-serif</option>
+            <option value="monospace" data-i18n="videoSubtitleFontMonospace">Monospace</option>
+          </select>
+          <p><label for="videoSubtitleSourceFontSize" data-i18n="videoSubtitleFontSize">Font size</label> <output id="videoSubtitleSourceFontSizeValue">100%</output></p>
+          <input id="videoSubtitleSourceFontSize" type="range" min="50" max="200" step="5" value="100" />
+          <p><label for="videoSubtitleSourceFontWeight" data-i18n="videoSubtitleFontWeight">Font weight</label></p>
+          <select id="videoSubtitleSourceFontWeight" class="w3-select w3-margin">
+            <option value="300">300</option>
+            <option value="400">400</option>
+            <option value="500">500</option>
+            <option value="600">600</option>
+            <option value="700">700</option>
+            <option value="800">800</option>
+          </select>
+          <p><label for="videoSubtitleSourceTextColor" data-i18n="videoSubtitleTextColor">Text color</label></p>
+          <input id="videoSubtitleSourceTextColor" type="color" value="#FFFFFF" />
+          <p><button id="videoSubtitleResetSourceStyle" class="w3-button w3-round w3-light-grey" data-i18n="videoSubtitleResetStyle">Reset style</button></p>
+        </div>
+
+        <div class="w3-card w3-padding w3-margin-bottom">
+          <p><b data-i18n="videoSubtitleTranslationStyle">Translation style</b></p>
+          <p><label for="videoSubtitleTranslationPositionStyle" data-i18n="videoSubtitleTranslationPosition">Subtitle order</label></p>
+          <select id="videoSubtitleTranslationPositionStyle" class="w3-select w3-margin">
+            <option value="bottom" data-i18n="videoSubtitleSourceFirst">Original above translation</option>
+            <option value="top" data-i18n="videoSubtitleTranslationFirst">Translation above original</option>
+          </select>
+          <p><label for="videoSubtitleTranslationFontFamily" data-i18n="videoSubtitleFontFamily">Font</label></p>
+          <select id="videoSubtitleTranslationFontFamily" class="w3-select w3-margin">
+            <option value="none" data-i18n="msgDefault">Default</option>
+            <option value="serif" data-i18n="videoSubtitleFontSerif">Serif</option>
+            <option value="sans-serif" data-i18n="videoSubtitleFontSansSerif">Sans-serif</option>
+            <option value="monospace" data-i18n="videoSubtitleFontMonospace">Monospace</option>
+          </select>
+          <p><label for="videoSubtitleTranslationFontSize" data-i18n="videoSubtitleFontSize">Font size</label> <output id="videoSubtitleTranslationFontSizeValue">100%</output></p>
+          <input id="videoSubtitleTranslationFontSize" type="range" min="50" max="200" step="5" value="100" />
+          <p><label for="videoSubtitleTranslationFontWeight" data-i18n="videoSubtitleFontWeight">Font weight</label></p>
+          <select id="videoSubtitleTranslationFontWeight" class="w3-select w3-margin">
+            <option value="300">300</option>
+            <option value="400">400</option>
+            <option value="500">500</option>
+            <option value="600">600</option>
+            <option value="700">700</option>
+            <option value="800">800</option>
+          </select>
+          <p><label for="videoSubtitleTranslationTextColor" data-i18n="videoSubtitleTextColor">Text color</label></p>
+          <input id="videoSubtitleTranslationTextColor" type="color" value="#FFFFFF" />
+          <p><button id="videoSubtitleResetTranslationStyle" class="w3-button w3-round w3-light-grey" data-i18n="videoSubtitleResetStyle">Reset style</button></p>
+        </div>
+
+        <div class="w3-card w3-padding w3-margin-bottom">
+          <p><b data-i18n="videoSubtitleBackgroundStyle">Background style</b></p>
+          <p><label for="videoSubtitleBackgroundColor" data-i18n="videoSubtitleBackgroundColor">Background color</label></p>
+          <input id="videoSubtitleBackgroundColor" type="color" value="#080808" />
+          <p><label for="videoSubtitleBackgroundOpacity" data-i18n="videoSubtitleBackgroundOpacity">Background opacity</label> <output id="videoSubtitleBackgroundOpacityValue">75%</output></p>
+          <input id="videoSubtitleBackgroundOpacity" type="range" min="0" max="100" step="5" value="75" />
+          <p><label for="videoSubtitleTextShadowType" data-i18n="videoSubtitleTextShadow">Character edge style</label></p>
+          <select id="videoSubtitleTextShadowType" class="w3-select w3-margin">
+            <option value="none" data-i18n="videoSubtitleTextShadowNone">None</option>
+            <option value="shadow" data-i18n="videoSubtitleTextShadowShadow">Shadow</option>
+            <option value="raised" data-i18n="videoSubtitleTextShadowRaised">Raised</option>
+            <option value="depressed" data-i18n="videoSubtitleTextShadowDepressed">Depressed</option>
+            <option value="outline" data-i18n="videoSubtitleTextShadowOutline">Outline</option>
+          </select>
+          <p><button id="videoSubtitleResetBackgroundStyle" class="w3-button w3-round w3-light-grey" data-i18n="videoSubtitleResetStyle">Reset style</button></p>
+        </div>
+
+        <p><b data-i18n="videoSubtitlePreview">Preview</b></p>
+        <div id="videoSubtitleStylePreview" class="dt-sub-preview-window">
+          <div class="dt-sub-line dt-source" data-i18n="videoSubtitlePreviewSourceText">This is how your subtitles will look.</div>
+          <div class="dt-sub-line dt-translation" data-i18n="videoSubtitlePreviewTranslationText">This is the translation preview.</div>
+        </div>
+
+        <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupSites">Supported sites</h4>
+        <p><b data-i18n="videoSubtitleSupportedSites">Supported video sites</b></p>
+        <ul class="w3-ul w3-card-4 w3-margin-bottom">
+          <li class="w3-row">
+            <span class="w3-half" data-i18n="videoSubtitleSiteYouTube">YouTube</span>
+            <span class="w3-half" data-i18n="videoSubtitleSiteTypeVideo">Video</span>
+          </li>
+        </ul>
+        <p><button id="videoSubtitleRequestSite" class="w3-button w3-round w3-light-grey" data-i18n="videoSubtitleRequestSite">Request a new video site</button></p>
       </div>
 
       <div id="ai" class="w3-container">
