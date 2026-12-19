@@ -1179,6 +1179,7 @@ export async function resetScenarioState(scope) {
       .evaluate(async () => {
         await chrome.storage.local.set({
           whereToDisplayTranslatedText: "newLine",
+          lineBreakMode: "smart",
           // #171: block button group display settings（控件族状态污染守卫）
           blockBtnGroupDisplay: "triggered",
           blockBtnGroupAlwaysStyle: "badge",

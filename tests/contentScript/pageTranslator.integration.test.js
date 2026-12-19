@@ -551,6 +551,30 @@ describe("getPiecesToTranslate — 译文块布局（水平 flex/grid 容器不�
   it("keeps the translated block inside a vertical flex card", () => {
     // A flex item is blockified by the browser (display:block) — declare it
     // explicitly so jsdom models the real paragraph boundary.
+    // Pin block form: the containment rule under test is form-independent, but
+    // this case asserts the block-form piece (see the default-smart case below).
+    mockState.configValues.lineBreakMode = "always";
+    try {
+      document.body.innerHTML = `
+        <div id="card" style="display: flex; flex-direction: column;">
+          <span style="display: block;">Card label</span>
+        </div>
+      `;
+      const pieces = getPiecesToTranslate(document.body);
+      const piece = pieces.find((p) => p.translatedElement);
+      expect(piece).toBeTruthy();
+
+      expect(document.getElementById("card").contains(piece.translatedElement)).toBe(true);
+      expect(piece.layoutInline).toBe(false);
+    } finally {
+      delete mockState.configValues.lineBreakMode;
+    }
+  });
+
+  it("defaults to smart line-break when lineBreakMode is unset (short card label is inline)", () => {
+    // No lineBreakMode in config → the code fallback must match the config
+    // default (smart): a short block-display label renders inline in place.
+    delete mockState.configValues.lineBreakMode;
     document.body.innerHTML = `
       <div id="card" style="display: flex; flex-direction: column;">
         <span style="display: block;">Card label</span>
@@ -559,9 +583,10 @@ describe("getPiecesToTranslate — 译文块布局（水平 flex/grid 容器不�
     const pieces = getPiecesToTranslate(document.body);
     const piece = pieces.find((p) => p.translatedElement);
     expect(piece).toBeTruthy();
-
+    expect(piece.layoutInline).toBe(true);
+    expect(piece.translatedElement.dataset.dualtranLayout).toBe("inline");
+    expect(piece.translatedElement.querySelector(".dualtran-layout-br")).toBeNull();
     expect(document.getElementById("card").contains(piece.translatedElement)).toBe(true);
-    expect(piece.layoutInline).toBe(false);
   });
 });
 

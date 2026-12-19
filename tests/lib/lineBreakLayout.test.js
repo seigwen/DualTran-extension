@@ -10,6 +10,7 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_LINE_BREAK_MODE,
   LINE_BREAK_MODE_ALWAYS,
   LINE_BREAK_MODE_SMART,
   SMART_LINE_MIN_TEXT_COUNT,
@@ -27,6 +28,7 @@ describe("lineBreakLayout constants", () => {
     expect(SMART_LINE_MIN_WORD_COUNT).toBe(4);
     expect(LINE_BREAK_MODE_ALWAYS).toBe("always");
     expect(LINE_BREAK_MODE_SMART).toBe("smart");
+    expect(DEFAULT_LINE_BREAK_MODE).toBe(LINE_BREAK_MODE_SMART);
   });
 });
 
@@ -166,9 +168,12 @@ describe("resolveLineBreakLayout", () => {
     ).toBe("inline");
   });
 
-  it("treats a missing lineBreakMode as always", () => {
+  it("treats a missing lineBreakMode as the default smart mode", () => {
     expect(
       resolveLineBreakLayout({ lineBreakMode: undefined, text: "Short sentence.", display: "block" })
+    ).toBe("inline");
+    expect(
+      resolveLineBreakLayout({ lineBreakMode: undefined, text: "Acknowledgment sentence.", display: "block" })
     ).toBe("block");
   });
 });

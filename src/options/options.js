@@ -1222,7 +1222,7 @@ twpConfig.onReady(function () {
   $("#lineBreakMode").onchange = (e) => { // Bilingual line-break strategy change
     twpConfig.set("lineBreakMode", e.target.value);
   };
-  $("#lineBreakMode").value = twpConfig.get("lineBreakMode") || "always"; // Initialize line-break mode
+  $("#lineBreakMode").value = twpConfig.get("lineBreakMode") || "smart"; // Initialize line-break mode (default: smart)
 
   $("#aiImproveForLongerThan").value = twpConfig.get("aiImproveForLongerThan"); // AI improvement threshold init
   $("#aiImproveForLongerThan").onchange = (e) => { // Modify

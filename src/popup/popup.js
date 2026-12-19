@@ -420,7 +420,7 @@ twpConfig.onReady(function () {
     $("#whereToDisplayTranslatedText").value = twpConfig.get("whereToDisplayTranslatedText") || "newLine";
 
     // Set "Line break mode" select value
-    $("#lineBreakMode").value = twpConfig.get("lineBreakMode") || "always";
+    $("#lineBreakMode").value = twpConfig.get("lineBreakMode") || "smart";
 
     // Set "Show original when hovering" checkbox style
     $("#cbShowOriginalWhenHovering").checked = twpConfig.get("showOriginalTextWhenHovering") == "yes" ? true : false;

@@ -74,7 +74,7 @@ import { ENGINE_COLORS } from "../lib/engineColors.js";
 import { showToast } from "./toast.js";
 import { releaseAncestorHeightLimits } from "./heightLimit.js";
 import { relocateTranslatedElementForLayout } from "./translationLayout.js";
-import { isBlockBoundaryDisplay, resolveLineBreakLayout } from "../lib/lineBreakLayout.js";
+import { isBlockBoundaryDisplay, resolveLineBreakLayout, DEFAULT_LINE_BREAK_MODE } from "../lib/lineBreakLayout.js";
 import {
   prepareTranslatedLayout,
   getOrCreateEngineSpans,
@@ -3616,7 +3616,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
     // the source text and the anchor container's computed display BEFORE any
     // relocation. Block-form translations keep the horizontal flex/grid
     // relocation guard; inline-form translations stay beside the source text.
-    const lineBreakMode = twpConfig.get("lineBreakMode") || "always";
+    const lineBreakMode = twpConfig.get("lineBreakMode") || DEFAULT_LINE_BREAK_MODE;
     for (const piece of tmpPiecesToTranslate) {
       const el = piece?.translatedElement;
       if (!el) continue;
@@ -4084,7 +4084,7 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
         // Re-resolve the bilingual line-break layout against the CURRENT source
         // text and anchor display (a re-translated block can switch form when
         // the site rewrites its text). prepareTranslatedLayout is idempotent.
-        const lineBreakMode = twpConfig.get("lineBreakMode") || "always"
+        const lineBreakMode = twpConfig.get("lineBreakMode") || DEFAULT_LINE_BREAK_MODE
         const sourceText = sourceNodes
           .map((node) => node?.textContent || "")
           .join("")

@@ -543,12 +543,12 @@ async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
       );
     }
     console.log(`  [O-J] 设置文案 = "${initial.displayLabel}" / "${initial.bilingualOption}" ✓`);
-    if (JSON.stringify(initial.options) !== JSON.stringify(["always", "smart"])) {
+    if (JSON.stringify(initial.options) !== JSON.stringify(["smart", "always"])) {
       throw new Error(
-        `[O-J] #lineBreakMode 选项应为 ["always","smart"]，实际: ${JSON.stringify(initial.options)}`
+        `[O-J] #lineBreakMode 选项应为 ["smart","always"]，实际: ${JSON.stringify(initial.options)}`
       );
     }
-    const expectedInitialValue = initialLineBreakMode || "always";
+    const expectedInitialValue = initialLineBreakMode || "smart";
     if (initial.value !== expectedInitialValue) {
       throw new Error(
         `[O-J] #lineBreakMode 初始值应为 "${expectedInitialValue}"，实际: "${initial.value}"`
@@ -583,13 +583,13 @@ async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
     }
     console.log("  [O-J] newLine → 显示 ✓");
 
-    // 切换为 smart → 持久化
-    await setOptionsSelectValueAndWait(page, "lineBreakMode", "smart");
+    // 切换为 always（非默认值）→ 持久化
+    await setOptionsSelectValueAndWait(page, "lineBreakMode", "always");
     await page.waitForTimeout(300);
     const savedValue = await readStorage(serviceWorker, "lineBreakMode");
-    if (savedValue !== "smart") {
+    if (savedValue !== "always") {
       throw new Error(
-        `[O-J] storage 中 lineBreakMode 应为 "smart"，实际为 "${savedValue}"`
+        `[O-J] storage 中 lineBreakMode 应为 "always"，实际为 "${savedValue}"`
       );
     }
     console.log(`  [O-J] storage.lineBreakMode = ${savedValue} ✓`);
@@ -605,7 +605,7 @@ async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
         return (
           sel instanceof HTMLSelectElement &&
           typeof sel.onchange === "function" &&
-          sel.value === "smart"
+          sel.value === "always"
         );
       },
       null,
@@ -619,13 +619,13 @@ async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
         visible: container ? getComputedStyle(container).display !== "none" : false,
       };
     });
-    if (afterReload.value !== "smart") {
-      throw new Error(`[O-J] 刷新后 #lineBreakMode 应回填 "smart"，实际: "${afterReload.value}"`);
+    if (afterReload.value !== "always") {
+      throw new Error(`[O-J] 刷新后 #lineBreakMode 应回填 "always"，实际: "${afterReload.value}"`);
     }
     if (!afterReload.visible) {
       throw new Error("[O-J] 刷新后 newLine 模式下 #lineBreakModeContainer 应可见");
     }
-    console.log("  [O-J] 刷新后回填 = smart 且可见 ✓");
+    console.log("  [O-J] 刷新后回填 = always 且可见 ✓");
     console.log("[O-J] 通过 ✓\n");
   } finally {
     if (initialLineBreakMode === null || initialLineBreakMode === undefined) {
