@@ -19,10 +19,12 @@ import { getSiteAdapter, inferLanguageFromUrl, resolveAutoEnable } from "../core
 import { parseSubtitleResponse, parseTextTrackCues } from "../core/videoSubtitle/parsers.js";
 import {
   alignTranslatedCues,
+  applyReadingSpeed,
   filterAmbientSounds,
   findActiveCues,
   isSameLanguage,
   mergeAsrCues,
+  normalizeReadingSpeedMap,
   pickTextTrackIndex,
   selectTrack,
   toYouTubeLanguageCode,
@@ -44,11 +46,35 @@ import {
   VIDEO_SUBTITLE_STYLE_LIMITS,
   buildSubtitleCssVariables,
   computeBaseFontSize,
+  computeDraggedWindowPosition,
   normalizeVideoSubtitleStyle,
+  normalizeVideoSubtitleWindowPosition,
   resolveDisplayMode,
+  resolveSubtitleWindowCss,
   resolveTranslationPosition,
   resolveVideoSubtitleService,
 } from "../core/videoSubtitle/style.js";
+import {
+  buildExportFilename,
+  toSrt,
+  toVtt,
+} from "../core/videoSubtitle/export.js";
+import {
+  applyAiSplitResults,
+  buildAiSplitContent,
+  parseAiSplitResponse,
+  planAiSplitBatches,
+} from "../core/videoSubtitle/asrSplit.js";
+import {
+  MEETING_CAPTION_DURATION_SECONDS,
+  appendMeetingCue,
+  normalizeMeetingCaptionText,
+} from "../core/videoSubtitle/meeting.js";
+import {
+  LIVE_CUE_WINDOW_SECONDS,
+  assignLiveCueIds,
+  mergeLiveCues,
+} from "../core/videoSubtitle/live.js";
 
 const MAX_TRANSLATION_LENGTH = 2000;
 const GOOGLE_FAILURE_COOLDOWN_MS = 15000;
@@ -57,10 +83,14 @@ const LOOP_INTERVAL_MS = 500;
 const TEXT_TRACK_LOAD_ATTEMPTS = 20;
 const QUICK_BUTTON_CLASS = "dt-sub-quick";
 const PANEL_CLASS = "dt-sub-panel";
+const AI_SPLIT_TIMEOUT_MS = 8000;
+const LIVE_REFRESH_INTERVAL_MS = 2000;
+const DRAG_THRESHOLD_PX = 3;
 
 const OVERLAY_CSS = `
 :host { all: initial; position: absolute; inset: 0; display: block; pointer-events: none; z-index: 60; }
-.dt-sub-window { position: absolute; left: 5%; width: 90%; bottom: 8%; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; text-align: center; }
+.dt-sub-window { position: absolute; left: 5%; width: 90%; bottom: 8%; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: auto; cursor: grab; text-align: center; user-select: none; -webkit-user-select: none; }
+.dt-sub-window.dt-dragging { cursor: grabbing; user-select: none; }
 .dt-sub-window.dt-learning { pointer-events: auto; cursor: pointer; }
 .dt-sub-line { max-width: 100%; padding: 4px 12px; border-radius: 10px; background: var(--dt-sub-bg, rgba(8, 8, 8, 0.75)); text-shadow: var(--dt-sub-text-shadow, 0 2px 4px rgba(0, 0, 0, 0.9)); line-height: 1.35; white-space: pre-wrap; word-break: break-word; box-sizing: border-box; }
 .dt-sub-line:empty { display: none; }
@@ -80,6 +110,9 @@ const OVERLAY_CSS = `
 .dt-sub-panel-row label { font-size: 12px; color: #ffffff; }
 .dt-sub-panel select, .dt-sub-panel input[type="range"] { max-width: 130px; }
 .dt-sub-panel button { width: 100%; cursor: pointer; }
+.dt-sub-panel button:disabled { opacity: 0.45; cursor: default; }
+.dt-sub-panel-download-row { display: flex; gap: 6px; }
+.dt-sub-panel-download-row button { flex: 1; width: auto; }
 .dt-sub-status { color: #ffd24d; font-size: 11px; }
 .dt-sub-status:empty { display: none; }
 `;
@@ -132,6 +165,8 @@ export function createVideoSubtitleController(deps = {}) {
   const now = deps.now || (() => Date.now());
   const translateGoogle = deps.translateGoogle || (async () => ({ results: null, outcomes: null }));
   const translateAi = deps.translateAi || (async () => "");
+  const translateAiSplit = deps.translateAiSplit || (async () => "");
+  const downloadFile = deps.download || null;
   const requestTrack = deps.requestTrack || (async () => "");
   const openOptions = deps.openOptions || (() => {});
   const getTargetLanguage = deps.getTargetLanguage || (() => config.get("targetLanguage"));
@@ -163,6 +198,8 @@ export function createVideoSubtitleController(deps = {}) {
   let panelTranslationSize = null;
   let panelOpacity = null;
   let panelToggleBtn = null;
+  let panelDownloadSrt = null;
+  let panelDownloadVtt = null;
   let panelStatus = null;
   let nativeStyleEl = null;
   let nativeHidden = false;
@@ -213,7 +250,23 @@ export function createVideoSubtitleController(deps = {}) {
   let trackCueCleanup = null;
   let capturedSubtitle = null;
 
+  let downloadError = "";
+  let lastWindowCss = "";
+  let splitGeneration = 0;
+  let splitAbortController = null;
+  let meetingObserver = null;
+  let liveTimerId = null;
+  let liveUnsupported = false;
+
+  function isMeetingAdapter() {
+    return Boolean(adapter && adapter.strategy === "meeting");
+  }
+
   function currentTime() {
+    if (isMeetingAdapter()) {
+      const stamp = Number(now());
+      return Number.isFinite(stamp) ? stamp / 1000 : 0;
+    }
     try {
       if (video && Number.isFinite(Number(video.currentTime))) return Number(video.currentTime);
       if (player) {
@@ -243,6 +296,242 @@ export function createVideoSubtitleController(deps = {}) {
         /* ignore */
       }
       abortController = null;
+    }
+  }
+
+  // ── Local subtitle download (P3) ─────────────────────────────────────
+
+  function getVideoTitle() {
+    let title = "";
+    try {
+      title = String((doc && doc.title) || "");
+    } catch (_) {
+      title = "";
+    }
+    if (!title && video) {
+      try {
+        title = String(video.title || "");
+      } catch (_) {
+        title = "";
+      }
+    }
+    if (adapter && adapter.id === "youtube") {
+      title = title.replace(/\s*-\s*YouTube\s*$/i, "");
+    }
+    return title.trim();
+  }
+
+  function performDownload(filename, content, mime) {
+    if (typeof downloadFile === "function") {
+      downloadFile({ filename, content, mime });
+      return;
+    }
+    const BlobImpl = (win && win.Blob) || (typeof Blob !== "undefined" ? Blob : null);
+    const urlApi = (win && win.URL) || (typeof URL !== "undefined" ? URL : null);
+    if (!BlobImpl || !urlApi || typeof urlApi.createObjectURL !== "function") {
+      throw new Error("download unsupported");
+    }
+    const blob = new BlobImpl([content], { type: mime });
+    const url = urlApi.createObjectURL(blob);
+    const anchor = doc.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.style.display = "none";
+    const mount = (shadow && shadow.nodeType === 11) ? shadow : (doc.body || doc.documentElement);
+    mount.appendChild(anchor);
+    try {
+      anchor.click();
+    } finally {
+      try {
+        anchor.remove();
+      } catch (_) {
+        /* ignore */
+      }
+      try {
+        setTimeoutFn(() => {
+          try {
+            if (typeof urlApi.revokeObjectURL === "function") urlApi.revokeObjectURL(url);
+          } catch (_) {
+            /* ignore */
+          }
+        }, 1000);
+      } catch (_) {
+        /* ignore */
+      }
+    }
+  }
+
+  function downloadSubtitles(format) {
+    const kind = format === "vtt" ? "vtt" : "srt";
+    if (!cues.length) return false;
+    try {
+      const displayMode = resolveDisplayMode(
+        config.get("videoSubtitleDisplayMode"),
+        config.get("whereToDisplayTranslatedText")
+      );
+      const options = {
+        translations,
+        includeSource: displayMode !== "translation",
+        includeTranslation: true,
+        translationFirst: resolveTranslationPosition(config.get("videoSubtitleTranslationPosition")) === "top",
+      };
+      const content = kind === "vtt" ? toVtt(cues, options) : toSrt(cues, options);
+      const filename = buildExportFilename({
+        title: getVideoTitle() || (adapter && adapter.labelKey ? t(adapter.labelKey) : "subtitles"),
+        targetLanguage: getTargetLanguage(),
+        format: kind,
+      });
+      performDownload(
+        filename,
+        content,
+        kind === "vtt" ? "text/vtt;charset=utf-8" : "application/x-subrip;charset=utf-8"
+      );
+      downloadError = "";
+      refreshPanel();
+      return true;
+    } catch (_) {
+      downloadError = t("videoSubtitleDownloadFailed");
+      refreshPanel();
+      return false;
+    }
+  }
+
+  // ── Draggable subtitle window (P3) ───────────────────────────────────
+
+  function applyWindowPosition() {
+    if (!windowEl) return;
+    const css = resolveSubtitleWindowCss(config.get("videoSubtitleWindowPosition"));
+    const key = `${css.left}|${css.bottom}`;
+    if (key === lastWindowCss) return;
+    lastWindowCss = key;
+    try {
+      windowEl.style.left = css.left;
+      windowEl.style.bottom = css.bottom;
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
+  function handleWindowPointerDown(event) {
+    if (!windowEl || !event) return;
+    if (event.button === 1 || event.button === 2) return;
+    if (!isOverlayEnabled()) return;
+    const startX = Number(event.clientX) || 0;
+    const startY = Number(event.clientY) || 0;
+    const current =
+      normalizeVideoSubtitleWindowPosition(config.get("videoSubtitleWindowPosition")) || {
+        leftPct: 5,
+        bottomPct: 8,
+      };
+    const startLeftPct = current.leftPct;
+    const startBottomPct = current.bottomPct;
+    let playerWidth = 0;
+    let playerHeight = 0;
+    try {
+      if (player && typeof player.getBoundingClientRect === "function") {
+        const rect = player.getBoundingClientRect();
+        playerWidth = Number(rect && rect.width) || 0;
+        playerHeight = Number(rect && rect.height) || 0;
+      }
+    } catch (_) {
+      playerWidth = 0;
+      playerHeight = 0;
+    }
+    let moved = false;
+    let lastPos = { leftPct: startLeftPct, bottomPct: startBottomPct };
+
+    const seenEvents = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+    const isDuplicateEvent = (ev) => {
+      if (!seenEvents || !ev || typeof ev !== "object") return false;
+      if (seenEvents.has(ev)) return true;
+      seenEvents.add(ev);
+      return false;
+    };
+
+    const onMove = (ev) => {
+      if (isDuplicateEvent(ev)) return;
+      const deltaX = (Number(ev && ev.clientX) || 0) - startX;
+      const deltaY = (Number(ev && ev.clientY) || 0) - startY;
+      if (!moved && Math.abs(deltaX) + Math.abs(deltaY) < DRAG_THRESHOLD_PX) return;
+      if (!moved) {
+        moved = true;
+        try {
+          windowEl.classList.add("dt-dragging");
+        } catch (_) {
+          /* ignore */
+        }
+      }
+      const pos = computeDraggedWindowPosition({
+        startLeftPct,
+        startBottomPct,
+        deltaX,
+        deltaY,
+        playerWidth,
+        playerHeight,
+      });
+      if (!pos) return;
+      lastPos = pos;
+      try {
+        windowEl.style.left = `${pos.leftPct}%`;
+        windowEl.style.bottom = `${pos.bottomPct}%`;
+      } catch (_) {
+        /* ignore */
+      }
+      lastWindowCss = `${pos.leftPct}%|${pos.bottomPct}%`;
+    };
+    const onUp = (ev) => {
+      if (isDuplicateEvent(ev)) return;
+      try {
+        windowEl.removeEventListener("pointermove", onMove);
+        windowEl.removeEventListener("pointerup", onUp);
+        windowEl.removeEventListener("pointercancel", onUp);
+      } catch (_) {
+        /* ignore */
+      }
+      try {
+        if (win && typeof win.removeEventListener === "function") {
+          win.removeEventListener("pointermove", onMove);
+          win.removeEventListener("pointerup", onUp);
+          win.removeEventListener("pointercancel", onUp);
+        }
+      } catch (_) {
+        /* ignore */
+      }
+      try {
+        windowEl.classList.remove("dt-dragging");
+      } catch (_) {
+        /* ignore */
+      }
+      if (moved) {
+        try {
+          config.set("videoSubtitleWindowPosition", lastPos);
+        } catch (_) {
+          /* ignore */
+        }
+      }
+    };
+    try {
+      if (typeof windowEl.setPointerCapture === "function" && event.pointerId != null) {
+        windowEl.setPointerCapture(event.pointerId);
+      }
+    } catch (_) {
+      /* ignore */
+    }
+    try {
+      windowEl.addEventListener("pointermove", onMove);
+      windowEl.addEventListener("pointerup", onUp);
+      windowEl.addEventListener("pointercancel", onUp);
+    } catch (_) {
+      /* ignore */
+    }
+    try {
+      if (win && win !== windowEl && typeof win.addEventListener === "function") {
+        win.addEventListener("pointermove", onMove);
+        win.addEventListener("pointerup", onUp);
+        win.addEventListener("pointercancel", onUp);
+      }
+    } catch (_) {
+      /* ignore */
     }
   }
 
@@ -346,6 +635,21 @@ export function createVideoSubtitleController(deps = {}) {
     panelStatus = doc.createElement("div");
     panelStatus.className = "dt-sub-status";
 
+    panelDownloadSrt = doc.createElement("button");
+    panelDownloadSrt.type = "button";
+    panelDownloadSrt.className = "dt-sub-panel-download-srt";
+    panelDownloadSrt.textContent = t("videoSubtitleDownloadSrt");
+    panelDownloadSrt.addEventListener("click", () => downloadSubtitles("srt"));
+    panelDownloadVtt = doc.createElement("button");
+    panelDownloadVtt.type = "button";
+    panelDownloadVtt.className = "dt-sub-panel-download-vtt";
+    panelDownloadVtt.textContent = t("videoSubtitleDownloadVtt");
+    panelDownloadVtt.addEventListener("click", () => downloadSubtitles("vtt"));
+    const downloadButtons = doc.createElement("div");
+    downloadButtons.className = "dt-sub-panel-download-row";
+    downloadButtons.append(panelDownloadSrt, panelDownloadVtt);
+    const downloadRow = createPanelRow("videoSubtitleQuickDownload", downloadButtons);
+
     el.append(
       createPanelRow("videoSubtitleDisplayMode", panelDisplaySelect),
       createPanelRow("videoSubtitleTranslationPosition", panelPositionSelect),
@@ -353,6 +657,7 @@ export function createVideoSubtitleController(deps = {}) {
       createPanelRow("videoSubtitleTranslationFontSize", panelTranslationSize),
       createPanelRow("videoSubtitleBackgroundOpacity", panelOpacity),
       panelToggleBtn,
+      downloadRow,
       settingsBtn,
       neverShowBtn,
       panelStatus
@@ -380,6 +685,8 @@ export function createVideoSubtitleController(deps = {}) {
         windowEl.classList.toggle("dt-learning-revealed");
       }
     });
+    windowEl.addEventListener("pointerdown", handleWindowPointerDown);
+    lastWindowCss = "";
     quickBtn = doc.createElement("button");
     quickBtn.type = "button";
     quickBtn.className = QUICK_BUTTON_CLASS;
@@ -396,12 +703,14 @@ export function createVideoSubtitleController(deps = {}) {
     });
     panel = buildPanel();
     shadow.append(windowEl, quickBtn, panel);
-    if (adapter && adapter.id === "generic-track" && (targetPlayer === doc.body || targetPlayer === doc.documentElement)) {
-      try {
-        host.style.position = "fixed";
-        host.style.inset = "0";
-      } catch (_) {
-        /* ignore */
+    if ((adapter && adapter.id === "generic-track") || isMeetingAdapter()) {
+      if (targetPlayer === doc.body || targetPlayer === doc.documentElement) {
+        try {
+          host.style.position = "fixed";
+          host.style.inset = "0";
+        } catch (_) {
+          /* ignore */
+        }
       }
     }
     targetPlayer.appendChild(host);
@@ -409,6 +718,30 @@ export function createVideoSubtitleController(deps = {}) {
 
   function ensureMounted() {
     if (!doc || !adapter) return;
+    if (isMeetingAdapter()) {
+      let foundPlayer = null;
+      try {
+        if (adapter.playerSelector) foundPlayer = doc.querySelector(adapter.playerSelector);
+      } catch (_) {
+        foundPlayer = null;
+      }
+      if (!foundPlayer) foundPlayer = doc.body || doc.documentElement;
+      if (!foundPlayer) return;
+      if (foundPlayer !== player || !host || !host.isConnected) {
+        player = foundPlayer;
+        if (!host) {
+          try {
+            mountOverlay(player);
+          } catch (_) {
+            host = null;
+            shadow = null;
+          }
+        } else if (host.parentNode !== player) {
+          player.appendChild(host);
+        }
+      }
+      return;
+    }
     let foundPlayer = null;
     try {
       if (adapter.playerSelector) foundPlayer = doc.querySelector(adapter.playerSelector);
@@ -463,6 +796,14 @@ export function createVideoSubtitleController(deps = {}) {
     return isAutoEnabled();
   }
 
+  function toggleSessionOverlay() {
+    if (config.get("videoSubtitleEnabled") !== true) return false;
+    sessionTranslateChoice = !isOverlayEnabled();
+    renderTick();
+    refreshPanel();
+    return true;
+  }
+
   function updateStyle(patch) {
     const next = {
       ...normalizeVideoSubtitleStyle(config.get("videoSubtitleStyle")),
@@ -473,6 +814,7 @@ export function createVideoSubtitleController(deps = {}) {
 
   function applyStyle() {
     if (!host) return;
+    applyWindowPosition();
     const style = normalizeVideoSubtitleStyle(config.get("videoSubtitleStyle"));
     let height = 0;
     try {
@@ -515,7 +857,8 @@ export function createVideoSubtitleController(deps = {}) {
 
   function statusText() {
     if (lastError) return lastError;
-    if (isLiveVideo) return t("videoSubtitleLiveUnsupported");
+    if (downloadError) return downloadError;
+    if (liveUnsupported) return t("videoSubtitleLiveUnsupported");
     if (textTrackUnreadable) return t("videoSubtitleSubtitlesUnreadable");
     if (loaded && cues.length === 0) return t("videoSubtitleNoSubtitles");
     return "";
@@ -535,6 +878,9 @@ export function createVideoSubtitleController(deps = {}) {
         ? t("videoSubtitleQuickDisableThisTime")
         : t("videoSubtitleQuickEnableThisTime");
     }
+    const noCues = cues.length === 0;
+    if (panelDownloadSrt) panelDownloadSrt.disabled = noCues;
+    if (panelDownloadVtt) panelDownloadVtt.disabled = noCues;
     if (panelStatus) panelStatus.textContent = statusText();
     if (quickBtn) {
       const visible = config.get("videoSubtitleQuickButton") !== false && config.get("videoSubtitleEnabled") === true;
@@ -1041,6 +1387,7 @@ export function createVideoSubtitleController(deps = {}) {
     ensureMounted();
     syncVideoSource();
     syncTextTracks();
+    if (isMeetingAdapter()) syncMeetingCaptions();
     if (!host || !windowEl) return;
     const overlayEnabled = isOverlayEnabled();
     const adShowing = detectionIsAdShowing();
@@ -1057,7 +1404,7 @@ export function createVideoSubtitleController(deps = {}) {
     windowEl.classList.toggle("dt-learning", learningMode);
     if (!learningMode) windowEl.classList.remove("dt-learning-revealed");
 
-    const hideNative = overlayEnabled && cues.length > 0 && !isLiveVideo;
+    const hideNative = overlayEnabled && cues.length > 0;
     setNativeCaptionHiding(hideNative);
     syncTextTrackVisibility(overlayEnabled);
 
@@ -1255,6 +1602,242 @@ export function createVideoSubtitleController(deps = {}) {
     }
   }
 
+  // ── Meeting site captions (P3) ───────────────────────────────────────
+
+  function readMeetingCaptionText() {
+    if (!doc || !adapter || !Array.isArray(adapter.captionSelectors)) return "";
+    for (const selector of adapter.captionSelectors) {
+      let nodes = [];
+      try {
+        nodes = Array.from(doc.querySelectorAll(selector));
+      } catch (_) {
+        continue;
+      }
+      let text = "";
+      for (const node of nodes) {
+        const raw = node && typeof node.textContent === "string" ? node.textContent : "";
+        const normalized = normalizeMeetingCaptionText(raw);
+        if (normalized) text = normalized;
+      }
+      if (text) return text;
+    }
+    return "";
+  }
+
+  function syncMeetingCaptions() {
+    if (!isMeetingAdapter() || !active) return;
+    if (!isOverlayEnabled()) return;
+    const text = readMeetingCaptionText();
+    if (!text) return;
+    const result = appendMeetingCue(cues, text, currentTime(), {
+      duration: MEETING_CAPTION_DURATION_SECONDS,
+    });
+    if (!result.added) return;
+    cues = result.cues;
+    baseCues = cues;
+    loaded = true;
+    noSubtitles = false;
+    textTrackUnreadable = false;
+    lastError = "";
+    const ids = new Set(cues.map((cue) => cue.id));
+    for (const id of Array.from(translations.keys())) if (!ids.has(id)) translations.delete(id);
+    for (const id of Array.from(failedIds)) if (!ids.has(id)) failedIds.delete(id);
+    queuePrefetch(currentTime());
+  }
+
+  function startMeetingObserver() {
+    if (!isMeetingAdapter() || meetingObserver) return;
+    const MO = (win && win.MutationObserver) || (typeof MutationObserver !== "undefined" ? MutationObserver : null);
+    if (!MO || !doc.documentElement) return;
+    try {
+      meetingObserver = new MO(() => {
+        if (!active) return;
+        syncMeetingCaptions();
+        renderTick();
+      });
+      meetingObserver.observe(doc.documentElement, { childList: true, subtree: true, characterData: true });
+    } catch (_) {
+      meetingObserver = null;
+    }
+  }
+
+  function stopMeetingObserver() {
+    if (!meetingObserver) return;
+    try {
+      meetingObserver.disconnect();
+    } catch (_) {
+      /* ignore */
+    }
+    meetingObserver = null;
+  }
+
+  // ── YouTube live captions (P3) ───────────────────────────────────────
+
+  function startLiveRefresh() {
+    if (liveTimerId !== null) return;
+    liveTimerId = setIntervalFn(() => {
+      if (active && isLiveVideo && currentTrack) refreshLiveTrack();
+    }, LIVE_REFRESH_INTERVAL_MS);
+  }
+
+  function stopLiveRefresh() {
+    if (liveTimerId !== null) {
+      clearIntervalFn(liveTimerId);
+      liveTimerId = null;
+    }
+  }
+
+  async function refreshLiveTrack() {
+    if (!active || !isLiveVideo || !currentTrack) return false;
+    const gen = generation;
+    const url = withQueryParam(currentTrack.baseUrl, "fmt", "json3");
+    let body = "";
+    try {
+      body = await requestTrack(url);
+    } catch (_) {
+      return false;
+    }
+    if (gen !== generation || !active || !isLiveVideo || !currentTrack) return false;
+    const parsed = parseSubtitleResponse(body);
+    if (parsed.length === 0) return false;
+    const incoming = assignLiveCueIds(parsed.map((cue) => ({ ...cue, asr: currentTrackIsAsr })));
+    const merged = mergeLiveCues(cues.length ? cues : baseCues, incoming, {
+      nowSeconds: currentTime(),
+      windowSeconds: LIVE_CUE_WINDOW_SECONDS,
+    });
+    if (merged.length === 0) return false;
+    cues = merged;
+    baseCues = merged;
+    const ids = new Set(cues.map((cue) => cue.id));
+    for (const id of Array.from(translations.keys())) if (!ids.has(id)) translations.delete(id);
+    for (const id of Array.from(failedIds)) if (!ids.has(id)) failedIds.delete(id);
+    loaded = true;
+    noSubtitles = false;
+    liveUnsupported = false;
+    renderTick();
+    refreshPanel();
+    queuePrefetch(currentTime());
+    return true;
+  }
+
+  // ── BYOK AI smart split (P3) ─────────────────────────────────────────
+
+  function shouldAiSplit() {
+    return config.get("videoSubtitleAiSplitEnabled") === true && currentTrackIsAsr === true;
+  }
+
+  function withAiSplitTimeout(promise, controller) {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const timer = setTimeoutFn(() => {
+        if (done) return;
+        done = true;
+        try {
+          if (controller) controller.abort();
+        } catch (_) {
+          /* ignore */
+        }
+        reject(new Error("ai split timeout"));
+      }, AI_SPLIT_TIMEOUT_MS);
+      Promise.resolve(promise).then(
+        (value) => {
+          if (done) return;
+          done = true;
+          clearTimeoutFn(timer);
+          resolve(value);
+        },
+        (error) => {
+          if (done) return;
+          done = true;
+          clearTimeoutFn(timer);
+          reject(error);
+        }
+      );
+    });
+  }
+
+  async function runAiSplit(sourceCues, baseGen, mySplitGen) {
+    const batches = planAiSplitBatches(sourceCues);
+    if (!batches.length) return;
+    const controller = AbortControllerImpl ? new AbortControllerImpl() : null;
+    splitAbortController = controller;
+    const splits = new Map();
+    for (const batch of batches) {
+      if (mySplitGen !== splitGeneration || baseGen !== generation || !active) return;
+      try {
+        const accumulated = await withAiSplitTimeout(
+          translateAiSplit({
+            content: buildAiSplitContent(batch),
+            signal: controller ? controller.signal : undefined,
+          }),
+          controller
+        );
+        if (mySplitGen !== splitGeneration || baseGen !== generation || !active) return;
+        const parsed = parseAiSplitResponse(accumulated, batch);
+        for (const [id, sentences] of parsed.entries()) splits.set(id, sentences);
+      } catch (error) {
+        if (mySplitGen !== splitGeneration || baseGen !== generation) return;
+        if (error && error.code === "provider-required") {
+          lastError = error.message || t("videoSubtitleAiProviderMissing");
+          refreshPanel();
+        }
+        break;
+      }
+    }
+    if (splitAbortController === controller) splitAbortController = null;
+    if (mySplitGen !== splitGeneration || baseGen !== generation || !active) return;
+    if (splits.size === 0) return;
+    const next = applyAiSplitResults(cues, splits);
+    const unchanged =
+      next.length === cues.length &&
+      next.every((cue, index) => {
+        const prev = cues[index];
+        return (
+          prev &&
+          cue.id === prev.id &&
+          cue.text === prev.text &&
+          cue.start === prev.start &&
+          cue.end === prev.end
+        );
+      });
+    if (unchanged) return;
+    generation += 1;
+    abortCurrent();
+    cues = next;
+    translations.clear();
+    queuedIds.clear();
+    inflightIds.clear();
+    failedIds.clear();
+    queuedKeys.clear();
+    queue = [];
+    cooldownUntil = 0;
+    lastSourceText = null;
+    lastTranslationText = null;
+    renderTick();
+    refreshPanel();
+    queuePrefetch(currentTime());
+  }
+
+  function scheduleAiSplit() {
+    splitGeneration += 1;
+    if (splitAbortController) {
+      try {
+        splitAbortController.abort();
+      } catch (_) {
+        /* ignore */
+      }
+      splitAbortController = null;
+    }
+    if (!shouldAiSplit() || cues.length === 0) return;
+    const mySplitGen = splitGeneration;
+    const baseGen = generation;
+    runAiSplit(
+      cues.map((cue) => ({ ...cue })),
+      baseGen,
+      mySplitGen
+    );
+  }
+
   function rebuildCues() {
     generation++;
     abortCurrent();
@@ -1268,6 +1851,12 @@ export function createVideoSubtitleController(deps = {}) {
         .map((cue) => ({ ...cue, text: filterAmbientSounds(cue.text) }))
         .filter((cue) => cue.text && cue.text.trim());
     }
+    const readingSpeed = normalizeReadingSpeedMap(config.get("videoSubtitleReadingSpeed"));
+    if (Object.keys(readingSpeed).length > 0) {
+      const languageCode =
+        (currentTrack && currentTrack.languageCode) || (adapter && adapter.defaultLanguage) || "";
+      next = applyReadingSpeed(next, languageCode, readingSpeed);
+    }
     cues = next;
     translations.clear();
     queuedIds.clear();
@@ -1278,11 +1867,22 @@ export function createVideoSubtitleController(deps = {}) {
     cooldownUntil = 0;
     lastSourceText = null;
     lastTranslationText = null;
+    scheduleAiSplit();
   }
 
   function resetForVideo() {
     generation++;
     abortCurrent();
+    splitGeneration++;
+    if (splitAbortController) {
+      try {
+        splitAbortController.abort();
+      } catch (_) {
+        /* ignore */
+      }
+      splitAbortController = null;
+    }
+    stopLiveRefresh();
     baseCues = [];
     cues = [];
     translations.clear();
@@ -1297,6 +1897,7 @@ export function createVideoSubtitleController(deps = {}) {
     loaded = false;
     noSubtitles = false;
     isLiveVideo = false;
+    liveUnsupported = false;
     currentTrack = null;
     currentTrackIsAsr = false;
     skipTranslation = false;
@@ -1358,6 +1959,28 @@ export function createVideoSubtitleController(deps = {}) {
     }
     noSubtitles = false;
 
+    if (isLiveVideo) {
+      const liveCues = assignLiveCueIds(baseCues.map((cue) => ({ ...cue })));
+      baseCues = liveCues;
+      cues = liveCues.map((cue) => ({ ...cue }));
+      translations.clear();
+      queuedIds.clear();
+      inflightIds.clear();
+      failedIds.clear();
+      queuedKeys.clear();
+      queue = [];
+      cooldownUntil = 0;
+      lastError = "";
+      liveUnsupported = false;
+      loaded = true;
+      noSubtitles = false;
+      renderTick();
+      refreshPanel();
+      startLiveRefresh();
+      queuePrefetch(currentTime());
+      return;
+    }
+
     const preTranslate = config.get("videoSubtitleYoutubePreTranslate") !== false;
     const targetLanguage = getTargetLanguage();
     if (!skipTranslation && !preTranslate && adapter && adapter.id === "youtube" && targetLanguage) {
@@ -1392,20 +2015,24 @@ export function createVideoSubtitleController(deps = {}) {
       resetForVideo();
     }
     lastTracksPayload = clean;
-    if (clean.isLive) {
+    if (clean.isLive && clean.tracks.length === 0) {
       isLiveVideo = true;
+      liveUnsupported = true;
       loaded = true;
       noSubtitles = false;
       cues = [];
       baseCues = [];
       translations.clear();
+      stopLiveRefresh();
       setNativeCaptionHiding(false);
       renderTick();
       refreshPanel();
       return;
     }
-    isLiveVideo = false;
+    isLiveVideo = clean.isLive === true;
+    liveUnsupported = false;
     if (clean.tracks.length === 0) {
+      stopLiveRefresh();
       loaded = true;
       noSubtitles = true;
       cues = [];
@@ -1471,11 +2098,20 @@ export function createVideoSubtitleController(deps = {}) {
       }
       return;
     }
-    if (name === "videoSubtitleYoutubeMergeAsr" || name === "videoSubtitleFilterAmbient") {
+    if (
+      name === "videoSubtitleYoutubeMergeAsr" ||
+      name === "videoSubtitleFilterAmbient" ||
+      name === "videoSubtitleReadingSpeed" ||
+      name === "videoSubtitleAiSplitEnabled"
+    ) {
       rebuildCues();
       renderTick();
       refreshPanel();
       queuePrefetch(currentTime());
+      return;
+    }
+    if (name === "videoSubtitleWindowPosition") {
+      applyWindowPosition();
       return;
     }
     if (name === "videoSubtitleService") {
@@ -1497,13 +2133,15 @@ export function createVideoSubtitleController(deps = {}) {
     if (name === "videoSubtitleDisplayMode" || name === "whereToDisplayTranslatedText" ||
         name === "videoSubtitleTranslationPosition" || name === "videoSubtitleLearningMode" ||
         name === "videoSubtitleQuickButton" || name === "videoSubtitleAutoEnable" ||
-        name === "videoSubtitleYoutubeAutoEnable" || name === "videoSubtitleSiteOverrides") {
+        name === "videoSubtitleYoutubeAutoEnable" || name === "videoSubtitleSiteOverrides" ||
+        name === "videoSubtitleMeetingAutoEnable") {
       renderTick();
       refreshPanel();
       if (
         name === "videoSubtitleAutoEnable" ||
         name === "videoSubtitleYoutubeAutoEnable" ||
-        name === "videoSubtitleSiteOverrides"
+        name === "videoSubtitleSiteOverrides" ||
+        name === "videoSubtitleMeetingAutoEnable"
       ) {
         queuePrefetch(currentTime());
       }
@@ -1537,6 +2175,7 @@ export function createVideoSubtitleController(deps = {}) {
     ensureMounted();
     applyStyle();
     if (adapter.id === "youtube") requestTracks();
+    if (isMeetingAdapter()) startMeetingObserver();
     startLoop();
     renderTick();
     refreshPanel();
@@ -1546,8 +2185,19 @@ export function createVideoSubtitleController(deps = {}) {
     if (!active) return;
     active = false;
     generation++;
+    splitGeneration++;
     abortCurrent();
+    if (splitAbortController) {
+      try {
+        splitAbortController.abort();
+      } catch (_) {
+        /* ignore */
+      }
+      splitAbortController = null;
+    }
     stopLoop();
+    stopMeetingObserver();
+    stopLiveRefresh();
     clearTextTrackState();
     if (textTrackCleanup) {
       try {
@@ -1582,8 +2232,12 @@ export function createVideoSubtitleController(deps = {}) {
     panelTranslationSize = null;
     panelOpacity = null;
     panelToggleBtn = null;
+    panelDownloadSrt = null;
+    panelDownloadVtt = null;
     panelStatus = null;
     panelOpen = false;
+    downloadError = "";
+    lastWindowCss = "";
     player = null;
     video = null;
     videoId = "";
@@ -1654,9 +2308,12 @@ export function createVideoSubtitleController(deps = {}) {
     activate,
     deactivate,
     renderTick,
+    toggleSubtitlesSession: toggleSessionOverlay,
     _handlePageMessageData: handlePageMessageData,
     _renderTick: renderTick,
     _queuePrefetch: queuePrefetch,
+    _refreshLiveTrack: refreshLiveTrack,
+    _downloadSubtitles: downloadSubtitles,
     _getState() {
       return {
         active,
@@ -1668,6 +2325,7 @@ export function createVideoSubtitleController(deps = {}) {
         loaded,
         noSubtitles,
         isLiveVideo,
+        liveUnsupported,
         lastError,
         sessionTranslateChoice,
         queueLength: queue.length,

@@ -440,6 +440,7 @@
           <input type="checkbox" class="check" id="videoSubtitleEnabled" />
           <label for="videoSubtitleEnabled" data-i18n="videoSubtitleEnabled">Enable video subtitles</label>
         </p>
+        <p class="w3-small w3-text-grey" data-i18n="videoSubtitleShortcutNote">Show or hide subtitles: Alt+U. You can change this shortcut in your browser's extension shortcut settings.</p>
 
         <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupAutoEnable">Auto-enable</h4>
         <p>
@@ -453,6 +454,10 @@
         <p>
           <input type="checkbox" class="check" id="videoSubtitleYoutubeAutoEnable" />
           <label for="videoSubtitleYoutubeAutoEnable" data-i18n="videoSubtitleYoutubeAutoEnable">Auto-enable subtitle translation on YouTube</label>
+        </p>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleMeetingAutoEnable" />
+          <label for="videoSubtitleMeetingAutoEnable" data-i18n="videoSubtitleMeetingAutoEnable">Auto-enable subtitles on meeting sites (Microsoft Teams, Zoom, Google Meet)</label>
         </p>
 
         <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupService">Subtitle translation service</h4>
@@ -480,6 +485,7 @@
           <input type="checkbox" class="check" id="videoSubtitleLearningMode" />
           <label for="videoSubtitleLearningMode" data-i18n="videoSubtitleLearningMode">Enable learning mode (hover subtitles to reveal translation)</label>
         </p>
+        <p><button id="videoSubtitleResetWindowPosition" class="w3-button w3-round w3-light-grey" data-i18n="videoSubtitleResetWindowPosition">Reset subtitle position</button></p>
 
         <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupSource">Translation and subtitle source</h4>
         <p>
@@ -499,6 +505,10 @@
         <p>
           <input type="checkbox" class="check" id="videoSubtitleYoutubeMergeAsr" />
           <label for="videoSubtitleYoutubeMergeAsr" data-i18n="videoSubtitleYoutubeMergeAsr">Merge short YouTube auto-generated subtitle lines</label>
+        </p>
+        <p>
+          <input type="checkbox" class="check" id="videoSubtitleAiSplitEnabled" />
+          <label for="videoSubtitleAiSplitEnabled" data-i18n="videoSubtitleAiSplitEnabled">AI smart sentence splitting for auto-generated subtitles (uses current AI service)</label>
         </p>
 
         <h4 class="dt-sub-group-title" data-i18n="videoSubtitleGroupStyles">Subtitle style</h4>

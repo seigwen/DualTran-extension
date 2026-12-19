@@ -651,7 +651,7 @@ async function okVideoSubtitleSiteOptions(page, extensionId, serviceWorker) {
     await page.goto(`chrome-extension://${extensionId}/options/options.html#videoSubtitles`, { waitUntil: "load" });
     await page.waitForSelector("#videoSubtitleEnabled", { timeout: 5000 });
     await page.waitForFunction(
-      () => document.querySelectorAll("#videoSubtitleSupportedSitesBody tr").length === 10,
+      () => document.querySelectorAll("#videoSubtitleSupportedSitesBody tr").length === 13,
       null,
       { timeout: 10000 }
     );

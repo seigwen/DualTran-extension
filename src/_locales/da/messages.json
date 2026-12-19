@@ -1316,5 +1316,69 @@
   "videoSubtitleSubtitlesUnreadable": {
     "message": "Underteksterne kan ikke læses på denne video.",
     "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
+  },
+  "videoSubtitleQuickDownload": {
+    "message": "Download undertekster",
+    "description": "Quick panel row label for local subtitle download"
+  },
+  "videoSubtitleDownloadSrt": {
+    "message": "SRT",
+    "description": "Button: download the current subtitles as SRT"
+  },
+  "videoSubtitleDownloadVtt": {
+    "message": "VTT",
+    "description": "Button: download the current subtitles as WebVTT"
+  },
+  "videoSubtitleDownloadFailed": {
+    "message": "Kunne ikke downloade undertekster.",
+    "description": "Shown in the subtitle quick panel when the local subtitle download fails"
+  },
+  "videoSubtitleAiSplitEnabled": {
+    "message": "AI smart sætningsopdeling for automatisk genererede undertekster (bruger den aktuelle AI-tjeneste)",
+    "description": "Options toggle: use the configured BYOK AI service to split auto-generated subtitle cues into sentences"
+  },
+  "videoSubtitleMeetingAutoEnable": {
+    "message": "Aktivér undertekster automatisk på mødesider (Microsoft Teams, Zoom, Google Meet)",
+    "description": "Options toggle: automatically enable the subtitle overlay on web meeting sites"
+  },
+  "videoSubtitleShortcutNote": {
+    "message": "Vis eller skjul undertekster: Alt+U. Du kan ændre denne genvej i din browsers genvejsindstillinger for udvidelser.",
+    "description": "Options note describing the show/hide video subtitles keyboard shortcut"
+  },
+  "videoSubtitleResetWindowPosition": {
+    "message": "Nulstil undertekstposition",
+    "description": "Button: move the draggable subtitle window back to its default position"
+  },
+  "videoSubtitleSiteTeams": {
+    "message": "Microsoft Teams",
+    "description": "Supported sites table: Microsoft Teams brand name"
+  },
+  "videoSubtitleSiteZoom": {
+    "message": "Zoom",
+    "description": "Supported sites table: Zoom brand name"
+  },
+  "videoSubtitleSiteGoogleMeet": {
+    "message": "Google Meet",
+    "description": "Supported sites table: Google Meet brand name"
+  },
+  "videoSubtitleSiteDescTeams": {
+    "message": "Undertekster til webmøder i Microsoft Teams (panelet med liveundertekster).",
+    "description": "Supported sites table note for Microsoft Teams"
+  },
+  "videoSubtitleSiteDescZoom": {
+    "message": "Live-udskriftsundertekster til webmøder i Zoom.",
+    "description": "Supported sites table note for Zoom"
+  },
+  "videoSubtitleSiteDescGoogleMeet": {
+    "message": "Liveundertekster i Google Meet.",
+    "description": "Supported sites table note for Google Meet"
+  },
+  "videoSubtitleSiteTypeMeeting": {
+    "message": "Møde",
+    "description": "Supported sites table: meeting site type"
+  },
+  "videoSubtitleShortcutToggle": {
+    "message": "Vis eller skjul videoundertekster",
+    "description": "Keyboard shortcut command description: show or hide video subtitles"
   }
 }

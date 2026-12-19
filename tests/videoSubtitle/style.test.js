@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_VIDEO_SUBTITLE_STYLE,
+  VIDEO_SUBTITLE_WINDOW_LIMITS,
   buildSubtitleCssVariables,
   computeBaseFontSize,
+  computeDraggedWindowPosition,
   fontFamilyValue,
   getTextShadowValue,
   hexToRgba,
   normalizeVideoSubtitleStyle,
+  normalizeVideoSubtitleWindowPosition,
   resolveDisplayMode,
+  resolveSubtitleWindowCss,
   resolveTranslationPosition,
   resolveVideoSubtitleService,
 } from "../../src/core/videoSubtitle/style.js";
@@ -103,5 +107,69 @@ describe("videoSubtitle style — css values", () => {
   it("ignores invalid style input without throwing", () => {
     expect(() => normalizeVideoSubtitleStyle("not an object")).not.toThrow();
     expect(() => buildSubtitleCssVariables(null, 0)).not.toThrow();
+  });
+});
+
+describe("videoSubtitle style — draggable window position (P3)", () => {
+  it("returns null for unset or malformed positions and clamps stored values", () => {
+    expect(normalizeVideoSubtitleWindowPosition(null)).toBeNull();
+    expect(normalizeVideoSubtitleWindowPosition(undefined)).toBeNull();
+    expect(normalizeVideoSubtitleWindowPosition("left")).toBeNull();
+    expect(normalizeVideoSubtitleWindowPosition({ leftPct: "x", bottomPct: 5 })).toBeNull();
+    expect(normalizeVideoSubtitleWindowPosition({ leftPct: 5 })).toBeNull();
+    expect(normalizeVideoSubtitleWindowPosition({ leftPct: 999, bottomPct: -4 })).toEqual({
+      leftPct: VIDEO_SUBTITLE_WINDOW_LIMITS.maxLeftPct,
+      bottomPct: 0,
+    });
+    expect(normalizeVideoSubtitleWindowPosition({ leftPct: 3.333, bottomPct: 12.555 })).toEqual({
+      leftPct: 3.33,
+      bottomPct: 12.56,
+    });
+  });
+
+  it("resolves default CSS when no position is stored", () => {
+    expect(resolveSubtitleWindowCss(null)).toEqual({ left: "5%", bottom: "8%" });
+    expect(resolveSubtitleWindowCss({ leftPct: 2, bottomPct: 20 })).toEqual({ left: "2%", bottom: "20%" });
+    expect(resolveSubtitleWindowCss({ leftPct: 50, bottomPct: 200 })).toEqual({
+      left: `${VIDEO_SUBTITLE_WINDOW_LIMITS.maxLeftPct}%`,
+      bottom: `${VIDEO_SUBTITLE_WINDOW_LIMITS.maxBottomPct}%`,
+    });
+  });
+
+  it("converts pointer drag deltas into clamped percentage positions", () => {
+    const moved = computeDraggedWindowPosition({
+      startLeftPct: 5,
+      startBottomPct: 8,
+      deltaX: -50,
+      deltaY: -100,
+      playerWidth: 1000,
+      playerHeight: 500,
+    });
+    expect(moved.leftPct).toBe(0);
+    expect(moved.bottomPct).toBe(28);
+
+    const clamped = computeDraggedWindowPosition({
+      startLeftPct: 5,
+      startBottomPct: 80,
+      deltaX: 500,
+      deltaY: -500,
+      playerWidth: 1000,
+      playerHeight: 500,
+    });
+    expect(clamped).toEqual({
+      leftPct: VIDEO_SUBTITLE_WINDOW_LIMITS.maxLeftPct,
+      bottomPct: VIDEO_SUBTITLE_WINDOW_LIMITS.maxBottomPct,
+    });
+
+    expect(
+      computeDraggedWindowPosition({
+        startLeftPct: 4,
+        startBottomPct: 10,
+        deltaX: 100,
+        deltaY: 0,
+        playerWidth: 0,
+        playerHeight: 0,
+      })
+    ).toEqual({ leftPct: 4, bottomPct: 10 });
   });
 });

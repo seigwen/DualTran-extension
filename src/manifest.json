@@ -23,6 +23,12 @@
         "default": "Alt+Q"
       },
       "description": "__MSG_swapTranslationService__"
+    },
+    "hotkey-toggle-video-subtitle": {
+      "suggested_key": {
+        "default": "Alt+U"
+      },
+      "description": "__MSG_videoSubtitleShortcutToggle__"
     }
     ,
     "hotkey-show-original": {

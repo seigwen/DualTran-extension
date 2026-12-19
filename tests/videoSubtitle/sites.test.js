@@ -26,6 +26,9 @@ const SPECIALIZED_IDS = [
   "hulu",
   "ted",
   "khanacademy",
+  "teams",
+  "zoom",
+  "googlemeet",
 ];
 
 describe("videoSubtitle sites — host matching", () => {
@@ -81,10 +84,10 @@ describe("videoSubtitle sites — registry metadata", () => {
       expect(typeof site.id).toBe("string");
       expect(typeof site.labelKey).toBe("string");
       expect(typeof site.descriptionKey).toBe("string");
-      expect(site.siteType).toBe("video");
+      expect(["video", "meeting"]).toContain(site.siteType);
       expect(Array.isArray(site.regions)).toBe(true);
       expect(site.regions.length).toBeGreaterThan(0);
-      expect(["youtube", "hook", "textTracks"]).toContain(site.strategy);
+      expect(["youtube", "hook", "textTracks", "meeting"]).toContain(site.strategy);
       expect(Array.isArray(site.matchPatterns)).toBe(true);
       expect(site.matchPatterns).toEqual(site.hosts.map((host) => `https://${host}/*`));
       expect(Array.isArray(site.nativeCaptionSelectors)).toBe(true);
@@ -146,7 +149,8 @@ describe("videoSubtitle sites — registry metadata", () => {
     expect(detailed.map((site) => site.id)).toEqual([...SPECIALIZED_IDS, "generic-track"]);
     for (const entry of detailed) {
       expect(typeof entry.labelKey).toBe("string");
-      expect(entry.siteType).toBe("video");
+      const isMeeting = entry.id === "teams" || entry.id === "zoom" || entry.id === "googlemeet";
+      expect(entry.siteType).toBe(isMeeting ? "meeting" : "video");
       expect(Array.isArray(entry.regions)).toBe(true);
       expect(typeof entry.descriptionKey).toBe("string");
     }
@@ -293,5 +297,93 @@ describe("videoSubtitle sites — resolveAutoEnable", () => {
   it("accepts a config object exposing get()", () => {
     const config = { get: (key) => base[key] };
     expect(resolveAutoEnable({ siteId: "netflix", hostname: "www.netflix.com", config })).toBe(true);
+  });
+
+  it("auto-enables meeting sites by default, gated by videoSubtitleMeetingAutoEnable", () => {
+    expect(getSiteAdapter("meet.google.com").id).toBe("googlemeet");
+    expect(resolveAutoEnable({ siteId: "googlemeet", hostname: "meet.google.com", config: base })).toBe(true);
+    expect(
+      resolveAutoEnable({
+        siteId: "googlemeet",
+        hostname: "meet.google.com",
+        config: { ...base, videoSubtitleMeetingAutoEnable: false },
+      })
+    ).toBe(false);
+    expect(
+      resolveAutoEnable({
+        siteId: "teams",
+        hostname: "teams.microsoft.com",
+        config: { ...base, videoSubtitleMeetingAutoEnable: false },
+      })
+    ).toBe(false);
+    expect(
+      resolveAutoEnable({
+        siteId: "zoom",
+        hostname: "app.zoom.us",
+        config: { ...base, videoSubtitleAutoEnable: false },
+      })
+    ).toBe(true);
+    expect(
+      resolveAutoEnable({
+        siteId: "teams",
+        hostname: "teams.microsoft.com",
+        config: { ...base, videoSubtitleEnabled: false },
+      })
+    ).toBe(false);
+  });
+
+  it("lets a per-host override win over the meeting auto-enable switch", () => {
+    expect(
+      resolveAutoEnable({
+        siteId: "googlemeet",
+        hostname: "meet.google.com",
+        config: {
+          ...base,
+          videoSubtitleMeetingAutoEnable: false,
+          videoSubtitleSiteOverrides: { "meet.google.com": true },
+        },
+      })
+    ).toBe(true);
+    expect(
+      resolveAutoEnable({
+        siteId: "googlemeet",
+        hostname: "meet.google.com",
+        config: {
+          ...base,
+          videoSubtitleMeetingAutoEnable: true,
+          videoSubtitleSiteOverrides: { "meet.google.com": false },
+        },
+      })
+    ).toBe(false);
+  });
+});
+
+describe("videoSubtitle sites — meeting adapters (P3)", () => {
+  it("registers Teams, Zoom and Google Meet with DOM caption selectors and no pageHook capture", () => {
+    const expectations = [
+      ["teams.microsoft.com", "teams"],
+      ["teams.live.com", "teams"],
+      ["app.zoom.us", "zoom"],
+      ["zoom.us", "zoom"],
+      ["meet.google.com", "googlemeet"],
+    ];
+    for (const [hostname, id] of expectations) {
+      const adapter = getSiteAdapter(hostname);
+      expect(adapter.id, hostname).toBe(id);
+      expect(adapter.strategy).toBe("meeting");
+      expect(adapter.capture).toBeNull();
+      expect(adapter.captionSelectors.length).toBeGreaterThan(0);
+      expect(adapter.nativeCaptionSelectors.length).toBeGreaterThan(0);
+      expect(adapter.labelKey).toMatch(/^videoSubtitleSite/);
+      expect(adapter.descriptionKey).toMatch(/^videoSubtitleSiteDesc/);
+    }
+    expect(VIDEO_SUBTITLE_SITE_TYPE_KEYS.meeting).toBe("videoSubtitleSiteTypeMeeting");
+  });
+
+  it("keeps meeting hosts out of the MAIN-world pageHook manifest matches", () => {
+    const patterns = getPageHookMatchPatterns();
+    expect(patterns).not.toContain("https://meet.google.com/*");
+    expect(patterns).not.toContain("https://teams.microsoft.com/*");
+    expect(patterns).not.toContain("https://app.zoom.us/*");
   });
 });

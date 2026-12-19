@@ -40,7 +40,7 @@ Based on [Traduzir-paginas-web](https://github.com/FilipePS/Traduzir-paginas-web
 - 🔄 **One-click Translation** - Translate entire pages with a single click
 - 📝 **Selected Text Translation** - Translate selected text in a popup
 - 🎯 **Smart Translation** - AI improves Google translations for better quality
-- ⌨️ **Keyboard Shortcuts** - `Alt+T` toggle, `Alt+S` translate selection, `Alt+Q` switch service
+- ⌨️ **Keyboard Shortcuts** - `Alt+T` toggle, `Alt+S` translate selection, `Alt+Q` switch service, `Alt+U` show/hide video subtitles
 - 🌍 **Multi-language Support** - Supports 100+ languages
 - 🎨 **Customizable Display** - Configure how translations appear (side-by-side, replace, etc.)
 

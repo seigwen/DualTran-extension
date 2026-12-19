@@ -254,7 +254,7 @@ export async function run(scope) {
             rows: document.querySelectorAll("#videoSubtitleSupportedSitesBody tr").length,
             overrideRows: document.querySelectorAll("#videoSubtitleSiteOverridesList .dt-sub-site-override-row").length,
           }));
-          assert(p2.rows === 10, `360 videoSubtitles: supported sites rows ${p2.rows}`);
+          assert(p2.rows === 13, `360 videoSubtitles: supported sites rows ${p2.rows}`);
           assert(p2.overrideRows === 8, `360 videoSubtitles: site override rows ${p2.overrideRows}`);
         }
         if (id === "ai") {

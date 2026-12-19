@@ -53,6 +53,14 @@ vi.mock("../../src/lib/ai/providerRegistry.js", () => {
 vi.mock("../../src/lib/ai/providerTypes.js", () => ({}));
 vi.mock("../../src/lib/ai/providerModelPreview.js", () => ({}));
 
+const sseCalls = vi.hoisted(() => []);
+vi.mock("../../src/lib/ai/sseClient.js", () => ({
+  fetchSSE: vi.fn(async (args) => {
+    sseCalls.push(args);
+    args.onFinished?.();
+  }),
+}));
+
 // Mock chrome API
 vi.stubGlobal("chrome", {
   runtime: { sendMessage: vi.fn(), id: "test-id" },
@@ -391,5 +399,36 @@ describe("deliverTransformed", () => {
     deliverTransformed("", onMessage);
     deliverTransformed(undefined, onMessage);
     expect(onMessage).not.toHaveBeenCalled();
+  });
+});
+
+describe("translateWithAI — promptOverride (video subtitle AI sentence splitting, P3)", () => {
+  it("uses the override system/assistant messages without target-language detection", async () => {
+    const mod = await import("../../src/contentScript/fetchSSE.js");
+    mockState.configValues.aiProvider = "openai";
+    mockState.configValues.providerConfigs = { openai: { model: "gpt-4o-mini", apiKey: "sk-test" } };
+    mockState.configValues.targetLanguage = "";
+    sseCalls.length = 0;
+    const deltas = [];
+    await mod.translateWithAI(
+      '<split id="cue-0">Hi</split>',
+      (message) => deltas.push(message),
+      () => {
+        throw new Error("onError should not fire");
+      },
+      () => {},
+      undefined,
+      false,
+      undefined,
+      { system: "SYSTEM OVERRIDE", assistant: "ASSISTANT OVERRIDE" }
+    );
+    expect(sseCalls).toHaveLength(1);
+    expect(sseCalls[0].messages).toEqual([
+      { role: "system", content: "SYSTEM OVERRIDE" },
+      { role: "assistant", content: "ASSISTANT OVERRIDE" },
+      { role: "user", content: '<split id="cue-0">Hi</split>' },
+    ]);
+    expect(deltas[deltas.length - 1]).toContain("[DONE]");
+    mockState.configValues.providerConfigs = {};
   });
 });

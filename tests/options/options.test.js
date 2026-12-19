@@ -102,6 +102,10 @@ const state = vi.hoisted(() => {
       textShadowType: "shadow",
     },
     videoSubtitleSiteOverrides: {},
+    videoSubtitleAiSplitEnabled: false,
+    videoSubtitleMeetingAutoEnable: true,
+    videoSubtitleWindowPosition: null,
+    videoSubtitleReadingSpeed: {},
   });
 
   const configValues = defaultConfigValues();
@@ -602,6 +606,9 @@ function createOptionsDom() {
     <input id="videoSubtitleFilterAmbient" type="checkbox" />
     <input id="videoSubtitleYoutubePreTranslate" type="checkbox" />
     <input id="videoSubtitleYoutubeMergeAsr" type="checkbox" />
+    <input id="videoSubtitleMeetingAutoEnable" type="checkbox" />
+    <input id="videoSubtitleAiSplitEnabled" type="checkbox" />
+    <button id="videoSubtitleResetWindowPosition"></button>
     <select id="videoSubtitleSourceFontFamily"><option value="none">none</option><option value="serif">serif</option></select>
     <input id="videoSubtitleSourceFontSize" type="range" min="50" max="200" />
     <output id="videoSubtitleSourceFontSizeValue"></output>
@@ -2456,6 +2463,8 @@ describe("video subtitle options (plan 148 P1)", () => {
     expect(document.getElementById("videoSubtitleTranslationPosition").value).toBe("bottom");
     expect(document.getElementById("videoSubtitleTranslationPositionStyle").value).toBe("bottom");
     expect(document.getElementById("videoSubtitleFilterAmbient").checked).toBe(true);
+    expect(document.getElementById("videoSubtitleMeetingAutoEnable").checked).toBe(true);
+    expect(document.getElementById("videoSubtitleAiSplitEnabled").checked).toBe(false);
     expect(document.getElementById("videoSubtitleSourceFontSize").value).toBe("100");
     expect(document.getElementById("videoSubtitleBackgroundOpacityValue").textContent).toBe("75%");
     const preview = document.getElementById("videoSubtitleStylePreview");
@@ -2480,6 +2489,20 @@ describe("video subtitle options (plan 148 P1)", () => {
     display.value = "translation";
     display.onchange({ target: display });
     expect(state.configValues.videoSubtitleDisplayMode).toBe("translation");
+
+    const meeting = document.getElementById("videoSubtitleMeetingAutoEnable");
+    meeting.checked = false;
+    meeting.onchange({ target: meeting });
+    expect(state.configValues.videoSubtitleMeetingAutoEnable).toBe(false);
+
+    const aiSplit = document.getElementById("videoSubtitleAiSplitEnabled");
+    aiSplit.checked = true;
+    aiSplit.onchange({ target: aiSplit });
+    expect(state.configValues.videoSubtitleAiSplitEnabled).toBe(true);
+
+    state.configValues.videoSubtitleWindowPosition = { leftPct: 3, bottomPct: 20 };
+    document.getElementById("videoSubtitleResetWindowPosition").onclick();
+    expect(state.configValues.videoSubtitleWindowPosition).toBe(null);
   });
 
   it("keeps both order selects in sync and toggles the preview class", async () => {
@@ -2576,6 +2599,9 @@ describe("video subtitle options (plan 148 P1)", () => {
       "hulu",
       "ted",
       "khanacademy",
+      "teams",
+      "zoom",
+      "googlemeet",
       "generic-track",
     ]);
     const firstCells = Array.from(rows[0].children).map((cell) => cell.textContent);
@@ -2583,6 +2609,12 @@ describe("video subtitle options (plan 148 P1)", () => {
     expect(firstCells[1]).toBe("Video");
     expect(firstCells[2]).toBe("Global");
     expect(firstCells[3]).toContain("YouTube");
+    const meetRow = rows.find((row) => row.getAttribute("data-site-id") === "googlemeet");
+    const meetCells = Array.from(meetRow.children).map((cell) => cell.textContent);
+    expect(meetCells[0]).toBe("Google Meet");
+    expect(meetCells[1]).toBe("Meeting");
+    expect(meetCells[2]).toBe("Global");
+    expect(meetCells[3]).toContain("Meet");
     const netflix = rows.find((row) => row.getAttribute("data-site-id") === "netflix");
     const netflixCells = Array.from(netflix.children).map((cell) => cell.textContent);
     expect(netflixCells[0]).toBe("Netflix");

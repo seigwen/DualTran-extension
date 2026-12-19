@@ -70,6 +70,10 @@ const twpConfig = (function () {
     videoSubtitleYoutubeMergeAsr: true,
     videoSubtitleStyle: { ...DEFAULT_VIDEO_SUBTITLE_STYLE },
     videoSubtitleSiteOverrides: {}, // P2: hostname -> boolean
+    videoSubtitleAiSplitEnabled: false, // P3: BYOK AI sentence splitting for ASR cues
+    videoSubtitleMeetingAutoEnable: true, // P3: auto-enable on Teams/Zoom/Google Meet
+    videoSubtitleWindowPosition: null, // P3: { leftPct, bottomPct } | null
+    videoSubtitleReadingSpeed: {}, // P3: { ja: 7 } extra display seconds per language
     pageTranslatorService: "google", // google yandex microsoft
     googleTransport: "batch", // batch | legacy — hidden rollback switch, no options UI
     textTranslatorService: "google", // google yandex bing deepl microsoft

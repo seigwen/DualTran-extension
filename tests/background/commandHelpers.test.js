@@ -26,6 +26,11 @@ describe("commandHelpers", () => {
       tabQuery: { currentWindow: true, active: true },
       message: { action: "hotTranslateSelectedText" },
     });
+
+    expect(resolveHotkeyCommandPlan("hotkey-toggle-video-subtitle")).toEqual({
+      tabQuery: { currentWindow: true, active: true },
+      message: { action: "toggle-video-subtitle" },
+    });
   });
 
   it("builds the swap-page-service hotkey plan with the next service", () => {

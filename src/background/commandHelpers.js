@@ -21,6 +21,13 @@ export function resolveHotkeyCommandPlan(command, options = {}) {
     };
   }
 
+  if (command === "hotkey-toggle-video-subtitle") {
+    return {
+      tabQuery: { currentWindow: true, active: true },
+      message: { action: "toggle-video-subtitle" },
+    };
+  }
+
   if (command === "hotkey-swap-page-translation-service") {
     return {
       tabQuery: { currentWindow: true, active: true },

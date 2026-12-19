@@ -101,6 +101,10 @@ const expectedConfigKeys = [
   "videoSubtitleYoutubeMergeAsr",
   "videoSubtitleStyle",
   "videoSubtitleSiteOverrides",
+  "videoSubtitleAiSplitEnabled",
+  "videoSubtitleMeetingAutoEnable",
+  "videoSubtitleWindowPosition",
+  "videoSubtitleReadingSpeed",
 ];
 
 const mockState = vi.hoisted(() => ({

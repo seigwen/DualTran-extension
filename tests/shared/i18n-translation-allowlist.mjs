@@ -104,6 +104,13 @@ export const I18N_TRANSLATION_ALLOWLIST = [
 { key: "videoSubtitleSiteHulu", reason: "Platform brand name — always kept in Latin script" },
 { key: "videoSubtitleSiteTed", reason: "Platform brand name — always kept in Latin script" },
 { key: "videoSubtitleSiteKhanAcademy", reason: "Platform brand name — always kept in Latin script" },
+// ── Video subtitles P3 (plan 148) — meeting brands + format acronyms ──
+{ key: "videoSubtitleSiteTeams", reason: "Platform brand name — always kept in Latin script" },
+{ key: "videoSubtitleSiteZoom", reason: "Platform brand name — always kept in Latin script" },
+{ key: "videoSubtitleSiteGoogleMeet", reason: "Platform brand name — always kept in Latin script" },
+{ key: "videoSubtitleDownloadSrt", reason: "Subtitle format acronym — identical in every locale" },
+{ key: "videoSubtitleDownloadVtt", reason: "Subtitle format acronym — identical in every locale" },
+{ key: "videoSubtitleSiteTypeMeeting", locale: "de", reason: "Meeting is the standard German word" },
 { key: "videoSubtitleFontSerif", locale: "af", reason: "Serif is the established typographic term in this locale" },
 { key: "videoSubtitleFontSansSerif", locale: "af", reason: "Sans-serif is the established typographic term in this locale" },
 { key: "videoSubtitleSiteTypeVideo", locale: "af", reason: "Video is the locale's own word" },
