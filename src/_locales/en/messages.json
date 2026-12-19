@@ -493,9 +493,6 @@
   "lblReport": {
     "message": "Report a problem"
   },
-  "lblReset": {
-    "message": "Reset"
-  },
   "lblRestorePageToOriginal": {
     "message": "Restore page to original"
   },
@@ -617,6 +614,10 @@
   "lblLineBreakMode": {
     "message": "Line break mode",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Match original text color",
+    "description": "Button under the Google and AI translated-text color pickers that clears the custom color so translated text uses the original text color"
   },
   "lineBreakModeAlways": {
     "message": "Always wrap",

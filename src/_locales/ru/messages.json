@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Сообщить о проблеме"
   },
-  "lblReset": {
-    "message": "Сбросить"
-  },
   "lblRestorePageToOriginal": {
     "message": "Восстановить исходный язык страницы"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Режим переноса строк",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Использовать цвет оригинального текста"
   },
   "lineBreakModeAlways": {
     "message": "Всегда с новой строки",

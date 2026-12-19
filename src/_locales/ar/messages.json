@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "الإبلاغ عن مشكلة"
   },
-  "lblReset": {
-    "message": "إعادة ضبط"
-  },
   "lblRestorePageToOriginal": {
     "message": "استعادة الصفحة الأصلية"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "وضع فاصل الأسطر",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "مطابقة لون النص الأصلي"
   },
   "lineBreakModeAlways": {
     "message": "التفاف دائمًا",

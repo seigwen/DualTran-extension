@@ -64,7 +64,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSettings": "74a883a037bc",
       "lblShowContextMenu": "af08d5f78a98",
@@ -217,7 +216,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "ar": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -285,7 +285,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -438,7 +437,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "ca": {
       "backupToFile": "d8c6b60067ff",
@@ -502,7 +502,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSettings": "74a883a037bc",
       "lblShowContextMenu": "af08d5f78a98",
@@ -653,7 +652,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "cs": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -720,7 +720,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSettings": "74a883a037bc",
       "lblShowContextMenu": "af08d5f78a98",
@@ -872,7 +871,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "da": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -938,7 +938,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -1087,7 +1086,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "de": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -1154,7 +1154,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -1303,7 +1302,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "el": {
       "backupToFile": "d8c6b60067ff",
@@ -1368,7 +1368,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -1522,7 +1521,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "es": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -1589,7 +1589,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -1738,7 +1737,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "fa": {
       "backupToFile": "d8c6b60067ff",
@@ -1803,7 +1803,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -1957,7 +1956,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "fi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -2024,7 +2024,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -2176,7 +2175,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "fr": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -2243,7 +2243,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -2389,7 +2388,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "he": {
       "backupToFile": "d8c6b60067ff",
@@ -2454,7 +2454,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -2608,7 +2607,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "hi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -2674,7 +2674,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -2829,7 +2828,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "hr": {
       "backupToFile": "d8c6b60067ff",
@@ -2894,7 +2894,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -3047,7 +3046,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "hu": {
       "backupToFile": "d8c6b60067ff",
@@ -3112,7 +3112,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -3267,7 +3266,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "is": {
       "backupToFile": "d8c6b60067ff",
@@ -3332,7 +3332,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -3486,7 +3485,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "it": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -3554,7 +3554,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -3704,7 +3703,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "ja": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -3772,7 +3772,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -3924,7 +3923,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "ko": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -3992,7 +3992,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -4145,7 +4144,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "lv": {
       "backupToFile": "d8c6b60067ff",
@@ -4210,7 +4210,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -4364,7 +4363,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "nl": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -4431,7 +4431,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -4580,7 +4579,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "no": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -4647,7 +4647,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -4797,7 +4796,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "pl": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -4864,7 +4864,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -5017,7 +5016,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "pt_BR": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -5084,7 +5084,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -5233,7 +5232,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "pt_PT": {
       "backupToFile": "d8c6b60067ff",
@@ -5298,7 +5298,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -5449,7 +5448,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "ro": {
       "backupToFile": "d8c6b60067ff",
@@ -5514,7 +5514,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -5667,7 +5666,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "ru": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -5735,7 +5735,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -5887,7 +5886,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "sl": {
       "backupToFile": "d8c6b60067ff",
@@ -5952,7 +5952,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -6107,7 +6106,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "sr": {
       "backupToFile": "d8c6b60067ff",
@@ -6172,7 +6172,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -6328,7 +6327,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "sv": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -6394,7 +6394,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -6543,7 +6542,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "th": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -6610,7 +6610,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -6762,7 +6761,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "tr": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -6829,7 +6829,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -6983,7 +6982,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "ug": {
       "backupToFile": "d8c6b60067ff",
@@ -7048,7 +7048,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -7202,7 +7201,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "uk": {
       "backupToFile": "d8c6b60067ff",
@@ -7267,7 +7267,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -7421,7 +7420,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "vi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -7486,7 +7486,6 @@
       "lblPageTranslateInto": "4ee9f78a9816",
       "lblPersonalSettings": "dffa34bd344f",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -7641,7 +7640,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "zh_CN": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -7738,7 +7738,6 @@
       "lblProviderModel": "86f2674255b2",
       "lblProviderReasoningDepth": "2972e453da52",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -7862,7 +7861,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     },
     "zh_TW": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -7951,7 +7951,6 @@
       "lblProviderModel": "86f2674255b2",
       "lblProviderReasoningDepth": "2972e453da52",
       "lblReport": "53de38dec81e",
-      "lblReset": "daee7606b339",
       "lblRestorePageToOriginal": "e21e7318042c",
       "lblSelectPopupInterfaceStyle": "c28d343cfefa",
       "lblSettings": "74a883a037bc",
@@ -8083,7 +8082,8 @@
       "errorGoogleRateLimited": "eee6fb777686",
       "lblLineBreakMode": "8c844e4f2588",
       "lineBreakModeAlways": "69b8b0bc9998",
-      "lineBreakModeSmart": "b0e5b8613ebe"
+      "lineBreakModeSmart": "b0e5b8613ebe",
+      "lblMatchOriginalColor": "cd533881fca9"
     }
   }
 }

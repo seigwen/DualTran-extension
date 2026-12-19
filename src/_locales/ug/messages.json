@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "بىر مەسىلىنى دوكلات قىلىڭ"
   },
-  "lblReset": {
-    "message": "ئەسلىگە قايتۇرۇش"
-  },
   "lblRestorePageToOriginal": {
     "message": "بەتنى ئەسلىگە ئەسلىگە كەلتۈرۈڭ"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "قۇر ئالماشتۇرۇش ھالىتى",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "ئەسلى تېكىست رەڭگىگە ماسلاشتۇرۇش"
   },
   "lineBreakModeAlways": {
     "message": "ھەمىشە قۇر ئالماشتۇرۇش",

@@ -3,6 +3,7 @@
 import twpLang from "../lib/languages.js"
 import twpConfig from "../lib/config.js"
 import "../lib/i18n.js"
+import "toolcool-color-picker";
 
 var $ = document.querySelector.bind(document);
 
@@ -18,6 +19,10 @@ twpConfig.onReady(function () {
   let originalTabLanguage = "und";
   let currentPageLanguage = "und";
   let currentPageLanguageState = "original";
+  // Last color value applied to each translation color picker (see
+  // syncTranslatedColorPickers).
+  let lastTranslatedColor;
+  let lastAiTranslatedColor;
 
   // Target language dropdown
   const selectTargetLanguage = /** @type {HTMLSelectElement} */ (document.getElementById("selectTargetLanguage"));
@@ -290,6 +295,30 @@ twpConfig.onReady(function () {
         updateInterface();
       });
 
+      // Translation color pickers (shared config keys with the options page)
+      const googleTranslatedColorPicker = $("#translatedColorEyeDropper");
+      const aiTranslatedColorPicker = $("#aiTranslatedColorEyeDropper");
+      googleTranslatedColorPicker.addEventListener("change", (e) => {
+        const value = e.detail?.rgba || (typeof e.target.color === "string" ? e.target.color : "");
+        lastTranslatedColor = value;
+        twpConfig.set("translatedColor", value);
+      });
+      aiTranslatedColorPicker.addEventListener("change", (e) => {
+        const value = e.detail?.rgba || (typeof e.target.color === "string" ? e.target.color : "");
+        lastAiTranslatedColor = value;
+        twpConfig.set("aiTranslatedColor", value);
+      });
+      $("#resetTranslatedColor").addEventListener("click", () => {
+        lastTranslatedColor = "";
+        twpConfig.set("translatedColor", "");
+        googleTranslatedColorPicker.color = "";
+      });
+      $("#resetAiTranslatedColor").addEventListener("click", () => {
+        lastAiTranslatedColor = "";
+        twpConfig.set("aiTranslatedColor", "");
+        aiTranslatedColorPicker.color = "";
+      });
+
       // Set "Show original text when hovering" checkbox click handler
       $("#cbShowOriginalWhenHovering").addEventListener("change", (e) => {
         if (e.target.checked) {
@@ -385,6 +414,26 @@ twpConfig.onReady(function () {
   }
 
   /**
+   * Sync the Google / AI translation color pickers with twpConfig.
+   * The toolcool-color-picker `color` setter dispatches a `change` event, and
+   * updateInterface() runs on every 1.5s tab-language poll — assigning an
+   * unchanged color would rewrite storage on every poll. Only assign when the
+   * stored value actually changed.
+   */
+  function syncTranslatedColorPickers() {
+    const googleColor = twpConfig.get("translatedColor") || "";
+    if (googleColor !== lastTranslatedColor) {
+      lastTranslatedColor = googleColor;
+      $("#translatedColorEyeDropper").color = googleColor;
+    }
+    const aiColor = twpConfig.get("aiTranslatedColor") || "";
+    if (aiColor !== lastAiTranslatedColor) {
+      lastAiTranslatedColor = aiColor;
+      $("#aiTranslatedColorEyeDropper").color = aiColor;
+    }
+  }
+
+  /**
    * Update interface styles
    */
   function updateInterface() {
@@ -421,6 +470,9 @@ twpConfig.onReady(function () {
 
     // Set "Line break mode" select value
     $("#lineBreakMode").value = twpConfig.get("lineBreakMode") || "smart";
+
+    // Set translation color picker values
+    syncTranslatedColorPickers();
 
     // Set "Show original when hovering" checkbox style
     $("#cbShowOriginalWhenHovering").checked = twpConfig.get("showOriginalTextWhenHovering") == "yes" ? true : false;
@@ -574,6 +626,12 @@ twpConfig.onReady(function () {
 
             .arrow {
                 border-color: rgb(231, 230, 228);
+            }
+
+            .dt-color-row button {
+                background-color: #2b2b2b !important;
+                color: rgb(231, 230, 228) !important;
+                border: 1px solid #6b6b6b !important;
             }
             `;
       document.head.appendChild(el);

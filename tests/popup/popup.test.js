@@ -35,6 +35,8 @@ const {
     sitesToTranslateWhenHovering: [],
     langsToTranslateWhenHovering: [],
     whereToDisplayTranslatedText: "replaceOriginal",
+    translatedColor: "#1d4ed8",
+    aiTranslatedColor: "#7c3aed",
     darkMode: "no",
   };
   const configChangeCallbacks = [];
@@ -202,6 +204,10 @@ describe("popup", () => {
       <div id="containerShowTranslatedWhenHoveringThisLang"></div>
       <hr id="hrOfLastItem"/>
       <span id="lblOriginalLanguage"></span>
+      <div id="translatedColorEyeDropper"></div>
+      <button id="resetTranslatedColor"></button>
+      <div id="aiTranslatedColorEyeDropper"></div>
+      <button id="resetAiTranslatedColor"></button>
     `;
   }
 
@@ -241,6 +247,8 @@ describe("popup", () => {
     configValues.sitesToTranslateWhenHovering = [];
     configValues.langsToTranslateWhenHovering = [];
     configValues.whereToDisplayTranslatedText = "replaceOriginal";
+    configValues.translatedColor = "#1d4ed8";
+    configValues.aiTranslatedColor = "#7c3aed";
     configValues.darkMode = "no";
 
     pageState = {
@@ -682,5 +690,75 @@ describe("popup", () => {
     await loadModule();
 
     expect(document.getElementById("darkModeElement")).toBeNull();
+  });
+
+  // ── translation color settings (DUAA-29) ─────────────────────────────
+
+  it("initializes both translation color pickers from config", async () => {
+    configValues.translatedColor = "#112233";
+    configValues.aiTranslatedColor = "#445566";
+
+    await loadModule();
+
+    expect(document.getElementById("translatedColorEyeDropper").color).toBe("#112233");
+    expect(document.getElementById("aiTranslatedColorEyeDropper").color).toBe("#445566");
+  });
+
+  it("stores color changes from both translation color pickers", async () => {
+    await loadModule();
+
+    const googlePicker = document.getElementById("translatedColorEyeDropper");
+    googlePicker.color = "rgba(255, 0, 0, 1)";
+    googlePicker.dispatchEvent(new Event("change", { bubbles: true }));
+
+    const aiPicker = document.getElementById("aiTranslatedColorEyeDropper");
+    aiPicker.color = "rgba(0, 255, 0, 1)";
+    aiPicker.dispatchEvent(new Event("change", { bubbles: true }));
+
+    expect(setMock).toHaveBeenCalledWith("translatedColor", "rgba(255, 0, 0, 1)");
+    expect(setMock).toHaveBeenCalledWith("aiTranslatedColor", "rgba(0, 255, 0, 1)");
+  });
+
+  it("resets both translation colors to the original-text-color sentinel", async () => {
+    configValues.translatedColor = "rgba(255, 0, 0, 1)";
+    configValues.aiTranslatedColor = "rgba(0, 255, 0, 1)";
+
+    await loadModule();
+
+    document.getElementById("resetTranslatedColor").click();
+    expect(setMock).toHaveBeenCalledWith("translatedColor", "");
+    expect(document.getElementById("translatedColorEyeDropper").color).toBe("");
+
+    document.getElementById("resetAiTranslatedColor").click();
+    expect(setMock).toHaveBeenCalledWith("aiTranslatedColor", "");
+    expect(document.getElementById("aiTranslatedColorEyeDropper").color).toBe("");
+  });
+
+  it("does not re-apply unchanged translation colors on later interface updates", async () => {
+    await loadModule();
+    const googlePicker = document.getElementById("translatedColorEyeDropper");
+    const aiPicker = document.getElementById("aiTranslatedColorEyeDropper");
+
+    // The real toolcool-color-picker dispatches a `change` event from its
+    // `color` setter. Mirror that here: re-assigning an unchanged color on the
+    // 1.5s tab-language poll would rewrite storage on every poll.
+    for (const picker of [googlePicker, aiPicker]) {
+      let stored = picker.color;
+      Object.defineProperty(picker, "color", {
+        configurable: true,
+        get: () => stored,
+        set: (value) => {
+          stored = value;
+          picker.dispatchEvent(new Event("change", { bubbles: true }));
+        },
+      });
+    }
+    setMock.mockClear();
+
+    vi.advanceTimersByTime(1500);
+    await flushMicrotasks();
+
+    expect(setMock).not.toHaveBeenCalledWith("translatedColor", expect.anything());
+    expect(setMock).not.toHaveBeenCalledWith("aiTranslatedColor", expect.anything());
   });
 });

@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Informa d'un problema"
   },
-  "lblReset": {
-    "message": "Restableix"
-  },
   "lblRestorePageToOriginal": {
     "message": "Restaura la pàgina original"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Mode de salt de línia",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Iguala el color del text original"
   },
   "lineBreakModeAlways": {
     "message": "Salta sempre de línia",

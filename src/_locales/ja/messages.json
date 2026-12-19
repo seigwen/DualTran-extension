@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "問題の報告"
   },
-  "lblReset": {
-    "message": "リセット"
-  },
   "lblRestorePageToOriginal": {
     "message": "ページを原文に戻す"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "改行モード",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "元のテキスト色に合わせる"
   },
   "lineBreakModeAlways": {
     "message": "常に改行",

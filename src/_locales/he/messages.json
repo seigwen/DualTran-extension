@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "לדווח על בעיה"
   },
-  "lblReset": {
-    "message": "איפוס"
-  },
   "lblRestorePageToOriginal": {
     "message": "שחזר דף זה אל המקור"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "מצב שבירת שורות",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "התאם לצבע הטקסט המקורי"
   },
   "lineBreakModeAlways": {
     "message": "תמיד שבירת שורה",

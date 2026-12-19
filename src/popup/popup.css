@@ -228,3 +228,27 @@ hr {
 .gg-close::after {
   transform: rotate(-45deg);
 }
+
+/* Translation color settings */
+.dt-color-setting {
+  margin-top: 8px;
+}
+
+.dt-color-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.dt-color-row toolcool-color-picker {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dt-color-row button {
+  padding: 4px 10px;
+  cursor: pointer;
+}

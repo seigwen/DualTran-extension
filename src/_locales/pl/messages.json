@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Zgłoś problem"
   },
-  "lblReset": {
-    "message": "Resetuj"
-  },
   "lblRestorePageToOriginal": {
     "message": "Przywróć stronę do oryginalnej"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Tryb łamania wierszy",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Dopasuj do koloru oryginalnego tekstu"
   },
   "lineBreakModeAlways": {
     "message": "Zawsze zawijaj",

@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Rapporter et problem"
   },
-  "lblReset": {
-    "message": "Tilbakestill"
-  },
   "lblRestorePageToOriginal": {
     "message": "Gjenopprett siden til originalen"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Linjeskiftmodus",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Bruk original tekstfarge"
   },
   "lineBreakModeAlways": {
     "message": "Alltid ny linje",

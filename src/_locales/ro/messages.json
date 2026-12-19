@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Raportează o problemă"
   },
-  "lblReset": {
-    "message": "Resetare"
-  },
   "lblRestorePageToOriginal": {
     "message": "Revino la pagina originală"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Mod de întrerupere a rândurilor",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Folosește culoarea textului original"
   },
   "lineBreakModeAlways": {
     "message": "Întrerupere mereu",

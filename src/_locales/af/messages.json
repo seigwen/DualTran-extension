@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Rapporteer 'n probleem"
   },
-  "lblReset": {
-    "message": "Herstel"
-  },
   "lblRestorePageToOriginal": {
     "message": "Herstel bladsy na oorspronklike"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Reëlbreukmodus",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Pas oorspronklike tekskleur aan"
   },
   "lineBreakModeAlways": {
     "message": "Wikkel altyd",

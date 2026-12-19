@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Ziņot par problēmu"
   },
-  "lblReset": {
-    "message": "Atiestatīt"
-  },
   "lblRestorePageToOriginal": {
     "message": "Atjaunot sākotnējo lapas valodu"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Rindu pārtraukuma režīms",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Saskaņot oriģinālā teksta krāsu"
   },
   "lineBreakModeAlways": {
     "message": "Vienmēr pārnest",

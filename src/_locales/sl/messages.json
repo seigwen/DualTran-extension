@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Prijavite težavo"
   },
-  "lblReset": {
-    "message": "Ponastavi"
-  },
   "lblRestorePageToOriginal": {
     "message": "Obnovi stran na izvirnik"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Način preloma vrstic",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Uporabi barvo izvirnega besedila"
   },
   "lineBreakModeAlways": {
     "message": "Vedno prelomi",
