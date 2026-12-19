@@ -81,6 +81,7 @@ const SCENARIO_MODULE_PATHS = [
   "./auto-ai-translation.mjs",
   "./google-ban-ai-independence.mjs",
   "./google-batch-request-shape.mjs",
+  "./empty-translation-defense.mjs",
   "./scroll-shell.mjs",
   "./translation-layout.mjs",
   "./bilingual-linebreak.mjs",

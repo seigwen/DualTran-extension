@@ -153,6 +153,30 @@ describe("tx-cli — google leg (injected fetch fixture)", () => {
     expect(retry).toEqual(["Reprise"]);
     expect(calls).toHaveLength(1);
   });
+
+  it("rejects a persistently blank result after bounded retries and does not poison the session memo (#259)", async () => {
+    const blankCalls = [];
+    await expect(
+      txCli.runGoogle({
+        text: "BlankCase-alpha",
+        from: "en",
+        to: "fr",
+        fetchImpl: fixtureFetch([""], blankCalls),
+      })
+    ).rejects.toThrow(/Google translation failed.*empty translation result/i);
+    // 1 initial attempt + EMPTY_RESULT_MAX_RETRIES (2) blank-row retries.
+    expect(blankCalls).toHaveLength(3);
+
+    const calls = [];
+    const retry = await txCli.runGoogle({
+      text: "BlankCase-alpha",
+      from: "en",
+      to: "fr",
+      fetchImpl: fixtureFetch(["Résultat"], calls),
+    });
+    expect(retry).toEqual(["Résultat"]);
+    expect(calls).toHaveLength(1);
+  });
 });
 
 describe("tx-cli — ai leg (aimock SSE through the shared engine)", () => {

@@ -164,6 +164,15 @@ newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md�
 - **replaceOriginal：** 不生成 `<translated>` / layout 结构（负向）。
 - **参考实现：** `tests/lib/lineBreakLayout.test.js`（含 `isBlockBoundaryDisplay`）、`tests/contentScript/translatedLayout.test.js`、`tests/contentScript/bilingualLayout.aiUiState.test.js`、`tests/contentScript/pageTranslator.integration.test.js`「bilingual line-break layout — always/smart mode」+「IT block segmentation parity」、E2E `tests/browser-e2e/bilingual-linebreak.mjs` + `tests/browser-e2e/translation-layout.mjs`（独立分段 + 141 grid-direct 迁移 + inline-flex inline）。
 
+### 空译文失败不变量（Blank Translation Result Invariants，#259）
+
+非空源文（trim 后非空）的空/纯空白译文是**引擎失败**，不是成功译文——负向不变量：禁止把空串写入 `.dualtran-google` / 显示空 `<translated>` 块（newLine 的 `<translated>` 必须保持 `display:none` 且探针高度不增加）、禁止清空 replaceOriginal 源文或属性值、禁止写入持久缓存、禁止把空行 outcome 报成 complete。
+
+- **谓词单点：** `isBlankTranslationFailure(sourceText, translatedText)`（`src/core/engines/translationErrors.js`）；空白源文 → false（空源→空译合法，不重试）。
+- **引擎有界重试：** `translateRequestGroup`（`src/core/engines/serviceBase.js`）只重发空行（同批已完成行不重发、保持 complete），上限 `EMPTY_RESULT_MAX_RETRIES = 2`（总请求 ≤ 3，禁止自动重锤）；持续空白 → `status: "error"` + `errorCode: "bad_response"` + `translatedText: null`；重试请求失败只把被重试行标错。
+- **页面层防御（双层）：** 即使 outcome 声称 complete，`applyGoogleBatchResults`（newLine + replaceOriginal）与 `translateAttributes` 也把空行当失败处理：块 ⚠ 指示器 + 失败 toast + `pageRenderState: "error"`；不得渲染空译文块。
+- **测试引用：** `tests/services/googleBatchTransport.test.js`、`tests/services/translationService.test.js`「empty translation results (GitHub #259)」、`tests/core/txCli.test.js`、`tests/contentScript/pageTranslator.googleBatchDispatch.integration.test.js`「blank Google results never render as empty translations (#259)」、`tests/contentScript/pageTranslator.googleFailureAiIndependence.integration.test.js`、E2E `tests/browser-e2e/empty-translation-defense.mjs`（retry 自愈 / 持续空白 × 双模式，已做 pre-fix RED → post-fix GREEN 验证）。
+
 ### 测试意图审查
 
 **测试名必须描述期望行为，而非实现细节。**

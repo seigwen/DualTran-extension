@@ -118,6 +118,24 @@ export function parseRetryAfter(value, now = Date.now()) {
 }
 
 /**
+ * A blank translation of a non-blank source is an engine failure, not a
+ * successful empty translation.
+ *
+ * Google's free batch endpoint intermittently answers HTTP 200 with an empty
+ * row (`[[""]]`) for text it normally translates. Treating that as success
+ * rendered an empty translation block and marked the piece translated so it
+ * was never retried (GitHub #259: the "Show less" translation line vanished).
+ *
+ * @param {string} sourceText — the source text sent to the engine
+ * @param {string} translatedText — the translated text returned for it
+ * @returns {boolean} true when the result must be treated as a failure
+ */
+export function isBlankTranslationFailure(sourceText, translatedText) {
+  if (typeof sourceText !== "string" || sourceText.trim() === "") return false;
+  return typeof translatedText !== "string" || translatedText.trim() === "";
+}
+
+/**
  * Detect an anti-bot page. Google returns the "automated queries" page with
  * HTTP 429, but some middleboxes/proxies can relay the same body with HTTP 200.
  * @param {string} contentType
