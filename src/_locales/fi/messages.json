@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Ilmoita ongelmasta"
   },
-  "lblReset": {
-    "message": "Palauta"
-  },
   "lblRestorePageToOriginal": {
     "message": "Palauta sivu alkuperäiseen"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Rivitystapa",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Sama väri kuin alkuperäisellä tekstillä"
   },
   "lineBreakModeAlways": {
     "message": "Rivitä aina",

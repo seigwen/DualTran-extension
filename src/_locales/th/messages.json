@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "รายงานปัญหา"
   },
-  "lblReset": {
-    "message": "รีเซ็ต"
-  },
   "lblRestorePageToOriginal": {
     "message": "คืนค่าหน้าเป็นต้นฉบับ"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "โหมดการขึ้นบรรทัดใหม่",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "ใช้สีเดียวกับข้อความต้นฉบับ"
   },
   "lineBreakModeAlways": {
     "message": "ขึ้นบรรทัดใหม่เสมอ",

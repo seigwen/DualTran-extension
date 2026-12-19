@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Segnala un problema"
   },
-  "lblReset": {
-    "message": "Reimposta"
-  },
   "lblRestorePageToOriginal": {
     "message": "Torna alla pagina originale"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Modalità di interruzione di riga",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Usa il colore del testo originale"
   },
   "lineBreakModeAlways": {
     "message": "Interruzione sempre",

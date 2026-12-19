@@ -484,9 +484,6 @@
   "lblReport": {
     "message": "反馈问题"
   },
-  "lblReset": {
-    "message": "重置"
-  },
   "lblRestorePageToOriginal": {
     "message": "恢复页面为原文"
   },
@@ -608,6 +605,9 @@
   "lblLineBreakMode": {
     "message": "换行方式",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "设为原文同色"
   },
   "lineBreakModeAlways": {
     "message": "总是换行",

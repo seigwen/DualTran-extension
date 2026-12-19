@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Повідомити про проблему"
   },
-  "lblReset": {
-    "message": "Скинути"
-  },
   "lblRestorePageToOriginal": {
     "message": "Відновити сторінку до оригіналу"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Режим перенесення рядків",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Використовувати колір оригінального тексту"
   },
   "lineBreakModeAlways": {
     "message": "Завжди з новим рядком",

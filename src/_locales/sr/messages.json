@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Пријавите проблем"
   },
-  "lblReset": {
-    "message": "Ресетуј"
-  },
   "lblRestorePageToOriginal": {
     "message": "Вратите страницу на оригинал"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Режим преламања редова",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Поклапај оригиналну боју текста"
   },
   "lineBreakModeAlways": {
     "message": "Увек преламај",

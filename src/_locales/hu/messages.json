@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Probléma bejelentése"
   },
-  "lblReset": {
-    "message": "Visszaállítás"
-  },
   "lblRestorePageToOriginal": {
     "message": "Eredeti oldal megjelenítése"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Sortörés módja",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Eredeti szövegszín egyeztetése"
   },
   "lineBreakModeAlways": {
     "message": "Mindig új sorba",

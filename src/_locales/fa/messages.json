@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "یک مشکل را گزارش کنید"
   },
-  "lblReset": {
-    "message": "بازنشانی"
-  },
   "lblRestorePageToOriginal": {
     "message": "بازگرداندن صفحه به حالت اصلی"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "حالت شکستن خط",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "هم‌رنگ با متن اصلی"
   },
   "lineBreakModeAlways": {
     "message": "همیشه در خط جدید",

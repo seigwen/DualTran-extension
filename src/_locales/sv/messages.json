@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Rapportera ett problem"
   },
-  "lblReset": {
-    "message": "Återställ"
-  },
   "lblRestorePageToOriginal": {
     "message": "Återställ sidan till originalet"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Radbrytningsläge",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Matcha originaltextens färg"
   },
   "lineBreakModeAlways": {
     "message": "Radbryt alltid",

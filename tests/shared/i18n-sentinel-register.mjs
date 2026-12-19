@@ -30,4 +30,9 @@ export const REGISTER = [
     category: "platform",
     reason: "engine label initialism — identical across locales by design (#157 batch ③; single source engineLabels.js)",
   },
+  {
+    text: "Select Color",
+    category: "platform",
+    reason: "toolcool-color-picker sets this title on the button inside its own shadow DOM; the host page cannot localize a third-party widget's internal string (popup/options translated-text color pickers)",
+  },
 ];

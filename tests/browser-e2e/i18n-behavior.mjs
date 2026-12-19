@@ -61,12 +61,14 @@ const EXPECTED_TEXTS = {
     lblAiProvider: "AI 提供商",
     displayModeLabel: "译文显示方式",
     bilingualOption: "双语对照",
+    colorResetLabel: "设为原文同色",
   },
   "en": {
     lblSettings: "Settings",
     lblAiProvider: "AI provider",
     displayModeLabel: "Translation display mode",
     bilingualOption: "Bilingual view",
+    colorResetLabel: "Match original text color",
   },
 };
 
@@ -100,6 +102,24 @@ async function readDisplayModeCopy(page) {
     label: (document.querySelector('[data-i18n="lblWhereToDisplayTranslatedText"]')?.textContent ?? "").trim(),
     bilingualOption: (document.querySelector('#whereToDisplayTranslatedText option[value="newLine"]')?.textContent ?? "").trim(),
   }));
+}
+
+/** 读取「谷歌译文颜色」/「AI译文颜色」的「设为原文同色」按钮文案。 */
+async function readColorResetCopy(page) {
+  return page.evaluate(() => ({
+    google: (document.getElementById("resetTranslatedColor")?.textContent ?? "").trim(),
+    ai: (document.getElementById("resetAiTranslatedColor")?.textContent ?? "").trim(),
+  }));
+}
+
+/** 断言「设为原文同色」按钮文案（用户指定中文 + 英文源文案）。 */
+function assertColorResetCopy(actual, expected, stepPrefix) {
+  if (actual.google !== expected.colorResetLabel || actual.ai !== expected.colorResetLabel) {
+    throw new Error(
+      `${stepPrefix} 「设为原文同色」按钮应为 "${expected.colorResetLabel}"，实际 google="${actual.google}" ai="${actual.ai}"`
+    );
+  }
+  console.log(`  ${stepPrefix} 颜色按钮文案 = "${actual.google}" / "${actual.ai}" ✓`);
 }
 
 /** 断言「译文显示方式」/「双语对照」文案（用户指定中文 + 英文源文案）。 */
@@ -227,6 +247,7 @@ async function i1ChineseLocale(scope) {
 
     // 设置项文案：译文显示方式 / 双语对照（用户指定中文）
     assertDisplayModeCopy(await readDisplayModeCopy(page), EXPECTED_TEXTS["zh-CN"], "[I1]");
+    assertColorResetCopy(await readColorResetCopy(page), EXPECTED_TEXTS["zh-CN"], "[I1]");
 
     // #155：AI 面板动态文案（$PROVIDER_NAME$ 替换后的 label / 帮助链接 / tooltip）
     await seedOpenAiProvider(page);
@@ -290,6 +311,7 @@ async function i2EnglishLocale(scope) {
 
     // 设置项文案（英文源）：Translation display mode / Bilingual view
     assertDisplayModeCopy(await readDisplayModeCopy(page), EXPECTED_TEXTS.en, "[I2]");
+    assertColorResetCopy(await readColorResetCopy(page), EXPECTED_TEXTS.en, "[I2]");
 
     // #155：en 断言兼防 $PROVIDER_NAME$ 字面泄漏（相等断言天然覆盖）
     await seedOpenAiProvider(page);

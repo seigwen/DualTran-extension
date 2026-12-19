@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "문제 보고하기"
   },
-  "lblReset": {
-    "message": "재설정"
-  },
   "lblRestorePageToOriginal": {
     "message": "페이지를 원본으로 복원"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "줄바꿈 모드",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "원본 텍스트 색상에 맞추기"
   },
   "lineBreakModeAlways": {
     "message": "항상 줄바꿈",

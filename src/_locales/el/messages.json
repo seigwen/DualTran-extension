@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Αναφορά προβλήματος"
   },
-  "lblReset": {
-    "message": "Επαναφορά"
-  },
   "lblRestorePageToOriginal": {
     "message": "Επαναφορά σελίδας στην αρχική"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Λειτουργία αλλαγής γραμμής",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Χρήση αρχικού χρώματος κειμένου"
   },
   "lineBreakModeAlways": {
     "message": "Πάντα αναδίπλωση",

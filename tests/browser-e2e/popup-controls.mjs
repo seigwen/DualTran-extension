@@ -5,8 +5,9 @@
  *   - 3 个 <select>：目标语言 (#selectTargetLanguage)、译文显示位置 (#whereToDisplayTranslatedText)、换行方式 (#lineBreakMode)
  *   - 8 个复选框：语言/站点翻译开关、悬停显示（issue #88 起在真实页面上下文中测试点击路径）
  *   - 1 个链接：更多选项 (#cbMoreOptions)
+ *   - 2 个颜色设置：谷歌译文颜色 / AI 译文颜色（选择器 + 设为原文同色按钮）
  *
- * 共有 8 个测试步骤 (P1–P8；P3 现仅含 P3.1)。
+ * 共有 9 个测试步骤 (P1–P9；P3 现仅含 P3.1)。
  *
  * @module popup-controls
  */
@@ -972,6 +973,166 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   console.log("[P7] 通过 ✓\n");
 }
 
+// P9: 译文颜色设置项（谷歌 / AI）
+// ═════════════════════════════════════════════════════════════════
+
+/**
+ * [P9] 验证弹出页的「谷歌译文颜色」(#translatedColorEyeDropper) 与
+ * 「AI译文颜色」(#aiTranslatedColorEyeDropper) 设置项：选择器存在并从
+ * storage 回填、改色持久化、「设为原文同色」按钮文案与清空行为。
+ *
+ * 流程：
+ *   1. 写入哨兵颜色 → 打开弹出页 → 两个选择器回填（hex 归一化断言）
+ *   2. 修改选择器颜色（真实 change 链路）→ storage 更新；重开后保持
+ *   3. 断言两个按钮文案 = "Match original text color"（data-i18n=lblMatchOriginalColor）
+ *   4. 点击「设为原文同色」→ 归为无自定义色哨兵（"" / rgba(0,0,0,1)）；
+ *      重开后仍无自定义色（选择器回填黑色 #000000）
+ *   5. 恢复初始 storage 值
+ *
+ * @param {import("playwright").Page} page - Playwright 页面对象
+ * @param {string} extensionId - 扩展 ID
+ * @param {import("playwright").Worker} serviceWorker - 扩展 Service Worker
+ * @returns {Promise<void>}
+ */
+async function p9TranslationColorSettings(page, extensionId, serviceWorker) {
+  console.log("[P9] 译文颜色设置项测试...");
+
+  const initialTranslatedColor = await readStorage(serviceWorker, "translatedColor");
+  const initialAiTranslatedColor = await readStorage(serviceWorker, "aiTranslatedColor");
+
+  // 1. 写入哨兵颜色并打开弹出页：两个选择器应回填 storage 值
+  await writeStorage(serviceWorker, "translatedColor", "rgba(255, 0, 0, 1)");
+  await writeStorage(serviceWorker, "aiTranslatedColor", "rgba(0, 255, 0, 1)");
+  await openPopup(page, extensionId);
+
+  const initial = await page.evaluate(() => {
+    const google = document.getElementById("translatedColorEyeDropper");
+    const ai = document.getElementById("aiTranslatedColorEyeDropper");
+    const resetGoogle = document.getElementById("resetTranslatedColor");
+    const resetAi = document.getElementById("resetAiTranslatedColor");
+    return {
+      googleExists: !!google,
+      aiExists: !!ai,
+      googleHex: google ? google.hex : null,
+      aiHex: ai ? ai.hex : null,
+      resetGoogleText: resetGoogle ? resetGoogle.textContent.trim() : null,
+      resetAiText: resetAi ? resetAi.textContent.trim() : null,
+      resetGoogleI18n: resetGoogle ? resetGoogle.getAttribute("data-i18n") : null,
+      resetAiI18n: resetAi ? resetAi.getAttribute("data-i18n") : null,
+    };
+  });
+  if (!initial.googleExists || !initial.aiExists) {
+    throw new Error(
+      `[P9] 颜色选择器缺失（translatedColorEyeDropper=${initial.googleExists}, aiTranslatedColorEyeDropper=${initial.aiExists}）`
+    );
+  }
+  if (initial.googleHex !== "#FF0000" || initial.aiHex !== "#00FF00") {
+    throw new Error(
+      `[P9] 选择器未回填 storage 颜色：期望 #FF0000 / #00FF00，实际 ${initial.googleHex} / ${initial.aiHex}`
+    );
+  }
+  console.log("  [P9] 两个颜色选择器回填 storage 值 ✓");
+
+  const expectedLabel = "Match original text color";
+  if (initial.resetGoogleText !== expectedLabel || initial.resetAiText !== expectedLabel) {
+    throw new Error(
+      `[P9] 按钮文案应为 "${expectedLabel}"，实际 google="${initial.resetGoogleText}" ai="${initial.resetAiText}"`
+    );
+  }
+  if (
+    initial.resetGoogleI18n !== "lblMatchOriginalColor" ||
+    initial.resetAiI18n !== "lblMatchOriginalColor"
+  ) {
+    throw new Error(
+      `[P9] 按钮 data-i18n 应为 lblMatchOriginalColor，实际 google="${initial.resetGoogleI18n}" ai="${initial.resetAiI18n}"`
+    );
+  }
+  console.log(`  [P9] 按钮文案 = "${expectedLabel}" (data-i18n=lblMatchOriginalColor) ✓`);
+
+  // 2. 通过真实 change 链路改色 → storage 更新
+  await page.evaluate(() => {
+    const google = document.getElementById("translatedColorEyeDropper");
+    google.color = "rgba(0, 0, 255, 1)";
+    const ai = document.getElementById("aiTranslatedColorEyeDropper");
+    ai.color = "rgba(128, 0, 128, 1)";
+  });
+  await page.waitForTimeout(500);
+
+  const changedGoogle = await readStorage(serviceWorker, "translatedColor");
+  const changedAi = await readStorage(serviceWorker, "aiTranslatedColor");
+  if (changedGoogle !== "rgba(0, 0, 255, 1)") {
+    throw new Error(`[P9] 谷歌颜色改色后 storage 应为 rgba(0, 0, 255, 1)，实际 "${changedGoogle}"`);
+  }
+  if (changedAi !== "rgba(128, 0, 128, 1)") {
+    throw new Error(`[P9] AI 颜色改色后 storage 应为 rgba(128, 0, 128, 1)，实际 "${changedAi}"`);
+  }
+  console.log("  [P9] 改色写入 storage ✓");
+
+  // 重开弹出页验证持久化
+  await page.goto("about:blank", { waitUntil: "load" });
+  await page.waitForTimeout(300);
+  await openPopup(page, extensionId);
+  const reopened = await page.evaluate(() => ({
+    googleHex: document.getElementById("translatedColorEyeDropper").hex,
+    aiHex: document.getElementById("aiTranslatedColorEyeDropper").hex,
+  }));
+  if (reopened.googleHex !== "#0000FF" || reopened.aiHex !== "#800080") {
+    throw new Error(
+      `[P9] 重开后颜色未持久化：期望 #0000FF / #800080，实际 ${reopened.googleHex} / ${reopened.aiHex}`
+    );
+  }
+  console.log("  [P9] 改色重开后保持 ✓");
+
+  // 3. 点击「设为原文同色」→ 归为无自定义色哨兵
+  const noCustomColor = ["", "rgba(0, 0, 0, 1)", null, undefined];
+  await page.click("#resetTranslatedColor");
+  await page.waitForTimeout(400);
+  const resetGoogleStored = await readStorage(serviceWorker, "translatedColor");
+  if (!noCustomColor.includes(resetGoogleStored)) {
+    throw new Error(`[P9] 点击设为原文同色后 translatedColor 应为无自定义色哨兵，实际 "${resetGoogleStored}"`);
+  }
+  await page.click("#resetAiTranslatedColor");
+  await page.waitForTimeout(400);
+  const resetAiStored = await readStorage(serviceWorker, "aiTranslatedColor");
+  if (!noCustomColor.includes(resetAiStored)) {
+    throw new Error(`[P9] 点击设为原文同色后 aiTranslatedColor 应为无自定义色哨兵，实际 "${resetAiStored}"`);
+  }
+  console.log("  [P9] 「设为原文同色」清空自定义颜色 ✓");
+
+  // 重开验证：无自定义色保持（选择器回填黑色 #000000 = 无自定义色）
+  await page.goto("about:blank", { waitUntil: "load" });
+  await page.waitForTimeout(300);
+  await openPopup(page, extensionId);
+  const afterReset = await page.evaluate(() => ({
+    googleHex: document.getElementById("translatedColorEyeDropper").hex,
+    aiHex: document.getElementById("aiTranslatedColorEyeDropper").hex,
+  }));
+  if (afterReset.googleHex !== "#000000" || afterReset.aiHex !== "#000000") {
+    throw new Error(
+      `[P9] 重开后选择器应回填黑色（无自定义色）：实际 ${afterReset.googleHex} / ${afterReset.aiHex}`
+    );
+  }
+  console.log("  [P9] 重开后无自定义色保持 ✓");
+
+  // 4. 恢复初始 storage 值
+  if (initialTranslatedColor === null || initialTranslatedColor === undefined) {
+    await serviceWorker.evaluate(async () => {
+      await chrome.storage.local.remove("translatedColor");
+    });
+  } else {
+    await writeStorage(serviceWorker, "translatedColor", initialTranslatedColor);
+  }
+  if (initialAiTranslatedColor === null || initialAiTranslatedColor === undefined) {
+    await serviceWorker.evaluate(async () => {
+      await chrome.storage.local.remove("aiTranslatedColor");
+    });
+  } else {
+    await writeStorage(serviceWorker, "aiTranslatedColor", initialAiTranslatedColor);
+  }
+
+  console.log("[P9] 通过 ✓\n");
+}
+
 export async function run(scope) {
   const { page, extensionId, serviceWorker, context, testPageUrl, collector } = scope;
 
@@ -1036,6 +1197,10 @@ export async function run(scope) {
     await runStep("P8", () =>
       p8LanguageRowLabelsNameTheLanguage(page, extensionId, serviceWorker, testPageUrl, context, popupContextState)
     );
+
+    await runStep("P9", () =>
+      p9TranslationColorSettings(page, extensionId, serviceWorker)
+    );
   } finally {
     // 关闭真实页面上下文标签页（避免泄漏到后续场景）
     if (popupContextState.pageContext && !popupContextState.pageContext.isClosed()) {
@@ -1045,7 +1210,7 @@ export async function run(scope) {
 
   // ── 汇总结果 ──
   console.log(`\n=== 场景 "${name}" 执行完毕 ===`);
-  console.log(`总步骤数: 8, 失败: ${stepErrors.length}`);
+  console.log(`总步骤数: 9, 失败: ${stepErrors.length}`);
 
   if (stepErrors.length > 0) {
     for (const { step, error } of stepErrors) {

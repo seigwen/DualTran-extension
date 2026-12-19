@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Báo cáo sự cố"
   },
-  "lblReset": {
-    "message": "Đặt lại"
-  },
   "lblRestorePageToOriginal": {
     "message": "Khôi phục trang về ban đầu"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Chế độ ngắt dòng",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Dùng màu văn bản gốc"
   },
   "lineBreakModeAlways": {
     "message": "Luôn xuống dòng",

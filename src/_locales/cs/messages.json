@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Nahlásit problém"
   },
-  "lblReset": {
-    "message": "Obnovit"
-  },
   "lblRestorePageToOriginal": {
     "message": "Obnovit stránku na původní"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Režim zalomení řádků",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Použít barvu původního textu"
   },
   "lineBreakModeAlways": {
     "message": "Vždy zalomit",

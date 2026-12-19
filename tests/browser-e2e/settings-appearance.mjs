@@ -196,6 +196,23 @@ async function a3TranslatedColorReset(page, extensionId, serviceWorker) {
   await page.goto(`chrome-extension://${extensionId}/options/options.html#style`, { waitUntil: "load" });
   await page.waitForSelector("#resetTranslatedColor");
 
+  // 按钮文案：用户要求把「重置」改为「设为原文同色」（i18n 键 lblMatchOriginalColor）
+  const resetLabel = await page.evaluate(() => {
+    const btn = document.getElementById("resetTranslatedColor");
+    return btn
+      ? {
+          text: btn.textContent.trim(),
+          i18n: btn.getAttribute("data-i18n"),
+          expected: (chrome.i18n.getMessage("lblMatchOriginalColor") || "").trim(),
+        }
+      : null;
+  });
+  if (!resetLabel || resetLabel.i18n !== "lblMatchOriginalColor" || !resetLabel.text || resetLabel.text !== resetLabel.expected) {
+    throw new Error(
+      `[A3] #resetTranslatedColor 文案应绑定 lblMatchOriginalColor，实际 ${JSON.stringify(resetLabel)}`
+    );
+  }
+
   // 点击重置按钮
   await page.click("#resetTranslatedColor");
   await page.waitForTimeout(500); // 等待 storage 写入
@@ -267,6 +284,22 @@ async function a4AiTranslatedColorReset(page, extensionId, serviceWorker) {
   // 重新导航以确保 UI 状态正确
   await page.goto(`chrome-extension://${extensionId}/options/options.html#style`, { waitUntil: "load" });
   await page.waitForSelector("#resetAiTranslatedColor");
+
+  const resetAiLabel = await page.evaluate(() => {
+    const btn = document.getElementById("resetAiTranslatedColor");
+    return btn
+      ? {
+          text: btn.textContent.trim(),
+          i18n: btn.getAttribute("data-i18n"),
+          expected: (chrome.i18n.getMessage("lblMatchOriginalColor") || "").trim(),
+        }
+      : null;
+  });
+  if (!resetAiLabel || resetAiLabel.i18n !== "lblMatchOriginalColor" || !resetAiLabel.text || resetAiLabel.text !== resetAiLabel.expected) {
+    throw new Error(
+      `[A4] #resetAiTranslatedColor 文案应绑定 lblMatchOriginalColor，实际 ${JSON.stringify(resetAiLabel)}`
+    );
+  }
 
   // 点击重置按钮
   await page.click("#resetAiTranslatedColor");

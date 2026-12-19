@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Tilkynna vandamál"
   },
-  "lblReset": {
-    "message": "Endurstilla"
-  },
   "lblRestorePageToOriginal": {
     "message": "Endurheimta síðu til upprunalegu"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Línubrotshamur",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Nota lit upprunalega textans"
   },
   "lineBreakModeAlways": {
     "message": "Alltaf umbrot",

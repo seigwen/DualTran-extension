@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "Bir sorun bildir"
   },
-  "lblReset": {
-    "message": "Sıfırla"
-  },
   "lblRestorePageToOriginal": {
     "message": "Orjinal sayfayı geri yükle"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "Satır sonu modu",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "Orijinal metin rengiyle eşleş"
   },
   "lineBreakModeAlways": {
     "message": "Her zaman alt satıra geçir",

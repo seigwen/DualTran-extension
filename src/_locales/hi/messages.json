@@ -490,9 +490,6 @@
   "lblReport": {
     "message": "समस्या के बारे में बताएं"
   },
-  "lblReset": {
-    "message": "रीसेट"
-  },
   "lblRestorePageToOriginal": {
     "message": "पृष्ठ को मूल रूप में पुनर्स्थापित करें"
   },
@@ -614,6 +611,9 @@
   "lblLineBreakMode": {
     "message": "पंक्ति विराम मोड",
     "description": "Settings label for the bilingual line-break strategy selector (always wrap vs smart wrap)"
+  },
+  "lblMatchOriginalColor": {
+    "message": "मूल पाठ के रंग से मिलान करें"
   },
   "lineBreakModeAlways": {
     "message": "हमेशा रैप करें",
