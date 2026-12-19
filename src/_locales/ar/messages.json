@@ -1196,5 +1196,125 @@
   "videoSubtitleAiProviderMissing": {
     "message": "يرجى اختيار مزود الذكاء الاصطناعي في الإعدادات قبل الترجمة.",
     "description": "Error shown when AI subtitle translation runs without a provider"
+  },
+  "videoSubtitleSiteNetflix": {
+    "message": "Netflix",
+    "description": "Supported site name: Netflix (brand name)"
+  },
+  "videoSubtitleSiteDisneyPlus": {
+    "message": "Disney+",
+    "description": "Supported site name: Disney+ (brand name)"
+  },
+  "videoSubtitleSiteUdemy": {
+    "message": "Udemy",
+    "description": "Supported site name: Udemy (brand name)"
+  },
+  "videoSubtitleSiteCoursera": {
+    "message": "Coursera",
+    "description": "Supported site name: Coursera (brand name)"
+  },
+  "videoSubtitleSiteBilibili": {
+    "message": "Bilibili",
+    "description": "Supported site name: Bilibili (brand name)"
+  },
+  "videoSubtitleSiteHulu": {
+    "message": "Hulu",
+    "description": "Supported site name: Hulu (brand name)"
+  },
+  "videoSubtitleSiteTed": {
+    "message": "TED",
+    "description": "Supported site name: TED (brand name)"
+  },
+  "videoSubtitleSiteKhanAcademy": {
+    "message": "Khan Academy",
+    "description": "Supported site name: Khan Academy (brand name)"
+  },
+  "videoSubtitleSiteGeneric": {
+    "message": "مشغّلات فيديو HTML5 أخرى",
+    "description": "Supported site row label for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleSiteColumnSite": {
+    "message": "الموقع",
+    "description": "Supported sites table column header: website"
+  },
+  "videoSubtitleSiteColumnType": {
+    "message": "النوع",
+    "description": "Supported sites table column header: site type"
+  },
+  "videoSubtitleSiteColumnRegion": {
+    "message": "المنطقة",
+    "description": "Supported sites table column header: availability region"
+  },
+  "videoSubtitleSiteColumnNotes": {
+    "message": "ملاحظات",
+    "description": "Supported sites table column header: notes"
+  },
+  "videoSubtitleRegionGlobal": {
+    "message": "عالمي",
+    "description": "Site region value: available worldwide"
+  },
+  "videoSubtitleRegionUs": {
+    "message": "الولايات المتحدة",
+    "description": "Site region value: available in the United States"
+  },
+  "videoSubtitleRegionCn": {
+    "message": "الصين القارية",
+    "description": "Site region value: available in mainland China"
+  },
+  "videoSubtitleSiteDescYouTube": {
+    "message": "ترجمة نصية مؤقتة من YouTube (مسارات يدوية وآلية ومترجمة).",
+    "description": "Supported sites table note for YouTube"
+  },
+  "videoSubtitleSiteDescNetflix": {
+    "message": "استجابات ترجمة Netflix بصيغة TTML/DFXP.",
+    "description": "Supported sites table note for Netflix"
+  },
+  "videoSubtitleSiteDescDisneyPlus": {
+    "message": "استجابات ترجمة Disney+ بصيغة JSON.",
+    "description": "Supported sites table note for Disney+"
+  },
+  "videoSubtitleSiteDescUdemy": {
+    "message": "استجابات ترجمة مقاطع Udemy بصيغة JSON.",
+    "description": "Supported sites table note for Udemy"
+  },
+  "videoSubtitleSiteDescCoursera": {
+    "message": "استجابات ترجمة Coursera بصيغة WebVTT.",
+    "description": "Supported sites table note for Coursera"
+  },
+  "videoSubtitleSiteDescBilibili": {
+    "message": "ترجمة Bilibili بصيغة JSON (ترجمات يدوية وترجمات الذكاء الاصطناعي AI).",
+    "description": "Supported sites table note for Bilibili"
+  },
+  "videoSubtitleSiteDescHulu": {
+    "message": "استجابات ترجمة Hulu بصيغة WebVTT.",
+    "description": "Supported sites table note for Hulu"
+  },
+  "videoSubtitleSiteDescTed": {
+    "message": "مسارات نصية HTML5 خاصة بـ TED.",
+    "description": "Supported sites table note for TED"
+  },
+  "videoSubtitleSiteDescKhanAcademy": {
+    "message": "مسارات نصية HTML5 خاصة بـ Khan Academy.",
+    "description": "Supported sites table note for Khan Academy"
+  },
+  "videoSubtitleSiteDescGeneric": {
+    "message": "أي موقع آخر يحتوي على ترجمات HTML5 <track> قابلة للقراءة.",
+    "description": "Supported sites table note for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleGroupSiteOverrides": {
+    "message": "تجاوزات التفعيل التلقائي حسب الموقع",
+    "description": "Settings group heading for per-site auto-enable overrides"
+  },
+  "videoSubtitleSiteOverridesNote": {
+    "message": "تحكم فيما إذا كانت الترجمة تُفعَّل تلقائيًا لكل موقع. المواقع التي لا تحتوي على تجاوز صريح تتبع مفتاح التفعيل التلقائي العام.",
+    "description": "Explanation under the per-site auto-enable overrides list"
+  },
+  "videoSubtitleResetSiteOverrides": {
+    "message": "إعادة تعيين جميع تجاوزات المواقع",
+    "description": "Button: clear every per-site auto-enable override"
+  },
+  "videoSubtitleSubtitlesUnreadable": {
+    "message": "الترجمة النصية غير قابلة للقراءة في هذا الفيديو.",
+    "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
   }
 }

@@ -1196,5 +1196,125 @@
   "videoSubtitleAiProviderMissing": {
     "message": "Alege un furnizor de AI în setări înainte de a traduce.",
     "description": "Error shown when AI subtitle translation runs without a provider"
+  },
+  "videoSubtitleSiteNetflix": {
+    "message": "Netflix",
+    "description": "Supported site name: Netflix (brand name)"
+  },
+  "videoSubtitleSiteDisneyPlus": {
+    "message": "Disney+",
+    "description": "Supported site name: Disney+ (brand name)"
+  },
+  "videoSubtitleSiteUdemy": {
+    "message": "Udemy",
+    "description": "Supported site name: Udemy (brand name)"
+  },
+  "videoSubtitleSiteCoursera": {
+    "message": "Coursera",
+    "description": "Supported site name: Coursera (brand name)"
+  },
+  "videoSubtitleSiteBilibili": {
+    "message": "Bilibili",
+    "description": "Supported site name: Bilibili (brand name)"
+  },
+  "videoSubtitleSiteHulu": {
+    "message": "Hulu",
+    "description": "Supported site name: Hulu (brand name)"
+  },
+  "videoSubtitleSiteTed": {
+    "message": "TED",
+    "description": "Supported site name: TED (brand name)"
+  },
+  "videoSubtitleSiteKhanAcademy": {
+    "message": "Khan Academy",
+    "description": "Supported site name: Khan Academy (brand name)"
+  },
+  "videoSubtitleSiteGeneric": {
+    "message": "Alte playere video HTML5",
+    "description": "Supported site row label for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleSiteColumnSite": {
+    "message": "Site",
+    "description": "Supported sites table column header: website"
+  },
+  "videoSubtitleSiteColumnType": {
+    "message": "Tip",
+    "description": "Supported sites table column header: site type"
+  },
+  "videoSubtitleSiteColumnRegion": {
+    "message": "Regiune",
+    "description": "Supported sites table column header: availability region"
+  },
+  "videoSubtitleSiteColumnNotes": {
+    "message": "Note",
+    "description": "Supported sites table column header: notes"
+  },
+  "videoSubtitleRegionGlobal": {
+    "message": "Global",
+    "description": "Site region value: available worldwide"
+  },
+  "videoSubtitleRegionUs": {
+    "message": "Statele Unite",
+    "description": "Site region value: available in the United States"
+  },
+  "videoSubtitleRegionCn": {
+    "message": "China continentală",
+    "description": "Site region value: available in mainland China"
+  },
+  "videoSubtitleSiteDescYouTube": {
+    "message": "Subtitrări timedtext de la YouTube (manuale, generate automat și traduse).",
+    "description": "Supported sites table note for YouTube"
+  },
+  "videoSubtitleSiteDescNetflix": {
+    "message": "Răspunsuri cu subtitrări TTML/DFXP de la Netflix.",
+    "description": "Supported sites table note for Netflix"
+  },
+  "videoSubtitleSiteDescDisneyPlus": {
+    "message": "Răspunsuri cu subtitrări JSON de la Disney+.",
+    "description": "Supported sites table note for Disney+"
+  },
+  "videoSubtitleSiteDescUdemy": {
+    "message": "Răspunsuri JSON cu subtitrări de curs Udemy.",
+    "description": "Supported sites table note for Udemy"
+  },
+  "videoSubtitleSiteDescCoursera": {
+    "message": "Răspunsuri cu subtitrări WebVTT de la Coursera.",
+    "description": "Supported sites table note for Coursera"
+  },
+  "videoSubtitleSiteDescBilibili": {
+    "message": "Subtitrări JSON de la Bilibili (manuale și generate de AI).",
+    "description": "Supported sites table note for Bilibili"
+  },
+  "videoSubtitleSiteDescHulu": {
+    "message": "Răspunsuri cu subtitrări WebVTT de la Hulu.",
+    "description": "Supported sites table note for Hulu"
+  },
+  "videoSubtitleSiteDescTed": {
+    "message": "Piste de text HTML5 de la TED.",
+    "description": "Supported sites table note for TED"
+  },
+  "videoSubtitleSiteDescKhanAcademy": {
+    "message": "Piste de text HTML5 de la Khan Academy.",
+    "description": "Supported sites table note for Khan Academy"
+  },
+  "videoSubtitleSiteDescGeneric": {
+    "message": "Orice alt site cu subtitrări HTML5 <track> lizibile.",
+    "description": "Supported sites table note for the generic HTML5 <track> fallback"
+  },
+  "videoSubtitleGroupSiteOverrides": {
+    "message": "Suprascrieri de activare automată per site",
+    "description": "Settings group heading for per-site auto-enable overrides"
+  },
+  "videoSubtitleSiteOverridesNote": {
+    "message": "Alege dacă subtitrările se activează automat pentru fiecare site. Site-urile fără o suprascriere explicită urmează comutatorul global de activare automată.",
+    "description": "Explanation under the per-site auto-enable overrides list"
+  },
+  "videoSubtitleResetSiteOverrides": {
+    "message": "Resetează toate excepțiile pe site-uri",
+    "description": "Button: clear every per-site auto-enable override"
+  },
+  "videoSubtitleSubtitlesUnreadable": {
+    "message": "Subtitrările nu pot fi citite pe acest videoclip.",
+    "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
   }
 }

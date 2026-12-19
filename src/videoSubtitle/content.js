@@ -139,8 +139,8 @@ function install() {
     });
   }
 
-  twpConfig.onReady(() => {
-    const controller = createVideoSubtitleController({
+  function buildController() {
+    return createVideoSubtitleController({
       document,
       win: window,
       config: twpConfig,
@@ -160,7 +160,79 @@ function install() {
       getTargetLanguage: () => twpConfig.get("targetLanguage"),
       AbortControllerImpl: typeof AbortController !== "undefined" ? AbortController : null,
     });
+  }
+
+  function startController() {
+    const controller = buildController();
     controller.start();
+    return controller;
+  }
+
+  // Generic HTML5 <track> fallback: stay completely idle (no controller, no
+  // observer, no timers) until the master switch is on AND the page has a
+  // <video>. Specialized sites keep the P1 bootstrap (the controller itself
+  // stays inert while videoSubtitleEnabled is false).
+  if (adapter.id === "generic-track") {
+    let controller = null;
+    let videoObserver = null;
+
+    function stopWatching() {
+      if (!videoObserver) return;
+      try {
+        videoObserver.disconnect();
+      } catch (_) {
+        /* ignore */
+      }
+      videoObserver = null;
+    }
+
+    function ensureStarted() {
+      if (controller) return true;
+      if (twpConfig.get("videoSubtitleEnabled") !== true) return false;
+      if (!document.querySelector("video")) return false;
+      stopWatching();
+      controller = startController();
+      return true;
+    }
+
+    function watchForVideo() {
+      if (videoObserver || controller) return;
+      if (twpConfig.get("videoSubtitleEnabled") !== true) return;
+      if (typeof MutationObserver === "undefined") return;
+      try {
+        videoObserver = new MutationObserver(() => {
+          if (twpConfig.get("videoSubtitleEnabled") !== true) {
+            stopWatching();
+            return;
+          }
+          if (document.querySelector("video")) ensureStarted();
+        });
+        videoObserver.observe(document.documentElement, { childList: true, subtree: true });
+      } catch (_) {
+        videoObserver = null;
+      }
+    }
+
+    twpConfig.onReady(() => {
+      let wasEnabled = twpConfig.get("videoSubtitleEnabled") === true;
+      if (wasEnabled) {
+        if (!ensureStarted()) watchForVideo();
+      }
+      twpConfig.onChanged((name) => {
+        if (name !== "videoSubtitleEnabled") return;
+        const nowEnabled = twpConfig.get("videoSubtitleEnabled") === true;
+        if (nowEnabled && !wasEnabled && !controller) {
+          if (!ensureStarted()) watchForVideo();
+        }
+        if (!nowEnabled) stopWatching();
+        wasEnabled = nowEnabled;
+      });
+    });
+    return;
+  }
+
+  twpConfig.onReady(() => {
+    startController();
   });
 }
 

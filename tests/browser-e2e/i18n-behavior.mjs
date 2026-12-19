@@ -48,6 +48,9 @@ const DE_MESSAGES = JSON.parse(
 const EN_MESSAGES = JSON.parse(
   readFileSync(resolve(__dirname, "../../src/_locales/en/messages.json"), "utf8")
 );
+const ZH_CN_MESSAGES = JSON.parse(
+  readFileSync(resolve(__dirname, "../../src/_locales/zh_CN/messages.json"), "utf8")
+);
 
 // ─── 期望值常量 ──────────────────────────────────────────────────
 
@@ -135,6 +138,34 @@ function assertDisplayModeCopy(actual, expected, stepPrefix) {
     );
   }
   console.log(`  ${stepPrefix} 设置文案 = "${actual.label}" / "${actual.bilingualOption}" ✓`);
+}
+
+/**
+ * 读取 video subtitle P2 supported-sites table + site overrides copy
+ * (dynamic rows rendered by options.js through chrome.i18n.getMessage).
+ */
+async function readP2SiteCopy(page) {
+  return page.evaluate(() => ({
+    overrideHeading: document.querySelector('[data-i18n="videoSubtitleGroupSiteOverrides"]')?.textContent ?? null,
+    tableHeader: document.querySelector("#videoSubtitleSupportedSitesTable thead th")?.textContent ?? null,
+    firstRowCells: Array.from(document.querySelectorAll("#videoSubtitleSupportedSitesBody tr:first-child td")).map(
+      (cell) => cell.textContent
+    ),
+    firstOverrideLabel: document.querySelector("#videoSubtitleSiteOverridesList label span")?.textContent ?? null,
+  }));
+}
+
+function assertP2SiteCopy(actual, messages, stepPrefix) {
+  const expect = (label, value, expected) => {
+    if (value !== expected) {
+      throw new Error(`${stepPrefix} ${label} 应为 "${expected}"，实际为 "${value}"`);
+    }
+    console.log(`  ${stepPrefix} ${label} = "${value}" ✓`);
+  };
+  expect("videoSubtitleGroupSiteOverrides", actual.overrideHeading, messages.videoSubtitleGroupSiteOverrides.message);
+  expect("videoSubtitleSiteColumnSite", actual.tableHeader, messages.videoSubtitleSiteColumnSite.message);
+  expect("supported site region", actual.firstRowCells[2], messages.videoSubtitleRegionGlobal.message);
+  expect("site override label", actual.firstOverrideLabel, messages.videoSubtitleSiteNetflix.message);
 }
 
 /**
@@ -248,6 +279,8 @@ async function i1ChineseLocale(scope) {
     // 设置项文案：译文显示方式 / 双语对照（用户指定中文）
     assertDisplayModeCopy(await readDisplayModeCopy(page), EXPECTED_TEXTS["zh-CN"], "[I1]");
     assertColorResetCopy(await readColorResetCopy(page), EXPECTED_TEXTS["zh-CN"], "[I1]");
+    // P2: supported-sites table + site auto-enable overrides copy
+    assertP2SiteCopy(await readP2SiteCopy(page), ZH_CN_MESSAGES, "[I1]");
 
     // #155：AI 面板动态文案（$PROVIDER_NAME$ 替换后的 label / 帮助链接 / tooltip）
     await seedOpenAiProvider(page);
@@ -312,6 +345,8 @@ async function i2EnglishLocale(scope) {
     // 设置项文案（英文源）：Translation display mode / Bilingual view
     assertDisplayModeCopy(await readDisplayModeCopy(page), EXPECTED_TEXTS.en, "[I2]");
     assertColorResetCopy(await readColorResetCopy(page), EXPECTED_TEXTS.en, "[I2]");
+    // P2: supported-sites table + site auto-enable overrides copy
+    assertP2SiteCopy(await readP2SiteCopy(page), EN_MESSAGES, "[I2]");
 
     // #155：en 断言兼防 $PROVIDER_NAME$ 字面泄漏（相等断言天然覆盖）
     await seedOpenAiProvider(page);

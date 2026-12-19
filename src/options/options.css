@@ -606,3 +606,27 @@ select {
     display: none;
   }
 }
+
+/* Video subtitle P2: supported sites table + per-site override list */
+#videoSubtitleSupportedSitesTable {
+  width: 100%;
+  table-layout: fixed;
+}
+#videoSubtitleSupportedSitesTable th,
+#videoSubtitleSupportedSitesTable td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: top;
+}
+#videoSubtitleSiteOverridesList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dt-sub-site-override-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}

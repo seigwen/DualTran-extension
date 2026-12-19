@@ -432,6 +432,11 @@ import {
   normalizeVideoSubtitleStyle,
   resolveTranslationPosition,
 } from "../core/videoSubtitle/style.js";
+import {
+  listSupportedSitesDetailed,
+  VIDEO_SUBTITLE_REGION_KEYS,
+  VIDEO_SUBTITLE_SITE_TYPE_KEYS,
+} from "../core/videoSubtitle/sites.js";
 import 'toolcool-color-picker'; // Import third-party color picker component (custom element)
 
 // Execute main initialization logic after config is loaded
@@ -3210,6 +3215,7 @@ twpConfig.onReady(function () {
       el.onchange = (event) => {
         twpConfig.set(key, event.target.checked === true);
         if (key === "videoSubtitleEnabled") updateAiInfo();
+        if (key === "videoSubtitleAutoEnable") syncSiteOverrideCheckboxes();
       };
     }
 
@@ -3355,6 +3361,123 @@ twpConfig.onReady(function () {
         url: `https://github.com/seigwen/DualTran-extension/issues/new?title=${title}&body=${body}`,
       });
     };
+
+    // ── P2: supported sites table + per-site auto-enable overrides ────
+    const SITE_TEXT_FALLBACKS = {
+      videoSubtitleSiteYouTube: "YouTube",
+      videoSubtitleSiteNetflix: "Netflix",
+      videoSubtitleSiteDisneyPlus: "Disney+",
+      videoSubtitleSiteUdemy: "Udemy",
+      videoSubtitleSiteCoursera: "Coursera",
+      videoSubtitleSiteBilibili: "Bilibili",
+      videoSubtitleSiteHulu: "Hulu",
+      videoSubtitleSiteTed: "TED",
+      videoSubtitleSiteKhanAcademy: "Khan Academy",
+      videoSubtitleSiteGeneric: "Other HTML5 video players",
+      videoSubtitleSiteTypeVideo: "Video",
+      videoSubtitleRegionGlobal: "Global",
+      videoSubtitleRegionUs: "United States",
+      videoSubtitleRegionCn: "Mainland China",
+      videoSubtitleSiteDescYouTube: "YouTube timedtext captions (manual, auto-generated and translated tracks).",
+      videoSubtitleSiteDescNetflix: "Netflix TTML/DFXP subtitle responses.",
+      videoSubtitleSiteDescDisneyPlus: "Disney+ JSON subtitle responses.",
+      videoSubtitleSiteDescUdemy: "Udemy course caption JSON responses.",
+      videoSubtitleSiteDescCoursera: "Coursera WebVTT subtitle responses.",
+      videoSubtitleSiteDescBilibili: "Bilibili subtitle JSON (manual and AI captions).",
+      videoSubtitleSiteDescHulu: "Hulu WebVTT subtitle responses.",
+      videoSubtitleSiteDescTed: "TED HTML5 text tracks.",
+      videoSubtitleSiteDescKhanAcademy: "Khan Academy HTML5 text tracks.",
+      videoSubtitleSiteDescGeneric: "Any other site with readable HTML5 <track> subtitles.",
+    };
+    function siteText(key) {
+      return i18nOrDefault(key, SITE_TEXT_FALLBACKS[key] || key);
+    }
+
+    const supportedSitesBody = $("#videoSubtitleSupportedSitesBody");
+    const siteOverridesList = $("#videoSubtitleSiteOverridesList");
+    const siteOverrideSites = listSupportedSitesDetailed().filter((site) => !site.generic && site.id !== "youtube");
+
+    function renderSupportedSitesTable() {
+      if (!supportedSitesBody) return;
+      supportedSitesBody.textContent = "";
+      for (const site of listSupportedSitesDetailed()) {
+        const row = document.createElement("tr");
+        row.setAttribute("data-site-id", site.id);
+        const nameCell = document.createElement("td");
+        nameCell.textContent = siteText(site.labelKey);
+        const typeCell = document.createElement("td");
+        typeCell.textContent = siteText(VIDEO_SUBTITLE_SITE_TYPE_KEYS[site.siteType] || "videoSubtitleSiteTypeVideo");
+        const regionCell = document.createElement("td");
+        regionCell.textContent = site.regions
+          .map((region) => siteText(VIDEO_SUBTITLE_REGION_KEYS[region] || region))
+          .join(", ");
+        const notesCell = document.createElement("td");
+        notesCell.textContent = siteText(site.descriptionKey);
+        row.append(nameCell, typeCell, regionCell, notesCell);
+        supportedSitesBody.appendChild(row);
+      }
+    }
+
+    function readSiteOverrides() {
+      const value = twpConfig.get("videoSubtitleSiteOverrides");
+      return value && typeof value === "object" && !Array.isArray(value) ? { ...value } : {};
+    }
+
+    function syncSiteOverrideCheckboxes() {
+      const overrides = readSiteOverrides();
+      const globalAuto = twpConfig.get("videoSubtitleAutoEnable") !== false;
+      for (const site of siteOverrideSites) {
+        const host = site.hosts[0] || "";
+        if (!host) continue;
+        const checkbox = $(`#videoSubtitleSiteOverride-${site.id}`);
+        const hasOverride =
+          Object.prototype.hasOwnProperty.call(overrides, host) && typeof overrides[host] === "boolean";
+        checkbox.checked = hasOverride ? overrides[host] : globalAuto;
+        try {
+          checkbox.indeterminate = !hasOverride;
+        } catch (_) {
+          /* ignore */
+        }
+      }
+    }
+
+    function renderSiteOverrides() {
+      if (!siteOverridesList) return;
+      siteOverridesList.textContent = "";
+      for (const site of siteOverrideSites) {
+        const host = site.hosts[0] || "";
+        if (!host) continue;
+        const row = document.createElement("label");
+        row.className = "dt-sub-site-override-row";
+        row.setAttribute("for", `videoSubtitleSiteOverride-${site.id}`);
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "check";
+        checkbox.id = `videoSubtitleSiteOverride-${site.id}`;
+        checkbox.setAttribute("data-hostname", host);
+        checkbox.setAttribute("data-site-id", site.id);
+        checkbox.addEventListener("change", () => {
+          const next = readSiteOverrides();
+          next[host] = checkbox.checked === true;
+          twpConfig.set("videoSubtitleSiteOverrides", next);
+          checkbox.indeterminate = false;
+        });
+        const label = document.createElement("span");
+        label.textContent = siteText(site.labelKey);
+        row.append(checkbox, label);
+        siteOverridesList.appendChild(row);
+      }
+      syncSiteOverrideCheckboxes();
+    }
+
+    const btnResetSiteOverrides = $("#videoSubtitleResetSiteOverrides");
+    btnResetSiteOverrides.onclick = () => {
+      twpConfig.set("videoSubtitleSiteOverrides", {});
+      syncSiteOverrideCheckboxes();
+    };
+
+    renderSupportedSitesTable();
+    renderSiteOverrides();
   })();
 
   // ── Feedback section (plan 35 — user feedback channel) ──────────────

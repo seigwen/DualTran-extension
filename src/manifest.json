@@ -177,7 +177,17 @@
       "js": ["/contentScript/deepl.js"]
     },
     {
-      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://www.netflix.com/*",
+        "https://www.disneyplus.com/*",
+        "https://www.udemy.com/*",
+        "https://www.coursera.org/*",
+        "https://www.bilibili.com/*",
+        "https://www.hulu.com/*",
+        "https://www.ted.com/*"
+      ],
       "run_at": "document_start",
       "all_frames": true,
       "world": "MAIN",

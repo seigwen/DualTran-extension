@@ -643,6 +643,87 @@ async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
   }
 }
 
+// ─── O-K: video subtitle P2 site options (table + per-site overrides) ──
+async function okVideoSubtitleSiteOptions(page, extensionId, serviceWorker) {
+  console.log("[O-K] 视频字幕 P2 站点列表 / 站点覆盖测试...");
+  const initialOverrides = await readStorage(serviceWorker, "videoSubtitleSiteOverrides");
+  try {
+    await page.goto(`chrome-extension://${extensionId}/options/options.html#videoSubtitles`, { waitUntil: "load" });
+    await page.waitForSelector("#videoSubtitleEnabled", { timeout: 5000 });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#videoSubtitleSupportedSitesBody tr").length === 10,
+      null,
+      { timeout: 10000 }
+    );
+    const state = await page.evaluate(() => {
+      const rows = Array.from(document.querySelectorAll("#videoSubtitleSupportedSitesBody tr"));
+      const headers = Array.from(document.querySelectorAll("#videoSubtitleSupportedSitesTable thead th")).map((th) =>
+        th.textContent.trim()
+      );
+      const overrideIds = Array.from(
+        document.querySelectorAll("#videoSubtitleSiteOverridesList input[type='checkbox']")
+      ).map((input) => input.id);
+      return {
+        rowIds: rows.map((row) => row.getAttribute("data-site-id")),
+        firstRow: Array.from(rows[0].children).map((cell) => cell.textContent),
+        headers,
+        overrideIds,
+      };
+    });
+    if (state.rowIds[0] !== "youtube" || !state.rowIds.includes("generic-track")) {
+      throw new Error(`[O-K] supported site rows mismatch: ${state.rowIds}`);
+    }
+    if (state.headers.length !== 4 || state.headers[0] !== "Site") {
+      throw new Error(`[O-K] supported sites table headers mismatch: ${state.headers}`);
+    }
+    if (state.firstRow[0] !== "YouTube" || state.firstRow[2] !== "Global") {
+      throw new Error(`[O-K] first supported-sites row mismatch: ${state.firstRow}`);
+    }
+    if (
+      state.overrideIds.length !== 8 ||
+      !state.overrideIds.includes("videoSubtitleSiteOverride-netflix") ||
+      !state.overrideIds.includes("videoSubtitleSiteOverride-khanacademy")
+    ) {
+      throw new Error(`[O-K] site override checkboxes mismatch: ${state.overrideIds}`);
+    }
+
+    await page.evaluate(() => {
+      const checkbox = document.getElementById("videoSubtitleSiteOverride-netflix");
+      checkbox.checked = false;
+      checkbox.dispatchEvent(new Event("change"));
+    });
+    await page.waitForFunction(
+      () => document.getElementById("videoSubtitleSiteOverride-netflix")?.indeterminate === false,
+      null,
+      { timeout: 5000 }
+    );
+    const afterToggle = await readStorage(serviceWorker, "videoSubtitleSiteOverrides");
+    if (!afterToggle || afterToggle["www.netflix.com"] !== false) {
+      throw new Error(`[O-K] netflix override not persisted: ${JSON.stringify(afterToggle)}`);
+    }
+
+    await page.click("#videoSubtitleResetSiteOverrides");
+    await page.waitForFunction(
+      () => document.getElementById("videoSubtitleSiteOverride-netflix")?.indeterminate === true,
+      null,
+      { timeout: 5000 }
+    );
+    const afterReset = await readStorage(serviceWorker, "videoSubtitleSiteOverrides");
+    if (!afterReset || Object.keys(afterReset).length !== 0) {
+      throw new Error(`[O-K] reset did not clear overrides: ${JSON.stringify(afterReset)}`);
+    }
+    console.log("[O-K] 通过 ✓\n");
+  } finally {
+    if (initialOverrides === null || initialOverrides === undefined) {
+      await serviceWorker.evaluate(async () => {
+        await chrome.storage.local.remove("videoSubtitleSiteOverrides");
+      });
+    } else {
+      await writeStorage(serviceWorker, "videoSubtitleSiteOverrides", initialOverrides);
+    }
+  }
+}
+
 // ─── 主入口 ───────────────────────────────────────────────
 
 export async function run(scope) {
@@ -678,6 +759,7 @@ export async function run(scope) {
   await runStep("O-H", () => ohCtrlDoublePressTranslate(page, serviceWorker, testPageUrl));
   await runStep("O-I", () => oiCtrlDoublePressHoverTranslate(page, serviceWorker, testPageUrl));
   await runStep("O-J", () => ojLineBreakModeSelect(page, extensionId, serviceWorker));
+  await runStep("O-K", () => okVideoSubtitleSiteOptions(page, extensionId, serviceWorker));
 
   // ═════════════════════════════════════════════════════════════════
   // T3: expandPanel + floatingBtn 拖拽测试
