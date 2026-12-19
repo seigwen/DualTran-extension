@@ -42,6 +42,8 @@ import {
   waitForPageTranslatorReady,
   sendMessageToTab,
   assertNoDuplicateTranslationElements,
+  readStorage,
+  writeStorage,
 } from "./setup.mjs";
 
 export const name = "translation-layout";
@@ -225,6 +227,11 @@ export async function run(scope) {
   const { page, serviceWorker, staticServer } = scope;
   const url = `${staticServer.baseUrl}/translation-layout.html`;
 
+  // This scenario asserts the block-form (always-wrap) segmentation/layout;
+  // pin the mode so a smart default cannot turn short field labels inline.
+  const initialLineBreakMode = await readStorage(serviceWorker, "lineBreakMode");
+  await writeStorage(serviceWorker, "lineBreakMode", "always");
+
   await page.goto(url, { waitUntil: "domcontentloaded" });
   await waitForContentScriptInjected(serviceWorker, page.url());
   await waitForPageTranslatorReady(serviceWorker, page.url());
@@ -405,5 +412,12 @@ export async function run(scope) {
     );
   } finally {
     await removeGoogleMock(serviceWorker);
+    if (initialLineBreakMode === null || initialLineBreakMode === undefined) {
+      await serviceWorker.evaluate(async () => {
+        await chrome.storage.local.remove("lineBreakMode");
+      });
+    } else {
+      await writeStorage(serviceWorker, "lineBreakMode", initialLineBreakMode);
+    }
   }
 }

@@ -15,6 +15,8 @@
 
 export const LINE_BREAK_MODE_ALWAYS = "always";
 export const LINE_BREAK_MODE_SMART = "smart";
+/** Default line-break strategy for the bilingual (newLine) display mode. */
+export const DEFAULT_LINE_BREAK_MODE = LINE_BREAK_MODE_SMART;
 export const SMART_LINE_MIN_TEXT_COUNT = 24;
 export const SMART_LINE_MIN_WORD_COUNT = 4;
 
@@ -88,10 +90,8 @@ export function isSmartLineInline(text, display) {
  */
 export function resolveLineBreakLayout({ lineBreakMode, text, display } = {}) {
   if (isFlexDisplay(display)) return "inline";
-  if (
-    lineBreakMode === LINE_BREAK_MODE_SMART &&
-    isSmartLineInline(text, display)
-  ) {
+  const mode = lineBreakMode || DEFAULT_LINE_BREAK_MODE;
+  if (mode === LINE_BREAK_MODE_SMART && isSmartLineInline(text, display)) {
     return "inline";
   }
   return "block";

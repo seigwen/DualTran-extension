@@ -4,6 +4,7 @@ console.log("config.js is running")
 
 import twpLang from "../lib/languages.js"
 import { GOOGLE_ENGINE_COLORS, AI_ENGINE_COLORS } from "../lib/engineColors.js"
+import { DEFAULT_LINE_BREAK_MODE } from "./lineBreakLayout.js"
 
 const twpConfig = (function () {
   /**
@@ -51,7 +52,7 @@ const twpConfig = (function () {
     aiTranslatedColor: AI_ENGINE_COLORS.text, // AI-purple — same module as the floating button palette (BTN_COLORS/BUTTON_STYLES ai)
     translateLongerThan: 0,
     whereToDisplayTranslatedText: "newLine", // newLine replaceOriginal 
-    lineBreakMode: "always", // always smart — bilingual line-break strategy for newLine mode
+    lineBreakMode: DEFAULT_LINE_BREAK_MODE, // smart always — bilingual line-break strategy for newLine mode
     pageTranslatorService: "google", // google yandex microsoft
     googleTransport: "batch", // batch | legacy — hidden rollback switch, no options UI
     textTranslatorService: "google", // google yandex bing deepl microsoft

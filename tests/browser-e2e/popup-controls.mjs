@@ -839,14 +839,14 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
       displayMode: displaySel.value,
     };
   });
-  if (JSON.stringify(lineBreakState.options) !== JSON.stringify(["always", "smart"])) {
+  if (JSON.stringify(lineBreakState.options) !== JSON.stringify(["smart", "always"])) {
     throw new Error(
-      `[P7] #lineBreakMode 选项应为 ["always","smart"]，实际为: ${JSON.stringify(lineBreakState.options)}`
+      `[P7] #lineBreakMode 选项应为 ["smart","always"]，实际为: ${JSON.stringify(lineBreakState.options)}`
     );
   }
-  if (lineBreakState.value !== (initialLineBreakMode || "always")) {
+  if (lineBreakState.value !== (initialLineBreakMode || "smart")) {
     throw new Error(
-      `[P7] #lineBreakMode 初始值应为 "${initialLineBreakMode || "always"}"，实际为 "${lineBreakState.value}"`
+      `[P7] #lineBreakMode 初始值应为 "${initialLineBreakMode || "smart"}"，实际为 "${lineBreakState.value}"`
     );
   }
   const expectVisible = lineBreakState.displayMode === "newLine";
@@ -911,7 +911,7 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   }
   console.log("  [P7] 重开后换行方式容器仍隐藏 ✓");
 
-  // 5b. 切回 newLine → 容器显示；换行方式选 smart → 持久化 + 重开回填
+  // 5b. 切回 newLine → 容器显示；换行方式选 always（非默认值）→ 持久化 + 重开回填
   await page.selectOption("#whereToDisplayTranslatedText", "newLine");
   await page.waitForTimeout(500);
   const visibleAfterNewLine = await page.evaluate(() => {
@@ -923,11 +923,11 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   }
   console.log("  [P7] newLine → 换行方式容器显示 ✓");
 
-  await page.selectOption("#lineBreakMode", "smart");
+  await page.selectOption("#lineBreakMode", "always");
   await page.waitForTimeout(500);
   const savedLineBreak = await readStorage(serviceWorker, "lineBreakMode");
-  if (savedLineBreak !== "smart") {
-    throw new Error(`[P7] storage 中 lineBreakMode 应为 "smart"，实际为 "${savedLineBreak}"`);
+  if (savedLineBreak !== "always") {
+    throw new Error(`[P7] storage 中 lineBreakMode 应为 "always"，实际为 "${savedLineBreak}"`);
   }
   console.log(`  [P7] storage.lineBreakMode = ${savedLineBreak} ✓`);
 
@@ -938,8 +938,8 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
     const sel = document.getElementById("lineBreakMode");
     return sel instanceof HTMLSelectElement ? sel.value : null;
   });
-  if (restoredLineBreak !== "smart") {
-    throw new Error(`[P7] 重新打开后换行方式应为 "smart"，实际为 "${restoredLineBreak}"`);
+  if (restoredLineBreak !== "always") {
+    throw new Error(`[P7] 重新打开后换行方式应为 "always"，实际为 "${restoredLineBreak}"`);
   }
   console.log(`  [P7] 重新打开后换行方式 = ${restoredLineBreak} ✓`);
 

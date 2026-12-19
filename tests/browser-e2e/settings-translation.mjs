@@ -298,9 +298,9 @@ const S4_CONTROLS = [
   {
     id: "lineBreakMode",
     type: "select",
-    testValue: "smart",
+    testValue: "always",
     tab: "translations",
-    options: ["always", "smart"],
+    options: ["smart", "always"],
     verifyUiAfterReload: true,
   },
   { id: "aiImproveForLongerThan", type: "number", testValue: 10, tab: "ai" },
