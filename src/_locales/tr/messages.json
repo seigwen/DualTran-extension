@@ -1316,5 +1316,69 @@
   "videoSubtitleSubtitlesUnreadable": {
     "message": "Altyazılar bu videoda okunamıyor.",
     "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
+  },
+  "videoSubtitleQuickDownload": {
+    "message": "Altyazıları indir",
+    "description": "Quick panel row label for local subtitle download"
+  },
+  "videoSubtitleDownloadSrt": {
+    "message": "SRT",
+    "description": "Button: download the current subtitles as SRT"
+  },
+  "videoSubtitleDownloadVtt": {
+    "message": "VTT",
+    "description": "Button: download the current subtitles as WebVTT"
+  },
+  "videoSubtitleDownloadFailed": {
+    "message": "Altyazılar indirilemedi.",
+    "description": "Shown in the subtitle quick panel when the local subtitle download fails"
+  },
+  "videoSubtitleAiSplitEnabled": {
+    "message": "Otomatik oluşturulan altyazılar için AI akıllı cümle bölme (geçerli AI hizmetini kullanır)",
+    "description": "Options toggle: use the configured BYOK AI service to split auto-generated subtitle cues into sentences"
+  },
+  "videoSubtitleMeetingAutoEnable": {
+    "message": "Toplantı sitelerinde altyazıları otomatik etkinleştir (Microsoft Teams, Zoom, Google Meet)",
+    "description": "Options toggle: automatically enable the subtitle overlay on web meeting sites"
+  },
+  "videoSubtitleShortcutNote": {
+    "message": "Altyazıları göster veya gizle: Alt+U. Bu kısayolu tarayıcınızın uzantı kısayolu ayarlarından değiştirebilirsiniz.",
+    "description": "Options note describing the show/hide video subtitles keyboard shortcut"
+  },
+  "videoSubtitleResetWindowPosition": {
+    "message": "Altyazı konumunu sıfırla",
+    "description": "Button: move the draggable subtitle window back to its default position"
+  },
+  "videoSubtitleSiteTeams": {
+    "message": "Microsoft Teams",
+    "description": "Supported sites table: Microsoft Teams brand name"
+  },
+  "videoSubtitleSiteZoom": {
+    "message": "Zoom",
+    "description": "Supported sites table: Zoom brand name"
+  },
+  "videoSubtitleSiteGoogleMeet": {
+    "message": "Google Meet",
+    "description": "Supported sites table: Google Meet brand name"
+  },
+  "videoSubtitleSiteDescTeams": {
+    "message": "Microsoft Teams web toplantısı altyazıları (canlı altyazı paneli).",
+    "description": "Supported sites table note for Microsoft Teams"
+  },
+  "videoSubtitleSiteDescZoom": {
+    "message": "Zoom web toplantısı canlı transkripsiyon altyazıları.",
+    "description": "Supported sites table note for Zoom"
+  },
+  "videoSubtitleSiteDescGoogleMeet": {
+    "message": "Google Meet canlı altyazıları.",
+    "description": "Supported sites table note for Google Meet"
+  },
+  "videoSubtitleSiteTypeMeeting": {
+    "message": "Toplantı",
+    "description": "Supported sites table: meeting site type"
+  },
+  "videoSubtitleShortcutToggle": {
+    "message": "Video altyazılarını göster veya gizle",
+    "description": "Keyboard shortcut command description: show or hide video subtitles"
   }
 }

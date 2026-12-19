@@ -1316,5 +1316,69 @@
   "videoSubtitleSubtitlesUnreadable": {
     "message": "Субтитри на цьому відео недоступні для читання.",
     "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
+  },
+  "videoSubtitleQuickDownload": {
+    "message": "Завантажити субтитри",
+    "description": "Quick panel row label for local subtitle download"
+  },
+  "videoSubtitleDownloadSrt": {
+    "message": "SRT",
+    "description": "Button: download the current subtitles as SRT"
+  },
+  "videoSubtitleDownloadVtt": {
+    "message": "VTT",
+    "description": "Button: download the current subtitles as WebVTT"
+  },
+  "videoSubtitleDownloadFailed": {
+    "message": "Не вдалося завантажити субтитри.",
+    "description": "Shown in the subtitle quick panel when the local subtitle download fails"
+  },
+  "videoSubtitleAiSplitEnabled": {
+    "message": "AI-розподіл на речення для автоматично згенерованих субтитрів (використовує поточний AI-сервіс)",
+    "description": "Options toggle: use the configured BYOK AI service to split auto-generated subtitle cues into sentences"
+  },
+  "videoSubtitleMeetingAutoEnable": {
+    "message": "Автоматично вмикати субтитри на сайтах онлайн-зустрічей (Microsoft Teams, Zoom, Google Meet)",
+    "description": "Options toggle: automatically enable the subtitle overlay on web meeting sites"
+  },
+  "videoSubtitleShortcutNote": {
+    "message": "Показати або приховати субтитри: Alt+U. Цю комбінацію можна змінити в налаштуваннях розширень браузера.",
+    "description": "Options note describing the show/hide video subtitles keyboard shortcut"
+  },
+  "videoSubtitleResetWindowPosition": {
+    "message": "Скинути положення субтитрів",
+    "description": "Button: move the draggable subtitle window back to its default position"
+  },
+  "videoSubtitleSiteTeams": {
+    "message": "Microsoft Teams",
+    "description": "Supported sites table: Microsoft Teams brand name"
+  },
+  "videoSubtitleSiteZoom": {
+    "message": "Zoom",
+    "description": "Supported sites table: Zoom brand name"
+  },
+  "videoSubtitleSiteGoogleMeet": {
+    "message": "Google Meet",
+    "description": "Supported sites table: Google Meet brand name"
+  },
+  "videoSubtitleSiteDescTeams": {
+    "message": "Титри онлайн-зустрічей Microsoft Teams (панель живих титрів).",
+    "description": "Supported sites table note for Microsoft Teams"
+  },
+  "videoSubtitleSiteDescZoom": {
+    "message": "Титри живої транскрипції онлайн-зустрічей Zoom.",
+    "description": "Supported sites table note for Zoom"
+  },
+  "videoSubtitleSiteDescGoogleMeet": {
+    "message": "Живі титри Google Meet.",
+    "description": "Supported sites table note for Google Meet"
+  },
+  "videoSubtitleSiteTypeMeeting": {
+    "message": "Зустріч",
+    "description": "Supported sites table: meeting site type"
+  },
+  "videoSubtitleShortcutToggle": {
+    "message": "Показати або приховати відеосубтитри",
+    "description": "Keyboard shortcut command description: show or hide video subtitles"
   }
 }

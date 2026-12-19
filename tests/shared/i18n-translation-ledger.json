@@ -306,7 +306,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "ar": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -616,7 +627,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "ca": {
       "backupToFile": "d8c6b60067ff",
@@ -918,7 +940,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "cs": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -1225,7 +1258,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "da": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -1525,7 +1569,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "de": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -1828,7 +1883,17 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "el": {
       "backupToFile": "d8c6b60067ff",
@@ -2136,7 +2201,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "es": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -2439,7 +2515,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "fa": {
       "backupToFile": "d8c6b60067ff",
@@ -2750,7 +2837,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "fi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -3057,7 +3155,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "fr": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -3359,7 +3468,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "he": {
       "backupToFile": "d8c6b60067ff",
@@ -3670,7 +3790,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "hi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -3983,7 +4114,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "hr": {
       "backupToFile": "d8c6b60067ff",
@@ -4291,7 +4433,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "hu": {
       "backupToFile": "d8c6b60067ff",
@@ -4603,7 +4756,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "is": {
       "backupToFile": "d8c6b60067ff",
@@ -4912,7 +5076,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "it": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -5218,7 +5393,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "ja": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -5530,7 +5716,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "ko": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -5843,7 +6040,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "lv": {
       "backupToFile": "d8c6b60067ff",
@@ -6153,7 +6361,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "nl": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -6458,7 +6677,18 @@
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
       "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
-      "videoSubtitleRegionCn": "48a5cfab1632"
+      "videoSubtitleRegionCn": "48a5cfab1632",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "no": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -6760,7 +6990,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "pl": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -7070,7 +7311,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "pt_BR": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -7376,7 +7628,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "pt_PT": {
       "backupToFile": "d8c6b60067ff",
@@ -7679,7 +7942,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "ro": {
       "backupToFile": "d8c6b60067ff",
@@ -7984,7 +8258,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "ru": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -8296,7 +8581,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "sl": {
       "backupToFile": "d8c6b60067ff",
@@ -8606,7 +8902,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "sr": {
       "backupToFile": "d8c6b60067ff",
@@ -8916,7 +9223,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "sv": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -9217,7 +9535,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "th": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -9528,7 +9857,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "tr": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -9837,7 +10177,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "ug": {
       "backupToFile": "d8c6b60067ff",
@@ -10148,7 +10499,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "uk": {
       "backupToFile": "d8c6b60067ff",
@@ -10459,7 +10821,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "vi": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -10770,7 +11143,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "zh_CN": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -11083,7 +11467,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     },
     "zh_TW": {
       "alertSpecifyTargetLanguage": "d9b95db575a3",
@@ -11396,7 +11791,18 @@
       "videoSubtitleGroupSiteOverrides": "95cd63470d15",
       "videoSubtitleSiteOverridesNote": "2e942c5b61f5",
       "videoSubtitleResetSiteOverrides": "b7667874448b",
-      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84"
+      "videoSubtitleSubtitlesUnreadable": "4a7cc33b8d84",
+      "videoSubtitleQuickDownload": "0542ec9bd1d2",
+      "videoSubtitleDownloadFailed": "83a5e4e7ce4a",
+      "videoSubtitleAiSplitEnabled": "ab2f19e48692",
+      "videoSubtitleMeetingAutoEnable": "bf24d852b546",
+      "videoSubtitleShortcutNote": "0ea2d282287f",
+      "videoSubtitleResetWindowPosition": "c379ef131273",
+      "videoSubtitleSiteDescTeams": "86cd7de78a70",
+      "videoSubtitleSiteDescZoom": "a901270b5bad",
+      "videoSubtitleSiteDescGoogleMeet": "4c452f31d910",
+      "videoSubtitleSiteTypeMeeting": "8b8b8871bbfb",
+      "videoSubtitleShortcutToggle": "d5c84eba82c4"
     }
   }
 }

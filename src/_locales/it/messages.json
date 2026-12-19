@@ -1316,5 +1316,69 @@
   "videoSubtitleSubtitlesUnreadable": {
     "message": "I sottotitoli non sono leggibili su questo video.",
     "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
+  },
+  "videoSubtitleQuickDownload": {
+    "message": "Scarica sottotitoli",
+    "description": "Quick panel row label for local subtitle download"
+  },
+  "videoSubtitleDownloadSrt": {
+    "message": "SRT",
+    "description": "Button: download the current subtitles as SRT"
+  },
+  "videoSubtitleDownloadVtt": {
+    "message": "VTT",
+    "description": "Button: download the current subtitles as WebVTT"
+  },
+  "videoSubtitleDownloadFailed": {
+    "message": "Impossibile scaricare i sottotitoli.",
+    "description": "Shown in the subtitle quick panel when the local subtitle download fails"
+  },
+  "videoSubtitleAiSplitEnabled": {
+    "message": "Divisione intelligente delle frasi con AI per i sottotitoli generati automaticamente (usa il servizio AI attuale)",
+    "description": "Options toggle: use the configured BYOK AI service to split auto-generated subtitle cues into sentences"
+  },
+  "videoSubtitleMeetingAutoEnable": {
+    "message": "Attiva automaticamente i sottotitoli sui siti di riunioni (Microsoft Teams, Zoom, Google Meet)",
+    "description": "Options toggle: automatically enable the subtitle overlay on web meeting sites"
+  },
+  "videoSubtitleShortcutNote": {
+    "message": "Mostra o nascondi i sottotitoli: Alt+U. Puoi modificare questa scorciatoia nelle impostazioni delle scorciatoie delle estensioni del browser.",
+    "description": "Options note describing the show/hide video subtitles keyboard shortcut"
+  },
+  "videoSubtitleResetWindowPosition": {
+    "message": "Reimposta posizione sottotitoli",
+    "description": "Button: move the draggable subtitle window back to its default position"
+  },
+  "videoSubtitleSiteTeams": {
+    "message": "Microsoft Teams",
+    "description": "Supported sites table: Microsoft Teams brand name"
+  },
+  "videoSubtitleSiteZoom": {
+    "message": "Zoom",
+    "description": "Supported sites table: Zoom brand name"
+  },
+  "videoSubtitleSiteGoogleMeet": {
+    "message": "Google Meet",
+    "description": "Supported sites table: Google Meet brand name"
+  },
+  "videoSubtitleSiteDescTeams": {
+    "message": "Sottotitoli in tempo reale delle riunioni web Microsoft Teams (pannello dei sottotitoli live).",
+    "description": "Supported sites table note for Microsoft Teams"
+  },
+  "videoSubtitleSiteDescZoom": {
+    "message": "Trascrizione in tempo reale delle riunioni web Zoom.",
+    "description": "Supported sites table note for Zoom"
+  },
+  "videoSubtitleSiteDescGoogleMeet": {
+    "message": "Sottotitoli in tempo reale di Google Meet.",
+    "description": "Supported sites table note for Google Meet"
+  },
+  "videoSubtitleSiteTypeMeeting": {
+    "message": "Riunione",
+    "description": "Supported sites table: meeting site type"
+  },
+  "videoSubtitleShortcutToggle": {
+    "message": "Mostra o nascondi i sottotitoli dei video",
+    "description": "Keyboard shortcut command description: show or hide video subtitles"
   }
 }

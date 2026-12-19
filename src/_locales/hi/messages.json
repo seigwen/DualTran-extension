@@ -1316,5 +1316,69 @@
   "videoSubtitleSubtitlesUnreadable": {
     "message": "इस वीडियो पर सबटाइटल पढ़ने योग्य नहीं हैं।",
     "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
+  },
+  "videoSubtitleQuickDownload": {
+    "message": "सबटाइटल डाउनलोड करें",
+    "description": "Quick panel row label for local subtitle download"
+  },
+  "videoSubtitleDownloadSrt": {
+    "message": "SRT",
+    "description": "Button: download the current subtitles as SRT"
+  },
+  "videoSubtitleDownloadVtt": {
+    "message": "VTT",
+    "description": "Button: download the current subtitles as WebVTT"
+  },
+  "videoSubtitleDownloadFailed": {
+    "message": "सबटाइटल डाउनलोड नहीं हो सके।",
+    "description": "Shown in the subtitle quick panel when the local subtitle download fails"
+  },
+  "videoSubtitleAiSplitEnabled": {
+    "message": "ऑटो-जनरेटेड सबटाइटल के लिए AI स्मार्ट वाक्य विभाजन (वर्तमान AI सेवा का उपयोग करता है)",
+    "description": "Options toggle: use the configured BYOK AI service to split auto-generated subtitle cues into sentences"
+  },
+  "videoSubtitleMeetingAutoEnable": {
+    "message": "मीटिंग साइटों पर सबटाइटल स्वतः सक्षम करें (Microsoft Teams, Zoom, Google Meet)",
+    "description": "Options toggle: automatically enable the subtitle overlay on web meeting sites"
+  },
+  "videoSubtitleShortcutNote": {
+    "message": "सबटाइटल दिखाएँ या छिपाएँ: Alt+U. आप इस शॉर्टकट को अपने ब्राउज़र की एक्सटेंशन शॉर्टकट सेटिंग्स में बदल सकते हैं।",
+    "description": "Options note describing the show/hide video subtitles keyboard shortcut"
+  },
+  "videoSubtitleResetWindowPosition": {
+    "message": "सबटाइटल की स्थिति रीसेट करें",
+    "description": "Button: move the draggable subtitle window back to its default position"
+  },
+  "videoSubtitleSiteTeams": {
+    "message": "Microsoft Teams",
+    "description": "Supported sites table: Microsoft Teams brand name"
+  },
+  "videoSubtitleSiteZoom": {
+    "message": "Zoom",
+    "description": "Supported sites table: Zoom brand name"
+  },
+  "videoSubtitleSiteGoogleMeet": {
+    "message": "Google Meet",
+    "description": "Supported sites table: Google Meet brand name"
+  },
+  "videoSubtitleSiteDescTeams": {
+    "message": "Microsoft Teams वेब मीटिंग कैप्शन (लाइव कैप्शन पैनल)।",
+    "description": "Supported sites table note for Microsoft Teams"
+  },
+  "videoSubtitleSiteDescZoom": {
+    "message": "Zoom वेब मीटिंग लाइव ट्रांसक्रिप्शन कैप्शन।",
+    "description": "Supported sites table note for Zoom"
+  },
+  "videoSubtitleSiteDescGoogleMeet": {
+    "message": "Google Meet लाइव कैप्शन।",
+    "description": "Supported sites table note for Google Meet"
+  },
+  "videoSubtitleSiteTypeMeeting": {
+    "message": "मीटिंग",
+    "description": "Supported sites table: meeting site type"
+  },
+  "videoSubtitleShortcutToggle": {
+    "message": "वीडियो सबटाइटल दिखाएँ या छिपाएँ",
+    "description": "Keyboard shortcut command description: show or hide video subtitles"
   }
 }

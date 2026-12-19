@@ -211,3 +211,59 @@ export function toYouTubeLanguageCode(code) {
   if (lower === "zh-tw" || lower === "zh-hant") return "zh-Hant";
   return raw;
 }
+
+/**
+ * Per-language reading speed (plan 148 P3) — maps a subtitle language to
+ * extra display seconds (e.g. `{ ja: 7 }`). Values are clamped to 0–30 s.
+ */
+export const READING_SPEED_MAX_SECONDS = 30;
+
+/** Normalize a stored reading-speed map to `{ lang: seconds }` (zeros dropped). */
+export function normalizeReadingSpeedMap(input) {
+  const out = {};
+  if (!input || typeof input !== "object" || Array.isArray(input)) return out;
+  for (const [rawKey, rawValue] of Object.entries(input)) {
+    const key = String(rawKey || "").trim().toLowerCase();
+    if (!key) continue;
+    const seconds = Number(rawValue);
+    if (!Number.isFinite(seconds) || seconds <= 0) continue;
+    out[key] = Math.min(READING_SPEED_MAX_SECONDS, Math.round(seconds * 100) / 100);
+  }
+  return out;
+}
+
+/** Extra seconds for a language code (base code fallback, zh variants exact first). */
+export function getReadingSpeedForLanguage(readingSpeedMap, languageCode) {
+  const map = normalizeReadingSpeedMap(readingSpeedMap);
+  const code = String(languageCode || "").trim().toLowerCase().replace(/_/g, "-");
+  if (!code) return 0;
+  if (Object.prototype.hasOwnProperty.call(map, code)) return map[code];
+  const base = code.split("-")[0];
+  if (base && Object.prototype.hasOwnProperty.call(map, base)) return map[base];
+  if (base === "zh" && Object.prototype.hasOwnProperty.call(map, "zh")) return map.zh;
+  return 0;
+}
+
+/**
+ * Extend cue end times by the language's extra reading seconds without
+ * overlapping the next cue (clamped to next.start; cues keep their order).
+ */
+export function applyReadingSpeed(cues, languageCode, readingSpeedMap) {
+  const list = Array.isArray(cues) ? cues : [];
+  const extra = getReadingSpeedForLanguage(readingSpeedMap, languageCode);
+  if (!(extra > 0)) return list.map((cue) => (cue ? { ...cue } : cue));
+  return list.map((cue, index) => {
+    if (!cue) return cue;
+    const start = Number(cue.start);
+    const end = Number(cue.end);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return { ...cue };
+    let extended = end + extra;
+    const next = list[index + 1];
+    const nextStart = next ? Number(next.start) : Number.NaN;
+    if (Number.isFinite(nextStart) && nextStart > start) {
+      extended = Math.min(extended, Math.max(end, nextStart));
+    }
+    if (extended <= end) return { ...cue };
+    return { ...cue, end: Math.round(extended * 1000) / 1000 };
+  });
+}

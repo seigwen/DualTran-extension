@@ -9,6 +9,7 @@
 
 import twpConfig from "../lib/config.js";
 import { getSiteAdapter } from "../core/videoSubtitle/sites.js";
+import { AI_SPLIT_ASSISTANT_PROMPT, AI_SPLIT_SYSTEM_PROMPT } from "../core/videoSubtitle/asrSplit.js";
 import { createVideoSubtitleController } from "./controller.js";
 import { translateWithAI } from "../contentScript/fetchSSE.js";
 import { parseOpenAiStyleStreamMessage } from "../contentScript/aiStreamMessage.js";
@@ -95,11 +96,75 @@ function translateAiContent({ content, targetLanguage, signal }) {
   });
 }
 
+function translateAiSplitContent({ content, signal }) {
+  if (!twpConfig.get("aiProvider")) {
+    const error = new Error(getMessage("providerRequiredError"));
+    error.code = "provider-required";
+    return Promise.reject(error);
+  }
+  return new Promise((resolve, reject) => {
+    let accumulated = "";
+    let settled = false;
+    const finish = (error) => {
+      if (settled) return;
+      settled = true;
+      if (error) reject(error);
+      else resolve(accumulated);
+    };
+    let promise;
+    try {
+      promise = translateWithAI(
+        content,
+        (message) => {
+          const parsed = parseOpenAiStyleStreamMessage(message);
+          if (parsed && parsed.kind === "delta" && typeof parsed.text === "string") {
+            accumulated += parsed.text;
+          }
+        },
+        (errorPayload) => {
+          const message = errorPayload && errorPayload.error && errorPayload.error.message
+            ? errorPayload.error.message
+            : getMessage("providerRequiredError");
+          const error = new Error(message);
+          if (!twpConfig.get("aiProvider")) error.code = "provider-required";
+          finish(error);
+        },
+        () => finish(),
+        signal,
+        false,
+        undefined,
+        { system: AI_SPLIT_SYSTEM_PROMPT, assistant: AI_SPLIT_ASSISTANT_PROMPT }
+      );
+    } catch (error) {
+      finish(error);
+      return;
+    }
+    if (promise && typeof promise.then === "function") {
+      promise.then(() => {
+        if (!settled) finish();
+      }).catch((error) => finish(error));
+    }
+  });
+}
+
 function install() {
   const adapter = getSiteAdapter(location.hostname);
   if (!adapter) return;
   const pendingRequests = new Map();
   let requestSeq = 0;
+  let currentController = null;
+
+  // Shortcut "toggle-video-subtitle" (manifest command → background →
+  // runtime message). Session-only: never mutates persisted config.
+  try {
+    chrome.runtime.onMessage.addListener((message) => {
+      if (!message || typeof message !== "object") return;
+      if (message.action !== "toggle-video-subtitle") return;
+      if (currentController) currentController.toggleSubtitlesSession();
+    });
+  } catch (_) {
+    /* ignore */
+  }
 
   function handleSubtitleResponseMessage(event) {
     try {
@@ -149,6 +214,7 @@ function install() {
       t: getMessage,
       translateGoogle: translateGoogleTexts,
       translateAi: translateAiContent,
+      translateAiSplit: translateAiSplitContent,
       requestTrack,
       openOptions: () => {
         try {
@@ -165,6 +231,7 @@ function install() {
   function startController() {
     const controller = buildController();
     controller.start();
+    currentController = controller;
     return controller;
   }
 

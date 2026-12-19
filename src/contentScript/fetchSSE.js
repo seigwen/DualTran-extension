@@ -177,7 +177,7 @@ export function isDeliverableRawStreamChunk(payload) {
   }
 }
 
-export async function translateWithAI(content, onMessage, onError, onFinished, signal, isSingleWord = false, overrideTargetLanguageCode = undefined) {
+export async function translateWithAI(content, onMessage, onError, onFinished, signal, isSingleWord = false, overrideTargetLanguageCode = undefined, promptOverride = undefined) {
   const requestBody = JSON.parse(JSON.stringify(baseRequestBody))
 
   // ① Read configuration
@@ -238,49 +238,62 @@ export async function translateWithAI(content, onMessage, onError, onFinished, s
     return value
   }
 
-  // Determine target language: prefer explicit override (e.g., selected-text panel),
-  // otherwise fall back to page translation target language.
-  let targetLanguageCode = overrideTargetLanguageCode || twpConfig.get("targetLanguage")
-  console.log("targetLanguageCode:", targetLanguageCode)
-  if(!targetLanguageCode){
-    alert(chrome.i18n.getMessage("alertSpecifyTargetLanguage"))
-    return true
+  // ② Build the prompt: translation prompt by default, or an explicit
+  // prompt override (e.g. video-subtitle AI sentence splitting).
+  let promptMessages;
+  if (promptOverride && typeof promptOverride.system === "string") {
+    promptMessages = {
+      system: promptOverride.system,
+      assistant:
+        typeof promptOverride.assistant === "string" && promptOverride.assistant
+          ? promptOverride.assistant
+          : "I understand.",
+    };
+  } else {
+    // Determine target language: prefer explicit override (e.g., selected-text panel),
+    // otherwise fall back to page translation target language.
+    let targetLanguageCode = overrideTargetLanguageCode || twpConfig.get("targetLanguage")
+    console.log("targetLanguageCode:", targetLanguageCode)
+    if(!targetLanguageCode){
+      alert(chrome.i18n.getMessage("alertSpecifyTargetLanguage"))
+      return true
+    }
+    let targetLanguageName = twpLang.codeToLanguageNameInEnglish(targetLanguageCode)
+    console.log("targetLanguageName:", targetLanguageName)
+
+    const { lang: detectedSourceLang, isReliable: sourceLangIsReliable } = await detectTextLanguage(content);
+    // Word-path source-language gate (issue #151): only a reliable CLD reading
+    // (and a real language code) may drive the dictionary role and the
+    // same-language branch. For lone words CLD is routinely unreliable AND wrong
+    // (measured: "Undertow"/"hello"/"undertow" -> "sr"), and pinning that bogus
+    // language into the role made the model fabricate a whole layer of it. The
+    // previous "und -> English" hardcoded fallback is deliberately gone — an
+    // unknown reading now travels through the language-neutral role instead.
+    const sourceLanguageTrusted = sourceLangIsReliable === true && detectedSourceLang !== 'und';
+    let sourceLanguageCode = detectedSourceLang;
+    let sourceLanguageName = sourceLanguageTrusted
+      ? twpLang.codeToLanguageNameInEnglish(sourceLanguageCode)
+      : '';
+
+    const isSameLanguage = sourceLanguageTrusted && sourceLanguageCode === targetLanguageCode
+
+    let targetLangConfig = twpLang.otherConfigs[targetLanguageCode]
+
+    // ② Build translation prompt (pure builders — src/core/translator/prompts.js)
+    promptMessages = buildTranslationMessages({
+      content,
+      targetLanguageName,
+      hostname: location.hostname,
+      isSingleWord,
+      targetLangConfig,
+      sourceLanguageTrusted,
+      sourceLanguageName,
+      isSameLanguage,
+    })
   }
-  let targetLanguageName = twpLang.codeToLanguageNameInEnglish(targetLanguageCode)
-  console.log("targetLanguageName:", targetLanguageName)
-
-  const { lang: detectedSourceLang, isReliable: sourceLangIsReliable } = await detectTextLanguage(content);
-  // Word-path source-language gate (issue #151): only a reliable CLD reading
-  // (and a real language code) may drive the dictionary role and the
-  // same-language branch. For lone words CLD is routinely unreliable AND wrong
-  // (measured: "Undertow"/"hello"/"undertow" -> "sr"), and pinning that bogus
-  // language into the role made the model fabricate a whole layer of it. The
-  // previous "und -> English" hardcoded fallback is deliberately gone — an
-  // unknown reading now travels through the language-neutral role instead.
-  const sourceLanguageTrusted = sourceLangIsReliable === true && detectedSourceLang !== 'und';
-  let sourceLanguageCode = detectedSourceLang;
-  let sourceLanguageName = sourceLanguageTrusted
-    ? twpLang.codeToLanguageNameInEnglish(sourceLanguageCode)
-    : '';
-
-  const isSameLanguage = sourceLanguageTrusted && sourceLanguageCode === targetLanguageCode
-
-  let targetLangConfig = twpLang.otherConfigs[targetLanguageCode] 
-
-  // ② Build translation prompt (pure builders — src/core/translator/prompts.js)
-  const promptMessages = buildTranslationMessages({
-    content,
-    targetLanguageName,
-    hostname: location.hostname,
-    isSingleWord,
-    targetLangConfig,
-    sourceLanguageTrusted,
-    sourceLanguageName,
-    isSameLanguage,
-  })
   const sysPromptTranslation = promptMessages.system
   requestBody.messages[0].content = sysPromptTranslation
-  requestBody.messages[1].content = `I understand. Please give me the ${isSingleWord?'word':'text'}.`
+  requestBody.messages[1].content = promptMessages.assistant
   requestBody.messages[2].content = content
   console.log("user prompt to be sent:", requestBody.messages[2].content)
 
@@ -320,7 +333,7 @@ export async function translateWithAI(content, onMessage, onError, onFinished, s
     model,
     messages: [
       { role: "system", content: sysPromptTranslation },
-      { role: "assistant", content: "I understand. Please give me the " + (isSingleWord ? "word" : "text") + "." },
+      { role: "assistant", content: promptMessages.assistant },
       { role: "user", content },
     ],
     temperature: baseRequestBody.temperature,

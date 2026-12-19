@@ -17,6 +17,7 @@
 
 export const VIDEO_SUBTITLE_SITE_TYPE_KEYS = Object.freeze({
   video: "videoSubtitleSiteTypeVideo",
+  meeting: "videoSubtitleSiteTypeMeeting",
 });
 
 export const VIDEO_SUBTITLE_REGION_KEYS = Object.freeze({
@@ -206,6 +207,67 @@ const RAW_SITES = [
     strategy: "textTracks",
     capture: null,
   },
+  {
+    id: "teams",
+    labelKey: "videoSubtitleSiteTeams",
+    descriptionKey: "videoSubtitleSiteDescTeams",
+    siteType: "meeting",
+    regions: ["global"],
+    hosts: ["teams.microsoft.com", "teams.live.com"],
+    playerSelector: null,
+    videoSelector: "",
+    nativeCaptionSelectors: [
+      '[data-tid="closed-caption-text"]',
+      '[data-tid="closed-caption-renderer"]',
+      ".fui-Captions",
+    ],
+    captionSelectors: [
+      '[data-tid="closed-caption-text"]',
+      '[data-tid="closed-caption-renderer"]',
+      ".fui-Captions",
+    ],
+    defaultLanguage: "en",
+    strategy: "meeting",
+    capture: null,
+  },
+  {
+    id: "zoom",
+    labelKey: "videoSubtitleSiteZoom",
+    descriptionKey: "videoSubtitleSiteDescZoom",
+    siteType: "meeting",
+    regions: ["global"],
+    hosts: ["app.zoom.us", "zoom.us", "www.zoom.us"],
+    playerSelector: null,
+    videoSelector: "",
+    nativeCaptionSelectors: [
+      ".live-transcription-subtitle",
+      ".live-transcription-subtitle__box",
+      ".live-transcription-subtitle__content",
+    ],
+    captionSelectors: [
+      ".live-transcription-subtitle",
+      ".live-transcription-subtitle__box",
+      ".live-transcription-subtitle__content",
+    ],
+    defaultLanguage: "en",
+    strategy: "meeting",
+    capture: null,
+  },
+  {
+    id: "googlemeet",
+    labelKey: "videoSubtitleSiteGoogleMeet",
+    descriptionKey: "videoSubtitleSiteDescGoogleMeet",
+    siteType: "meeting",
+    regions: ["global"],
+    hosts: ["meet.google.com"],
+    playerSelector: null,
+    videoSelector: "",
+    nativeCaptionSelectors: ['[jsname="tgaKEf"]', '[jsname="zNcFUd"]', ".aG9OQb"],
+    captionSelectors: ['[jsname="tgaKEf"]', '[jsname="zNcFUd"]', ".aG9OQb"],
+    defaultLanguage: "en",
+    strategy: "meeting",
+    capture: null,
+  },
 ];
 
 function buildMatchPatterns(hosts) {
@@ -219,6 +281,7 @@ export const VIDEO_SUBTITLE_SITES = Object.freeze(
       hosts: Object.freeze(site.hosts.slice()),
       regions: Object.freeze(site.regions.slice()),
       nativeCaptionSelectors: Object.freeze(site.nativeCaptionSelectors.slice()),
+      captionSelectors: Object.freeze(Array.isArray(site.captionSelectors) ? site.captionSelectors.slice() : []),
       matchPatterns: Object.freeze(buildMatchPatterns(site.hosts)),
       capture: site.capture ? Object.freeze({ ...site.capture, urls: Object.freeze(site.capture.urls.slice()) }) : null,
     })
@@ -354,6 +417,12 @@ export function resolveAutoEnable({ siteId, hostname, config, isYouTube } = {}) 
   }
   const youtube = isYouTube === true || siteId === "youtube";
   if (youtube && readConfigValue(config, "videoSubtitleYoutubeAutoEnable") === false) return false;
+  const site =
+    (siteId && VIDEO_SUBTITLE_SITES.find((entry) => entry.id === siteId)) ||
+    (host ? getSpecializedSiteAdapter(host) : null);
+  if (site && site.strategy === "meeting") {
+    return readConfigValue(config, "videoSubtitleMeetingAutoEnable") !== false;
+  }
   if (readConfigValue(config, "videoSubtitleAutoEnable") === false) return false;
   return true;
 }

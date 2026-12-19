@@ -34,6 +34,10 @@ function baseConfig(overrides = {}) {
     videoSubtitleYoutubeMergeAsr: true,
     videoSubtitleStyle: { ...DEFAULT_VIDEO_SUBTITLE_STYLE },
     videoSubtitleSiteOverrides: {},
+    videoSubtitleAiSplitEnabled: false,
+    videoSubtitleMeetingAutoEnable: true,
+    videoSubtitleWindowPosition: null,
+    videoSubtitleReadingSpeed: {},
     whereToDisplayTranslatedText: "newLine",
     targetLanguage: "zh-CN",
     ...overrides,
@@ -417,7 +421,7 @@ describe("video subtitle controller — cue filtering and track selection", () =
     host().shadowRoot.querySelector(".dt-sub-quick").click();
     expect(host().shadowRoot.querySelector(".dt-sub-status").textContent).toBe("videoSubtitleNoSubtitles");
 
-    ctx.controller._handlePageMessageData(tracksMessage({ videoId: "live1", isLive: true }));
+    ctx.controller._handlePageMessageData(tracksMessage({ videoId: "live1", isLive: true, tracks: [] }));
     setTime(ctx.videoEl, 0.5);
     ctx.controller._renderTick();
     expect(ctx.controller._getState().isLiveVideo).toBe(true);
@@ -1169,5 +1173,426 @@ describe("video subtitle controller — every remaining P2 adapter", () => {
       expect(host().shadowRoot.querySelector(".dt-translation").textContent).toBe(`译:${id} track cue`);
       ctx.controller.stop();
     }
+  });
+});
+
+// ── P3: download, AI split, meetings, live, shortcut toggle, drag, reading speed ──
+
+describe("video subtitle controller — download subtitles (P3)", () => {
+  it("downloads SRT/VTT from the quick panel and disables the buttons without cues", async () => {
+    const download = vi.fn();
+    const ctx = setup({}, { download });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    const root = host().shadowRoot;
+    root.querySelector(".dt-sub-quick").click();
+    const srtBtn = root.querySelector(".dt-sub-panel-download-srt");
+    const vttBtn = root.querySelector(".dt-sub-panel-download-vtt");
+    expect(srtBtn).toBeTruthy();
+    expect(vttBtn).toBeTruthy();
+    expect(srtBtn.disabled).toBe(true);
+    expect(vttBtn.disabled).toBe(true);
+    expect(srtBtn.textContent).toBe("videoSubtitleDownloadSrt");
+    expect(vttBtn.textContent).toBe("videoSubtitleDownloadVtt");
+
+    ctx.controller._handlePageMessageData(tracksMessage());
+    await flush();
+    setTime(ctx.videoEl, 0.5);
+    ctx.controller._renderTick();
+    await flush();
+    ctx.controller._renderTick();
+    expect(srtBtn.disabled).toBe(false);
+
+    document.title = "My Cool Video - YouTube";
+    srtBtn.click();
+    expect(download).toHaveBeenCalledTimes(1);
+    const srtCall = download.mock.calls[0][0];
+    expect(srtCall.filename).toBe("My Cool Video.zh-CN.srt");
+    expect(srtCall.content).toContain("00:00:00,000 --> 00:00:01,000");
+    expect(srtCall.content).toContain("Hello");
+    expect(srtCall.content).toContain("译:Hello");
+
+    vttBtn.click();
+    const vttCall = download.mock.calls[1][0];
+    expect(vttCall.filename).toBe("My Cool Video.zh-CN.vtt");
+    expect(vttCall.content.startsWith("WEBVTT")).toBe(true);
+    expect(vttCall.content).toContain("00:00:00.000 --> 00:00:01.000");
+
+    ctx.config.set("videoSubtitleDisplayMode", "translation");
+    ctx.controller._renderTick();
+    srtBtn.click();
+    const translationOnly = download.mock.calls[2][0];
+    expect(translationOnly.content).toContain("00:00:00,000 --> 00:00:01,000\n译:Hello");
+  });
+
+  it("swallows download failures and reports them in the panel status", async () => {
+    const download = vi.fn(() => {
+      throw new Error("blob failed");
+    });
+    const ctx = setup({}, { download });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage());
+    await flush();
+    setTime(ctx.videoEl, 0.5);
+    ctx.controller._renderTick();
+    await flush();
+    ctx.controller._renderTick();
+    const root = host().shadowRoot;
+    root.querySelector(".dt-sub-quick").click();
+    expect(() => root.querySelector(".dt-sub-panel-download-srt").click()).not.toThrow();
+    expect(root.querySelector(".dt-sub-status").textContent).toBe("videoSubtitleDownloadFailed");
+    expect(ctx.controller._getState().lastError).toBe("");
+  });
+});
+
+describe("video subtitle controller — BYOK AI smart split (P3)", () => {
+  const asrTracks = {
+    tracks: [
+      {
+        languageCode: "en",
+        kind: "asr",
+        name: "English (auto)",
+        baseUrl: "https://www.youtube.com/api/timedtext?v=vid1&lang=en&kind=asr",
+      },
+    ],
+  };
+  const splitResponse = JSON.stringify([{ id: "cue-0", sentences: ["Hello", "World"] }]);
+
+  it("makes zero AI split requests while the switch is off, then splits after enabling", async () => {
+    const translateAiSplit = vi.fn(async () => splitResponse);
+    const ctx = setup({ videoSubtitleAiSplitEnabled: false }, { translateAiSplit });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage(asrTracks));
+    await flush(12);
+    expect(translateAiSplit).not.toHaveBeenCalled();
+    expect(ctx.controller._getState().cues.map((cue) => cue.text)).toEqual(["Hello World"]);
+
+    ctx.config.set("videoSubtitleAiSplitEnabled", true);
+    await flush(12);
+    expect(translateAiSplit).toHaveBeenCalledTimes(1);
+    const content = translateAiSplit.mock.calls[0][0].content;
+    expect(content).toContain('<split id="cue-0">Hello World</split>');
+    const state = ctx.controller._getState();
+    expect(state.cues.map((cue) => cue.text)).toEqual(["Hello", "World"]);
+    expect(state.cues.map((cue) => cue.id)).toEqual(["cue-0-s1", "cue-0-s2"]);
+    setTime(ctx.videoEl, 0.5);
+    ctx.controller._renderTick();
+    await flush(12);
+    ctx.controller._renderTick();
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("Hello");
+    expect(host().shadowRoot.querySelector(".dt-translation").textContent).toBe("译:Hello");
+  });
+
+  it("falls back to the rule-merged cue when the AI output is malformed", async () => {
+    const translateAiSplit = vi.fn(async () => "this is not JSON");
+    const ctx = setup({ videoSubtitleAiSplitEnabled: true }, { translateAiSplit });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage(asrTracks));
+    await flush(12);
+    expect(translateAiSplit).toHaveBeenCalledTimes(1);
+    expect(ctx.controller._getState().cues.map((cue) => cue.text)).toEqual(["Hello World"]);
+    expect(ctx.controller._getState().lastError).toBe("");
+  });
+
+  it("surfaces a missing AI provider and keeps the rule-merged cue visible", async () => {
+    const error = new Error("Choose an AI provider in settings before translating.");
+    error.code = "provider-required";
+    const translateAiSplit = vi.fn(async () => {
+      throw error;
+    });
+    const ctx = setup({ videoSubtitleAiSplitEnabled: true }, { translateAiSplit });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage(asrTracks));
+    await flush(12);
+    setTime(ctx.videoEl, 0.5);
+    ctx.controller._renderTick();
+    expect(ctx.controller._getState().lastError).toBe("Choose an AI provider in settings before translating.");
+    expect(ctx.controller._getState().cues.map((cue) => cue.text)).toEqual(["Hello World"]);
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("Hello World");
+  });
+
+  it("falls back to the rule-merged cue when the AI split times out", async () => {
+    const pendingTimers = [];
+    const translateAiSplit = vi.fn(() => new Promise(() => {}));
+    const ctx = setup(
+      { videoSubtitleAiSplitEnabled: true },
+      {
+        translateAiSplit,
+        setTimeout: (fn) => {
+          pendingTimers.push(fn);
+          return pendingTimers.length;
+        },
+        clearTimeout: () => {},
+      }
+    );
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage(asrTracks));
+    await flush(12);
+    expect(translateAiSplit).toHaveBeenCalledTimes(1);
+    expect(pendingTimers.length).toBeGreaterThan(0);
+    pendingTimers.forEach((fn) => fn());
+    await flush(12);
+    expect(ctx.controller._getState().cues.map((cue) => cue.text)).toEqual(["Hello World"]);
+    expect(ctx.controller._getState().lastError).toBe("");
+  });
+});
+
+describe("video subtitle controller — meeting site captions (P3)", () => {
+  it("captures live captions from the Meet DOM, translates them and hides native captions", async () => {
+    let nowMs = 100000;
+    const html = '<div id="meeting-root"><div jsname="tgaKEf"></div></div>';
+    const ctx = setupControllerOnHost("meet.google.com", {
+      html,
+      depsOverrides: { now: () => nowMs },
+    });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._renderTick();
+    expect(host()).toBeTruthy();
+    expect(host().parentElement).toBe(document.body);
+    expect(host().style.position).toBe("fixed");
+    expect(ctx.controller._getState().adapter).toBe("googlemeet");
+
+    const native = document.querySelector('[jsname="tgaKEf"]');
+    native.textContent = "Hello meeting";
+    ctx.controller._renderTick();
+    let state = ctx.controller._getState();
+    expect(state.cues.map((cue) => cue.text)).toEqual(["Hello meeting"]);
+    expect(state.cues[0].start).toBe(100);
+    expect(state.cues[0].end).toBe(105);
+    await flush();
+    ctx.controller._renderTick();
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("Hello meeting");
+    expect(host().shadowRoot.querySelector(".dt-translation").textContent).toBe("译:Hello meeting");
+    const nativeCss = document.getElementById("dualtran-video-subtitle-native-css");
+    expect(nativeCss.textContent).toContain("tgaKEf");
+
+    // The DOM observer / poll sees the same text again — no duplicate cue.
+    ctx.controller._renderTick();
+    expect(ctx.controller._getState().cues).toHaveLength(1);
+
+    nowMs = 102000;
+    native.textContent = "Second line";
+    ctx.controller._renderTick();
+    state = ctx.controller._getState();
+    expect(state.cues.map((cue) => cue.text)).toEqual(["Hello meeting", "Second line"]);
+    expect(state.cues[0].end).toBe(102);
+    await flush();
+    ctx.controller._renderTick();
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("Second line");
+  });
+
+  it("stays idle while meetings switch videoSubtitleMeetingAutoEnable is false", async () => {
+    const ctx = setupControllerOnHost("meet.google.com", {
+      html: '<div jsname="tgaKEf">Hello meeting</div>',
+      configOverrides: { videoSubtitleMeetingAutoEnable: false },
+    });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._renderTick();
+    await flush();
+    expect(ctx.controller._getState().cues).toEqual([]);
+    expect(ctx.translateGoogle).not.toHaveBeenCalled();
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("");
+
+    ctx.config.set("videoSubtitleMeetingAutoEnable", true);
+    ctx.controller._renderTick();
+    await flush();
+    ctx.controller._renderTick();
+    expect(ctx.controller._getState().cues.map((cue) => cue.text)).toEqual(["Hello meeting"]);
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("Hello meeting");
+  });
+
+  it("captures captions on Teams and Zoom web meeting adapters", async () => {
+    const cases = [
+      ["teams.microsoft.com", '<div data-tid="closed-caption-text"></div>', "Teams caption"],
+      ["app.zoom.us", '<div class="live-transcription-subtitle"></div>', "Zoom caption"],
+    ];
+    for (const [hostname, html, text] of cases) {
+      const ctx = setupControllerOnHost(hostname, {
+        html,
+        depsOverrides: { now: () => 500000 },
+      });
+      activeController = ctx.controller;
+      ctx.controller.start();
+      ctx.controller._renderTick();
+      const node = document.querySelector(html.includes("data-tid") ? '[data-tid="closed-caption-text"]' : ".live-transcription-subtitle");
+      node.textContent = text;
+      ctx.controller._renderTick();
+      expect(ctx.controller._getState().adapter).toBe(hostname === "teams.microsoft.com" ? "teams" : "zoom");
+      expect(ctx.controller._getState().cues.map((cue) => cue.text)).toEqual([text]);
+      await flush();
+      ctx.controller._renderTick();
+      expect(host().shadowRoot.querySelector(".dt-translation").textContent).toBe(`译:${text}`);
+      ctx.controller.stop();
+      document.body.innerHTML = "";
+      document.head.innerHTML = "";
+    }
+  });
+});
+
+describe("video subtitle controller — YouTube live captions (P3)", () => {
+  const liveTracks = {
+    isLive: true,
+    tracks: [
+      {
+        languageCode: "en",
+        kind: "",
+        name: "English (live)",
+        baseUrl: "https://www.youtube.com/api/timedtext?v=live1&lang=en",
+      },
+    ],
+  };
+  const liveBody = (texts) =>
+    JSON.stringify({
+      events: texts.map((text, index) => ({
+        tStartMs: index * 2000,
+        dDurationMs: 2000,
+        segs: [{ utf8: text }],
+      })),
+    });
+
+  it("loads live timedtext cues instead of reporting live unsupported and refreshes them", async () => {
+    let body = liveBody(["Live hello", "Live two"]);
+    const requestTrack = vi.fn(async () => body);
+    const ctx = setup({}, { requestTrack });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage(liveTracks));
+    await flush();
+    let state = ctx.controller._getState();
+    expect(state.isLiveVideo).toBe(true);
+    expect(state.cues.map((cue) => cue.text)).toEqual(["Live hello", "Live two"]);
+    expect(state.cues.map((cue) => cue.id)).toEqual(["live-0", "live-2000"]);
+    setTime(ctx.videoEl, 0.5);
+    ctx.controller._renderTick();
+    await flush();
+    ctx.controller._renderTick();
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("Live hello");
+    expect(host().shadowRoot.querySelector(".dt-translation").textContent).toBe("译:Live hello");
+    host().shadowRoot.querySelector(".dt-sub-quick").click();
+    expect(host().shadowRoot.querySelector(".dt-sub-status").textContent).toBe("");
+
+    body = liveBody(["Live hello", "Live two", "Live three"]);
+    const refreshed = await ctx.controller._refreshLiveTrack();
+    expect(refreshed).toBe(true);
+    state = ctx.controller._getState();
+    expect(state.cues.map((cue) => cue.text)).toEqual(["Live hello", "Live two", "Live three"]);
+    expect(state.translations.get("live-0")).toBe("译:Live hello");
+    expect(state.cues[0].id).toBe("live-0");
+  });
+});
+
+describe("video subtitle controller — shortcut toggle (P3)", () => {
+  it("toggles the session overlay without changing persisted config", async () => {
+    const ctx = setup();
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage());
+    await flush();
+    setTime(ctx.videoEl, 0.5);
+    ctx.controller._renderTick();
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("Hello");
+
+    expect(ctx.controller.toggleSubtitlesSession()).toBe(true);
+    ctx.controller._renderTick();
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("");
+    expect(ctx.controller._getState().sessionTranslateChoice).toBe(false);
+    expect(ctx.config.values.videoSubtitleAutoEnable).toBe(true);
+    expect(ctx.config.values.videoSubtitleEnabled).toBe(true);
+
+    expect(ctx.controller.toggleSubtitlesSession()).toBe(true);
+    ctx.controller._renderTick();
+    expect(host().shadowRoot.querySelector(".dt-source").textContent).toBe("Hello");
+    expect(ctx.controller._getState().sessionTranslateChoice).toBe(true);
+
+    ctx.config.set("videoSubtitleEnabled", false);
+    expect(ctx.controller.toggleSubtitlesSession()).toBe(false);
+  });
+});
+
+describe("video subtitle controller — draggable window position (P3)", () => {
+  it("applies a stored position, persists pointer drags clamped inside the player and resets", async () => {
+    const ctx = setup({ videoSubtitleWindowPosition: { leftPct: 2, bottomPct: 20 } });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage());
+    await flush();
+    setTime(ctx.videoEl, 0.5);
+    ctx.controller._renderTick();
+    const playerEl = document.querySelector("#movie_player");
+    playerEl.getBoundingClientRect = () => ({ width: 1000, height: 500, left: 0, top: 0, right: 1000, bottom: 500 });
+    const windowEl = host().shadowRoot.querySelector(".dt-sub-window");
+    expect(windowEl.style.left).toBe("2%");
+    expect(windowEl.style.bottom).toBe("20%");
+
+    windowEl.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, clientX: 100, clientY: 100, button: 0 }));
+    windowEl.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 150, clientY: 50 }));
+    windowEl.dispatchEvent(new MouseEvent("pointerup", { bubbles: true, clientX: 150, clientY: 50 }));
+    expect(ctx.config.values.videoSubtitleWindowPosition).toEqual({ leftPct: 7, bottomPct: 30 });
+    expect(windowEl.style.left).toBe("7%");
+    expect(windowEl.style.bottom).toBe("30%");
+
+    const before = { ...ctx.config.values.videoSubtitleWindowPosition };
+    windowEl.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, clientX: 100, clientY: 100, button: 0 }));
+    windowEl.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 101, clientY: 101 }));
+    windowEl.dispatchEvent(new MouseEvent("pointerup", { bubbles: true, clientX: 101, clientY: 101 }));
+    expect(ctx.config.values.videoSubtitleWindowPosition).toEqual(before);
+
+    ctx.config.set("videoSubtitleWindowPosition", null);
+    ctx.controller._renderTick();
+    expect(windowEl.style.left).toBe("5%");
+    expect(windowEl.style.bottom).toBe("8%");
+  });
+
+  it("clamps an out-of-range stored position on render", async () => {
+    const ctx = setup({ videoSubtitleWindowPosition: { leftPct: 500, bottomPct: -20 } });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(tracksMessage());
+    await flush();
+    setTime(ctx.videoEl, 0.5);
+    ctx.controller._renderTick();
+    const windowEl = host().shadowRoot.querySelector(".dt-sub-window");
+    expect(windowEl.style.left).toBe("10%");
+    expect(windowEl.style.bottom).toBe("0%");
+  });
+});
+
+describe("video subtitle controller — per-language reading speed (P3)", () => {
+  it("extends cue ends from videoSubtitleReadingSpeed and rebuilds when it changes", async () => {
+    const gaps = JSON.stringify({
+      events: [
+        { tStartMs: 0, dDurationMs: 1000, segs: [{ utf8: "Hello" }] },
+        { tStartMs: 5000, dDurationMs: 1000, segs: [{ utf8: "World" }] },
+      ],
+    });
+    const ctx = setup({ videoSubtitleReadingSpeed: { ja: 7 } }, { requestTrack: vi.fn(async () => gaps) });
+    activeController = ctx.controller;
+    ctx.controller.start();
+    ctx.controller._handlePageMessageData(
+      tracksMessage({
+        tracks: [
+          {
+            languageCode: "ja",
+            kind: "",
+            name: "Japanese",
+            baseUrl: "https://www.youtube.com/api/timedtext?v=vid1&lang=ja",
+          },
+        ],
+      })
+    );
+    await flush();
+    expect(ctx.controller._getState().cues.map((cue) => [cue.text, cue.start, cue.end])).toEqual([
+      ["Hello", 0, 5],
+      ["World", 5, 13],
+    ]);
+    ctx.config.set("videoSubtitleReadingSpeed", {});
+    expect(ctx.controller._getState().cues.map((cue) => cue.end)).toEqual([1, 6]);
   });
 });

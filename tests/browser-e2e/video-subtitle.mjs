@@ -14,6 +14,14 @@
  *      "不再显示" removes the quick button
  *   5. master switch off removes the host and restores native captions
  *   6. options page: #videoSubtitles controls persist, preview updates, reset
+ *   7. P2: supported-sites table and per-site overrides; P3 (7b): meeting and
+ *      AI-split toggles, reset subtitle window position
+ *   2b. P3: shortcut message (toggle-video-subtitle) hides/shows the session overlay
+ *   4b. P3: quick-panel SRT/VTT download produces real Blob downloads
+ *   8. generic HTML5 <track> path
+ *   9. P2 hook-site capture (Bilibili)
+ *   10. P3 meeting site (Google Meet fixture) DOM captions → overlay + auto-enable switch
+ *   11. P3 YouTube live timedtext rolling window → refresh + translate
  *
  * @module video-subtitle
  */
@@ -36,7 +44,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURE_PATH = path.resolve(__dirname, "../../extra/e2e/video-subtitle.html");
 const TRACK_FIXTURE_PATH = path.resolve(__dirname, "../../extra/e2e/video-subtitle-track.html");
 const BILIBILI_FIXTURE_PATH = path.resolve(__dirname, "../../extra/e2e/video-subtitle-bilibili.html");
+const MEETING_FIXTURE_PATH = path.resolve(__dirname, "../../extra/e2e/video-subtitle-meeting.html");
+const LIVE_FIXTURE_PATH = path.resolve(__dirname, "../../extra/e2e/video-subtitle-live.html");
 const YOUTUBE_URL = "https://www.youtube.com/video-subtitle-fixture";
+const LIVE_URL = "https://www.youtube.com/video-subtitle-live-fixture";
+const MEETING_URL = "https://meet.google.com/dualtran-fixture";
 const TRACK_URL = "https://video.example.com/watch";
 const BILIBILI_URL = "https://www.bilibili.com/video/BV1dualtranfixture";
 const TRACK_VTT_EN = "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nTrack hello\n\n00:00:02.000 --> 00:00:04.000\nTrack second\n";
@@ -53,8 +65,21 @@ const JSON3_BODY = JSON.stringify({
     { tStartMs: 2000, dDurationMs: 2000, segs: [{ utf8: "Second cue" }] },
   ],
 });
+// Live timedtext windows are relative to the live edge; the fixture keeps the
+// cue at t=0 because the fake <video> clock is page-world only (the isolated
+// content script sees native currentTime = 0).
+const LIVE_JSON3_ONE = JSON.stringify({
+  events: [{ tStartMs: 0, dDurationMs: 5000, segs: [{ utf8: "Live hello" }] }],
+});
+const LIVE_JSON3_TWO = JSON.stringify({
+  events: [
+    { tStartMs: 0, dDurationMs: 5000, segs: [{ utf8: "Live hello" }] },
+    { tStartMs: 0, dDurationMs: 5000, segs: [{ utf8: "Live three" }] },
+  ],
+});
 
 let activeServiceWorker = null;
+let liveTimedTextBody = LIVE_JSON3_ONE;
 
 const KEYS = [
   "videoSubtitleEnabled",
@@ -145,14 +170,22 @@ async function removeGoogleMock(serviceWorker) {
   });
 }
 
-async function installRoutes(page, fixtureHtml) {
+async function installRoutes(page, fixtureHtml, liveFixtureHtml) {
   await page.route("https://www.youtube.com/**", (route) => {
     const url = route.request().url();
     if (url.includes("/api/timedtext")) {
+      const body = url.includes("fixture-live-1") ? liveTimedTextBody : JSON3_BODY;
       return route.fulfill({
         status: 200,
         contentType: "application/json; charset=utf-8",
-        body: JSON3_BODY,
+        body,
+      });
+    }
+    if (url.startsWith(LIVE_URL)) {
+      return route.fulfill({
+        status: 200,
+        contentType: "text/html; charset=utf-8",
+        body: liveFixtureHtml,
       });
     }
     if (url.startsWith(YOUTUBE_URL)) {
@@ -246,10 +279,13 @@ export async function run(scope) {
   const fixtureHtml = fs.readFileSync(FIXTURE_PATH, "utf8");
   const trackFixtureHtml = fs.readFileSync(TRACK_FIXTURE_PATH, "utf8");
   const bilibiliFixtureHtml = fs.readFileSync(BILIBILI_FIXTURE_PATH, "utf8");
+  const meetingFixtureHtml = fs.readFileSync(MEETING_FIXTURE_PATH, "utf8");
+  const liveFixtureHtml = fs.readFileSync(LIVE_FIXTURE_PATH, "utf8");
+  liveTimedTextBody = LIVE_JSON3_ONE;
   activeServiceWorker = serviceWorker;
   const snapshot = await snapshotStorage(serviceWorker);
   await installGoogleMock(serviceWorker);
-  await installRoutes(page, fixtureHtml);
+  await installRoutes(page, fixtureHtml, liveFixtureHtml);
 
   try {
     // ── 1. Disabled by default: no host, no timedtext request ──────────
@@ -305,6 +341,48 @@ export async function run(scope) {
     );
     assert(overlay.quickHidden === false, "quick subtitle button should be visible");
     console.log("[video-subtitle] 2. enabled → bilingual overlay + native captions hidden ✓");
+
+    // ── 2b. Shortcut message toggles the session overlay without config ──
+    const toggleViaMessage = async () => {
+      const sent = await serviceWorker.evaluate(async () => {
+        const tabs = await chrome.tabs.query({});
+        let delivered = 0;
+        for (const entry of tabs) {
+          if (typeof entry.id !== "number") continue;
+          try {
+            await chrome.tabs.sendMessage(entry.id, { action: "toggle-video-subtitle" });
+            delivered += 1;
+          } catch (_) {
+            /* tab has no content script receiving end */
+          }
+        }
+        return delivered;
+      });
+      assert(sent >= 1, `shortcut toggle message should reach at least one tab, delivered=${sent}`);
+    };
+    await toggleViaMessage();
+    await waitForState(
+      page,
+      () => {
+        const host = document.querySelector("dualtran-video-subtitle-host");
+        const source = host?.shadowRoot?.querySelector(".dt-source");
+        return source?.textContent === "";
+      },
+      "shortcut toggle hides subtitle lines"
+    );
+    await toggleViaMessage();
+    await waitForState(
+      page,
+      () => {
+        const host = document.querySelector("dualtran-video-subtitle-host");
+        const source = host?.shadowRoot?.querySelector(".dt-source");
+        return source?.textContent === "Hello world";
+      },
+      "shortcut toggle shows subtitle lines again"
+    );
+    assert((await readStorage(serviceWorker, "videoSubtitleEnabled")) === true, "shortcut toggle must not change videoSubtitleEnabled");
+    assert((await readStorage(serviceWorker, "videoSubtitleAutoEnable")) === true, "shortcut toggle must not change videoSubtitleAutoEnable");
+    console.log("[video-subtitle] 2b. shortcut toggle hides/shows session overlay without config writes ✓");
 
     // ── 3. Display mode / order / style live updates ───────────────────
     await writeStorage(serviceWorker, "videoSubtitleDisplayMode", "translation");
@@ -381,6 +459,36 @@ export async function run(scope) {
     const modeAfterPanel = await readStorage(serviceWorker, "videoSubtitleDisplayMode");
     assert(modeAfterPanel === "translation", `quick panel display select should persist, got ${modeAfterPanel}`);
 
+    // Download buttons build a local Blob and trigger a browser download (no network request).
+    const [srtDownload] = await Promise.all([
+      page.waitForEvent("download", { timeout: 10000 }),
+      page.evaluate(() => {
+        const host = document.querySelector("dualtran-video-subtitle-host");
+        host.shadowRoot.querySelector(".dt-sub-panel-download-srt").click();
+      }),
+    ]);
+    const srtFilename = srtDownload.suggestedFilename();
+    const srtPath = await srtDownload.path();
+    const srtText = fs.readFileSync(srtPath, "utf8");
+    assert(srtFilename.endsWith(".zh-CN.srt"), `download: SRT filename mismatch: ${srtFilename}`);
+    assert(srtText.includes("Hello world") && srtText.includes("译:Hello world"), "download: SRT should contain source + translation");
+    assert(srtText.includes("00:00:00,000 --> 00:00:02,000"), `download: SRT timestamp mismatch: ${srtText}`);
+    const [vttDownload] = await Promise.all([
+      page.waitForEvent("download", { timeout: 10000 }),
+      page.evaluate(() => {
+        const host = document.querySelector("dualtran-video-subtitle-host");
+        host.shadowRoot.querySelector(".dt-sub-panel-download-vtt").click();
+      }),
+    ]);
+    const vttFilename = vttDownload.suggestedFilename();
+    const vttPath = await vttDownload.path();
+    const vttText = fs.readFileSync(vttPath, "utf8");
+    assert(vttFilename.endsWith(".zh-CN.vtt"), `download: VTT filename mismatch: ${vttFilename}`);
+    assert(vttText.startsWith("WEBVTT"), "download: VTT should start with WEBVTT");
+    assert(vttText.includes("00:00:00.000 --> 00:00:02.000"), `download: VTT timestamp mismatch: ${vttText}`);
+    await writeStorage(serviceWorker, "videoSubtitleDisplayMode", "dual");
+    console.log("[video-subtitle] 4b. quick panel SRT/VTT download (local Blob, no network) ✓");
+
     await page.evaluate(() => {
       const host = document.querySelector("dualtran-video-subtitle-host");
       host.shadowRoot.querySelector(".dt-sub-panel-toggle").click();
@@ -440,7 +548,7 @@ export async function run(scope) {
     await page.waitForSelector("#videoSubtitleEnabled", { timeout: 5000 });
     await waitForOptionsSelectReady(page, "videoSubtitleService");
     await page.waitForFunction(
-      () => document.querySelectorAll("#videoSubtitleSupportedSitesBody tr").length === 10,
+      () => document.querySelectorAll("#videoSubtitleSupportedSitesBody tr").length === 13,
       null,
       { timeout: 10000 }
     );
@@ -540,7 +648,11 @@ export async function run(scope) {
         netflixIndeterminate: netflix ? netflix.indeterminate : null,
       };
     });
-    assert(p2Options.rowIds.length === 10, `options: expected 10 supported site rows, got ${p2Options.rowIds.length}`);
+    assert(p2Options.rowIds.length === 13, `options: expected 13 supported site rows, got ${p2Options.rowIds.length}`);
+    assert(
+      p2Options.rowIds.includes("teams") && p2Options.rowIds.includes("zoom") && p2Options.rowIds.includes("googlemeet"),
+      `options: meeting site rows missing: ${p2Options.rowIds}`
+    );
     assert(p2Options.rowIds[0] === "youtube" && p2Options.rowIds.includes("generic-track"), `options: site row ids mismatch: ${p2Options.rowIds}`);
     assert(p2Options.youtubeCells[0] === "YouTube", `options: first site cell expected YouTube, got ${p2Options.youtubeCells[0]}`);
     assert(p2Options.youtubeCells[2] === "Global", `options: region cell expected Global, got ${p2Options.youtubeCells[2]}`);
@@ -581,6 +693,48 @@ export async function run(scope) {
       `options: reset should clear overrides, got ${JSON.stringify(overridesAfterReset)}`
     );
     console.log("[video-subtitle] 7. options: supported-sites table + site override toggle/reset ✓");
+
+    // ── 7b. P3 options: meeting toggle, AI split toggle, reset window position ──
+    await page.evaluate(() => {
+      const meeting = document.getElementById("videoSubtitleMeetingAutoEnable");
+      meeting.checked = false;
+      meeting.dispatchEvent(new Event("change"));
+    });
+    let meetingToggle = null;
+    for (let i = 0; i < 20 && meetingToggle !== false; i++) {
+      meetingToggle = await readStorage(serviceWorker, "videoSubtitleMeetingAutoEnable");
+      if (meetingToggle !== false) await page.waitForTimeout(100);
+    }
+    assert(meetingToggle === false, `options: meeting auto-enable toggle should persist false, got ${meetingToggle}`);
+    await page.evaluate(() => {
+      const aiSplit = document.getElementById("videoSubtitleAiSplitEnabled");
+      aiSplit.checked = true;
+      aiSplit.dispatchEvent(new Event("change"));
+    });
+    let aiSplitToggle = null;
+    for (let i = 0; i < 20 && aiSplitToggle !== true; i++) {
+      aiSplitToggle = await readStorage(serviceWorker, "videoSubtitleAiSplitEnabled");
+      if (aiSplitToggle !== true) await page.waitForTimeout(100);
+    }
+    assert(aiSplitToggle === true, `options: AI split toggle should persist true, got ${aiSplitToggle}`);
+    await writeStorage(serviceWorker, "videoSubtitleWindowPosition", { leftPct: 3, bottomPct: 20 });
+    await page.click("#videoSubtitleResetWindowPosition");
+    let windowPosition = "unset";
+    for (let i = 0; i < 20 && windowPosition !== null; i++) {
+      windowPosition = await readStorage(serviceWorker, "videoSubtitleWindowPosition");
+      if (windowPosition !== null) await page.waitForTimeout(100);
+    }
+    assert(windowPosition === null, `options: reset window position should store null, got ${JSON.stringify(windowPosition)}`);
+    await page.evaluate(() => {
+      const meeting = document.getElementById("videoSubtitleMeetingAutoEnable");
+      meeting.checked = true;
+      meeting.dispatchEvent(new Event("change"));
+      const aiSplit = document.getElementById("videoSubtitleAiSplitEnabled");
+      aiSplit.checked = false;
+      aiSplit.dispatchEvent(new Event("change"));
+    });
+    await page.waitForTimeout(300);
+    console.log("[video-subtitle] 7b. options: meeting/AI split toggles + reset window position persist ✓");
 
     // ── 8. Generic HTML5 <track> site (no pageHook) ────────────────────
     await installTrackRoutes(page, trackFixtureHtml);
@@ -723,11 +877,124 @@ export async function run(scope) {
     );
     console.log("[video-subtitle] 9. hook site (Bilibili) captured JSON → bilingual overlay ✓");
 
+    // ── 10. Meeting site (Google Meet fixture): DOM captions → overlay ──
+    await page.route("https://meet.google.com/**", (route) =>
+      route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: meetingFixtureHtml })
+    );
+    await writeStorage(serviceWorker, "videoSubtitleEnabled", true);
+    await writeStorage(serviceWorker, "videoSubtitleAutoEnable", true);
+    await writeStorage(serviceWorker, "videoSubtitleMeetingAutoEnable", true);
+    await writeStorage(serviceWorker, "videoSubtitleSiteOverrides", {});
+    await page.goto(MEETING_URL, { waitUntil: "domcontentloaded" });
+    await waitForState(
+      page,
+      () => Boolean(document.querySelector("dualtran-video-subtitle-host")?.shadowRoot),
+      "meeting overlay host mounted"
+    );
+    await page.evaluate(() => window.__dtSetCaption("Hello meeting"));
+    await waitForState(
+      page,
+      () => {
+        const host = document.querySelector("dualtran-video-subtitle-host");
+        const source = host?.shadowRoot?.querySelector(".dt-source");
+        const translation = host?.shadowRoot?.querySelector(".dt-translation");
+        return source?.textContent === "Hello meeting" && translation?.textContent === "译:Hello meeting";
+      },
+      "meeting caption rendered + translated"
+    );
+    const meetingState = await page.evaluate(() => {
+      const host = document.querySelector("dualtran-video-subtitle-host");
+      const native = document.querySelector('[jsname="tgaKEf"]');
+      return {
+        parentTag: host?.parentElement?.tagName || null,
+        hostPosition: host?.style.position || "",
+        nativeOpacity: native ? getComputedStyle(native).opacity : null,
+        attr: document.documentElement.getAttribute("data-dualtran-video-subtitle"),
+      };
+    });
+    assert(meetingState.parentTag === "BODY", `meeting: overlay should mount on body, got ${meetingState.parentTag}`);
+    assert(meetingState.hostPosition === "fixed", `meeting: overlay host should be fixed, got ${meetingState.hostPosition}`);
+    assert(meetingState.nativeOpacity === "0", `meeting: native captions should be hidden, opacity=${meetingState.nativeOpacity}`);
+    assert(meetingState.attr === "1", "meeting: html must carry the native-caption-hiding attribute");
+    await page.evaluate(() => window.__dtSetCaption("Second meeting line"));
+    await waitForState(
+      page,
+      () => {
+        const host = document.querySelector("dualtran-video-subtitle-host");
+        const source = host?.shadowRoot?.querySelector(".dt-source");
+        const translation = host?.shadowRoot?.querySelector(".dt-translation");
+        return source?.textContent === "Second meeting line" && translation?.textContent === "译:Second meeting line";
+      },
+      "second meeting caption replaces the first"
+    );
+    await writeStorage(serviceWorker, "videoSubtitleMeetingAutoEnable", false);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(1200);
+    const meetingDisabledState = await page.evaluate(() => {
+      const host = document.querySelector("dualtran-video-subtitle-host");
+      const native = document.querySelector('[jsname="tgaKEf"]');
+      return {
+        source: host?.shadowRoot?.querySelector(".dt-source")?.textContent ?? null,
+        attr: document.documentElement.hasAttribute("data-dualtran-video-subtitle"),
+        nativeStyle: Boolean(document.getElementById("dualtran-video-subtitle-native-css")),
+        nativeTag: Boolean(native),
+      };
+    });
+    assert(meetingDisabledState.source === "", `meeting disabled: no subtitle lines expected, got ${meetingDisabledState.source}`);
+    assert(meetingDisabledState.attr === false, "meeting disabled: native captions must not be hidden");
+    assert(meetingDisabledState.nativeStyle === false, "meeting disabled: native caption style must not exist");
+    await writeStorage(serviceWorker, "videoSubtitleMeetingAutoEnable", true);
+    await page.unroute("https://meet.google.com/**").catch(() => {});
+    console.log("[video-subtitle] 10. meeting site (Google Meet) DOM captions → overlay, auto-enable switch ✓");
+
+    // ── 11. YouTube live captions: rolling refresh + low-latency translate ──
+    liveTimedTextBody = LIVE_JSON3_ONE;
+    await writeStorage(serviceWorker, "videoSubtitleEnabled", true);
+    await writeStorage(serviceWorker, "videoSubtitleAutoEnable", true);
+    await writeStorage(serviceWorker, "videoSubtitleYoutubeAutoEnable", true);
+    await writeStorage(serviceWorker, "videoSubtitleDisplayMode", "dual");
+    await page.goto(LIVE_URL, { waitUntil: "domcontentloaded" });
+    await waitForState(
+      page,
+      () => Boolean(document.querySelector("dualtran-video-subtitle-host")?.shadowRoot?.querySelector(".dt-source")),
+      "live overlay host mounted"
+    );
+    await page.evaluate(() => window.__dtSetTime(0.5));
+    await waitForState(
+      page,
+      () => {
+        const host = document.querySelector("dualtran-video-subtitle-host");
+        const source = host?.shadowRoot?.querySelector(".dt-source");
+        const translation = host?.shadowRoot?.querySelector(".dt-translation");
+        return source?.textContent === "Live hello" && translation?.textContent === "译:Live hello";
+      },
+      "live cue rendered + translated"
+    );
+    const liveStatus = await page.evaluate(() => {
+      const host = document.querySelector("dualtran-video-subtitle-host");
+      return host?.shadowRoot?.querySelector(".dt-sub-status")?.textContent || "";
+    });
+    assert(liveStatus === "", `live: status should not report unsupported, got ${liveStatus}`);
+    liveTimedTextBody = LIVE_JSON3_TWO;
+    await waitForState(
+      page,
+      () => {
+        const host = document.querySelector("dualtran-video-subtitle-host");
+        const source = host?.shadowRoot?.querySelector(".dt-source")?.textContent || "";
+        const translation = host?.shadowRoot?.querySelector(".dt-translation")?.textContent || "";
+        return source.includes("Live three") && translation.includes("译:Live three");
+      },
+      "live refresh picks up a new cue and translates it",
+      20000
+    );
+    console.log("[video-subtitle] 11. YouTube live timedtext rolling window → translated ✓");
+
   } finally {
     await page.unroute("https://www.youtube.com/**").catch(() => {});
     await page.unroute("https://video.example.com/**").catch(() => {});
     await page.unroute("https://www.bilibili.com/**").catch(() => {});
     await page.unroute("https://aisubtitle.hdslb.com/**").catch(() => {});
+    await page.unroute("https://meet.google.com/**").catch(() => {});
     await removeGoogleMock(serviceWorker).catch(() => {});
     await restoreStorageSnapshot(serviceWorker, snapshot).catch(() => {});
   }

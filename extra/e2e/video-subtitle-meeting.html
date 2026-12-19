@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>DualTran video subtitle meeting fixture</title>
+  <style>
+    body { margin: 0; background: #111; font-family: sans-serif; }
+    .meet-stage { position: relative; width: 640px; height: 360px; background: #222; overflow: hidden; }
+    [jsname="tgaKEf"] { position: absolute; bottom: 16px; left: 10%; width: 80%; text-align: center; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="meet-stage" id="meet-stage">
+    <div jsname="tgaKEf"></div>
+  </div>
+  <script>
+    window.__dtSetCaption = (text) => {
+      document.querySelector('[jsname="tgaKEf"]').textContent = text;
+    };
+  </script>
+</body>
+</html>

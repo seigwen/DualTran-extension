@@ -165,3 +165,80 @@ export function buildSubtitleCssVariables(styleInput, baseFontPx = 20) {
     "--dt-sub-text-shadow": getTextShadowValue(style.textShadowType),
   };
 }
+
+/**
+ * Draggable subtitle window position (plan 148 P3).
+ * Stored shape: `{ leftPct, bottomPct } | null` — percentages of the player
+ * box. `.dt-sub-window` spans 90% width, so its left edge ranges 0–10%; the
+ * bottom offset ranges 0–85% so the window stays inside the player.
+ */
+export const VIDEO_SUBTITLE_WINDOW_LIMITS = Object.freeze({
+  maxLeftPct: 10,
+  maxBottomPct: 85,
+  defaultLeftPct: 5,
+  defaultBottomPct: 8,
+});
+
+function roundPercent(value) {
+  return Math.round(value * 100) / 100;
+}
+
+/** Validate/clamp a stored window position; malformed input → null. */
+export function normalizeVideoSubtitleWindowPosition(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return null;
+  const left = Number(input.leftPct);
+  const bottom = Number(input.bottomPct);
+  if (!Number.isFinite(left) || !Number.isFinite(bottom)) return null;
+  return {
+    leftPct: roundPercent(Math.min(VIDEO_SUBTITLE_WINDOW_LIMITS.maxLeftPct, Math.max(0, left))),
+    bottomPct: roundPercent(Math.min(VIDEO_SUBTITLE_WINDOW_LIMITS.maxBottomPct, Math.max(0, bottom))),
+  };
+}
+
+/** CSS left/bottom strings for the window (defaults when unset). */
+export function resolveSubtitleWindowCss(position) {
+  const normalized = normalizeVideoSubtitleWindowPosition(position);
+  if (!normalized) {
+    return {
+      left: `${VIDEO_SUBTITLE_WINDOW_LIMITS.defaultLeftPct}%`,
+      bottom: `${VIDEO_SUBTITLE_WINDOW_LIMITS.defaultBottomPct}%`,
+    };
+  }
+  return { left: `${normalized.leftPct}%`, bottom: `${normalized.bottomPct}%` };
+}
+
+/**
+ * Convert a pointer drag (pixel deltas) into a clamped percentage position.
+ * Dragging right increases leftPct; dragging up increases bottomPct.
+ */
+export function computeDraggedWindowPosition({
+  startLeftPct,
+  startBottomPct,
+  deltaX = 0,
+  deltaY = 0,
+  playerWidth,
+  playerHeight,
+} = {}) {
+  const startLeft = Number.isFinite(Number(startLeftPct))
+    ? Number(startLeftPct)
+    : VIDEO_SUBTITLE_WINDOW_LIMITS.defaultLeftPct;
+  const startBottom = Number.isFinite(Number(startBottomPct))
+    ? Number(startBottomPct)
+    : VIDEO_SUBTITLE_WINDOW_LIMITS.defaultBottomPct;
+  const width = Number(playerWidth);
+  const height = Number(playerHeight);
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+    return (
+      normalizeVideoSubtitleWindowPosition({ leftPct: startLeft, bottomPct: startBottom }) || {
+        leftPct: VIDEO_SUBTITLE_WINDOW_LIMITS.defaultLeftPct,
+        bottomPct: VIDEO_SUBTITLE_WINDOW_LIMITS.defaultBottomPct,
+      }
+    );
+  }
+  const dx = Number(deltaX) || 0;
+  const dy = Number(deltaY) || 0;
+  return normalizeVideoSubtitleWindowPosition({
+    leftPct: startLeft + (dx / width) * 100,
+    bottomPct: startBottom - (dy / height) * 100,
+  });
+}

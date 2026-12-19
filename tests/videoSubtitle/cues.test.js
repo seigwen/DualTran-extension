@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   alignTranslatedCues,
+  applyReadingSpeed,
   countWords,
   filterAmbientSounds,
   findActiveCues,
+  getReadingSpeedForLanguage,
   isSameLanguage,
   joinCueText,
   mergeAsrCues,
   normalizeLanguageCode,
+  normalizeReadingSpeedMap,
   pickTextTrackIndex,
   selectTrack,
   toYouTubeLanguageCode,
@@ -214,5 +217,46 @@ describe("videoSubtitle cues — HTML5 text track selection", () => {
     expect(pickTextTrackIndex([])).toBe(-1);
     expect(pickTextTrackIndex([track("metadata"), track("chapters")])).toBe(-1);
     expect(pickTextTrackIndex(null)).toBe(-1);
+  });
+});
+
+describe("videoSubtitle cues — per-language reading speed (P3)", () => {
+  it("normalizes stored reading-speed maps", () => {
+    expect(normalizeReadingSpeedMap(null)).toEqual({});
+    expect(normalizeReadingSpeedMap({ ja: 7, "zh-CN": "3", en: 0, bad: "x", de: 99, fr: -2 })).toEqual({
+      ja: 7,
+      "zh-cn": 3,
+      de: 30,
+    });
+  });
+
+  it("resolves the extra seconds by language code (base + zh variants)", () => {
+    const map = { ja: 7, "zh-cn": 4, en: 2 };
+    expect(getReadingSpeedForLanguage(map, "ja-JP")).toBe(7);
+    expect(getReadingSpeedForLanguage(map, "zh-CN")).toBe(4);
+    expect(getReadingSpeedForLanguage(map, "zh-TW")).toBe(0);
+    expect(getReadingSpeedForLanguage(map, "en")).toBe(2);
+    expect(getReadingSpeedForLanguage(map, "fr")).toBe(0);
+    expect(getReadingSpeedForLanguage(map, "")).toBe(0);
+  });
+
+  it("extends cue end times and clamps at the next cue start", () => {
+    const cues = [
+      { id: "cue-0", start: 0, end: 1, text: "a" },
+      { id: "cue-1", start: 1.05, end: 2, text: "b" },
+      { id: "cue-2", start: 5, end: 6, text: "c" },
+    ];
+    const out = applyReadingSpeed(cues, "ja", { ja: 7 });
+    expect(out[0].end).toBe(1.05);
+    expect(out[1].end).toBe(5);
+    expect(out[2].end).toBe(13);
+    expect(cues[0].end).toBe(1);
+  });
+
+  it("leaves cues unchanged when no extra reading time applies", () => {
+    const cues = [{ id: "cue-0", start: 0, end: 1, text: "a" }];
+    expect(applyReadingSpeed(cues, "en", { ja: 7 })).toEqual(cues);
+    expect(applyReadingSpeed(cues, "ja", { ja: 0 })).toEqual(cues);
+    expect(applyReadingSpeed(null, "ja", { ja: 7 })).toEqual([]);
   });
 });

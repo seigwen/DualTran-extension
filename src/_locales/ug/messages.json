@@ -1316,5 +1316,69 @@
   "videoSubtitleSubtitlesUnreadable": {
     "message": "بۇ سىندا تارماق يازمىلارنى ئوقۇغىلى بولمايدۇ.",
     "description": "Subtitle status: the video has text tracks but their cues cannot be read (e.g. cross-origin)"
+  },
+  "videoSubtitleQuickDownload": {
+    "message": "تارماق يېزىقلارنى چۈشۈرۈش",
+    "description": "Quick panel row label for local subtitle download"
+  },
+  "videoSubtitleDownloadSrt": {
+    "message": "SRT",
+    "description": "Button: download the current subtitles as SRT"
+  },
+  "videoSubtitleDownloadVtt": {
+    "message": "VTT",
+    "description": "Button: download the current subtitles as WebVTT"
+  },
+  "videoSubtitleDownloadFailed": {
+    "message": "تارماق يېزىقلارنى چۈشۈرگىلى بولمىدى.",
+    "description": "Shown in the subtitle quick panel when the local subtitle download fails"
+  },
+  "videoSubtitleAiSplitEnabled": {
+    "message": "ئاپتوماتىك ھاسىللانغان تارماق يېزىقلار ئۈچۈن AI ئەقلىي جۈملە بۆلۈش (نۆۋەتتىكى AI مۇلازىمىتىنى ئىشلىتىدۇ)",
+    "description": "Options toggle: use the configured BYOK AI service to split auto-generated subtitle cues into sentences"
+  },
+  "videoSubtitleMeetingAutoEnable": {
+    "message": "يىغىن بېكەتلىرىدە تارماق يېزىقلارنى ئاپتوماتىك قوزغىتىش (Microsoft Teams، Zoom، Google Meet)",
+    "description": "Options toggle: automatically enable the subtitle overlay on web meeting sites"
+  },
+  "videoSubtitleShortcutNote": {
+    "message": "تارماق يېزىقلارنى كۆرسىتىش ياكى يوشۇرۇش: Alt+U. بۇ تېز كۇنۇپكىنى توركۆرگۈچنىڭ كېڭەيتىلمە تېز كۇنۇپكا تەڭشەكلىرىدە ئۆزگەرتەلەيسىز.",
+    "description": "Options note describing the show/hide video subtitles keyboard shortcut"
+  },
+  "videoSubtitleResetWindowPosition": {
+    "message": "تارماق يېزىق ئورنىنى ئەسلىگە كەلتۈرۈش",
+    "description": "Button: move the draggable subtitle window back to its default position"
+  },
+  "videoSubtitleSiteTeams": {
+    "message": "Microsoft Teams",
+    "description": "Supported sites table: Microsoft Teams brand name"
+  },
+  "videoSubtitleSiteZoom": {
+    "message": "Zoom",
+    "description": "Supported sites table: Zoom brand name"
+  },
+  "videoSubtitleSiteGoogleMeet": {
+    "message": "Google Meet",
+    "description": "Supported sites table: Google Meet brand name"
+  },
+  "videoSubtitleSiteDescTeams": {
+    "message": "Microsoft Teams تور يىغىنى تارماق يېزىقلىرى (بىۋاسىتە يەزمۇن تاختىسى).",
+    "description": "Supported sites table note for Microsoft Teams"
+  },
+  "videoSubtitleSiteDescZoom": {
+    "message": "Zoom تور يىغىنى بىۋاسىتە خاتىرىلەش تارماق يېزىقلىرى.",
+    "description": "Supported sites table note for Zoom"
+  },
+  "videoSubtitleSiteDescGoogleMeet": {
+    "message": "Google Meet بىۋاسىتە تارماق يېزىقلىرى.",
+    "description": "Supported sites table note for Google Meet"
+  },
+  "videoSubtitleSiteTypeMeeting": {
+    "message": "يىغىن",
+    "description": "Supported sites table: meeting site type"
+  },
+  "videoSubtitleShortcutToggle": {
+    "message": "سىن تارماق يېزىقلىرىنى كۆرسىتىش ياكى يوشۇرۇش",
+    "description": "Keyboard shortcut command description: show or hide video subtitles"
   }
 }

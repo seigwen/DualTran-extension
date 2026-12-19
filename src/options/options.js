@@ -3208,6 +3208,8 @@ twpConfig.onReady(function () {
       "videoSubtitleFilterAmbient",
       "videoSubtitleYoutubePreTranslate",
       "videoSubtitleYoutubeMergeAsr",
+      "videoSubtitleMeetingAutoEnable",
+      "videoSubtitleAiSplitEnabled",
     ];
     for (const key of BOOL_KEYS) {
       const el = $(`#${key}`);
@@ -3353,6 +3355,13 @@ twpConfig.onReady(function () {
     applyStyleControls();
     updateAiInfo();
 
+    const btnResetWindowPosition = $("#videoSubtitleResetWindowPosition");
+    if (btnResetWindowPosition) {
+      btnResetWindowPosition.onclick = () => {
+        twpConfig.set("videoSubtitleWindowPosition", null);
+      };
+    }
+
     const btnRequestSite = $("#videoSubtitleRequestSite");
     btnRequestSite.onclick = () => {
       const title = encodeURIComponent(i18nOrDefault("videoSubtitleRequestSite", "Request a new video site"));
@@ -3373,8 +3382,12 @@ twpConfig.onReady(function () {
       videoSubtitleSiteHulu: "Hulu",
       videoSubtitleSiteTed: "TED",
       videoSubtitleSiteKhanAcademy: "Khan Academy",
+      videoSubtitleSiteTeams: "Microsoft Teams",
+      videoSubtitleSiteZoom: "Zoom",
+      videoSubtitleSiteGoogleMeet: "Google Meet",
       videoSubtitleSiteGeneric: "Other HTML5 video players",
       videoSubtitleSiteTypeVideo: "Video",
+      videoSubtitleSiteTypeMeeting: "Meeting",
       videoSubtitleRegionGlobal: "Global",
       videoSubtitleRegionUs: "United States",
       videoSubtitleRegionCn: "Mainland China",
@@ -3387,6 +3400,9 @@ twpConfig.onReady(function () {
       videoSubtitleSiteDescHulu: "Hulu WebVTT subtitle responses.",
       videoSubtitleSiteDescTed: "TED HTML5 text tracks.",
       videoSubtitleSiteDescKhanAcademy: "Khan Academy HTML5 text tracks.",
+      videoSubtitleSiteDescTeams: "Microsoft Teams web meeting captions (live captions panel).",
+      videoSubtitleSiteDescZoom: "Zoom web meeting live transcription captions.",
+      videoSubtitleSiteDescGoogleMeet: "Google Meet live captions.",
       videoSubtitleSiteDescGeneric: "Any other site with readable HTML5 <track> subtitles.",
     };
     function siteText(key) {
@@ -3395,7 +3411,9 @@ twpConfig.onReady(function () {
 
     const supportedSitesBody = $("#videoSubtitleSupportedSitesBody");
     const siteOverridesList = $("#videoSubtitleSiteOverridesList");
-    const siteOverrideSites = listSupportedSitesDetailed().filter((site) => !site.generic && site.id !== "youtube");
+    const siteOverrideSites = listSupportedSitesDetailed().filter(
+      (site) => !site.generic && site.id !== "youtube" && site.strategy !== "meeting"
+    );
 
     function renderSupportedSitesTable() {
       if (!supportedSitesBody) return;
