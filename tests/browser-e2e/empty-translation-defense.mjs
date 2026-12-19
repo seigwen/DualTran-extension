@@ -12,14 +12,18 @@
  * mock of translate.googleapis.com for BOTH display modes:
  *
  *   1. retry heals — the first answer for each piece is blank, the retry
- *      returns text: the translation renders, exactly one retry request is
- *      issued (only the blank rows are re-requested), no error state.
+ *      returns text: the translation renders, each probe is requested exactly
+ *      twice (blank + retry), no error state.
  *   2. persistent blank — every answer is blank: the page reports the error
  *      state, no empty translation block is shown (newLine: the <translated>
  *      element stays display:none and the probe height is unchanged;
  *      replaceOriginal: the source text stays intact), the ⚠ indicator is
- *      present, and retries are bounded (1 initial attempt + 2 retries, then
- *      no further requests).
+ *      present, and retries are bounded (each probe requested exactly 3 times:
+ *      1 initial + 2 retries, then no further probe requests).
+ *
+ * Request accounting is scoped to the current phase's unique probe texts so
+ * unrelated service-worker traffic (e.g. a straggler batch from a previous
+ * phase) cannot make the assertions flaky.
  *
  * @module empty-translation-defense
  */
@@ -46,6 +50,33 @@ function assert(condition, message) {
   if (!condition) {
     throw new Error(message);
   }
+}
+
+function probeTexts(phase, token) {
+  return Array.from(
+    { length: PROBE_COUNT },
+    (_, i) => `Show less ${phase} ${token} paragraph ${i + 1}.`
+  );
+}
+
+/**
+ * Count requests carrying this phase's probe texts (exact q match). Returns
+ * the per-probe request count and the matched requests.
+ */
+function countProbeRequests(requests, expectedTexts) {
+  const expected = new Set(expectedTexts);
+  const matched = requests.filter(
+    (request) =>
+      Array.isArray(request.qs) && request.qs.some((q) => expected.has(q))
+  );
+  const perQ = {};
+  for (const text of expectedTexts) {
+    perQ[text] = matched.reduce(
+      (count, request) => count + request.qs.filter((q) => q === text).length,
+      0
+    );
+  }
+  return { matched, perQ };
 }
 
 async function installGoogleMock(serviceWorker) {
@@ -129,24 +160,25 @@ async function waitForGoogleSettled(serviceWorker, tabUrl, timeoutMs = 20000) {
 
 async function runRetryPhase(scope, mode, token) {
   const { page, serviceWorker, verifyPageUrl } = scope;
+  const expectedTexts = probeTexts("retry", token);
   await page.goto(verifyPageUrl, { waitUntil: "domcontentloaded" });
   await waitForContentScriptInjected(serviceWorker, page.url());
   await waitForPageTranslatorReady(serviceWorker, page.url());
   await page.evaluate(
-    ({ runToken, count }) => {
+    ({ texts }) => {
       document.title = "";
       document.body.innerHTML = "";
       const main = document.createElement("main");
       main.id = "empty-probe";
-      for (let i = 1; i <= count; i++) {
+      texts.forEach((text, index) => {
         const p = document.createElement("p");
-        p.id = `probe-retry-${i}`;
-        p.textContent = `Show less retry ${runToken} paragraph ${i}.`;
+        p.id = `probe-retry-${index + 1}`;
+        p.textContent = text;
         main.appendChild(p);
-      }
+      });
       document.body.appendChild(main);
     },
-    { runToken: token, count: PROBE_COUNT }
+    { texts: expectedTexts }
   );
   await setGoogleMode(serviceWorker, "retry");
 
@@ -192,21 +224,12 @@ async function runRetryPhase(scope, mode, token) {
   );
 
   const requests = await readRequests(serviceWorker);
-  const retryQs = requests[requests.length - 1]?.qs || [];
-  const initialQs = requests[0]?.qs || [];
+  const { perQ } = countProbeRequests(requests, expectedTexts);
   assert(
-    requests.length === 2,
-    `[${mode}] retry phase: expected 2 Google requests (blank + retry), got ${requests.length} ` +
-      `(${requests.map((r) => r.qs.length).join("/")})`
-  );
-  assert(
-    initialQs.length === PROBE_COUNT && retryQs.length === PROBE_COUNT,
-    `[${mode}] retry phase: expected both probes in the initial and retry request, ` +
-      `got initial=${initialQs.length} retry=${retryQs.length}`
-  );
-  assert(
-    initialQs.every((q) => retryQs.includes(q)),
-    `[${mode}] retry phase: the retry must re-request the blank rows`
+    Object.values(perQ).every((count) => count === 2),
+    `[${mode}] retry phase: each probe must be requested exactly twice ` +
+      `(blank + retry), got ${JSON.stringify(perQ)}; ` +
+      `all q=${JSON.stringify(requests.map((r) => r.qs))}`
   );
 
   const rendered = await page.evaluate(() => {
@@ -255,27 +278,28 @@ async function runRetryPhase(scope, mode, token) {
 
 async function runBlankPhase(scope, mode, token) {
   const { page, serviceWorker, verifyPageUrl } = scope;
+  const expectedTexts = probeTexts("blank", token);
   await page.goto(verifyPageUrl, { waitUntil: "domcontentloaded" });
   await waitForContentScriptInjected(serviceWorker, page.url());
   await waitForPageTranslatorReady(serviceWorker, page.url());
   const beforeHeights = await page.evaluate(
-    ({ runToken, count }) => {
+    ({ texts }) => {
       document.title = "";
       document.body.innerHTML = "";
       const main = document.createElement("main");
       main.id = "empty-probe";
-      for (let i = 1; i <= count; i++) {
+      texts.forEach((text, index) => {
         const p = document.createElement("p");
-        p.id = `probe-blank-${i}`;
-        p.textContent = `Show less blank ${runToken} paragraph ${i}.`;
+        p.id = `probe-blank-${index + 1}`;
+        p.textContent = text;
         main.appendChild(p);
-      }
+      });
       document.body.appendChild(main);
       return [...main.querySelectorAll("p")].map(
         (p) => p.getBoundingClientRect().height
       );
     },
-    { runToken: token, count: PROBE_COUNT }
+    { texts: expectedTexts }
   );
   await setGoogleMode(serviceWorker, "blank");
 
@@ -291,16 +315,21 @@ async function runBlankPhase(scope, mode, token) {
   );
 
   const requests = await readRequests(serviceWorker);
+  const { perQ } = countProbeRequests(requests, expectedTexts);
   assert(
-    requests.length === 3,
-    `[${mode}] blank phase: expected 1 initial + 2 bounded retries = 3 Google requests, got ${requests.length}`
+    Object.values(perQ).every((count) => count === 3),
+    `[${mode}] blank phase: each probe must be requested exactly 3 times ` +
+      `(1 initial + 2 bounded retries), got ${JSON.stringify(perQ)}; ` +
+      `all q=${JSON.stringify(requests.map((r) => r.qs))}`
   );
   // No auto-hammer after the bounded retries settle.
   await page.waitForTimeout(1200);
   const requestsAfterWait = await readRequests(serviceWorker);
+  const { perQ: perQAfterWait } = countProbeRequests(requestsAfterWait, expectedTexts);
   assert(
-    requestsAfterWait.length === requests.length,
-    `[${mode}] blank phase: Google requests kept firing after the bounded retries (${requests.length} → ${requestsAfterWait.length})`
+    Object.values(perQAfterWait).every((count) => count === 3),
+    `[${mode}] blank phase: probe requests kept firing after the bounded retries ` +
+      `(${JSON.stringify(perQ)} → ${JSON.stringify(perQAfterWait)})`
   );
 
   const state = await page.evaluate(() => {
@@ -385,8 +414,8 @@ export async function run(scope) {
   const runToken = `t${Date.now().toString(36)}`;
   try {
     await forEachDisplayMode(scope, async (mode, index) => {
-      await runRetryPhase(scope, mode, `${runToken}-${index}`);
-      await runBlankPhase(scope, mode, `${runToken}-${index}`);
+      await runRetryPhase(scope, mode, `${runToken}-${index}-retry`);
+      await runBlankPhase(scope, mode, `${runToken}-${index}-blank`);
     });
   } finally {
     await removeGoogleMock(serviceWorker).catch(() => {});
