@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // plan 59: the shared engine modules injected into the instrumented source below.
 // Static import = one singleton shared by every cell of this file; the instrumented
 // translationService re-assigns serviceRuntime.cache on each import.
-import { Service as CoreService, serviceRuntime as coreServiceRuntime } from "../../src/core/engines/serviceBase.js";
+import { EMPTY_RESULT_MAX_RETRIES, Service as CoreService, serviceRuntime as coreServiceRuntime } from "../../src/core/engines/serviceBase.js";
 import { Utils as CoreUtils } from "../../src/core/engines/utils.js";
 import { googleService as coreGoogleService } from "../../src/core/engines/google.js";
 
@@ -467,6 +467,129 @@ describe("translationService", () => {
 
       expect(result).toEqual([[""]]);
       expect(mockState.translationCacheSetMock).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("empty translation results (GitHub #259)", () => {
+    it("translateRequestGroup retries a blank batch row and heals it, re-requesting only the blank row", async () => {
+      const translationService = await importActualTranslationService();
+      mockState.fetchMock
+        .mockResolvedValueOnce(createFetchResponse(["Bonjour", ""]))
+        .mockResolvedValueOnce(createFetchResponse(["Afficher moins"]));
+
+      const { rows, outcomes } = await translationService.translateHTMLDetailed(
+        "google",
+        "auto",
+        "fr",
+        [["Hello"], ["Show less"]]
+      );
+
+      expect(rows).toEqual([["Bonjour"], ["Afficher moins"]]);
+      expect(outcomes.map((o) => o.status)).toEqual(["complete", "complete"]);
+      expect(mockState.fetchMock).toHaveBeenCalledTimes(2);
+      const firstBody = new URLSearchParams(mockState.fetchMock.mock.calls[0][1].body);
+      const retryBody = new URLSearchParams(mockState.fetchMock.mock.calls[1][1].body);
+      expect(firstBody.getAll("q")).toEqual(["Hello", "Show less"]);
+      expect(retryBody.getAll("q")).toEqual(["Show less"]);
+      expect(mockState.translationCacheSetMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("fails a row that stays blank after the bounded retries without caching it", async () => {
+      const translationService = await importActualTranslationService();
+      expect(EMPTY_RESULT_MAX_RETRIES).toBe(2);
+      for (let i = 0; i < 1 + EMPTY_RESULT_MAX_RETRIES; i++) {
+        mockState.fetchMock.mockResolvedValueOnce(createFetchResponse([""]));
+      }
+
+      const { rows, outcomes } = await translationService.translateHTMLDetailed(
+        "google",
+        "auto",
+        "fr",
+        [["Show less"]]
+      );
+
+      expect(mockState.fetchMock).toHaveBeenCalledTimes(1 + EMPTY_RESULT_MAX_RETRIES);
+      expect(rows).toEqual([[""]]);
+      expect(outcomes[0].status).toBe("error");
+      expect(outcomes[0].errorCode).toBe("bad_response");
+      expect(outcomes[0].error.message).toMatch(/empty translation result/i);
+      expect(outcomes[0].translatedText).toBeNull();
+      expect(mockState.translationCacheSetMock).not.toHaveBeenCalled();
+    });
+
+    it("keeps completed rows when the blank-row retry fails", async () => {
+      const translationService = await importActualTranslationService();
+      mockState.fetchMock
+        .mockResolvedValueOnce(createFetchResponse(["Bonjour", ""]))
+        .mockResolvedValueOnce(
+          createFetchResponse("rate limited", { status: 429, statusText: "Too Many Requests" })
+        );
+
+      const { rows, outcomes } = await translationService.translateHTMLDetailed(
+        "google",
+        "auto",
+        "fr",
+        [["Hello"], ["Show less"]]
+      );
+
+      expect(rows[0]).toEqual(["Bonjour"]);
+      expect(outcomes[0].status).toBe("complete");
+      expect(outcomes[1].status).toBe("error");
+      expect(outcomes[1].errorCode).toBe("rate_limited");
+      expect(mockState.translationCacheSetMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not treat a blank source row as a blank-result failure", async () => {
+      const translationService = await importActualTranslationService();
+      mockState.fetchMock.mockResolvedValueOnce(createFetchResponse([""]));
+
+      const { rows, outcomes } = await translationService.translateHTMLDetailed(
+        "google",
+        "auto",
+        "fr",
+        [[""]]
+      );
+
+      expect(mockState.fetchMock).toHaveBeenCalledTimes(1);
+      expect(rows).toEqual([[""]]);
+      expect(outcomes[0].status).toBe("complete");
+    });
+
+    it("retries and fails blank rows on the legacy client=gtx transport too", async () => {
+      const translationService = await importTestableTranslationService();
+      coreServiceRuntime.googleTransport = "legacy";
+      mockState.fetchMock
+        .mockResolvedValueOnce(createFetchResponse([[[""]], null, "en"]))
+        .mockResolvedValueOnce(createFetchResponse([[["Afficher moins"]], null, "en"]));
+
+      const { rows, outcomes } = await translationService.translateHTMLDetailed(
+        "google",
+        "auto",
+        "fr",
+        [["Legacy blank row probe"]]
+      );
+
+      expect(rows).toEqual([["Afficher moins"]]);
+      expect(outcomes[0].status).toBe("complete");
+      expect(mockState.fetchMock).toHaveBeenCalledTimes(2);
+    });
+
+    it("translateSingleTextDetailed reports a persisted blank result as an error", async () => {
+      const translationService = await importActualTranslationService();
+      for (let i = 0; i < 1 + EMPTY_RESULT_MAX_RETRIES; i++) {
+        mockState.fetchMock.mockResolvedValueOnce(createFetchResponse([""]));
+      }
+
+      const { result, outcome } = await translationService.translateSingleTextDetailed(
+        "google",
+        "en",
+        "fr",
+        "Show less"
+      );
+
+      expect(result).toBe("");
+      expect(outcome.status).toBe("error");
+      expect(outcome.errorCode).toBe("bad_response");
     });
   });
 

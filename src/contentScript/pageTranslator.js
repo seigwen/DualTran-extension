@@ -33,6 +33,7 @@ console.log("pageTranslator.js is running")
 import twpLang from "../lib/languages.js"
 import twpConfig from "../lib/config.js"
 import { getObserverRoot } from "../lib/dom.js"
+import { isBlankTranslationFailure } from "../core/engines/translationErrors.js"
 import { createProviderRegistry, BUILT_IN_PROVIDERS } from "../lib/ai/providerRegistry.js"
 import platformInfo from "../lib/platformInfo.js"
 
@@ -4270,8 +4271,16 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       const ati = attributesToTranslateNow[i];
       // Plan 118 / P3: an engine failure must leave the site's original
       // attribute untouched. Do not write, show ⚠, and report the failure.
-      if (outcomes && outcomes[i]?.status === "error") {
-        const errorText = outcomes[i].errorMessage || "";
+      // Page-level defense (#259): a blank result is a failure even when the
+      // outcome claims success.
+      const blankResult = isBlankTranslationFailure(
+        typeof ati.original === "string" ? ati.original : "",
+        typeof results[i] === "string" ? results[i] : ""
+      );
+      if ((outcomes && outcomes[i]?.status === "error") || blankResult) {
+        const errorText =
+          outcomes?.[i]?.errorMessage ||
+          (blankResult ? "Empty translation result" : "");
         failures.push({ ati, errorText });
         setBlockTranslationIndicator(ati.node, "google", "error", errorText || "Translation error");
         continue;
@@ -4522,13 +4531,33 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       const outcome = outcomes ? outcomes[k] : null;
 
       // Plan 118 / P3: an engine-reported failure is NOT an empty translation.
-      if (outcome?.status === "error" || !Array.isArray(results[k])) {
+      // Page-level defense (#259): even if the engine/outcome claims success,
+      // a blank translation of a non-blank source must never be rendered as a
+      // translation block (Google intermittently answers HTTP 200 with "").
+      const row = array2d[k] || [];
+      const rowIsBlankTranslation =
+        Array.isArray(results[k]) &&
+        isBlankTranslationFailure(
+          row.join("\n"),
+          results[k]
+            .map((part) => (typeof part === "string" ? part : ""))
+            .join("")
+        );
+      if (
+        outcome?.status === "error" ||
+        !Array.isArray(results[k]) ||
+        rowIsBlankTranslation
+      ) {
         failedCount++;
         if (!firstErrorMessage) {
-          firstErrorMessage = outcome?.errorMessage || "";
+          firstErrorMessage =
+            outcome?.errorMessage ||
+            (rowIsBlankTranslation ? "Empty translation result" : "");
         }
-        if (!firstErrorCode && outcome?.errorCode) {
-          firstErrorCode = outcome.errorCode;
+        if (!firstErrorCode) {
+          firstErrorCode =
+            outcome?.errorCode ||
+            (rowIsBlankTranslation ? "bad_response" : "");
         }
         if (firstRetryAfterMs === null && outcome?.retryAfterMs != null) {
           firstRetryAfterMs = outcome.retryAfterMs;
@@ -4541,11 +4570,13 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
             Date.now() + retryAfterMs
           );
         }
-        markPieceGoogleFailure(ptt, outcome?.errorMessage || "");
+        markPieceGoogleFailure(
+          ptt,
+          outcome?.errorMessage ||
+            (rowIsBlankTranslation ? "Empty translation result" : "")
+        );
         continue;
       }
-
-      const row = array2d[k] || [];
       let stale = false;
       if (ptt.nodes) {
         for (let j = 0; j < ptt.nodes.length; j++) {

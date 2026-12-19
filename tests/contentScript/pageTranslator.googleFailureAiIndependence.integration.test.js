@@ -456,4 +456,24 @@ describe("Google empty result must not disable AI translation", () => {
     expect(failures).toHaveLength(1);
     expect(failures[0].errorText).toContain("429");
   });
+
+  it("attribute blank result is a failure even when the outcome claims complete (page-level defense)", () => {
+    const node = document.createElement("div");
+    node.setAttribute("title", "Gamma attribute text");
+    document.body.appendChild(node);
+
+    const attrs = [
+      { node, attrName: "title", original: "Gamma attribute text", isTranslated: true },
+    ];
+
+    const failures = pageTranslator._translateAttributes(
+      attrs,
+      [""],
+      [{ status: "complete" }]
+    );
+
+    expect(node.getAttribute("title")).toBe("Gamma attribute text");
+    expect(failures).toHaveLength(1);
+    expect(failures[0].errorText).toMatch(/empty translation result/i);
+  });
 });

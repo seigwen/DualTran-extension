@@ -9,6 +9,7 @@ import {
   RateLimitError,
   TranslationHttpError,
   classifyHttpFailure,
+  isBlankTranslationFailure,
   looksLikeAntiBotPage,
   parseRetryAfter,
 } from "../../src/core/engines/translationErrors.js";
@@ -127,5 +128,21 @@ describe("translationErrors", () => {
     expect(error).toBeInstanceOf(TranslationHttpError);
     expect(error.code).toBe("http_error");
     expect(error.httpStatus).toBe(403);
+  });
+});
+
+describe("blank translation results (GitHub #259)", () => {
+  it("treats a blank translation of a non-blank source as a failure", () => {
+    expect(isBlankTranslationFailure("Show less", "")).toBe(true);
+    expect(isBlankTranslationFailure("Show less", " \n\t ")).toBe(true);
+    expect(isBlankTranslationFailure("Show less", undefined)).toBe(true);
+    expect(isBlankTranslationFailure("&amp;", "")).toBe(true);
+  });
+
+  it("keeps real translations and blank-source rows as non-failures", () => {
+    expect(isBlankTranslationFailure("Show less", "Afficher moins")).toBe(false);
+    expect(isBlankTranslationFailure("", "")).toBe(false);
+    expect(isBlankTranslationFailure("   ", "  ")).toBe(false);
+    expect(isBlankTranslationFailure(undefined, "")).toBe(false);
   });
 });

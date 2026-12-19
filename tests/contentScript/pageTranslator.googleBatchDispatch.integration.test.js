@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { JSDOM } from "jsdom";
+import { getBlockState } from "../../src/contentScript/singletonBtnGroup.js";
 
 const { configValues, sendMessageMock, toastMock } = vi.hoisted(() => ({
   configValues: {
@@ -402,6 +403,72 @@ describe("Google batch dispatch", () => {
 
     await new Promise((resolve) => setTimeout(resolve, 900));
     expect(googleCallCount).toBe(callsAtAbort);
+    expect(toastMock).toHaveBeenCalled();
+  });
+});
+
+describe("blank Google results never render as empty translations (#259) — applyGoogleBatchResults guard", () => {
+  function installBlankGoogleResponder() {
+    sendMessageMock.mockImplementation((payload, callback) => {
+      if (payload?.action === "getTabHostName") {
+        callback?.("example.com");
+        return;
+      }
+      if (payload?.action === "translateHTMLDetailed") {
+        const sourceArray2d = payload.sourceArray2d || [];
+        const results = sourceArray2d.map(() => [""]);
+        const outcomes = results.map((_, i) => ({
+          status: "complete",
+          errorMessage: "",
+          errorCode: null,
+          retryAfterMs: null,
+          originalText: (sourceArray2d[i] || []).join("\n\n\n"),
+          translatedText: "",
+          detectedLanguage: "en",
+        }));
+        callback?.({ results, outcomes });
+        return;
+      }
+      callback?.(undefined);
+    });
+  }
+
+  it("newLine: a blank row is treated as a failure even when the outcome claims complete", async () => {
+    installBlankGoogleResponder();
+    const p = document.createElement("p");
+    p.textContent = "Show less";
+    document.body.appendChild(p);
+    const states = [];
+    pageTranslator.onPageRenderStateChange((state) => states.push(state));
+
+    pageTranslator.translatePage("fr");
+
+    await vi.waitFor(() => expect(states).toContain("error"), { timeout: 5000 });
+    const translated = p.querySelector(":scope > translated");
+    expect(translated).not.toBeNull();
+    expect(translated.style.display).toBe("none");
+    expect(translated.querySelector(".dualtran-google")?.textContent || "").toBe("");
+    expect(getBlockState(translated).googleBtnState).toBe("error");
+    expect(p.textContent).toContain("Show less");
+    expect(toastMock).toHaveBeenCalled();
+  });
+
+  it("replaceOriginal: a blank row is a failure and never clears the source text", async () => {
+    configValues.whereToDisplayTranslatedText = "replaceOriginal";
+    installBlankGoogleResponder();
+    const p = document.createElement("p");
+    const textNode = document.createTextNode("Show less");
+    p.appendChild(textNode);
+    document.body.appendChild(p);
+    const states = [];
+    pageTranslator.onPageRenderStateChange((state) => states.push(state));
+
+    pageTranslator.translatePage("fr");
+
+    await vi.waitFor(() => expect(states).toContain("error"), { timeout: 5000 });
+    expect(textNode.textContent).toBe("Show less");
+    expect(p.textContent).toContain("Show less");
+    expect(getBlockState(p).googleBtnState).toBe("error");
     expect(toastMock).toHaveBeenCalled();
   });
 });

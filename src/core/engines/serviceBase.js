@@ -18,8 +18,16 @@ import {
   TimeoutError,
   TranslationError,
   classifyHttpFailure,
+  isBlankTranslationFailure,
   looksLikeAntiBotPage,
 } from "./translationErrors.js";
+
+/**
+ * How many times a blank row (blank translation for a non-blank source) is
+ * re-requested before it becomes an error outcome. Bounded on purpose: the
+ * page must never auto-hammer a degraded endpoint.
+ */
+export const EMPTY_RESULT_MAX_RETRIES = 2;
 
 /** Host-injected runtime. The extension wires it in src/background/translationService.js. */
 export const serviceRuntime = {
@@ -424,7 +432,9 @@ export class Service {
    * Plan 118 / P3: `translate()` used to collapse every failure into empty
    * strings, so the page could not distinguish "translated to empty" from
    * "request failed". This variant keeps the per-row status/error alongside
-   * the rows; `translate()` remains the compatibility wrapper.
+   * the rows; `translate()` remains the compatibility wrapper. A blank
+   * translation of a non-blank source is an error outcome (retried a bounded
+   * number of times first) — see `translateRequestGroup` / GitHub #259.
    */
   async translateWithOutcomes(
     sourceLanguage,
@@ -445,51 +455,13 @@ export class Service {
     // Dispatch all requests
     for (const request of requests) {
       promises.push(
-        this.makeRequest(sourceLanguage, targetLanguage, request)
-          .then((response) => {
-
-            // Parse response to get results
-            const results = this.cbParseResponse(response, request.length);
-
-            for (const idx in request) {
-              const result = results[idx];
-              if (!result || typeof result.text !== "string") {
-                throw new Error(
-                  `[${this.serviceName}] Missing translation result for request index ${idx}. Parsed results: ${Array.isArray(results) ? results.length : "non-array"}`
-                );
-              }
-              this.cbTransformResponse(result.text, dontSortResults); // just to generate error
-              const transInfo = request[idx];
-              transInfo.detectedLanguage = result.detectedLanguage || "und";
-              transInfo.translatedText = result.text;
-              transInfo.status = "complete";
-
-              if (
-                dontSaveInPersistentCache === false &&
-                transInfo.translatedText &&
-                serviceRuntime.cache
-              ) {
-                serviceRuntime.cache.set(
-                  this.serviceName,
-                  sourceLanguage,
-                  targetLanguage,
-                  transInfo.originalText,
-                  transInfo.translatedText,
-                  transInfo.detectedLanguage
-                );
-              }
-            }
-          })
-          .catch((e) => {
-            console.error(e);
-            for (const transInfo of request) {
-              transInfo.status = "error";
-              // plan 61: keep the failure cause for host-facing failure surfaces
-              // (translateGoogle throws on it; the extension reads only `status`).
-              transInfo.error = e;
-              //this.translationsInProgress.delete([sourceLanguage, targetLanguage, transInfo.originalText])
-            }
-          })
+        this.translateRequestGroup(
+          sourceLanguage,
+          targetLanguage,
+          request,
+          dontSaveInPersistentCache,
+          dontSortResults
+        )
       );
     }
     await Promise.all(
@@ -514,6 +486,107 @@ export class Service {
       detectedLanguage: transInfo.detectedLanguage,
     }));
     return { rows, outcomes };
+  }
+
+  /**
+   * Translate one HTTP request group and record per-row outcomes.
+   *
+   * A blank translation of a non-blank source is an engine failure, never a
+   * successful empty translation (Google intermittently answers HTTP 200 with
+   * an empty row, GitHub #259). Blank rows are retried up to
+   * EMPTY_RESULT_MAX_RETRIES times — only those rows are re-requested — and a
+   * row that stays blank becomes an error outcome (`bad_response`), so the
+   * page never renders an empty translation block.
+   *
+   * @param {string} sourceLanguage
+   * @param {string} targetLanguage
+   * @param {Array<TranslationInfo>} request
+   * @param {boolean} dontSaveInPersistentCache
+   * @param {boolean} dontSortResults
+   * @returns {Promise<void>}
+   */
+  async translateRequestGroup(
+    sourceLanguage,
+    targetLanguage,
+    request,
+    dontSaveInPersistentCache,
+    dontSortResults
+  ) {
+    /** @type {Array<TranslationInfo>} */
+    let pending = request;
+    let emptyRetries = 0;
+
+    while (pending.length > 0) {
+      /** @type {Array<TranslationInfo>} */
+      const blankRows = [];
+
+      try {
+        const response = await this.makeRequest(
+          sourceLanguage,
+          targetLanguage,
+          pending
+        );
+        const results = this.cbParseResponse(response, pending.length);
+
+        for (let idx = 0; idx < pending.length; idx++) {
+          const transInfo = pending[idx];
+          const result = results[idx];
+          if (!result || typeof result.text !== "string") {
+            throw new Error(
+              `[${this.serviceName}] Missing translation result for request index ${idx}. Parsed results: ${Array.isArray(results) ? results.length : "non-array"}`
+            );
+          }
+          this.cbTransformResponse(result.text, dontSortResults); // just to generate error
+
+          if (isBlankTranslationFailure(transInfo.originalText, result.text)) {
+            if (emptyRetries < EMPTY_RESULT_MAX_RETRIES) {
+              blankRows.push(transInfo);
+            } else {
+              transInfo.status = "error";
+              // plan 61: keep the failure cause for host-facing failure surfaces
+              // (translateGoogle throws on it; the extension reads `status`/`errorCode`).
+              transInfo.error = new BadResponseError(
+                `[${this.serviceName}] Empty translation result for non-empty source text`
+              );
+            }
+            continue;
+          }
+
+          transInfo.detectedLanguage = result.detectedLanguage || "und";
+          transInfo.translatedText = result.text;
+          transInfo.status = "complete";
+
+          if (
+            dontSaveInPersistentCache === false &&
+            transInfo.translatedText &&
+            serviceRuntime.cache
+          ) {
+            serviceRuntime.cache.set(
+              this.serviceName,
+              sourceLanguage,
+              targetLanguage,
+              transInfo.originalText,
+              transInfo.translatedText,
+              transInfo.detectedLanguage
+            );
+          }
+        }
+      } catch (e) {
+        console.error(e);
+        for (const transInfo of pending) {
+          transInfo.status = "error";
+          // plan 61: keep the failure cause for host-facing failure surfaces
+          // (translateGoogle throws on it; the extension reads only `status`).
+          transInfo.error = e;
+          //this.translationsInProgress.delete([sourceLanguage, targetLanguage, transInfo.originalText])
+        }
+        return;
+      }
+
+      if (blankRows.length === 0) return;
+      emptyRetries++;
+      pending = blankRows;
+    }
   }
 
   /**
