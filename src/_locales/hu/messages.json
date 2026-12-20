@@ -1617,6 +1617,10 @@
     },
     "description": "Floating entry button status while page images are being translated"
   },
+  "imageEntryNoImages": {
+    "message": "Nem található fordítható kép ezen az oldalon",
+    "description": "Toast shown when the manga entry button finds no translatable images on the page"
+  },
   "imageToolsTranslate": {
     "message": "Kép lefordítása",
     "description": "Image quick button: translate this image"

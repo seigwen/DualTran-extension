@@ -383,8 +383,11 @@ describe("imageTranslation controller — site rules, canvas and background targ
       { imageAutoAdaptRules: [rule] },
       { now: () => now, MutationObserverImpl: null }
     );
+    const first = makeImg();
+    document.body.appendChild(first);
     controller.translatePageImages();
-    await flush();
+    await flush(40);
+    expect(controller.getState(first)).toBe("translated");
     const img = makeImg();
     document.body.appendChild(img);
     next.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -496,6 +499,153 @@ describe("imageTranslation controller — site rules, canvas and background targ
     controller.translatePageImages();
     await flush(40);
     expect(controller.getState(img)).toBe("translated");
+  });
+
+  function createMangadexReader() {
+    const nav = document.createElement("nav");
+    nav.className = "reader";
+    const logo = makeImg({ src: "https://mangadex.org/img/logo", w: 300, h: 75 });
+    nav.appendChild(logo);
+    const chapter = document.createElement("div");
+    chapter.className = "md--reader-chapter";
+    const pages = document.createElement("div");
+    pages.className = "md--reader-pages";
+    const images = [0, 1, 2].map((index) => {
+      const page = document.createElement("div");
+      page.className = "md--page";
+      const img = makeImg({
+        src: `blob:https://mangadex.org/chapter-page-${index}`,
+        w: 480,
+        h: 320,
+      });
+      page.appendChild(img);
+      pages.appendChild(page);
+      return img;
+    });
+    chapter.appendChild(pages);
+    document.body.append(nav, chapter);
+    return { logo, images, pages };
+  }
+
+  it("translates MangaDex blob: chapter images on the first page scan (DUAA-45)", async () => {
+    const { logo, images } = createMangadexReader();
+    const blobs = {
+      "blob:https://mangadex.org/chapter-page-0": "QUJD",
+      "blob:https://mangadex.org/chapter-page-1": "QUJF",
+      "blob:https://mangadex.org/chapter-page-2": "QUJG",
+    };
+    const readLocalImage = vi.fn(async ({ url }) => ({
+      ok: true,
+      base64: blobs[url] || "QUJD",
+      mediaType: "image/png",
+    }));
+    const { deps, controller } = setup("mangadex.org", {}, { readLocalImage });
+    expect(controller.getSiteRule()).toMatchObject({ source: "builtin", siteId: "mangadex" });
+    controller.translatePageImages();
+    await flush(80);
+    expect(controller.getPageStats()).toMatchObject({ total: 3, done: 3, errors: 0 });
+    for (const img of images) {
+      expect(controller.getState(img)).toBe("translated");
+    }
+    expect(controller.getState(logo)).toBe("original");
+    expect(deps.translateVision).toHaveBeenCalledTimes(3);
+    expect(deps.fetchImage).not.toHaveBeenCalled();
+    expect(readLocalImage).toHaveBeenCalledWith({
+      url: "blob:https://mangadex.org/chapter-page-0",
+    });
+    expect(document.querySelectorAll("img.dualtran-img-translated")).toHaveLength(3);
+  });
+
+  it("only re-translates MangaDex images that match the site selectors on mutation/insertion", async () => {
+    const { images } = createMangadexReader();
+    const outside = makeImg({
+      src: "blob:https://mangadex.org/outside-large",
+      w: 480,
+      h: 320,
+    });
+    document.body.appendChild(outside);
+    const readLocalImage = vi.fn(async () => ({
+      ok: true,
+      base64: "QUJD",
+      mediaType: "image/png",
+    }));
+    const { controller } = setup("mangadex.org", {}, { readLocalImage });
+    controller.translatePageImages();
+    await flush(80);
+    expect(controller.getPageState()).toBe("translated");
+    expect(controller.getState(images[0])).toBe("translated");
+    expect(controller.getState(outside)).toBe("original");
+
+    // MangaDex flips page visibility via the style attribute (ArrowRight);
+    // the attribute branch must not translate images outside the site rule.
+    outside.setAttribute("style", "display: block; opacity: 1");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await flush(40);
+    expect(controller.getState(outside)).toBe("original");
+
+    // An inserted large image outside the reader must stay untouched too.
+    const added = makeImg({
+      src: "blob:https://mangadex.org/inserted-large",
+      w: 480,
+      h: 320,
+    });
+    document.body.appendChild(added);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await flush(40);
+    expect(controller.getState(added)).toBe("original");
+    expect(document.querySelectorAll("img.dualtran-img-translated")).toHaveLength(3);
+  });
+
+  it("adopts images already translated via the quick button when page mode starts", async () => {
+    const img = makeImg({ src: "data:image/png;base64,QUJD" });
+    document.body.appendChild(img);
+    const { controller } = setup("www.pixiv.net");
+    await controller.translateImage(img);
+    await flush(40);
+    expect(controller.getState(img)).toBe("translated");
+    expect(controller.getPageState()).toBe("original");
+    controller.translatePageImages();
+    await flush(40);
+    expect(controller.getPageState()).toBe("translated");
+    expect(controller.getState(img)).toBe("translated");
+    const button = document
+      .getElementById("dualtran-image-entry-host")
+      .shadowRoot.getElementById("dualtran-image-entry-btn");
+    expect(button.getAttribute("data-state")).toBe("translated");
+  });
+
+  it("keeps the entry button original and hints when no manga images are found (DUAA-45)", async () => {
+    const nav = document.createElement("nav");
+    nav.className = "reader";
+    const logo = makeImg({ src: "https://mangadex.org/img/logo", w: 300, h: 75 });
+    nav.appendChild(logo);
+    document.body.appendChild(nav);
+    const { deps, controller } = setup("mangadex.org");
+    controller.translatePageImages();
+    await flush(40);
+    expect(controller.getPageState()).toBe("original");
+    expect(controller.getPageStats()).toMatchObject({ total: 0, done: 0 });
+    expect(deps.showToast).toHaveBeenCalledWith("imageEntryNoImages");
+    const button = document
+      .getElementById("dualtran-image-entry-host")
+      .shadowRoot.getElementById("dualtran-image-entry-btn");
+    expect(button.getAttribute("data-state")).toBe("original");
+
+    // The zero-candidate path must not leave an observer behind that would
+    // translate later insertions while the button still reads "original".
+    const pages = document.createElement("div");
+    pages.className = "md--reader-pages";
+    const late = makeImg({
+      src: "blob:https://mangadex.org/late-page",
+      w: 480,
+      h: 320,
+    });
+    pages.appendChild(late);
+    document.body.appendChild(pages);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await flush(40);
+    expect(controller.getState(late)).toBe("original");
+    expect(deps.translateVision).not.toHaveBeenCalled();
   });
 });
 
@@ -625,6 +775,101 @@ describe("imageTranslation controller — persistent cache (P2)", () => {
     await flush();
     expect(failing.controller.getState(img2)).toBe("translated");
     expect(failing.deps.translateVision).toHaveBeenCalledTimes(1);
+  });
+
+  it("re-translates restored MangaDex blob: chapters from cache with zero new vision requests", async () => {
+    const sharedMap = new Map();
+    const readLocalImage = vi.fn(async ({ url }) => ({
+      ok: true,
+      base64: url.endsWith("-0") ? "QUJD" : url.endsWith("-1") ? "QUJF" : "QUJG",
+      mediaType: "image/png",
+    }));
+    const first = setupCache(
+      {},
+      {
+        hostname: "mangadex.org",
+        readLocalImage,
+        fetchImage: vi.fn(async () => ({ ok: false, error: "fetch_failed" })),
+      },
+      sharedMap
+    );
+    const chapter = document.createElement("div");
+    chapter.className = "md--reader-chapter";
+    const pages = document.createElement("div");
+    pages.className = "md--reader-pages";
+    chapter.appendChild(pages);
+    const images = [0, 1, 2].map((index) => {
+      const page = document.createElement("div");
+      page.className = "md--page";
+      const img = makeImg({
+        src: `blob:https://mangadex.org/chapter-page-${index}`,
+        w: 480,
+        h: 320,
+      });
+      page.appendChild(img);
+      pages.appendChild(page);
+      return img;
+    });
+    document.body.appendChild(chapter);
+
+    first.controller.translatePageImages();
+    await flush(120);
+    expect(first.controller.getPageState()).toBe("translated");
+    for (const img of images) {
+      expect(first.controller.getState(img)).toBe("translated");
+    }
+    expect(first.deps.translateVision).toHaveBeenCalledTimes(3);
+    expect(sharedMap.size).toBe(3);
+
+    first.controller.restorePageImages();
+    await flush();
+    expect(first.controller.getPageState()).toBe("original");
+    expect(document.querySelectorAll("img.dualtran-img-translated")).toHaveLength(0);
+
+    first.deps.translateVision.mockClear();
+    first.controller.handleRuntimeCommand({ action: "dualtranImageCommand", cmd: "translatePage" });
+    await flush(120);
+    expect(first.controller.getPageState()).toBe("translated");
+    expect(first.controller.getState(images[0])).toBe("translated");
+    expect(first.deps.translateVision).not.toHaveBeenCalled();
+    expect(document.querySelectorAll("img.dualtran-img-translated")).toHaveLength(3);
+    first.controller.destroy();
+
+    // A fresh page gets new blob URLs; the persistent cache is content-keyed
+    // so a reload still produces clones with zero vision requests.
+    document.body.innerHTML = "";
+    const second = setupCache(
+      {},
+      {
+        hostname: "mangadex.org",
+        readLocalImage,
+        fetchImage: vi.fn(async () => ({ ok: false, error: "fetch_failed" })),
+      },
+      sharedMap
+    );
+    const secondChapter = document.createElement("div");
+    secondChapter.className = "md--reader-chapter";
+    const secondPages = document.createElement("div");
+    secondPages.className = "md--reader-pages";
+    secondChapter.appendChild(secondPages);
+    const secondImages = [0, 1, 2].map((index) => {
+      const page = document.createElement("div");
+      page.className = "md--page";
+      const img = makeImg({
+        src: `blob:https://mangadex.org/reloaded-page-${index}`,
+        w: 480,
+        h: 320,
+      });
+      page.appendChild(img);
+      secondPages.appendChild(page);
+      return img;
+    });
+    document.body.appendChild(secondChapter);
+    second.controller.translatePageImages();
+    await flush(120);
+    expect(second.controller.getPageState()).toBe("translated");
+    expect(second.controller.getState(secondImages[0])).toBe("translated");
+    expect(second.deps.translateVision).not.toHaveBeenCalled();
   });
 });
 

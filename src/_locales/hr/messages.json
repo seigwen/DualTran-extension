@@ -1617,6 +1617,10 @@
     },
     "description": "Floating entry button status while page images are being translated"
   },
+  "imageEntryNoImages": {
+    "message": "Na ovoj stranici nema slika mange",
+    "description": "Toast shown when the manga entry button finds no translatable images on the page"
+  },
   "imageToolsTranslate": {
     "message": "Prevedi sliku",
     "description": "Image quick button: translate this image"

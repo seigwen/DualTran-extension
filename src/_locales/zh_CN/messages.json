@@ -1605,6 +1605,10 @@
     },
     "description": "Floating entry button status while page images are being translated"
   },
+  "imageEntryNoImages": {
+    "message": "此页面未找到可翻译的漫画图片",
+    "description": "Toast shown when the manga entry button finds no translatable images on the page"
+  },
   "imageToolsTranslate": {
     "message": "翻译图片",
     "description": "Image quick button: translate this image"

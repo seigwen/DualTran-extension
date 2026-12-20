@@ -717,6 +717,287 @@ export async function run(scope) {
     );
     console.log("[image-translation] 5. context-menu commands (image / page toggle) ✓");
 
+    // ── 5b. MangaDex blob: chapter reader (DUAA-45) ──────────────────────
+    const mangadexReaderHtml = `<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>MangaDex blob chapter fixture</title></head>
+  <body>
+    <nav class="reader"><img id="nav-logo" width="300" height="75" alt="MangaDex logo" /></nav>
+    <div class="md--reader-chapter">
+      <div class="md--reader-pages">
+        <div class="md--page"><img data-chapter-page="0" class="img sp limit-width limit-height mx-auto" width="480" height="320" alt="page 1" /></div>
+        <div class="md--page"><img data-chapter-page="1" class="img sp limit-width limit-height mx-auto" width="480" height="320" alt="page 2" style="display: none;" /></div>
+        <div class="md--page"><img data-chapter-page="2" class="img sp limit-width limit-height mx-auto" width="480" height="320" alt="page 3" style="display: none;" /></div>
+      </div>
+    </div>
+    <img id="reader-outside" width="480" height="320" alt="outside reader" />
+    <script>
+      (async function () {
+        async function makeBlob(w, h, color) {
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#111";
+          ctx.font = "48px sans-serif";
+          ctx.fillText("Hello", 24, Math.round(h / 2));
+          const blob = await new Promise(function (resolve) {
+            canvas.toBlob(resolve, "image/png");
+          });
+          return URL.createObjectURL(blob);
+        }
+        document.getElementById("nav-logo").src = await makeBlob(300, 75, "#2b6cb0");
+        const pages = Array.from(document.querySelectorAll("[data-chapter-page]"));
+        const colors = ["#3b82f6", "#f59e0b", "#10b981"];
+        for (let i = 0; i < pages.length; i += 1) {
+          pages[i].src = await makeBlob(480, 320, colors[i]);
+        }
+        document.getElementById("reader-outside").src = await makeBlob(480, 320, "#7c3aed");
+        document.body.setAttribute("data-mangadex-fixture", "ready");
+      })();
+    </script>
+  </body>
+</html>`;
+    const mangadexEmptyHtml = `<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>MangaDex empty fixture</title></head>
+  <body>
+    <nav class="reader"><img id="nav-logo" width="300" height="75" alt="MangaDex logo" /></nav>
+    <main class="md--reader-chapter"><p>No chapter pages.</p></main>
+    <script>
+      (async function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = 300;
+        canvas.height = 75;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#2b6cb0";
+        ctx.fillRect(0, 0, 300, 75);
+        const blob = await new Promise(function (resolve) {
+          canvas.toBlob(resolve, "image/png");
+        });
+        document.getElementById("nav-logo").src = URL.createObjectURL(blob);
+        document.body.setAttribute("data-mangadex-fixture", "ready");
+      })();
+    </script>
+  </body>
+</html>`;
+    await page.route("https://mangadex.org/**", (route) => {
+      const url = route.request().url();
+      if (url.endsWith("/dualtran-blob-fixture")) {
+        return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: mangadexReaderHtml });
+      }
+      if (url.endsWith("/dualtran-empty-fixture")) {
+        return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: mangadexEmptyHtml });
+      }
+      return route.fulfill({ status: 404, contentType: "text/plain", body: "not found" });
+    });
+    await page.goto("https://mangadex.org/chapter/dualtran-blob-fixture", { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () =>
+        document.body.getAttribute("data-mangadex-fixture") === "ready" &&
+        Array.from(document.querySelectorAll("[data-chapter-page]")).every(
+          (img) => img.complete && img.naturalWidth === 480 && img.naturalHeight === 320
+        ),
+      "mangadex blob chapter fixture ready"
+    );
+    await waitForPageState(
+      page,
+      () => Boolean(document.getElementById("dualtran-image-entry-host")),
+      "entry host appears on mangadex"
+    );
+    const mangadexInitial = await readImagePageState(page);
+    assert(mangadexInitial.entryState === "original", `mangadex: entry must start original, got ${mangadexInitial.entryState}`);
+
+    await resetMockRequestLog();
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => {
+        const clones = Array.from(document.querySelectorAll("img.dualtran-img-translated"));
+        const button = document
+          .getElementById("dualtran-image-entry-host")
+          ?.shadowRoot?.getElementById("dualtran-image-entry-btn");
+        return (
+          clones.length === 3 &&
+          clones.every((clone) => clone.naturalWidth === 480 && clone.naturalHeight === 320) &&
+          button?.getAttribute("data-state") === "translated"
+        );
+      },
+      "mangadex entry click translates all 3 blob chapter images",
+      null,
+      30000
+    );
+    const mangadexTranslated = await page.evaluate(() => {
+      const clones = Array.from(document.querySelectorAll("img.dualtran-img-translated"));
+      const outside = document.getElementById("reader-outside");
+      return {
+        clones: clones.length,
+        allBlob: clones.every((clone) => String(clone.getAttribute("src")).startsWith("blob:")),
+        allSized: clones.every((clone) => clone.naturalWidth === 480 && clone.naturalHeight === 320),
+        page0Hidden: document.querySelector('[data-chapter-page="0"]').style.display === "none",
+        outsideTranslated: outside.classList.contains("dualtran-img-translated"),
+        outsideHidden: outside.style.display === "none",
+      };
+    });
+    assert(mangadexTranslated.clones === 3, `mangadex: expected 3 clones, got ${mangadexTranslated.clones}`);
+    assert(mangadexTranslated.allBlob, "mangadex: translated clones must use blob URLs");
+    assert(mangadexTranslated.allSized, "mangadex: translated clones must keep 480x320");
+    assert(mangadexTranslated.page0Hidden, "mangadex: first chapter page must be hidden while translated");
+    assert(!mangadexTranslated.outsideTranslated && !mangadexTranslated.outsideHidden, "mangadex: image outside the reader must not be translated");
+    let mangadexRequests = visionRequests(await readMockRequestLog());
+    assert(
+      mangadexRequests.length === 3,
+      `mangadex: first translation must issue 3 vision requests, got ${mangadexRequests.length}`
+    );
+
+    // MangaDex flips page visibility via the style attribute; that mutation
+    // must not pull in images outside the built-in reader selector.
+    await page.evaluate(() => {
+      document.getElementById("reader-outside").setAttribute("style", "display: block");
+    });
+    await page.waitForTimeout(600);
+    const mangadexAfterMutation = await page.evaluate(() => {
+      const outside = document.getElementById("reader-outside");
+      return {
+        clones: document.querySelectorAll("img.dualtran-img-translated").length,
+        outsideTranslated: outside.classList.contains("dualtran-img-translated"),
+        outsideHidden: outside.style.display === "none",
+      };
+    });
+    assert(mangadexAfterMutation.clones === 3, `mangadex: attribute mutation must not add clones, got ${mangadexAfterMutation.clones}`);
+    assert(!mangadexAfterMutation.outsideTranslated && !mangadexAfterMutation.outsideHidden, "mangadex: attribute mutation must not translate images outside the reader");
+    mangadexRequests = visionRequests(await readMockRequestLog());
+    assert(mangadexRequests.length === 3, `mangadex: attribute mutation must not add vision requests, got ${mangadexRequests.length}`);
+
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => {
+        const button = document
+          .getElementById("dualtran-image-entry-host")
+          ?.shadowRoot?.getElementById("dualtran-image-entry-btn");
+        return (
+          document.querySelectorAll("img.dualtran-img-translated").length === 0 &&
+          button?.getAttribute("data-state") === "original"
+        );
+      },
+      "mangadex entry restores all chapter images"
+    );
+
+    // Re-translate via the context-menu command: same controller, cached
+    // result, so zero new vision requests (DUAA-45 acceptance).
+    await resetMockRequestLog();
+    await sendImageCommand(serviceWorker, {
+      action: "dualtranImageCommand",
+      cmd: "translatePage",
+    });
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll("img.dualtran-img-translated").length === 3,
+      "mangadex translatePage re-translates restored images",
+      null,
+      30000
+    );
+    await page.waitForTimeout(400);
+    mangadexRequests = visionRequests(await readMockRequestLog());
+    assert(
+      mangadexRequests.length === 0,
+      `mangadex: translatePage cache hit must issue 0 vision requests, got ${mangadexRequests.length}`
+    );
+
+    // Reload gives fresh blob URLs: the content-keyed persistent cache must
+    // still serve all 3 pages with zero vision requests.
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll("img.dualtran-img-translated").length === 0,
+      "mangadex restores before reload"
+    );
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () =>
+        document.body.getAttribute("data-mangadex-fixture") === "ready" &&
+        Array.from(document.querySelectorAll("[data-chapter-page]")).every(
+          (img) => img.complete && img.naturalWidth === 480 && img.naturalHeight === 320
+        ),
+      "mangadex blob fixture ready after reload"
+    );
+    await waitForPageState(
+      page,
+      () => Boolean(document.getElementById("dualtran-image-entry-host")),
+      "entry host appears on mangadex after reload"
+    );
+    await resetMockRequestLog();
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll("img.dualtran-img-translated").length === 3,
+      "mangadex reload translation served from persistent cache",
+      null,
+      30000
+    );
+    await page.waitForTimeout(400);
+    mangadexRequests = visionRequests(await readMockRequestLog());
+    assert(
+      mangadexRequests.length === 0,
+      `mangadex: persistent cache reload must issue 0 vision requests, got ${mangadexRequests.length}`
+    );
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll("img.dualtran-img-translated").length === 0,
+      "mangadex restores after reload check"
+    );
+
+    // Zero candidates: the entry button must stay original and hint the user.
+    await page.goto("https://mangadex.org/chapter/dualtran-empty-fixture", { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () => document.body.getAttribute("data-mangadex-fixture") === "ready",
+      "mangadex empty fixture ready"
+    );
+    await waitForPageState(
+      page,
+      () => Boolean(document.getElementById("dualtran-image-entry-host")),
+      "entry host appears on mangadex empty fixture"
+    );
+    await resetMockRequestLog();
+    await clickEntryButton(page);
+    await page.waitForTimeout(600);
+    const mangadexEmpty = await page.evaluate(() => {
+      const button = document
+        .getElementById("dualtran-image-entry-host")
+        ?.shadowRoot?.getElementById("dualtran-image-entry-btn");
+      const toast = document.querySelector(".dualtran-toast");
+      return {
+        entryState: button?.getAttribute("data-state") || null,
+        entryTitle: button?.getAttribute("title") || "",
+        clones: document.querySelectorAll("img.dualtran-img-translated").length,
+        toastText: toast ? toast.textContent || "" : null,
+      };
+    });
+    assert(mangadexEmpty.entryState === "original", `mangadex empty: entry must stay original, got ${mangadexEmpty.entryState}`);
+    assert(mangadexEmpty.clones === 0, `mangadex empty: expected 0 clones, got ${mangadexEmpty.clones}`);
+    assert(mangadexEmpty.entryTitle.length > 0, "mangadex empty: entry title must stay populated");
+    assert(Boolean(mangadexEmpty.toastText), "mangadex empty: expected a no-images hint toast");
+    assert(
+      visionRequests(await readMockRequestLog()).length === 0,
+      "mangadex empty: expected 0 vision requests"
+    );
+    console.log("[image-translation] 5b. MangaDex blob: chapter reader (entry, cache, selector, empty) ✓");
+
+    // Restore the pixiv fixture page for the remaining steps (local OCR etc.).
+    await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () => Boolean(document.getElementById("dualtran-image-entry-host")),
+      "pixiv fixture restored after mangadex section"
+    );
+
     // ── 6. Local OCR path (Tesseract.js offscreen worker) ───────────────
     await writeStorage(serviceWorker, "imageTranslationProvider", "local");
     await page.waitForTimeout(400); // storage.onChanged → twpConfig in content script
@@ -1308,5 +1589,6 @@ export async function run(scope) {
     await page.unroute("https://www.pixiv.net/**").catch(() => {});
     await page.unroute("https://manga-reader.example/**").catch(() => {});
     await page.unroute("https://ignored-reader.example/**").catch(() => {});
+    await page.unroute("https://mangadex.org/**").catch(() => {});
   }
 }
