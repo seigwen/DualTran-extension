@@ -338,4 +338,8 @@ export const I18N_TRANSLATION_ALLOWLIST = [
 { key: "imageSiteTypeManhwa", locale: "vi", reason: "Manhwa is the locale's own term for Korean comics" },
 { key: "imageSiteTypeManhua", locale: "vi", reason: "Manhua is the locale's own term for Chinese comics" },
 { key: "imageSiteTypeWebtoon", locale: "vi", reason: "Webtoon is the locale's own term for vertical-scroll comics" },
+// ── Image translation P3 (plan 152) — glossary/prompt/export ──
+{ key: "imageExportGroup", locale: "cs", reason: "Export is the Czech word itself" },
+{ key: "imageExportGroup", locale: "de", reason: "Export is the German word itself" },
+{ key: "imageExportGroup", locale: "ro", reason: "Export is the Romanian word itself" },
 ];

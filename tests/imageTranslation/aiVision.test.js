@@ -110,6 +110,17 @@ describe("imageTranslation aiVision client", () => {
     ]);
   });
 
+  it("includes the glossary and custom prompt in the AI vision system prompt", async () => {
+    state.config.imageGlossary = [{ from: "Luffy", to: "路飞" }];
+    state.config.imageCustomPrompt = "Keep honorifics like -san.";
+    state.fetchSSE.mockImplementation(mockStream(jsonBlocks()));
+    await translateImageWithAiVision({ base64: "QUJD" });
+    const options = state.fetchSSE.mock.calls[0][0];
+    expect(options.messages[0].content).toContain('"Luffy" => "路飞"');
+    expect(options.messages[0].content).toContain("Keep honorifics like -san.");
+    expect(options.messages[0].content).toContain("Return ONLY a single JSON object");
+  });
+
   it("retries once with the strict instruction when the first response is not JSON", async () => {
     state.fetchSSE
       .mockImplementationOnce(mockStream("Sorry, I cannot do that"))

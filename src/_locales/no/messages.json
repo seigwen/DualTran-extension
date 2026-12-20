@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Kunne ikke gjenoppbygge lerretsbildet.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Tegn bilder på nytt med en bildeutdatamodell",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Bruk din egen bildeutdatamodell til å generere bildet på nytt med oversatt tekst i stedet for å tegne tekstblokker på nytt. Av som standard; bilder faktureres av din AI-leverandør.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Bildeutdatamodell",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Modell-ID som brukes til å tegne bildet på nytt, for eksempel gemini-2.5-flash-image eller gpt-image-2. La stå tom for å bruke gjeldende AI-modell.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Bildeutdatamodell: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Ingen AI-leverandør er konfigurert for bildeutdata.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "støtter bildeutdata",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "støtter ikke bildeutdata; velg en bildeutdatamodell",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "bildeutdatastøtte er ukjent for denne modellen",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Gjeldende AI-modell støtter ikke bildeutdata. Aktiver en modell med bildeutdata eller bruk tekstoverlegg.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Kunne ikke tegne bildet på nytt. Bruker tekstoverlegg i stedet.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Tidsavbrudd ved nytegning av bildet. Bruker tekstoverlegg i stedet.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Ordliste og egendefinerte instruksjoner",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Ordliste",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Én oppføring per linje: kilde = oversettelse. Oppføringene sendes med hver AI-bildeoversettelsesforespørsel slik at navn og begreper forblir konsistente.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Tilleggsinstruksjoner",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Ekstra instruksjoner som legges til hver AI-bildeoversettelsesforespørsel (opptil 2000 tegn). La stå tom for standardoppførsel.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Lagre",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Lagret",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Eksporter",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "For å eksportere oversatte bilder på en side, klikk nedlastingsknappen ved siden av manga-oppføringsknappen. ZIP-filen opprettes lokalt uten opplasting.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Eksporter oversatte bilder som ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Ingen oversatte bilder å eksportere",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Eksporterte $COUNT$ oversatte bilder",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Eksporterte $EXPORTED$ av $TOTAL$ oversatte bilder (størrelsesgrensen er nådd)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

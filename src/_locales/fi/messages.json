@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Canvas-kuvan uudelleenrakentaminen epäonnistui.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Piirrä kuvat uudelleen kuvantuottamismallilla",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Käytä omaa kuvantuottamismalliasi kuvan luomiseen uudelleen käännetyn tekstin kanssa tekstilohkojen uudelleenpiirtämisen sijaan. Oletuksena pois päältä; kuvista veloittaa AI-palveluntarjoajasi.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Kuvantuottamismalli",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Kuvan uudelleenpiirtoon käytettävä mallin tunnus, esimerkiksi gemini-2.5-flash-image tai gpt-image-2. Jätä tyhjäksi, jos haluat käyttää nykyistä AI-mallia.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Kuvantuottamismalli: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Kuvantuottoon ei ole määritetty AI-palveluntarjoajaa.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "tukee kuvantuottoa",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "ei tue kuvantuottoa; valitse kuvantuottamismalli",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "kuvantuon tuen tila tuntematon tälle mallille",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Nykyinen AI-malli ei tue kuvantuottoa. Ota käyttöön malli, joka tukee kuvantuottoa, tai käytä tekstipäällystystä.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Kuvan uudelleenpiirto epäonnistui. Käytetään sen sijaan tekstipäällystystä.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Kuvan uudelleenpiirto aikakatkaistiin. Käytetään sen sijaan tekstipäällystystä.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Sanasto ja mukautetut ohjeet",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Sanasto",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Yksi merkintä per rivi: lähde = käännös. Merkinnät lähetetään jokaisen AI-kuvakäännöspyynnön mukana, jotta nimet ja termit pysyvät yhdenmukaisina.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Lisäohjeet",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Lisäohjeet, jotka liitetään jokaiseen AI-kuvakäännöspyyntöön (enintään 2000 merkkiä). Jätä tyhjäksi, jos haluat oletustoiminnan.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Tallenna",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Tallennettu",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Vie",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Voit viedä sivun käännetyt kuvat napsauttamalla mangamerkinnän painikkeen vieressä olevaa latauspainiketta. ZIP luodaan paikallisesti ilman latausta.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Vie käännetyt kuvat ZIP-tiedostona",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Ei vietäviä käännettyjä kuvia",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Vietiin $COUNT$ käännettyä kuvaa",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Viety $EXPORTED$ / $TOTAL$ käännettyä kuvaa (kokoraja saavutettu)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

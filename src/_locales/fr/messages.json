@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Impossible de reconstruire l'image du canvas.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Redessiner les images avec un modèle de sortie d'images",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Utilisez votre propre modèle de sortie d'images pour régénérer l'image avec le texte traduit au lieu de redessiner les blocs de texte. Désactivé par défaut ; les images sont facturées par votre fournisseur d'IA.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Modèle de sortie d'images",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "ID du modèle utilisé pour redessiner les images, par exemple gemini-2.5-flash-image ou gpt-image-2. Laissez vide pour utiliser le modèle d'IA actuel.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Modèle de sortie d'images : $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Aucun fournisseur d'IA n'est configuré pour la sortie d'images.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "prend en charge la sortie d'images",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "ne prend pas en charge la sortie d'images ; sélectionnez un modèle de sortie d'images",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "prise en charge de la sortie d'images inconnue pour ce modèle",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Le modèle d'IA actuel ne prend pas en charge la sortie d'images. Activez un modèle avec sortie d'images ou utilisez la superposition de texte.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Le redessin de l'image a échoué. Utilisation de la superposition de texte à la place.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Le redessin de l'image a expiré. Utilisation de la superposition de texte à la place.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Glossaire et instructions personnalisées",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Glossaire",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Une entrée par ligne : source = traduction. Les entrées sont envoyées avec chaque demande de traduction d'image par AI afin de garantir la cohérence des noms et des termes.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Instructions supplémentaires",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Instructions supplémentaires ajoutées à chaque demande de traduction d'image par AI (jusqu'à 2000 caractères). Laissez vide pour le comportement par défaut.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Enregistrer",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Enregistré",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Exporter",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Pour exporter les images traduites d'une page, cliquez sur le bouton de téléchargement à côté du bouton d'entrée manga. Le ZIP est créé localement, sans envoi.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Exporter les images traduites en ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Aucune image traduite à exporter",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "$COUNT$ images traduites exportées",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "$EXPORTED$ images traduites sur $TOTAL$ exportées (limite de taille atteinte)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

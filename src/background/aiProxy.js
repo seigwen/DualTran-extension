@@ -16,6 +16,7 @@
 import { createModelsDevStore } from "../core/chat/modelsDev.js";
 import { createModelClient as createModelClientCore } from "../core/chat/createModelClient.js";
 import { streamChat, formatAiError } from "../core/chat/streamChat.js";
+import { generateImageChat } from "../core/chat/generateImage.js";
 import {
   LOWEST_REASONING,
   buildReasoningDepthOptions,
@@ -59,6 +60,32 @@ const modelsDevStore = createModelsDevStore({
 });
 
 modelsDevStore.prefetch(); // Fetch on startup
+
+/**
+ * Generate one image through the user's BYOK provider (plan 152 P3 inpainting).
+ * Bound to the extension's models.dev store; returns a safe result object so
+ * the runtime message handler never leaks upstream errors to the page.
+ */
+export async function generateAiImage({ provider, apiKey, model, prompt, image, extra = {}, signal = undefined }) {
+  try {
+    const result = await generateImageChat({
+      provider,
+      apiKey,
+      model,
+      prompt,
+      image,
+      extra,
+      store: modelsDevStore,
+      signal,
+    });
+    if (!result || typeof result.base64 !== "string" || !result.base64) {
+      return { ok: false, error: "inpaint_failed" };
+    }
+    return { ok: true, base64: result.base64, mediaType: result.mediaType || "image/png" };
+  } catch (_) {
+    return { ok: false, error: "inpaint_failed" };
+  }
+}
 
 // ── Client creation ──────────────────────────────────────────────────────
 

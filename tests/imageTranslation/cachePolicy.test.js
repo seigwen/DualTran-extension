@@ -28,6 +28,25 @@ describe("imageTranslation persistent cache policy", () => {
     expect(
       computeImageCacheKey({ contentHash: "", targetLanguage: "ja", engine: "ai", model: "m" })
     ).toBe("");
+    // P3: inpainting adds an explicit mode dimension so it never collides with the overlay entry.
+    expect(
+      computeImageCacheKey({
+        contentHash: "ABCDEF",
+        targetLanguage: "zh-CN",
+        engine: "ai",
+        model: "google/gemini-2.5-flash-image",
+        mode: "inpaint",
+      })
+    ).toBe("abcdef|zh-CN|ai|google/gemini-2.5-flash-image|inpaint");
+    expect(
+      computeImageCacheKey({
+        contentHash: "ABCDEF",
+        targetLanguage: "zh-CN",
+        engine: "ai",
+        model: "openai/gpt-4o-mini",
+        mode: "",
+      })
+    ).toBe("abcdef|zh-CN|ai|openai/gpt-4o-mini");
   });
 
   it("estimates entry bytes from base64 + blocks and treats bad input as zero", () => {

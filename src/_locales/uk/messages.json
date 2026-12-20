@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Не вдалося відновити зображення з canvas.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Перемальовувати зображення за допомогою моделі виведення зображень",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Використовуйте власну модель виведення зображень, щоб перегенерувати зображення з перекладеним текстом замість перемальовування текстових блоків. Вимкнено за замовчуванням; зображення оплачуються вашим постачальником AI.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Модель виведення зображень",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Ідентифікатор моделі для перемальовування зображень, наприклад gemini-2.5-flash-image або gpt-image-2. Залиште порожнім, щоб використовувати поточну модель AI.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Модель виведення зображень: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Не налаштовано жодного постачальника AI для виведення зображень.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "підтримує виведення зображень",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "не підтримує виведення зображень; виберіть модель виведення зображень",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "підтримка виведення зображень для цієї моделі невідома",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Поточна модель AI не підтримує виведення зображень. Увімкніть модель із підтримкою виведення зображень або використовуйте текстове накладання.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Не вдалося перемалювати зображення. Використовується текстове накладання.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Час перемальовування зображення вичерпано. Використовується текстове накладання.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Глосарій і власні інструкції",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Глосарій",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Один запис на рядок: джерело = переклад. Записи надсилаються з кожним запитом на переклад зображень через AI, щоб назви й терміни залишалися узгодженими.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Додаткові інструкції",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Додаткові інструкції, що додаються до кожного запиту на переклад зображень через AI (до 2000 символів). Залиште порожнім для стандартної поведінки.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Зберегти",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Збережено",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Експорт",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Щоб експортувати перекладені зображення на сторінці, натисніть кнопку завантаження поруч із кнопкою запису манги. ZIP-архів створюється локально без вивантаження.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Експортувати перекладені зображення як ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Немає перекладених зображень для експорту",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Експортовано перекладених зображень: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Експортовано $EXPORTED$ з $TOTAL$ перекладених зображень (досягнуто обмеження розміру)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

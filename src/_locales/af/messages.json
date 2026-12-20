@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Kon die canvas-beeld nie herbou nie.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Teken beelde oor met 'n beelduitset-model",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Gebruik jou eie beelduitset-model om die beeld met vertaalde teks te hergenereer in plaas van om teksblokke oor te teken. Standaard af; beelde word deur jou AI-verskaffer gefaktureer.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Beelduitset-model",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Model-ID wat vir beeldoor tekening gebruik word, byvoorbeeld gemini-2.5-flash-image of gpt-image-2. Laat leeg om die huidige AI-model te gebruik.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Beelduitset-model: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Geen AI-verskaffer is vir beelduitset gekonfigureer nie.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "ondersteun beelduitset",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "ondersteun nie beelduitset nie; kies 'n beelduitset-model",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "beelduitset-ondersteuning onbekend vir hierdie model",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Die huidige AI-model ondersteun nie beelduitset nie. Aktiveer 'n model met beelduitset of gebruik teksoorlegging.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Beeldoor tekening het misluk. Teksoorlegging word eerder gebruik.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Beeldoor tekening het uitgetel. Teksoorlegging word eerder gebruik.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Woordelys en pasgemaakte instruksies",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Woordelys",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Een inskrywing per reël: bron = vertaling. Inskrywings word saam met elke AI-beeldvertalingsversoek gestuur sodat name en terme konsekwent bly.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Bykomende instruksies",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Ekstra instruksies wat by elke AI-beeldvertalingsversoek gevoeg word (tot 2000 karakters). Laat leeg vir die verstekgedrag.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Stoor",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Gestoor",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Voer uit",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Om vertaalde beelde op 'n bladsy uit te voer, klik die aflaai-knoppie langs die manga-inskrywingsknoppie. Die ZIP word plaaslik geskep sonder enige oplaai.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Voer vertaalde beelde as ZIP uit",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Geen vertaalde beelde om uit te voer nie",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "$COUNT$ vertaalde beelde uitgevoer",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Het $EXPORTED$ van $TOTAL$ vertaalde beelde uitgevoer (groottebeperking bereik)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

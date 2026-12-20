@@ -259,6 +259,25 @@ describe("aimock LLM server", () => {
     expect(text).toContain("[DONE]");
   });
 
+  it("serves the P3 inpainting image-edits fixture and fails on the marker", async () => {
+    const resp = await request(`${baseUrl}/openai/v1/images/edits`, {
+      method: "POST",
+      headers: { "Content-Type": "multipart/form-data; boundary=x" },
+      body: "--x\r\nContent-Disposition: form-data; name=\"prompt\"\r\n\r\nTranslate this image\r\n--x--\r\n",
+    });
+    expect(resp.ok).toBe(true);
+    const data = await resp.json();
+    expect(data.data).toHaveLength(1);
+    expect(data.data[0].b64_json.startsWith("iVBORw0KGgo")).toBe(true);
+
+    const failed = await request(`${baseUrl}/openai/v1/images/edits`, {
+      method: "POST",
+      headers: { "Content-Type": "multipart/form-data; boundary=x" },
+      body: "--x\r\nContent-Disposition: form-data; name=\"prompt\"\r\n\r\nDT-INPAINT-FAIL\r\n--x--\r\n",
+    });
+    expect(failed.status).toBe(500);
+  });
+
   it("returns not found for unknown mock routes", async () => {
     const resp = await request(`${baseUrl}/unknown/provider`, {
       method: "POST",

@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Nu s-a putut reconstrui imaginea din canvas.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Redesenează imaginile cu un model de generare de imagini",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Folosește propriul model de generare de imagini pentru a regenera imaginea cu text tradus, în loc să redesenezi blocurile de text. Dezactivat implicit; imaginile sunt facturate de furnizorul tău AI.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Model de generare de imagini",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "ID-ul modelului folosit pentru redesenarea imaginilor, de exemplu gemini-2.5-flash-image sau gpt-image-2. Lasă gol pentru a folosi modelul AI actual.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Model de generare de imagini: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Nu este configurat niciun furnizor AI pentru generarea de imagini.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "acceptă generarea de imagini",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "nu acceptă generarea de imagini; selectează un model de generare de imagini",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "suportul pentru generarea de imagini este necunoscut pentru acest model",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Modelul AI actual nu acceptă generarea de imagini. Activează un model cu generare de imagini sau folosește suprapunerea de text.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Redesenarea imaginii a eșuat. Se folosește suprapunerea de text în schimb.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Redesenarea imaginii a expirat. Se folosește suprapunerea de text în schimb.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Glosar și instrucțiuni personalizate",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Glosar",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "O intrare pe linie: sursă = traducere. Intrările sunt trimise cu fiecare cerere de traducere AI a imaginilor, astfel încât numele și termenii să rămână consecvenți.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Instrucțiuni suplimentare",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Instrucțiuni suplimentare adăugate la fiecare cerere de traducere AI a imaginilor (până la 2000 de caractere). Lasă gol pentru comportamentul implicit.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Salvează",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Salvat",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Export",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Pentru a exporta imaginile traduse de pe o pagină, fă clic pe butonul de descărcare de lângă butonul de intrare manga. Arhiva ZIP este creată local, fără încărcare.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Exportă imaginile traduse ca ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Nicio imagine tradusă de exportat",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Au fost exportate $COUNT$ imagini traduse",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Exportate $EXPORTED$ din $TOTAL$ imagini traduse (limita de dimensiune a fost atinsă)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

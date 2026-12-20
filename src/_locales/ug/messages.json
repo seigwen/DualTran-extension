@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "سىزىق تاختايدىكى رەسىمنى قايتا قۇرۇشقا بولمىدى.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "سۈرەتنى سۈرەت چىقىرىش مودېلى بىلەن قايتا سىزىش",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "تەرجىمە قىلىنغان تېكىست بىلەن سۈرەتنى قايتا ھاسىل قىلىش ئۈچۈن ئۆزىڭىزنىڭ سۈرەت چىقىرىش مودېلىنى ئىشلىتىڭ، تېكىست بۆلەكلىرىنى قايتا سىزىش ئورنىغا. سۈكۈتتە تاقاق؛ سۈرەتلەر AI تەمىنلىگۈچىڭىز تەرىپىدىن ھەق ئېلىنىدۇ.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "سۈرەت چىقىرىش مودېلى",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "سۈرەتنى قايتا سىزىشقا ئىشلىتىلىدىغان مودېل ID، مەسىلەن gemini-2.5-flash-image ياكى gpt-image-2. نۆۋەتتىكى AI مودېلىنى ئىشلىتىش ئۈچۈن بوش قويۇڭ.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "سۈرەت چىقىرىش مودېلى: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "سۈرەت چىقىرىش ئۈچۈن ھېچقانداق AI تەمىنلىگۈچى سەپلەنمىگەن.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "سۈرەت چىقىرىشنى قوللايدۇ",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "سۈرەت چىقىرىشنى قوللىمايدۇ؛ سۈرەت چىقىرىش مودېلىنى تاللاڭ",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "بۇ مودېلنىڭ سۈرەت چىقىرىش قوللىشى نامەلۇم",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "نۆۋەتتىكى AI مودېلى سۈرەت چىقىرىشنى قوللىمايدۇ. سۈرەت چىقىرىشنى قوللايدىغان مودېلنى قوزغىتىڭ ياكى تېكىست قاتلىمىنى ئىشلىتىڭ.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "سۈرەتنى قايتا سىزىش مەغلۇپ بولدى. ئۇنىڭ ئورنىغا تېكىست قاتلىمى ئىشلىتىلىدۇ.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "سۈرەتنى قايتا سىزىش ۋاقتى ئۆتۈپ كەتتى. ئۇنىڭ ئورنىغا تېكىست قاتلىمى ئىشلىتىلىدۇ.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "لۇغەت ۋە ئىختىيارى كۆرسەتمىلەر",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "لۇغەت",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "ھەر قۇردا بىر تۈر: مەنبە = تەرجىمە. ھەر قېتىملىق AI رەسىم تەرجىمە تەلەپى بىلەن تۈرلەر ئەۋەتىلىدۇ، شۇڭا ئىسىم ۋە ئاتالغۇلار ئىزچىل بولىدۇ.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "قوشۇمچە كۆرسەتمىلەر",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "ھەر قېتىملىق AI رەسىم تەرجىمە تەلەپىگە قوشۇلىدىغان قوشۇمچە كۆرسەتمىلەر (2000 ھەرپكىچە). سۈكۈتتىكى ھالەت ئۈچۈن قۇرۇق قالدۇرۇڭ.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "ساقلاش",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "ساقلاندى",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "چىقىرىش",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "بەتتىكى تەرجىمە قىلىنغان رەسىملەرنى چىقىرىش ئۈچۈن، مانگا كىرىش كۇنۇپكىسىنىڭ يېنىدىكى چۈشۈرۈش كۇنۇپكىسىنى چېكىڭ. ZIP ھۆججىتى يەرلىك ھالدا قۇرۇلىدۇ، ھېچقانداق يۈكلەش بولمايدۇ.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "تەرجىمە قىلىنغان رەسىملەرنى ZIP قىلىپ چىقىرىش",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "چىقىرىدىغان تەرجىمە قىلىنغان رەسىم يوق",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "$COUNT$ تەرجىمە قىلىنغان رەسىم چىقىرىلدى",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "تەرجىمە قىلىنغان رەسىملەردىن $EXPORTED$ / $TOTAL$ چىقىرىلدى (چوڭلۇق چېكىگە يەتتى)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

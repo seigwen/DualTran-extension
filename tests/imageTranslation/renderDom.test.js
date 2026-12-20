@@ -4,6 +4,7 @@ import {
   applyTranslatedImage,
   createTranslatedImageClone,
   renderImageFromBase64,
+  renderInpaintedImageFromBase64,
   replaceTranslatedImageUrl,
   restoreTranslatedImage,
 } from "../../src/contentScript/imageTranslation/renderDom.js";
@@ -147,5 +148,52 @@ describe("renderDom renderImageFromBase64", () => {
   it("rejects empty base64 before touching the DOM", async () => {
     const result = await renderImageFromBase64({ doc: document, base64: "", blocks: [] });
     expect(result).toEqual({ ok: false, error: "invalid_image" });
+  });
+});
+
+describe("renderDom renderInpaintedImageFromBase64", () => {
+  function stubImage({ imageOk = true } = {}) {
+    const fakeImage = {};
+    Object.defineProperty(fakeImage, "src", {
+      set() {
+        setTimeout(() => {
+          if (imageOk && typeof fakeImage.onload === "function") fakeImage.onload();
+          if (!imageOk && typeof fakeImage.onerror === "function") fakeImage.onerror();
+        }, 0);
+      },
+    });
+    vi.spyOn(document, "createElement").mockImplementation((tag) => {
+      if (tag === "img") return fakeImage;
+      return realCreateElement(tag);
+    });
+  }
+
+  it("validates the generated image and returns a blob URL", async () => {
+    stubImage();
+    const createObjectURL = vi.fn(() => "blob:inpainted");
+    const result = await renderInpaintedImageFromBase64({
+      doc: document,
+      base64: "QUJD",
+      mediaType: "image/png",
+      URLImpl: { createObjectURL },
+    });
+    expect(result).toEqual({ ok: true, url: "blob:inpainted" });
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+    expect(createObjectURL.mock.calls[0][0].type).toBe("image/png");
+  });
+
+  it("returns image_load_failed for corrupt image data and rejects empty input", async () => {
+    stubImage({ imageOk: false });
+    expect(
+      await renderInpaintedImageFromBase64({
+        doc: document,
+        base64: "QUJD",
+        URLImpl: { createObjectURL: () => "blob:x" },
+      })
+    ).toEqual({ ok: false, error: "image_load_failed" });
+    expect(await renderInpaintedImageFromBase64({ doc: document, base64: "" })).toEqual({
+      ok: false,
+      error: "invalid_image",
+    });
   });
 });

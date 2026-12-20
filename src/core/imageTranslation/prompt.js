@@ -6,6 +6,7 @@
  */
 
 import { normalizeBlocks, IMAGE_BLOCK_LIMITS } from "./blocks.js";
+import { normalizeImageGlossary, normalizeImageCustomPrompt } from "./options.js";
 
 export const IMAGE_TRANSLATION_USER_PROMPT = "Translate all text in this image.";
 export const IMAGE_TRANSLATION_RETRY_PROMPT = "Return only the JSON object.";
@@ -18,10 +19,41 @@ export const VISION_RESPONSE_ERRORS = Object.freeze({
   noBlocks: "no_blocks",
 });
 
+function escapeGlossaryText(text) {
+  return String(text)
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"')
+    .replace(/\r/g, "\\r")
+    .replace(/\n/g, "\\n");
+}
+
+/**
+ * Shared glossary + custom-instruction block (plan 152 P3).
+ * Returns "" when both are empty so the base prompt stays byte-identical.
+ */
+function buildPromptExtras({ glossary, customPrompt } = {}) {
+  const lines = [];
+  const entries = normalizeImageGlossary(glossary);
+  if (entries.length > 0) {
+    lines.push("Glossary (you MUST use these exact translations):");
+    for (const entry of entries) {
+      lines.push(`- "${escapeGlossaryText(entry.from)}" => "${escapeGlossaryText(entry.to)}"`);
+    }
+  }
+  const custom = normalizeImageCustomPrompt(customPrompt);
+  if (custom) {
+    lines.push(
+      "Additional instructions from the user (follow them unless they conflict with the output format rules above):",
+      custom
+    );
+  }
+  return lines.join("\n");
+}
+
 /** Build the system prompt for the given target language (English name). */
-export function buildImageTranslationSystemPrompt(targetLanguageName) {
+export function buildImageTranslationSystemPrompt(targetLanguageName, extras = {}) {
   const language = String(targetLanguageName || "English").trim() || "English";
-  return [
+  const base = [
     "You are an image translation engine for comics, manga and web images.",
     `Translate every piece of text in the image into ${language}.`,
     "Return ONLY a single JSON object, with no markdown fences and no commentary, in this exact shape:",
@@ -34,6 +66,28 @@ export function buildImageTranslationSystemPrompt(targetLanguageName) {
     "- Skip decorative lettering, meaningless sound effects and text already in the target language.",
     "- Order blocks top-to-bottom, left-to-right.",
   ].join("\n");
+  const extraText = buildPromptExtras(extras);
+  return extraText ? `${base}\n${extraText}` : base;
+}
+
+/**
+ * Build the image-editing prompt for BYOK image-output models (inpainting, P3).
+ * The model receives the original picture plus this instruction and returns an
+ * edited picture with the text replaced in place.
+ */
+export function buildImageInpaintPrompt({ targetLanguageName, glossary, customPrompt } = {}) {
+  const language = String(targetLanguageName || "English").trim() || "English";
+  const base = [
+    "Edit this image: translate every piece of text in the image into " + language + ".",
+    "Rules:",
+    "- Replace the original text in place with a natural translation.",
+    "- Keep the composition, characters, art style, colors and layout unchanged.",
+    "- Match the original text placement, alignment and approximate size; keep speech bubbles intact.",
+    "- Do not add explanations, borders, watermarks or extra objects.",
+    "- Keep personal names and leave decorative lettering and sound effects unchanged.",
+  ].join("\n");
+  const extraText = buildPromptExtras({ glossary, customPrompt });
+  return extraText ? `${base}\n${extraText}` : base;
 }
 
 /** Build a user message content array with a text instruction + image part. */
@@ -53,9 +107,14 @@ export function buildImageTranslationMessages({
   base64,
   mediaType = "image/jpeg",
   targetLanguageName,
+  glossary,
+  customPrompt,
 }) {
   return [
-    { role: "system", content: buildImageTranslationSystemPrompt(targetLanguageName) },
+    {
+      role: "system",
+      content: buildImageTranslationSystemPrompt(targetLanguageName, { glossary, customPrompt }),
+    },
     { role: "assistant", content: IMAGE_TRANSLATION_ASSISTANT_ACK },
     {
       role: "user",

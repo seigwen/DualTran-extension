@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "ไม่สามารถสร้างรูปภาพจากแคนวาสใหม่ได้",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "วาดภาพใหม่ด้วยโมเดลสร้างภาพ",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "ใช้โมเดลสร้างภาพของคุณเองเพื่อสร้างภาพใหม่พร้อมข้อความที่แปลแล้ว แทนการวาดทับบล็อกข้อความ ปิดไว้เป็นค่าเริ่มต้น โดยผู้ให้บริการ AI ของคุณจะเป็นผู้เรียกเก็บค่าบริการสำหรับภาพ",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "โมเดลสร้างภาพ",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "รหัสโมเดลที่ใช้สำหรับวาดภาพใหม่ เช่น gemini-2.5-flash-image หรือ gpt-image-2 เว้นว่างไว้เพื่อใช้โมเดล AI ปัจจุบัน",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "โมเดลสร้างภาพ: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "ยังไม่ได้ตั้งค่าผู้ให้บริการ AI สำหรับการสร้างภาพ",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "รองรับการสร้างภาพ",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "ไม่รองรับการสร้างภาพ โปรดเลือกโมเดลสร้างภาพ",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "ไม่ทราบว่ามодеลนี้รองรับการสร้างภาพหรือไม่",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "โมเดล AI ปัจจุบันไม่รองรับการสร้างภาพ โปรดเปิดใช้โมเดลที่รองรับการสร้างภาพ หรือใช้การซ้อนทับข้อความแทน",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "การวาดภาพใหม่ล้มเหลว กำลังใช้การซ้อนทับข้อความแทน",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "การวาดภาพใหม่หมดเวลา กำลังใช้การซ้อนทับข้อความแทน",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "อภิธานศัพท์และคำสั่งกำหนดเอง",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "อภิธานศัพท์",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "หนึ่งรายการต่อบรรทัด: ต้นฉบับ = คำแปล รายการเหล่านี้จะถูกส่งไปพร้อมกับคำขอแปลภาพด้วย AI ทุกครั้ง เพื่อให้ชื่อและคำศัพท์มีความสอดคล้องกัน",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "คำสั่งเพิ่มเติม",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "คำสั่งเพิ่มเติมที่ต่อท้ายคำขอแปลภาพด้วย AI แต่ละครั้ง (สูงสุด 2000 ตัวอักษร) เว้นว่างไว้เพื่อใช้การทำงานเริ่มต้น",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "บันทึก",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "บันทึกแล้ว",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "ส่งออก",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "หากต้องการส่งออกภาพที่แปลแล้วในหน้าเว็บ ให้คลิกปุ่มดาวน์โหลดถัดจากปุ่มรายการมังงะ ไฟล์ ZIP จะถูกสร้างขึ้นในเครื่องโดยไม่มีการอัปโหลด",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "ส่งออกภาพที่แปลแล้วเป็น ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "ไม่มีภาพที่แปลแล้วให้ส่งออก",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "ส่งออกภาพที่แปลแล้ว $COUNT$ ภาพ",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "ส่งออกภาพที่แปลแล้ว $EXPORTED$ จาก $TOTAL$ ภาพ (ถึงขีดจำกัดขนาดแล้ว)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

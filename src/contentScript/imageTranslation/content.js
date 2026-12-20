@@ -10,8 +10,12 @@
 import twpConfig from "../../lib/config.js";
 import { createImageTranslationController } from "./controller.js";
 import { translateImageWithAiVision } from "./aiVision.js";
+import { translateImageWithAiInpaint } from "./aiInpaint.js";
 import { translateGoogleTexts } from "./localOcr.js";
-import { renderImageFromBase64 } from "./renderDom.js";
+import {
+  renderImageFromBase64,
+  renderInpaintedImageFromBase64,
+} from "./renderDom.js";
 import { createPageHookBridge } from "./pageBridge.js";
 import {
   collectAutoAdaptInput,
@@ -31,6 +35,11 @@ export const IMAGE_TRANSLATION_CONFIG_KEYS = Object.freeze([
   "imageAutoAdapt",
   "imageAutoAdaptRules",
   "imageTouchGesture",
+  "imageInpaintEnabled",
+  "imageInpaintModel",
+  "imageInpaintTimeoutMs",
+  "imageGlossary",
+  "imageCustomPrompt",
 ]);
 
 const MAX_LOCAL_IMAGE_BYTES = 12 * 1024 * 1024;
@@ -201,10 +210,40 @@ export function buildImageTranslationDeps() {
     getProvidersData: readModelsDevProvidersData,
     translateVision: ({ base64, mediaType, signal }) =>
       translateImageWithAiVision({ base64, mediaType, signal }),
+    inpaintImage: ({ base64, mediaType, signal }) =>
+      translateImageWithAiInpaint({ base64, mediaType, signal }),
     translateTexts: ({ texts, targetLanguage }) =>
       translateGoogleTexts({ texts, targetLanguage }),
     renderImage: ({ base64, mediaType, blocks }) =>
       renderImageFromBase64({ doc: document, base64, mediaType, blocks }),
+    renderInpaintedImage: ({ base64, mediaType }) =>
+      renderInpaintedImageFromBase64({ doc: document, base64, mediaType }),
+    readTranslatedBytes: async ({ url }) => readLocalImageAsBase64({ url }),
+    downloadFile: ({ fileName, blob, zipBytes }) => {
+      try {
+        const zipBlob =
+          blob instanceof Blob
+            ? blob
+            : new Blob([zipBytes], { type: "application/zip" });
+        const objectUrl = URL.createObjectURL(zipBlob);
+        const anchor = document.createElement("a");
+        anchor.href = objectUrl;
+        anchor.download = fileName;
+        anchor.style.display = "none";
+        (document.body || document.documentElement).appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => {
+          try {
+            URL.revokeObjectURL(objectUrl);
+          } catch (_) {
+            /* ignore */
+          }
+        }, 1000);
+      } catch (_) {
+        /* ignore */
+      }
+    },
     openOptions: () => {
       try {
         chrome.runtime.sendMessage({ action: "openOptionsPage", hash: "#mangaImage" });

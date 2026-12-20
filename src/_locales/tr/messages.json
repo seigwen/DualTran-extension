@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Canvas görseli yeniden oluşturulamadı.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Görüntüleri bir görüntü çıktı modeliyle yeniden çiz",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Metin bloklarını yeniden çizmek yerine, çevrilmiş metinle görüntüyü yeniden oluşturmak için kendi görüntü çıktı modelinizi kullanın. Varsayılan olarak kapalıdır; görüntüler AI sağlayıcınız tarafından faturalandırılır.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Görüntü çıktı modeli",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Görüntü yeniden çizimi için kullanılan model kimliği, örneğin gemini-2.5-flash-image veya gpt-image-2. Geçerli AI modelini kullanmak için boş bırakın.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Görüntü çıktı modeli: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Görüntü çıktısı için yapılandırılmış AI sağlayıcısı yok.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "görüntü çıktısını destekler",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "görüntü çıktısını desteklemez; bir görüntü çıktı modeli seçin",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "bu model için görüntü çıktısı desteği bilinmiyor",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Geçerli AI modeli görüntü çıktısını desteklemiyor. Görüntü çıktısı olan bir modeli etkinleştirin veya metin katmanını kullanın.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Görüntü yeniden çizimi başarısız oldu. Bunun yerine metin katmanı kullanılıyor.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Görüntü yeniden çizimi zaman aşımına uğradı. Bunun yerine metin katmanı kullanılıyor.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Sözlük ve özel talimatlar",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Sözlük",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Her satıra bir giriş: kaynak = çeviri. Girişler, adların ve terimlerin tutarlı kalması için her AI görsel çeviri isteğiyle birlikte gönderilir.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Ek talimatlar",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Her AI görsel çeviri isteğine eklenen ek talimatlar (en fazla 2000 karakter). Varsayılan davranış için boş bırakın.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Kaydet",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Kaydedildi",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Dışa aktar",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Bir sayfadaki çevrilmiş görselleri dışa aktarmak için manga giriş düğmesinin yanındaki indirme düğmesine tıklayın. ZIP yerel olarak oluşturulur, hiçbir yükleme yapılmaz.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Çevrilmiş görselleri ZIP olarak dışa aktar",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Dışa aktarılacak çevrilmiş görsel yok",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "$COUNT$ çevrilmiş görsel dışa aktarıldı",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Çevrilmiş $TOTAL$ görselden $EXPORTED$ tanesi dışa aktarıldı (boyut sınırına ulaşıldı)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

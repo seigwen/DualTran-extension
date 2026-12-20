@@ -2,13 +2,20 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_IMAGE_TOOLS_DELAY_MS,
   DEFAULT_IMAGE_TRANSLATION_OPTIONS,
+  IMAGE_CUSTOM_PROMPT_MAX_LENGTH,
+  IMAGE_GLOSSARY_LIMITS,
   IMAGE_TRANSLATION_PROVIDERS,
   addImageToolsBlockedSite,
+  formatImageGlossaryText,
   isImageToolsBlockedHost,
+  normalizeImageCustomPrompt,
+  normalizeImageGlossary,
+  normalizeImageInpaintTimeout,
   normalizeImageToolsBlockedSites,
   normalizeImageToolsDelayTime,
   normalizeImageTranslationProvider,
   normalizeSiteHost,
+  parseImageGlossaryText,
   removeImageToolsBlockedSite,
 } from "../../src/core/imageTranslation/options.js";
 
@@ -25,6 +32,7 @@ describe("imageTranslation options", () => {
       aiTimeoutMs: 120000,
       maxBlocks: 200,
       localOcrLang: "eng",
+      inpaintTimeoutMs: 120000,
     });
     expect(IMAGE_TRANSLATION_PROVIDERS).toEqual(["auto", "ai", "local"]);
   });
@@ -70,5 +78,69 @@ describe("imageTranslation options", () => {
     expect(removeImageToolsBlockedSite(["figma.com", "dribbble.com"], "www.figma.com")).toEqual([
       "dribbble.com",
     ]);
+  });
+
+  it("normalizes the glossary: trims, drops bad entries, dedupes and caps", () => {
+    expect(normalizeImageGlossary(null)).toEqual([]);
+    expect(normalizeImageGlossary("junk")).toEqual([]);
+    expect(
+      normalizeImageGlossary([
+        { from: "  Luffy  ", to: "  路飞  " },
+        { from: "luffy", to: "duplicate" },
+        { from: "", to: "x" },
+        { from: "y", to: "   " },
+        { from: 42, to: "n" },
+        null,
+        { from: "x".repeat(200), to: "z".repeat(300) },
+      ])
+    ).toEqual([
+      { from: "Luffy", to: "路飞" },
+      {
+        from: "x".repeat(IMAGE_GLOSSARY_LIMITS.maxFromLength),
+        to: "z".repeat(IMAGE_GLOSSARY_LIMITS.maxToLength),
+      },
+    ]);
+    const many = Array.from({ length: IMAGE_GLOSSARY_LIMITS.maxEntries + 5 }, (_, index) => ({
+      from: `t${index}`,
+      to: `v${index}`,
+    }));
+    expect(normalizeImageGlossary(many)).toHaveLength(IMAGE_GLOSSARY_LIMITS.maxEntries);
+  });
+
+  it("parses and formats the glossary textarea format", () => {
+    const parsed = parseImageGlossaryText(
+      [
+        "# comment line",
+        "Luffy => 路飞",
+        "Nami = 娜美",
+        "Zoro\t索隆",
+        "broken line",
+        " = empty",
+        "Luffy => dup",
+      ].join("\n")
+    );
+    expect(parsed).toEqual([
+      { from: "Luffy", to: "路飞" },
+      { from: "Nami", to: "娜美" },
+      { from: "Zoro", to: "索隆" },
+    ]);
+    expect(formatImageGlossaryText(parsed)).toBe("Luffy => 路飞\nNami => 娜美\nZoro => 索隆");
+    expect(formatImageGlossaryText("junk")).toBe("");
+  });
+
+  it("normalizes the custom prompt: trims and caps length", () => {
+    expect(normalizeImageCustomPrompt(null)).toBe("");
+    expect(normalizeImageCustomPrompt("  keep honorifics  ")).toBe("keep honorifics");
+    expect(normalizeImageCustomPrompt("a".repeat(IMAGE_CUSTOM_PROMPT_MAX_LENGTH + 50))).toHaveLength(
+      IMAGE_CUSTOM_PROMPT_MAX_LENGTH
+    );
+  });
+
+  it("clamps the inpaint timeout to a sane range", () => {
+    expect(normalizeImageInpaintTimeout(undefined)).toBe(120000);
+    expect(normalizeImageInpaintTimeout("abc")).toBe(120000);
+    expect(normalizeImageInpaintTimeout(1000)).toBe(10000);
+    expect(normalizeImageInpaintTimeout(9999999)).toBe(300000);
+    expect(normalizeImageInpaintTimeout(45000)).toBe(45000);
   });
 });

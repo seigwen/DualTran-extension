@@ -19,13 +19,15 @@ export const IMAGE_CACHE_STORE_NAME = "imageTranslationCache";
  * Cache key = sha256(image bytes) + target language + engine + provider/model.
  * The source URL (and any query string) is intentionally never part of the key.
  */
-export function computeImageCacheKey({ contentHash, targetLanguage, engine, model }) {
+export function computeImageCacheKey({ contentHash, targetLanguage, engine, model, mode }) {
   const hash = String(contentHash || "").trim().toLowerCase();
   if (!hash) return "";
   const lang = String(targetLanguage || "").trim();
   const engineId = String(engine || "ai").trim() || "ai";
   const modelId = String(model || (engineId === "ai" ? "" : "local")).trim() || "local";
-  return `${hash}|${lang}|${engineId}|${modelId}`;
+  const modeId = String(mode || "").trim();
+  const base = `${hash}|${lang}|${engineId}|${modelId}`;
+  return modeId ? `${base}|${modeId}` : base;
 }
 
 /** Rough byte size of a cache entry (base64 payload + blocks JSON + metadata). */

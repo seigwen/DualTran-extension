@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Δεν ήταν δυνατή η ανακατασκευή της εικόνας του canvas.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Επανασχεδίαση εικόνων με μοντέλο εξόδου εικόνας",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Χρησιμοποιήστε το δικό σας μοντέλο εξόδου εικόνας για να αναδημιουργήσετε την εικόνα με μεταφρασμένο κείμενο αντί να επανασχεδιάζετε τα πλαίσια κειμένου. Ανενεργό από προεπιλογή· οι εικόνες χρεώνονται από τον πάροχο AI σας.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Μοντέλο εξόδου εικόνας",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Αναγνωριστικό μοντέλου που χρησιμοποιείται για την επανασχεδίαση εικόνας, για παράδειγμα gemini-2.5-flash-image ή gpt-image-2. Αφήστε το κενό για να χρησιμοποιηθεί το τρέχον μοντέλο AI.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Μοντέλο εξόδου εικόνας: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Δεν έχει ρυθμιστεί πάροχος AI για έξοδο εικόνας.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "υποστηρίζει έξοδο εικόνας",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "δεν υποστηρίζει έξοδο εικόνας· επιλέξτε μοντέλο εξόδου εικόνας",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "η υποστήριξη εξόδου εικόνας είναι άγνωστη για αυτό το μοντέλο",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Το τρέχον μοντέλο AI δεν υποστηρίζει έξοδο εικόνας. Ενεργοποιήστε ένα μοντέλο με έξοδο εικόνας ή χρησιμοποιήστε επικάλυψη κειμένου.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Η επανασχεδίαση εικόνας απέτυχε. Χρήση επικάλυψης κειμένου αντί αυτού.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Η επανασχεδίαση εικόνας έληξε λόγω χρονικού ορίου. Χρήση επικάλυψης κειμένου αντί αυτού.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Γλωσσάρι και προσαρμοσμένες οδηγίες",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Γλωσσάρι",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Μία καταχώριση ανά γραμμή: πηγή = μετάφραση. Οι καταχωρίσεις αποστέλλονται με κάθε αίτημα μετάφρασης εικόνας με AI, ώστε τα ονόματα και οι όροι να παραμένουν συνεπείς.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Πρόσθετες οδηγίες",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Πρόσθετες οδηγίες που προσαρτώνται σε κάθε αίτημα μετάφρασης εικόνας με AI (έως 2000 χαρακτήρες). Αφήστε το κενό για την προεπιλεγμένη συμπεριφορά.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Αποθήκευση",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Αποθηκεύτηκε",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Εξαγωγή",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Για να εξαγάγετε μεταφρασμένες εικόνες σε μια σελίδα, κάντε κλικ στο κουμπί λήψης δίπλα στο κουμπί καταχώρισης manga. Το ZIP δημιουργείται τοπικά χωρίς μεταφόρτωση.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Εξαγωγή μεταφρασμένων εικόνων ως ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Δεν υπάρχουν μεταφρασμένες εικόνες για εξαγωγή",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Εξήχθησαν $COUNT$ μεταφρασμένες εικόνες",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Εξήχθησαν $EXPORTED$ από $TOTAL$ μεταφρασμένες εικόνες (επιτεύχθηκε το όριο μεγέθους)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

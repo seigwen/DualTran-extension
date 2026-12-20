@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "بازسازی تصویر بوم ممکن نشد.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "بازترسیم تصاویر با مدل خروجی تصویر",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "از مدل خروجی تصویر خودتان برای بازسازی تصویر با متن ترجمه‌شده به‌جای بازترسیم بلوک‌های متن استفاده کنید. به‌طور پیش‌فرض خاموش است؛ هزینه‌ی تصاویر توسط ارائه‌دهنده‌ی AI شما محاسبه می‌شود.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "مدل خروجی تصویر",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "شناسه‌ی مدل مورد استفاده برای بازترسیم تصویر، مثلاً gemini-2.5-flash-image یا gpt-image-2. برای استفاده از مدل AI فعلی خالی بگذارید.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "مدل خروجی تصویر: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "هیچ ارائه‌دهنده‌ی AI برای خروجی تصویر پیکربندی نشده است.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "از خروجی تصویر پشتیبانی می‌کند",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "از خروجی تصویر پشتیبانی نمی‌کند؛ یک مدل خروجی تصویر انتخاب کنید",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "پشتیبانی از خروجی تصویر برای این مدل نامشخص است",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "مدل AI فعلی از خروجی تصویر پشتیبانی نمی‌کند. مدلی با خروجی تصویر را فعال کنید یا از پوشش متنی استفاده کنید.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "بازترسیم تصویر ناموفق بود. به‌جای آن از پوشش متنی استفاده می‌شود.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "بازترسیم تصویر به پایان مهلت رسید. به‌جای آن از پوشش متنی استفاده می‌شود.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "واژه‌نامه و دستورالعمل‌های سفارشی",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "واژه‌نامه",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "هر ورودی در یک خط: مبدأ = ترجمه. ورودی‌ها با هر درخواست ترجمه‌ی تصویر با AI ارسال می‌شوند تا نام‌ها و اصطلاحات یکدست بمانند.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "دستورالعمل‌های تکمیلی",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "دستورالعمل‌های اضافی که به هر درخواست ترجمه‌ی تصویر با AI افزوده می‌شود (حداکثر ۲۰۰۰ نویسه). برای رفتار پیش‌فرض خالی بگذارید.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "ذخیره",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "ذخیره شد",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "خروجی",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "برای خروجی گرفتن از تصاویر ترجمه‌شده در یک صفحه، روی دکمه‌ی دانلود کنار دکمه‌ی ورودی مانگا کلیک کنید. فایل ZIP به‌صورت محلی و بدون بارگذاری ساخته می‌شود.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "خروجی تصاویر ترجمه‌شده به‌صورت ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "تصویر ترجمه‌شده‌ای برای خروجی گرفتن وجود ندارد",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "$COUNT$ تصویر ترجمه‌شده خروجی گرفته شد",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "$EXPORTED$ از $TOTAL$ تصویر ترجمه‌شده صادر شد (به محدودیت حجم رسید)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

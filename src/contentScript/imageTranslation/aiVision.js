@@ -127,7 +127,13 @@ export async function translateImageWithAiVision({ base64, mediaType = "image/jp
     throw createImageAiError("provider_required", "Choose an AI provider in settings before translating.");
   }
   const targetLanguageName = twpLang.codeToLanguageNameInEnglish(targetLanguageCode);
-  const messages = buildImageTranslationMessages({ base64, mediaType, targetLanguageName });
+  const messages = buildImageTranslationMessages({
+    base64,
+    mediaType,
+    targetLanguageName,
+    glossary: twpConfig.get("imageGlossary"),
+    customPrompt: twpConfig.get("imageCustomPrompt"),
+  });
   const streamText = (msgs) =>
     streamAiVisionText({
       provider: settings.provider,

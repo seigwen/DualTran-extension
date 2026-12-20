@@ -322,6 +322,21 @@ const VISION_TEST_BLOCKS = JSON.stringify({
   ],
 });
 
+const INPAINT_TEST_IMAGE_B64 =
+  "iVBORw0KGgoAAAANSUhEUgAAAeAAAAFACAIAAADrqjgsAAAEEklEQVR42u3UQQ0AMAgEQURUXRUjh3dffSMBMskouFw2Tl4Wq3rAUCFhAg0INAINCDQCDQKNQAMCjUCDQCPQgEAj0IBACzQg0Ag0INAINAg0Ag0INAINCLRAAwKNQAMCjUCDQCPQgEAj0CDQCDQg0Ag0INACDQg0Ag0INAINAo1AAwKNQAMCLdCAQCPQgEAj0CDQCDQg0Ag0CDQCDQg0Ag0INAINAo1AAwKNQINAI9CAQCPQgEALNCDQCDQg0Ag0CDQCDQg0Ag0CrWICDQg0Ag0INAINAo1AAwKNQINAI9CAQCPQgEALNCDQCDQg0Ag0CDQCDQg0Ag0ItEADAo1AAwKNQINAI9CAQCPQINAINCDQCDQg0AINCDQCDQg0Ag0CjUADAo1AAwIt0IBAI9CAQCPQINAINCDQCDQINAINCDQCDQg0Lg4CjUADAo1Ag0Aj0IBAI9CAQAs0INAINCDQCDQINAINCDQCDQKtYgINCDQCDQg0Ag0CjUADAo1Ag0Aj0IBAI9CAQAs0INAINCDQCDQINAINCDQCDQi0QAMCjUADAo1Ag0Aj0IBAI9Ag0Ag0INAINCDQAg0INAINCDQCDQKNQAMCjUADAi3QgEAj0IBAI9Ag0Ag0INAINAg0Ag0INAINCLRAezkINAINCDQCDQKNQAMCjUADAi3QwJBAmwBAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGkCgARBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGEGgrAAg0AAININAACDSAQAMg0AAINIBAAyDQAAINgEADINAAAg2AQAMINAACDSDQAAg0AAININAACDSAQAMg0AAINIBAAyDQAAINgEADCDQAAg2AQAMINAACDSDQAAg0AAININAACDSAQAMg0AACbQUAgQZAoAEEGgCBBhBoAAQaAIEGEGgABBpAoAEQaAAEGkCgARBoAIEGQKABBBoAgQZAoAEEGgCBBhBoAAQaAIEGEGgABBpAoAEQaACBBkCgARBoAIEGQKABBBoAgQZAoAEEGgCBBhBoAAQaQKABEGgABBpAoAEQaACBBkCgARBoAIEGQKABBBoAgQZAoAEEGgCBBhBoAAQaQKABEGgABBpAoAEQaACBBkCgARBoAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgABBpAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgABBpAoAEQaACBBkCgAQQaAIEGQKABBBoAgQYQaAAEGgCBBhBoAAQaQKABEGgAgQZAoAEQaACBBkCgAQQaAIEGoPlPzEENm3mORAAAAABJRU5ErkJggg==";
+
+/** P3 inpainting mock: return a valid 480x320 PNG for OpenAI image edits. */
+function handleImageEditRequest(res, body) {
+  if (typeof body === "string" && body.includes("DT-INPAINT-FAIL")) {
+    writeJson(res, 500, { error: { message: "Mock image failure", status: 500 } });
+    return;
+  }
+  writeJson(res, 200, {
+    created: Math.floor(Date.now() / 1000),
+    data: [{ b64_json: INPAINT_TEST_IMAGE_B64 }],
+  });
+}
+
 async function handleAutoVisionEcho(res, pathname) {
   if (detectEndpointFormat(pathname) !== "openai") return false;
   const sseChunks = createOpenAiChunksFromTagged([VISION_TEST_BLOCKS]);
@@ -431,6 +446,14 @@ function buildRouteDescriptor(pathname) {
   // 模拟completion接口。覆盖 @copilotkit/aimock v1.14.0 全部 LLM 端点
   if (pathname === "/openai/v1/chat/completions") {
     return { type: "proxy", rewrittenPath: "/v1/chat/completions" };
+  }
+  if (
+    pathname === "/openai/v1/images/edits" ||
+    pathname === "/openai/v1/images/generations" ||
+    pathname === "/openrouter/v1/images/edits" ||
+    pathname === "/openrouter/v1/images/generations"
+  ) {
+    return { type: "image", provider: "openai" };
   }
   if (pathname === "/openrouter/v1/chat/completions") {
     return { type: "proxy", rewrittenPath: "/v1/chat/completions" };
@@ -792,6 +815,11 @@ async function createAimockLlmServer(port = DEFAULT_PORT) {
     // 无需 ?scenario=tagged-echo 参数。对所有提供商格式统一生效。
     if (route.type === "proxy" && shouldAutoTaggedEcho(body)) {
       await handleAutoTaggedEcho(res, pathname, body);
+      return;
+    }
+
+    if (route.type === "image") {
+      handleImageEditRequest(res, body);
       return;
     }
 

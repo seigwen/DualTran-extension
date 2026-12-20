@@ -8,6 +8,7 @@
  */
 
 import { drawImageBlocks } from "../../core/imageTranslation/render.js";
+import { base64ToBytes } from "../../core/imageTranslation/hash.js";
 
 export const TRANSLATED_IMAGE_CLASS = "dualtran-img-translated";
 
@@ -219,6 +220,39 @@ function canvasToBlob(canvas) {
       reject(error);
     }
   });
+}
+
+/**
+ * Decode a generated (inpainted) image into a blob URL for the clone swap
+ * (plan 152 P3). The image is validated by loading it first so corrupt data
+ * falls back to the text-overlay pipeline instead of showing a broken image.
+ * @returns {Promise<{ok: boolean, url?: string, error?: string}>}
+ */
+export async function renderInpaintedImageFromBase64({
+  doc = document,
+  base64,
+  mediaType = "image/png",
+  URLImpl = typeof URL !== "undefined" ? URL : null,
+}) {
+  if (typeof base64 !== "string" || !base64) return { ok: false, error: "invalid_image" };
+  const type = String(mediaType || "image/png");
+  try {
+    await loadDataUrlImage(doc, `data:${type};base64,${base64}`);
+  } catch (_) {
+    return { ok: false, error: "image_load_failed" };
+  }
+  if (typeof Blob === "undefined" || !URLImpl || typeof URLImpl.createObjectURL !== "function") {
+    return { ok: false, error: "blob_failed" };
+  }
+  const bytes = base64ToBytes(base64);
+  if (!bytes || bytes.length === 0) return { ok: false, error: "invalid_image" };
+  let blob;
+  try {
+    blob = new Blob([bytes], { type });
+  } catch (_) {
+    return { ok: false, error: "blob_failed" };
+  }
+  return { ok: true, url: URLImpl.createObjectURL(blob) };
 }
 
 /**

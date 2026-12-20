@@ -666,9 +666,33 @@
         <p class="w3-small w3-text-grey" data-i18n="imageTranslationProviderDesc">Auto uses AI vision when the current AI model accepts image input; otherwise free local recognition.</p>
         <p id="imageTranslationAiStatus" class="w3-small"></p>
         <p id="imageTranslationAiSettingsRow"><a href="#ai" id="imageTranslationOpenAiSettings" data-i18n="imageTranslationOpenAiSettings">Open AI settings</a></p>
+
+        <p>
+          <input type="checkbox" class="check" id="imageInpaintEnabled" />
+          <label for="imageInpaintEnabled" data-i18n="imageInpaintEnabled">Redraw images with an image output model</label>
+        </p>
+        <p class="w3-small w3-text-grey" data-i18n="imageInpaintEnabledDesc">Use your own image output model to regenerate the image with translated text instead of redrawing text blocks. Off by default; images are billed by your AI provider.</p>
+        <p><b data-i18n="imageInpaintModel">Image output model</b></p>
+        <input id="imageInpaintModel" type="text" class="w3-input w3-margin" />
+        <p class="w3-small w3-text-grey" data-i18n="imageInpaintModelDesc">Model ID used for image redraw, for example gemini-2.5-flash-image or gpt-image-2. Leave empty to use the current AI model.</p>
+        <p id="imageInpaintStatus" class="w3-small"></p>
+
         <p><b data-i18n="imageToolsDelayTime">Tool appearance delay (ms)</b></p>
         <input id="imageToolsDelayTime" type="number" min="0" max="5000" step="50" class="w3-input w3-margin">
         <p class="w3-small w3-text-grey" data-i18n="imageToolsDelayTimeDesc">How long the mouse must rest on an image before the quick button appears (0-5000 ms).</p>
+
+        <h4 class="dt-sub-group-title" data-i18n="imagePromptGroup">Glossary and custom instructions</h4>
+        <p><b data-i18n="imageGlossary">Glossary</b></p>
+        <p class="w3-small w3-text-grey" data-i18n="imageGlossaryDesc">One entry per line: source = translation. Entries are sent with every AI image translation request so names and terms stay consistent.</p>
+        <textarea id="imageGlossary" class="w3-input w3-border w3-margin-bottom" rows="4"></textarea>
+        <p><b data-i18n="imageCustomPrompt">Additional instructions</b></p>
+        <p class="w3-small w3-text-grey" data-i18n="imageCustomPromptDesc">Extra instructions appended to each AI image translation request (up to 2000 characters). Leave empty for the default behavior.</p>
+        <textarea id="imageCustomPrompt" class="w3-input w3-border w3-margin-bottom" rows="3" maxlength="2000"></textarea>
+        <p>
+          <button id="imagePromptSave" class="w3-button w3-round w3-light-grey" data-i18n="imagePromptSave">Save</button>
+          <span id="imagePromptStatus" class="w3-small w3-text-grey"></span>
+        </p>
+
         <div id="imageTouchGestureRow">
           <p>
             <input type="checkbox" class="check" id="imageTouchGesture" />
@@ -682,6 +706,8 @@
           <button id="imageCacheClear" class="w3-button w3-round w3-light-grey" data-i18n="imageCacheClear">Clear image translation cache</button>
           <span id="imageCacheClearStatus" class="w3-small w3-text-grey"></span>
         </p>
+        <h4 class="dt-sub-group-title" data-i18n="imageExportGroup">Export</h4>
+        <p id="imageExportEntryNote" class="w3-small w3-text-grey" data-i18n="imageExportEntryNote">To export translated images on a page, click the download button next to the manga entry button. The ZIP is created locally with no upload.</p>
 
         <h4 class="dt-sub-group-title" data-i18n="imageGroupSupported">Supported range</h4>
         <p><b data-i18n="imageSupportedSites">Supported manga sites</b></p>
