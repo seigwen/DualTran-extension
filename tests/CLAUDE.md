@@ -180,6 +180,8 @@ newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md�
 - **E2E：** `tests/browser-e2e/image-translation.mjs`（`needsMock=true`：aimock 对带 image part 的请求回显固定 JSON blocks）— fixture `extra/e2e/image-translation.html`（480×320 真实 PNG `#test-image`，路由到 `https://www.pixiv.net/dualtran-image-translation-fixture`）；步骤：options 默认值/切换持久化/blocked sites/站点表/权限行 → 默认关零 host 零请求 → AI 视觉：悬停（先移到图外再移入才会重新触发 pointerover）→ 快捷按钮 → clone 替换（`id` 移除、原图 `display:none`）→ 显示原图/缓存命中/重译新请求 → 漫画入口整页模式 + 新图续译 → 右键命令（SW 无 tabs 权限拿不到 `tab.url`，遍历 `chrome.tabs.query({})` 逐个 `sendMessage`）→ 本地 OCR（真实 Tesseract + Google mock + 重绘）→ options AI 状态行 → 总开关关移除 host 并还原。同步断言：`options-mobile` 首页 10 行（含 `mangaImage`）。
 - **不变量：** 总开关关零 host/零请求/零菜单；clone 去 `id`/`srcset`，原图 `src` 不变；同图同语言同 provider/model 命中缓存（重译绕过）；本地 OCR 仅英文/拉丁，非 Chrome 返回 `ocr_unavailable`；所有注入 UI 根 `.notranslate` + `translate="no"` + `textContent`。
 
+- **P2 增补（DUAA-38）：** `tests/imageTranslation/{autoAdapt,siteRules,canvasArgs,canvasSource,cachePolicy,hash,autoAdaptUi,touchGesture,pageHook,renderDomP2,controllerP2.integration}.test.js` + `tests/background/imageCache.test.js` + `tests/manifest/imageTranslationPageHook.test.js` — 漫画检测命中/文章防误报/规则 90 天过期/坏数据/去重、内置优先与自动适配 selector、canvas record 编解码/URL 限额/背景图解析、canvas 重放重建、LRU/容量/过期（内存 + fake-indexeddb 持久化 + 降级 + handler 校验）、纯 JS SHA-256、提示条/忽略存储、长按手势（移动取消/还原/点按克隆）、MAIN hook（token 校验/inert/ImageBitmap 映射）、非 img 克隆还原、controller 自动适配确认/忽略/过期/重试刷新、持久缓存命中零请求/重译绕过/失败降级、站点 selector 过滤与 refresh 点击重扫、触摸手势集成；E2E `image-translation.mjs` 7b/7c 覆盖持久缓存跨刷新、清缓存重请求、真实 Chromium canvas/背景图重建、自动适配提示→确认→选项删除→忽略不重复提示。
+
 ### 空译文失败不变量（Blank Translation Result Invariants，#259）
 
 非空源文（trim 后非空）的空/纯空白译文是**引擎失败**，不是成功译文——负向不变量：禁止把空串写入 `.dualtran-google` / 显示空 `<translated>` 块（newLine 的 `<translated>` 必须保持 `display:none` 且探针高度不增加）、禁止清空 replaceOriginal 源文或属性值、禁止写入持久缓存、禁止把空行 outcome 报成 complete。
@@ -548,6 +550,8 @@ newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md�
 | entryButton | healthy | 单元 | `overlays.test.js`「renders localized titles per state and toggles on click」 |
 | statusPill | absent | 单元 | `overlays.test.js`「shows status text, hides, and wires the retry button」 |
 | statusPill | healthy | 单元 | `overlays.test.js`「shows status text, hides, and wires the retry button」+「destroy removes every pill host」 |
+| autoAdaptUi | absent | 单元 + E2E | `autoAdaptUi.test.js`「renders a non-translatable shadow-DOM prompt and wires confirm/dismiss」+「marks and reads normalized hosts per session storage」；`image-translation.mjs` 第 7c 步（dismiss 移除 banner、忽略站点不重复提示） |
+| autoAdaptUi | healthy | 单元 + E2E | `autoAdaptUi.test.js`「renders a non-translatable shadow-DOM prompt and wires confirm/dismiss」；`image-translation.mjs` 第 7c 步（检测到漫画页 → 提示条 → 确认生效） |
 
 **注入器（S2, issue #49）：** `injectHostState(page, component, state)` / `readHostState(page, component)` 落 `tests/browser-e2e/setup.mjs`——DOM 形状直造失败态，不复现旅程。复用 2 处：`self-heal-matrix.mjs`（主矩阵）+ `navigation-recovery.mjs`（Scene 1 Step 5）。
 

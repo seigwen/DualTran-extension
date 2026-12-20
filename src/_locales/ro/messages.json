@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Recunoașterea locală nu este disponibilă în acest browser. Folosește AI cu vedere în schimb.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Adaptare automată pentru paginile de manga",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Când o pagină pare a fi un cititor de manga neat adaptat, întreabă dacă să activezi traducerea de manga pentru acest site. Regulile salvate pentru site expiră după 90 de zile.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Site-uri de manga adaptate automat",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Site-urile pe care le-ai confirmat în solicitarea de adaptare automată. Re-adaptarea rulează din nou detectarea pe site și reîmprospătează regula sa.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Niciun site de manga adaptat automat încă.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Re-adaptare",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Șterge",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Expiră",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Cititor pe canvas",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Pagină de manga detectată",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Această pagină pare a fi un cititor de manga. Activezi traducerea de manga pentru $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Activează",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Ignoră acest site",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Niciun cititor de manga detectat pe această pagină.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Regula site-ului de manga a fost actualizată.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Gest de traducere prin atingere (dispozitive tactile)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Apasă lung pe o imagine pentru a o traduce; apasă lung din nou sau atinge imaginea tradusă pentru a afișa originalul.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Cache de imagini",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Golește cache-ul de traducere a imaginilor",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Imaginile traduse sunt stocate în cache pe acest dispozitiv pentru a evita solicitările repetate. Golirea elimină toate rezultatele din cache.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Cache-ul de traducere a imaginilor a fost golit",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Acest canvas nu are o sursă de imagine înregistrată pentru traducere.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Nu s-a putut reconstrui imaginea din canvas.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

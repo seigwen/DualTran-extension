@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "El reconeixement local no està disponible en aquest navegador. Utilitza la visió d'AI.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Adapta automàticament pàgines de manga",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Quan una pàgina sembla un lector de manga no adaptat, pregunta si cal activar la traducció de manga per a aquest lloc. Les regles de lloc desades caduquen als 90 dies.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Llocs de manga adaptats automàticament",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Llocs que has confirmat a l'avís d'adaptació automàtica. Readaptar torna a executar la detecció al lloc i actualitza la seva regla.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Encara no hi ha llocs de manga adaptats automàticament.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Readaptar",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Suprimeix",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Caduca",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Lector de llenç",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Pàgina de manga detectada",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Aquesta pàgina sembla un lector de manga. Vols activar la traducció de manga per a $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Activa",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Ignora aquest lloc",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "No s'ha detectat cap lector de manga en aquesta pàgina.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Regla del lloc de manga actualitzada.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Gest de traducció tàctil (dispositius tàctils)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Mantén premuda una imatge per traduir-la; torna-la a mantenir premuda o toca la imatge traduïda per mostrar l'original.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Memòria cau d'imatges",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Buida la memòria cau de traducció d'imatges",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Les imatges traduïdes es desen a la memòria cau d'aquest dispositiu per evitar peticions repetides. En buidar-la s'eliminen tots els resultats desats.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Memòria cau de traducció d'imatges netejada",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Aquest llenç no té cap font d'imatge registrada per traduir.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "No s'ha pogut reconstruir la imatge del llenç.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

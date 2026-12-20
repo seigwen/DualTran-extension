@@ -103,6 +103,111 @@ function loadDataUrlImage(doc, dataUrl) {
   });
 }
 
+function cloneForTranslatedTarget(doc, target) {
+  const clone = target.cloneNode(false);
+  clone.removeAttribute("id");
+  if (typeof clone.classList !== "undefined") {
+    clone.classList.add(TRANSLATED_IMAGE_CLASS);
+  } else {
+    clone.setAttribute("class", `${clone.getAttribute("class") || ""} ${TRANSLATED_IMAGE_CLASS}`.trim());
+  }
+  clone.setAttribute("data-dualtran-image-translation", "1");
+  clone.setAttribute("translate", "no");
+  clone.dualtranOriginalImage = target;
+  return clone;
+}
+
+async function drawImageIntoCanvasClone({ doc, clone, url, loadImage }) {
+  let ctx = null;
+  try {
+    ctx = typeof clone.getContext === "function" ? clone.getContext("2d") : null;
+  } catch (_) {
+    ctx = null;
+  }
+  if (!ctx || typeof ctx.drawImage !== "function") {
+    if (clone.style) {
+      clone.style.backgroundImage = `url("${url}")`;
+      clone.style.backgroundSize = "100% 100%";
+    }
+    return;
+  }
+  try {
+    const image =
+      typeof loadImage === "function" ? await loadImage(url) : await loadDataUrlImage(doc, url);
+    const width =
+      Number(clone.width || clone.getAttribute("width")) ||
+      Number(image && (image.naturalWidth || image.width)) ||
+      0;
+    const height =
+      Number(clone.height || clone.getAttribute("height")) ||
+      Number(image && (image.naturalHeight || image.height)) ||
+      0;
+    if (width > 0 && height > 0) ctx.drawImage(image, 0, 0, width, height);
+  } catch (_) {
+    if (clone.style) {
+      clone.style.backgroundImage = `url("${url}")`;
+      clone.style.backgroundSize = "100% 100%";
+    }
+  }
+}
+
+/**
+ * Generalized clone swap for img / canvas / CSS background-image targets
+ * (plan 152 P2). The original keeps its DOM position and is only hidden;
+ * restoring removes the clone and restores its display value.
+ */
+export async function applyTranslatedTarget({ doc = document, target, url, loadImage } = {}) {
+  if (!doc || !target) return null;
+  const kind = target.tagName === "IMG" ? "img" : target.tagName === "CANVAS" ? "canvas" : "background";
+  if (kind === "img") {
+    const state = applyTranslatedImage({ doc, img: target, url });
+    state.kind = "img";
+    return state;
+  }
+  const previous = target.dualtranImageState;
+  if (previous) restoreTranslatedImage({ img: target, state: previous });
+  const state = {
+    clone: null,
+    blobUrl: url,
+    originalDisplay: target.style.display,
+    kind,
+  };
+  const clone = cloneForTranslatedTarget(doc, target);
+  if (kind === "canvas") {
+    await drawImageIntoCanvasClone({ doc, clone, url, loadImage });
+  } else if (clone.style) {
+    clone.style.backgroundImage = `url("${url}")`;
+  }
+  state.clone = clone;
+  if (target.parentNode) target.parentNode.insertBefore(clone, target.nextSibling);
+  target.style.display = "none";
+  target.dualtranImageState = state;
+  return state;
+}
+
+/** Swap the displayed translated URL for any target kind (retranslate). */
+export async function replaceTranslatedTargetUrl({ doc = document, target, state, url, URLImpl, loadImage } = {}) {
+  if (state && state.blobUrl && URLImpl && typeof URLImpl.revokeObjectURL === "function") {
+    try {
+      URLImpl.revokeObjectURL(state.blobUrl);
+    } catch (_) {
+      /* ignore */
+    }
+  }
+  if (state && state.clone) {
+    const kind = state.kind || (state.clone.tagName === "IMG" ? "img" : state.clone.tagName === "CANVAS" ? "canvas" : "background");
+    if (kind === "img") state.clone.setAttribute("src", url);
+    else if (kind === "canvas") {
+      await drawImageIntoCanvasClone({ doc, clone: state.clone, url, loadImage });
+    } else if (state.clone.style) {
+      state.clone.style.backgroundImage = `url("${url}")`;
+    }
+  }
+  if (state) state.blobUrl = url;
+  if (target) target.dualtranImageState = state;
+  return state;
+}
+
 function canvasToBlob(canvas) {
   return new Promise((resolve, reject) => {
     try {

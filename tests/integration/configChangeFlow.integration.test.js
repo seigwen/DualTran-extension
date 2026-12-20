@@ -112,6 +112,9 @@ const expectedConfigKeys = [
   "imageHoverTranslate",
   "imageToolsDelayTime",
   "imageTranslationProvider",
+  "imageAutoAdapt",
+  "imageAutoAdaptRules",
+  "imageTouchGesture",
 ];
 
 const mockState = vi.hoisted(() => ({

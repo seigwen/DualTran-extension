@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Lokalno prepoznavanje nije dostupno u ovom pregledniku. Umjesto toga koristite AI viziju.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Automatski prilagodi stranice mange",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Kada stranica izgleda kao neprilagođeni čitač manga, pitajte treba li uključiti prijevod mange za tu stranicu. Spremljena pravila za stranice istječu nakon 90 dana.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Automatski prilagođene stranice s mangama",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Stranice koje ste potvrdili u upitu za automatsko prilagođavanje. Ponovna prilagoda ponovno pokreće otkrivanje na stranici i osvježava njeno pravilo.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Još nema automatski prilagođenih manga stranica.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Ponovno prilagodi",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Izbriši",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Istječe",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Čitač na platnu",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Otkrivena manga stranica",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Izgleda da je ova stranica čitač manga-a. Uključiti prijevod manga-a za $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Uključi",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Zanemari ovu stranicu",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Na ovoj stranici nije otkriven čitač manga-a.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Pravilo za manga stranicu je ažurirano.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Gestura prevođenja dodirom (uređaji sa zaslonom na dodir)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Dugo pritisnite sliku za njezino prevođenje; ponovno dugo pritisnite ili dodirnite prevedenu sliku za prikaz izvorne.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Predmemorija slika",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Očisti predmemoriju prevedenih slika",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Prevedene slike pohranjuju se u predmemoriju na ovom uređaju kako bi se izbjegli ponavljači zahtjevi. Čišćenje uklanja sve pohranjene rezultate.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Međuspremnik prevođenja slika je izbrisan",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Ovo platno nema zabilježeni izvor slike za prevođenje.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Nije moguće ponovno izgraditi sliku platna.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

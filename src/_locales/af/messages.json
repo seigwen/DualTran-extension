@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Plaaslike herkenning is nie in hierdie blaaier beskikbaar nie. Gebruik eerder AI-visie.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Pas manga-bladsye outomaties aan",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Wanneer 'n bladsy lyk soos 'n on-aangepaste manga-leser, vra of manga-vertaling vir hierdie werf aangeskakel moet word. Gestoorde werfreëls verval na 90 dae.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Outomaties aangepaste manga-werwe",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Werwe wat jy in die outomatiese aanpassingsvraag bevestig het. Her-aanpas laat die opsporing op die werf weer loop en gaan sy reël by.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Nog geen outomaties aangepaste manga-werwe nie.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Her-aanpas",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Vee uit",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Verval",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Canvas-leser",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Manga-bladsy bespeur",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Hierdie bladsy lyk soos 'n manga-leser. Skakel manga-vertaling vir $HOST$ aan?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Skakel aan",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Ignoreer hierdie werf",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Geen manga-leser op hierdie bladsy bespeur nie.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Manga-werfreël bygewerk.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Raakvertalingsgebaar (raaktoestelle)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Druk lank op 'n prent om dit te vertaal; druk weer lank of tik de vertaalde prent om die oorspronklike te wys.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Prentkas",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Maak prentvertalingskas skoon",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Vertaalde prente word op hierdie toestel gekas om herhaalde versoeke te vermy. Skoonmaak verwyder alle gekaste resultate.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Beeldvertalingskas uitgevee",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Hierdie canvas het geen aangetekende beeldbron om te vertaal nie.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Kon die canvas-beeld nie herbou nie.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

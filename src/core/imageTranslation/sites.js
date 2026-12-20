@@ -7,6 +7,8 @@
  * shortcut. Pure, host-free (lint:core-boundary).
  */
 
+import { findAutoAdaptRule } from "./autoAdapt.js";
+
 export const MANGA_SITE_TYPES = Object.freeze(["manga", "manhwa", "manhua", "comic", "webtoon"]);
 export const MANGA_SITE_REGIONS = Object.freeze(["jp", "kr", "cn", "en", "global"]);
 
@@ -33,7 +35,16 @@ export const MANGA_SITE_REGION_KEYS = Object.freeze({
  * @type {ReadonlyArray<{id:string,name:string,hosts:ReadonlyArray<string>,type:string,region:string}>}
  */
 export const MANGA_SITES = Object.freeze([
-  { id: "pixiv", name: "Pixiv", hosts: ["pixiv.net"], type: "manga", region: "jp" },
+  {
+    id: "pixiv",
+    name: "Pixiv",
+    hosts: ["pixiv.net"],
+    type: "manga",
+    region: "jp",
+    kind: "manga",
+    imageSelectors: "img, canvas[data-dualtran-canvas]",
+    refreshSelectors: "a[rel='next'], a[href*='/artworks/']",
+  },
   { id: "mangaplus", name: "MANGA Plus", hosts: ["mangaplus.shueisha.co.jp"], type: "manga", region: "jp" },
   { id: "shonenjumpplus", name: "Shonen Jump+", hosts: ["shonenjumpplus.com"], type: "manga", region: "jp" },
   { id: "comicwalker", name: "ComicWalker", hosts: ["comic-walker.com"], type: "manga", region: "jp" },
@@ -59,7 +70,16 @@ export const MANGA_SITES = Object.freeze([
   { id: "palcy", name: "Palcy", hosts: ["palcy.jp"], type: "manga", region: "jp" },
   { id: "kuragebunch", name: "Kurage Bunch", hosts: ["kuragebunch.com"], type: "manga", region: "jp" },
   { id: "comico", name: "Comico", hosts: ["comico.jp"], type: "manga", region: "jp" },
-  { id: "mangadex", name: "MangaDex", hosts: ["mangadex.org"], type: "manga", region: "global" },
+  {
+    id: "mangadex",
+    name: "MangaDex",
+    hosts: ["mangadex.org"],
+    type: "manga",
+    region: "global",
+    kind: "manga",
+    imageSelectors: "img[src*='uploads.mangadex.org'], .reader img, canvas[data-dualtran-canvas]",
+    refreshSelectors: "a[rel='next'], select[aria-label*='chapter'], .chapter-list a",
+  },
   { id: "mangafire", name: "MangaFire", hosts: ["mangafire.to"], type: "manga", region: "en" },
   { id: "mangapark", name: "MangaPark", hosts: ["mangapark.net"], type: "manga", region: "en" },
   { id: "weebcentral", name: "WeebCentral", hosts: ["weebcentral.com"], type: "manga", region: "en" },
@@ -114,4 +134,44 @@ export function getMangaSite(hostname) {
 
 export function isMangaSiteHost(hostname) {
   return getMangaSite(hostname) !== null;
+}
+
+/**
+ * Built-in selector rules for a host (plan 152 P2). Built-in sites without
+ * explicit selectors still return a rule with empty selector strings, so the
+ * controller can fall back to the default candidate selectors.
+ */
+export function getMangaSiteRules(hostname) {
+  const site = getMangaSite(hostname);
+  if (!site) return null;
+  const kind = site.kind || (site.type === "webtoon" ? "webtoon" : "manga");
+  return {
+    source: "builtin",
+    siteId: site.id,
+    kind,
+    imageSelectors: site.imageSelectors || "",
+    refreshSelectors: site.refreshSelectors || "",
+    backgroundSelectors: site.backgroundSelectors || "",
+  };
+}
+
+/**
+ * Effective site rules for a host: built-in rules win over auto-adapted rules;
+ * unknown hosts fall back to an unexpired auto-adapted rule (null otherwise).
+ */
+export function resolveSiteRules(hostname, autoAdaptRules, now = Date.now()) {
+  const builtin = getMangaSiteRules(hostname);
+  if (builtin) return builtin;
+  const rule = findAutoAdaptRule(autoAdaptRules, hostname, now);
+  if (!rule) return null;
+  return {
+    source: "auto",
+    id: rule.id,
+    host: rule.host,
+    kind: rule.kind,
+    imageSelectors: rule.selectors.images || "",
+    refreshSelectors: rule.selectors.refresh || "",
+    backgroundSelectors: rule.selectors.background || "",
+    expiresAt: rule.expiresAt,
+  };
 }

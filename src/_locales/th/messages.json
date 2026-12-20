@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "การจดจำในเครื่องไม่พร้อมใช้งานในเบราว์เซอร์นี้ โปรดใช้ AI vision แทน",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "ปรับแมนงะให้เหมาะสมอัตโนมัติ",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "เมื่อพบหน้าเว็บที่ดูเหมือนเป็นตัวอ่านแมนงะที่ยังไม่ได้ปรับ ระบบจะถามว่าต้องการเปิดการแปลแมนงะสำหรับไซต์นี้หรือไม่ กฎของไซต์ที่บันทึกไว้จะหมดอายุหลังจาก 90 วัน",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "ไซต์แมนงะที่ปรับอัตโนมัติแล้ว",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "ไซต์ที่คุณยืนยันผ่านข้อความแจ้งการปรับอัตโนมัติ การปรับใหม่จะตรวจจับไซต์อีกครั้งและรีเฟรชกฎของไซต์นั้น",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "ยังไม่มีไซต์แมนงะที่ปรับอัตโนมัติแล้ว",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "ปรับใหม่อีกครั้ง",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "ลบ",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "หมดอายุ",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "ตัวอ่านแบบแคนวาส",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "ตรวจพบหน้ามังงะ",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "หน้านี้ดูเหมือนเว็บอ่านมังงะ เปิดใช้การแปลมังงะสำหรับ $HOST$ ไหม?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "เปิดใช้",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "ไม่สนใจเว็บนี้",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "ไม่พบเว็บอ่านมังงะบนหน้านี้",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "อัปเดตกฎของเว็บมังงะแล้ว",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "ท่าทางแปลด้วยการสัมผัส (อุปกรณ์หน้าจอสัมผัส)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "กดค้างที่รูปภาพเพื่อแปล กดค้างอีกครั้งหรือแตะรูปภาพที่แปลแล้วเพื่อแสดงต้นฉบับ",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "แคชรูปภาพ",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "ล้างแคชการแปลรูปภาพ",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "รูปภาพที่แปลแล้วจะถูกแคชไว้บนอุปกรณ์นี้เพื่อหลีกเลี่ยงการร้องขอซ้ำ การล้างจะลบผลลัพธ์ที่แคชไว้ทั้งหมด",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "ล้างแคชการแปลรูปภาพแล้ว",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "แคนวาสนี้ไม่มีแหล่งรูปภาพที่บันทึกไว้สำหรับการแปล",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "ไม่สามารถสร้างรูปภาพจากแคนวาสใหม่ได้",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

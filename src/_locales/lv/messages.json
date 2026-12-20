@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Lokālā atpazīšana šajā pārlūkā nav pieejama. Tā vietā izmantojiet AI redzi.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Automātiski pielāgot manga lapas",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Ja lapa izskatās pēc nepielāgota manga lasītāja, vaicāt, vai ieslēgt manga tulkošanu šai vietnei. Saglabātie vietnes noteikumi beidzas pēc 90 dienām.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Automātiski pielāgotās manga vietnes",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Vietnes, kuras apstiprinājāt automātiskās pielāgošanas uzvednē. Atkārtota pielāgošana vēlreiz veic noteikšanu vietnē un atjauno tās noteikumu.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Vēl nav automātiski pielāgotu manga vietņu.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Pielāgot atkārtoti",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Dzēst",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Beidzas",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Audekla lasītājs",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Detektēta manga lapa",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Šī lapa izskatās pēc manga lasītāja. Vai ieslēgt manga tulkošanu vietnei $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Ieslēgt",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Ignorēt šo vietni",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Šajā lapā nav detektēts manga lasītājs.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Manga vietnes noteikums atjaunināts.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Pieskāriena tulkošanas žests (pieskāriena ierīcēs)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Ilgi nospiediet attēlu, lai to tulko; ilgi nospiediet vēlreiz vai pieskarieties tulkotajam attēlam, lai redzētu oriģinālu.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Attēlu kešatmiņa",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Notīrīt attēlu tulkošanas kešatmiņu",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Tulkotie attēli tiek kešoti šajā ierīcē, lai izvairītos no atkārtotiem pieprasījumiem. Notīrīšana noņem visus kešotos rezultātus.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Attēlu tulkošanas kešatmiņa notīrīta",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Šai audekla zīmējumam nav reģistrēta attēla avota tulkošanai.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Nevarēja atjaunot audekla attēlu.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

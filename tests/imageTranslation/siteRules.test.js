@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest";
+import { createAutoAdaptRule } from "../../src/core/imageTranslation/autoAdapt.js";
+import {
+  MANGA_SITES,
+  getMangaSite,
+  getMangaSiteRules,
+  resolveSiteRules,
+} from "../../src/core/imageTranslation/sites.js";
+
+describe("imageTranslation built-in site rules (P2)", () => {
+  it("ships optional selector rules on representative built-in sites", () => {
+    const pixiv = MANGA_SITES.find((site) => site.id === "pixiv");
+    const mangadex = MANGA_SITES.find((site) => site.id === "mangadex");
+    expect(typeof pixiv.imageSelectors).toBe("string");
+    expect(pixiv.imageSelectors.length).toBeGreaterThan(0);
+    expect(typeof pixiv.refreshSelectors).toBe("string");
+    expect(pixiv.refreshSelectors.length).toBeGreaterThan(0);
+    expect(typeof mangadex.imageSelectors).toBe("string");
+    expect(mangadex.imageSelectors.length).toBeGreaterThan(0);
+
+    const rules = getMangaSiteRules("www.pixiv.net");
+    expect(rules).toMatchObject({
+      source: "builtin",
+      siteId: "pixiv",
+      kind: "manga",
+      imageSelectors: pixiv.imageSelectors,
+      refreshSelectors: pixiv.refreshSelectors,
+    });
+    expect(typeof rules.backgroundSelectors).toBe("string");
+
+    const plain = getMangaSiteRules("www.webtoons.com");
+    expect(plain).toMatchObject({ source: "builtin", siteId: "webtoons", kind: "webtoon" });
+    expect(plain.imageSelectors).toBe("");
+
+    expect(getMangaSiteRules("example.com")).toBeNull();
+    expect(getMangaSiteRules("")).toBeNull();
+    expect(getMangaSite("mangadex.org").id).toBe("mangadex");
+  });
+
+  it("resolves built-in rules over auto-adapted rules", () => {
+    const now = 1_800_000_000_000;
+    const autoRule = createAutoAdaptRule({
+      host: "pixiv.net",
+      kind: "webtoon",
+      selectors: { images: "figure img" },
+      now,
+    });
+    const resolved = resolveSiteRules("www.pixiv.net", [autoRule], now);
+    expect(resolved.source).toBe("builtin");
+    expect(resolved.siteId).toBe("pixiv");
+    expect(resolved.imageSelectors).not.toBe("figure img");
+  });
+
+  it("falls back to an unexpired auto-adapted rule for unknown hosts", () => {
+    const now = 1_800_000_000_000;
+    const rule = createAutoAdaptRule({
+      host: "reader.example.com",
+      kind: "reader",
+      selectors: { images: "canvas.reader", refresh: "a.next-page", background: ".page-bg" },
+      now,
+    });
+    const resolved = resolveSiteRules("www.reader.example.com", [rule], now);
+    expect(resolved).toMatchObject({
+      source: "auto",
+      kind: "reader",
+      imageSelectors: "canvas.reader",
+      refreshSelectors: "a.next-page",
+      backgroundSelectors: ".page-bg",
+      host: "reader.example.com",
+      expiresAt: rule.expiresAt,
+    });
+
+    expect(resolveSiteRules("reader.example.com", [rule], rule.expiresAt + 1)).toBeNull();
+    expect(resolveSiteRules("reader.example.com", [], now)).toBeNull();
+    expect(resolveSiteRules("other.example.com", [rule], now)).toBeNull();
+  });
+});

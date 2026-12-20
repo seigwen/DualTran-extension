@@ -12,6 +12,12 @@ import { createImageTranslationController } from "./controller.js";
 import { translateImageWithAiVision } from "./aiVision.js";
 import { translateGoogleTexts } from "./localOcr.js";
 import { renderImageFromBase64 } from "./renderDom.js";
+import { createPageHookBridge } from "./pageBridge.js";
+import {
+  collectAutoAdaptInput,
+  createAutoAdaptBanner,
+  createAutoAdaptIgnoreStore,
+} from "./autoAdaptUi.js";
 import { showToast } from "../toast.js";
 
 export const IMAGE_TRANSLATION_CONFIG_KEYS = Object.freeze([
@@ -22,6 +28,9 @@ export const IMAGE_TRANSLATION_CONFIG_KEYS = Object.freeze([
   "imageHoverTranslate",
   "imageToolsDelayTime",
   "imageTranslationProvider",
+  "imageAutoAdapt",
+  "imageAutoAdaptRules",
+  "imageTouchGesture",
 ]);
 
 const MAX_LOCAL_IMAGE_BYTES = 12 * 1024 * 1024;
@@ -102,12 +111,84 @@ function readModelsDevProvidersData() {
   });
 }
 
+function getSessionStorageSafe() {
+  try {
+    return typeof sessionStorage !== "undefined" ? sessionStorage : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function isTouchCapable() {
+  try {
+    if (typeof window !== "undefined") {
+      if ("ontouchstart" in window) return true;
+      if (typeof navigator !== "undefined" && Number(navigator.maxTouchPoints) > 0) return true;
+      if (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches) {
+        return true;
+      }
+    }
+  } catch (_) {
+    /* ignore */
+  }
+  return false;
+}
+
+function readAutoAdaptRetry() {
+  return new Promise((resolve) => {
+    try {
+      chrome.storage.local.get("imageAutoAdaptRetry", (cache) => {
+        const value = cache && cache.imageAutoAdaptRetry;
+        if (
+          !value ||
+          typeof value !== "object" ||
+          typeof value.host !== "string" ||
+          !Number.isFinite(Number(value.at))
+        ) {
+          resolve(null);
+          return;
+        }
+        resolve({ host: value.host, at: Number(value.at) });
+      });
+    } catch (_) {
+      resolve(null);
+    }
+  });
+}
+
+function clearAutoAdaptRetry() {
+  return new Promise((resolve) => {
+    try {
+      chrome.storage.local.remove("imageAutoAdaptRetry", () => resolve());
+    } catch (_) {
+      resolve();
+    }
+  });
+}
+
 export function buildImageTranslationDeps() {
+  const ignoreStore = createAutoAdaptIgnoreStore({ storage: getSessionStorageSafe() });
+  const pageHook = createPageHookBridge({ win: window });
+  const cacheStore = {
+    get: async (key) => {
+      const response = await sendRuntimeMessage({ action: "imageCacheGet", key });
+      return response && response.ok && response.entry ? response.entry : null;
+    },
+    set: async (key, entry) => {
+      const response = await sendRuntimeMessage({ action: "imageCacheSet", key, entry });
+      return Boolean(response && response.ok && response.saved);
+    },
+    clear: async () => {
+      const response = await sendRuntimeMessage({ action: "imageCacheClear" });
+      return Boolean(response && response.ok);
+    },
+  };
   return {
     document,
     win: window,
     config: twpConfig,
     hostname: location.hostname,
+    pageUrl: location.href,
     t: getMessage,
     fetchImage: (payload) => sendRuntimeMessage({ action: "imageFetch", url: payload.url }),
     recognizeLocal: (payload) =>
@@ -134,6 +215,16 @@ export function buildImageTranslationDeps() {
     showToast: (text) => showToast({ text }),
     AbortControllerImpl: typeof AbortController !== "undefined" ? AbortController : null,
     URLImpl: typeof URL !== "undefined" ? URL : null,
+    isTouchDevice: isTouchCapable,
+    cacheStore,
+    pageHook,
+    collectAutoAdaptInput: () => collectAutoAdaptInput({ document, url: location.href }),
+    createAutoAdaptPrompt: (options) =>
+      createAutoAdaptBanner({ document, t: getMessage, ...options }),
+    isAutoAdaptIgnored: (host) => ignoreStore.isIgnored(host),
+    markAutoAdaptIgnored: (host) => ignoreStore.markIgnored(host),
+    getAutoAdaptRetry: readAutoAdaptRetry,
+    clearAutoAdaptRetry,
   };
 }
 

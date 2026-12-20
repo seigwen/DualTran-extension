@@ -171,7 +171,7 @@ This project is licensed under the Mozilla Public License 2.0 - see the [LICENSE
 
 ## Privacy
 
-When image translation is enabled, images you translate are sent only to the AI provider you configured (AI vision mode), or processed locally by the bundled OCR engine and only the recognized text is sent to Google Translate (local OCR mode). No images are uploaded to DualTran servers.
+When image translation is enabled, images you translate are sent only to the AI provider you configured (AI vision mode), or processed locally by the bundled OCR engine and only the recognized text is sent to Google Translate (local OCR mode). No images are uploaded to DualTran servers. Translated image results are cached locally in the extension's IndexedDB (keyed by an image content hash, never the source URL) and can be cleared from the Manga / images settings; auto-adapt manga rules are stored locally in `storage.local` and expire after 90 days.
 
 See [Privacy Policy](privacy-policies/index.html) for details on data handling.
 

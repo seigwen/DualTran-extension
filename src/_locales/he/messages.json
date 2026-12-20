@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "הזיהוי המקומי אינו זמין בדפדפן זה. השתמש בראיית AI במקום.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "התאמה אוטומטית של עמודי מנגה",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "כאשר עמוד נראה כמו קורא מנגה שלא הותאם, יישאל האם להפעיל תרגום מנגה עבור האתר. כללי אתרים שנשמרו פגים לאחר 90 יום.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "אתרי מנגה שהותאמו אוטומטית",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "אתרים שאישרת בבקשת ההתאמה האוטומטית. התאמה מחדש מריצה זיהוי מחדש באתר ומעדכנת את הכלל שלו.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "אין עדיין אתרי מנגה שהותאמו אוטומטית.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "התאמה מחדש",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "מחק",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "פג תוקף",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "קורא Canvas",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "זוהה עמוד מנגה",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "העמוד הזה נראה כמו קורא מנגה. להפעיל תרגום מנגה עבור $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "הפעל",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "התעלם מהאתר הזה",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "לא זוהה קורא מנגה בעמוד הזה.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "כלל אתר המנגה עודכן.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "מחוות תרגום במגע (מכשירי מגע)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "לחיצה ארוכה על תמונה מתרגמת אותה; לחיצה ארוכה נוספת או הקשה על התמונה המתורגמת מציגה את המקור.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "מטמון תמונות",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "נקה את מטמון תרגום התמונות",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "תמונות מתורגמות נשמרות במטמון במכשיר זה כדי למנוע בקשות חוזרות. ניקוי מסיר את כל התוצאות השמורות.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "מטמון תרגום התמונות נוקה",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "לקנבס זה אין מקור תמונה שנרשם לתרגום.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "לא ניתן היה לבנות מחדש את תמונת הקנבס.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

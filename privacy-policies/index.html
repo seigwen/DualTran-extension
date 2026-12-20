@@ -108,7 +108,7 @@
       <li>Text content from pages you view, text you select, and text you input to translate.</li>
       <li>Runtime context to improve experience (e.g., detected language, target language, AI enhancement preferences).</li>
       <li>For TTS, the text to be spoken is sent to the TTS endpoint to generate audio.</li>
-      <li>For image translation (opt-in): images you choose to translate are processed locally for OCR, and in AI vision mode the image is sent to the AI provider you configured. In local OCR mode only the recognized text is sent to the translation service, like page text.</li>
+      <li>For image translation (opt-in): images you choose to translate are processed locally for OCR, and in AI vision mode the image is sent to the AI provider you configured. In local OCR mode only the recognized text is sent to the translation service, like page text. Translated image results are cached locally on this device in the extension's IndexedDB (keyed by an image content hash, never the source URL) so repeat requests are avoided; you can clear this cache in the Manga / images settings.</li>
     </ul>
     <p>Such information is processed on your device and only transmitted when you initiate translation, TTS, or AI translation.</p>
   </section>

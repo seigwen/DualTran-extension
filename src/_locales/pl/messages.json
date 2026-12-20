@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Rozpoznawanie lokalne nie jest dostępne w tej przeglądarce. Użyj zamiast tego AI z obsługą obrazów.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Automatyczne dostosowywanie stron z mangą",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Gdy strona wygląda na nieprzystosowaną przeglądarkę mangi, zapytaj, czy włączyć tłumaczenie mangi dla tej witryny. Zapisane reguły witryn wygasają po 90 dniach.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Automatycznie dostosowane witryny z mangą",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Witryny, które potwierdzisz w monicie automatycznego dostosowania. Ponowne dostosowanie ponownie uruchamia wykrywanie na witrynie i odświeża jej regułę.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Brak automatycznie dostosowanych witryn z mangą.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Dostosuj ponownie",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Usuń",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Wygasa",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Czytnik kanwy",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Wykryto stronę z mangą",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Ta strona wygląda jak przeglądarka mangi. Włączyć tłumaczenie mangi dla $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Włącz",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Ignoruj tę witrynę",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Nie wykryto przeglądarki mangi na tej stronie.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Reguła witryny mangi została zaktualizowana.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Gest tłumaczenia dotykowego (urządzenia dotykowe)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Naciśnij i przytrzymaj obraz, aby go przetłumaczyć; naciśnij ponownie i przytrzymaj lub dotknij przetłumaczonego obrazu, aby pokazać oryginał.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Pamięć podręczna obrazów",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Wyczyść pamięć podręczną tłumaczeń obrazów",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Przetłumaczone obrazy są przechowywane w pamięci podręcznej na tym urządzeniu, aby uniknąć powtarzanych żądań. Wyczyszczenie usuwa wszystkie zapisane wyniki.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Wyczyszczono pamięć podręczną tłumaczenia obrazów",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "To płótno nie ma zarejestrowanego źródła obrazu do przetłumaczenia.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Nie udało się odtworzyć obrazu płótna.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

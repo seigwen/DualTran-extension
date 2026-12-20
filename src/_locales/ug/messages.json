@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "بۇ توركۆرگۈچتە يەرلىك تونۇش مۇمكىن ئەمەس. ئۇنىڭ ئورنىغا AI كۆرۈش ئىقتىدارىنى ئىشلىتىڭ.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "مانگا بەتلىرىنى ئۆزلۈكىدىن ماسلاشتۇرۇش",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "بەت ماسلاشتۇرۇلمىغان مانگا ئوقۇغۇچتىەك كۆرۈنسە، بۇ توربەت ئۈچۈن مانگا تەرجىمىسىنى ئېچىشنى سورايدۇ. ساقلانغان توربەت قائىدىلىرى 90 كۈندىن كېيىن ۋاقتى توشىدۇ.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "ئۆزلۈكىدىن ماسلاشتۇرۇلغان مانگا توربەتلىرى",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "ئۆزلۈكىدىن ماسلاشتۇرۇش سۇئالىدا سىز جەزملەشتۈرگەن توربەتلەر. قايتا ماسلاشتۇرۇش توربەتتە تەكشۈرۈشنى قايتا ئىجرا قىلىپ، قائىدىسىنى يېڭىلايدۇ.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "تېخى ئۆزلۈكىدىن ماسلاشتۇرۇلغان مانگا توربەتلىرى يوق.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "قايتا ماسلاشتۇرۇش",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "ئۆچۈرۈش",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "ۋاقتى توشىدۇ",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Canvas ئوقۇغۇچ",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "مانگا بېتى ئۇچرىدى",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "بۇ بەت مانگا ئوقۇغۇچتەك كۆرۈنىدۇ. $HOST$ ئۈچۈن مانگا تەرجىمىسىنى ئېچىشنى خالامسىز؟",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "ئېچىش",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "بۇ توربەتكە سەل قاراش",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "بۇ بەتتە مانگا ئوقۇغۇچ بايقالمىدى.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "مانگا توربەت قائىدىسى يېڭىلاندى.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "تەگكۈچ بىلەن تەرجىمە ئىشارىتى (تەگكۈچلىك ئۈسكۈنىلەر)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "رەسىمنى ئۇزۇن باستۇرۇپ تەرجىمە قىلىڭ؛ يەنە بىر قېتىم ئۇزۇن باستۇرۇش ياكى تەرجىمە قىلىنغان رەسىمنى چېكىش بىلەن ئەسلى ھالەت كۆرسىتىلىدۇ.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "رەسىم كېشى",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "رەسىم تەرجىمىسى كېشىنى تازىلاش",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "تەرجىمە قىلىنغان رەسىملەر تەكرار ئىلتىماسلاردىن ساقلىنىش ئۈچۈن بۇ ئۈسكۈنىدە كېشىلىنىدۇ. تازىلاش بارلىق كېشىلەنگەن نەتىجىلەرنى ئۆچۈرىدۇ.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "رەسىم تەرجىمىسى غەملەك تازىلاندى",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "بۇ سىزىق تاختايىنىڭ تەرجىمە قىلىشقا بولىدىغان خاتىرىلەنگەن رەسىم مەنبەسى يوق.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "سىزىق تاختايدىكى رەسىمنى قايتا قۇرۇشقا بولمىدى.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

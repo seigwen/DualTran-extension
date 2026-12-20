@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Η τοπική αναγνώριση δεν είναι διαθέσιμη σε αυτόν τον browser. Χρησιμοποιήστε αντ' αυτού AI όρασης.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Αυτόματη προσαρμογή σελίδων manga",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Όταν μια σελίδα μοιάζει με μη προσαρμοσμένο πρόγραμμα ανάγνωσης manga, να ερωτείται αν θα ενεργοποιηθεί η μετάφραση manga για αυτόν τον ιστότοπο. Οι αποθηκευμένοι κανόνες ιστότοπων λήγουν μετά από 90 ημέρες.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Αυτόματα προσαρμοσμένοι ιστότοποι manga",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Ιστότοποι που επιβεβαιώσατε στη λειτουργία αυτόματης προσαρμογής. Η επανάληψη προσαρμογής εκτελεί ξανά την ανίχνευση στον ιστότοπο και ανανεώνει τον κανόνα του.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Δεν υπάρχουν ακόμη αυτόματα προσαρμοσμένοι ιστότοποι manga.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Επαναπροσαρμογή",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Διαγραφή",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Λήγει",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Αναγνώστης καμβά",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Εντοπίστηκε σελίδα manga",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Αυτή η σελίδα μοιάζει με πρόγραμμα ανάγνωσης manga. Ενεργοποίηση μετάφρασης manga για το $HOST$;",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Ενεργοποίηση",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Αγνόησε αυτόν τον ιστότοπο",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Δεν εντοπίστηκε πρόγραμμα ανάγνωσης manga σε αυτή τη σελίδα.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Ο κανόνας για τον ιστότοπο manga ενημερώθηκε.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Χειρονομία μετάφρασης με αφή (συσκευές αφής)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Πατήστε παρατεταμένα μια εικόνα για να τη μεταφράσετε· πατήστε παρατεταμένα ξανά ή αγγίξτε τη μεταφρασμένη εικόνα για να εμφανιστεί η πρωτότυπη.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Προσωρινή μνήμη εικόνων",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Εκκαθάριση προσωρινής μνήμης μετάφρασης εικόνων",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Οι μεταφρασμένες εικόνες αποθηκεύονται σε αυτή τη συσκευή για αποφυγή επαναλαμβανόμενων αιτημάτων. Η εκκαθάριση αφαιρεί όλα τα αποθηκευμένα αποτελέσματα.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Η προσωρινή μνήμη μετάφρασης εικόνων εκκαθαρίστηκε",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Αυτό το canvas δεν έχει καταγεγραμμένη πηγή εικόνας για μετάφραση.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Δεν ήταν δυνατή η ανακατασκευή της εικόνας του canvas.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

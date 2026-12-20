@@ -669,6 +669,19 @@
         <p><b data-i18n="imageToolsDelayTime">Tool appearance delay (ms)</b></p>
         <input id="imageToolsDelayTime" type="number" min="0" max="5000" step="50" class="w3-input w3-margin">
         <p class="w3-small w3-text-grey" data-i18n="imageToolsDelayTimeDesc">How long the mouse must rest on an image before the quick button appears (0-5000 ms).</p>
+        <div id="imageTouchGestureRow">
+          <p>
+            <input type="checkbox" class="check" id="imageTouchGesture" />
+            <label for="imageTouchGesture" data-i18n="imageTouchGesture">Touch translation gesture (touch devices)</label>
+          </p>
+          <p class="w3-small w3-text-grey" data-i18n="imageTouchGestureDesc">Long-press an image to translate it; long-press again or tap the translated image to show the original.</p>
+        </div>
+        <h4 class="dt-sub-group-title" data-i18n="imageCacheGroup">Image cache</h4>
+        <p class="w3-small w3-text-grey" data-i18n="imageCacheClearDesc">Translated images are cached on this device to avoid repeated requests. Clearing removes all cached results.</p>
+        <p>
+          <button id="imageCacheClear" class="w3-button w3-round w3-light-grey" data-i18n="imageCacheClear">Clear image translation cache</button>
+          <span id="imageCacheClearStatus" class="w3-small w3-text-grey"></span>
+        </p>
 
         <h4 class="dt-sub-group-title" data-i18n="imageGroupSupported">Supported range</h4>
         <p><b data-i18n="imageSupportedSites">Supported manga sites</b></p>
@@ -684,6 +697,15 @@
           <tbody id="imageSupportedSitesBody"></tbody>
         </table>
         <p><button id="imageRequestSite" class="w3-button w3-round w3-light-grey" data-i18n="imageRequestSite">Request support for more sites</button></p>
+        <p>
+          <input type="checkbox" class="check" id="imageAutoAdapt" />
+          <label for="imageAutoAdapt" data-i18n="imageAutoAdapt">Auto-adapt manga pages</label>
+        </p>
+        <p class="w3-small w3-text-grey" data-i18n="imageAutoAdaptDesc">When a page looks like an unadapted manga reader, ask whether to turn on manga translation for this site. Saved site rules expire after 90 days.</p>
+        <p><b data-i18n="imageAutoAdaptedSites">Auto-adapted manga sites</b></p>
+        <p class="w3-small w3-text-grey" data-i18n="imageAutoAdaptedSitesDesc">Sites you confirmed in the auto-adapt prompt. Re-adapt re-runs detection on the site and refreshes its rule.</p>
+        <p id="imageAutoAdaptedSitesEmpty" class="w3-small w3-text-grey" data-i18n="imageAutoAdaptedSitesEmpty">No auto-adapted manga sites yet.</p>
+        <ul id="imageAutoAdaptedSitesList" class="w3-ul w3-card-4 w3-round list"></ul>
       </div>
 
       <div id="ai" class="w3-container">

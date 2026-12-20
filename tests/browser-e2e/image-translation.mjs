@@ -325,6 +325,9 @@ export async function run(scope) {
     imageHoverTranslate: true,
     imageToolsDelayTime: 200,
     imageTranslationProvider: "auto",
+    imageAutoAdapt: true,
+    imageAutoAdaptRules: [],
+    imageTouchGesture: true,
   };
   const openrouterBase = mockServerConfig.openRouterApiBase;
 
@@ -354,6 +357,13 @@ export async function run(scope) {
       columns: document.querySelectorAll("#imageSupportedSitesBody tr:first-child td").length,
       navText: document.querySelector('nav a[href="#mangaImage"]')?.textContent?.trim(),
       sectionVisible: document.getElementById("mangaImage").style.display !== "none",
+      autoAdapt: document.getElementById("imageAutoAdapt").checked,
+      touchGesture: document.getElementById("imageTouchGesture").checked,
+      touchRowDisplay: getComputedStyle(document.getElementById("imageTouchGestureRow")).display,
+      autoAdaptedListRows: document.querySelectorAll("#imageAutoAdaptedSitesList li").length,
+      autoAdaptedEmptyVisible:
+        getComputedStyle(document.getElementById("imageAutoAdaptedSitesEmpty")).display !== "none",
+      cacheClearBtn: Boolean(document.getElementById("imageCacheClear")),
     }));
     assert(initial.enabled === false, "options: master switch default must be off");
     assert(initial.mangaEntry === true, "options: manga entry default must be on");
@@ -365,6 +375,12 @@ export async function run(scope) {
     assert(initial.columns === 3, "options: table must have 3 columns");
     assert(initial.navText && initial.navText.length > 0, "options: sidebar entry label missing");
     assert(initial.sectionVisible, "options: #mangaImage section should be visible on #mangaImage hash");
+    assert(initial.autoAdapt === true, "options: auto-adapt default must be on");
+    assert(initial.touchGesture === true, "options: touch gesture default must be on");
+    assert(initial.touchRowDisplay === "none", "options: touch gesture row must be hidden on desktop");
+    assert(initial.autoAdaptedListRows === 0, "options: auto-adapted list must start empty");
+    assert(initial.autoAdaptedEmptyVisible, "options: auto-adapted empty state must be visible");
+    assert(initial.cacheClearBtn, "options: cache clear button missing");
 
     // Persist: toggle master switch, provider, delay and add a blocked site.
     await page.evaluate(() => {
@@ -380,6 +396,12 @@ export async function run(scope) {
       const input = document.getElementById("imageToolsBlockedSiteInput");
       input.value = "https://www.example.com/path";
       document.getElementById("imageToolsBlockedSiteAdd").onclick();
+      const autoAdapt = document.getElementById("imageAutoAdapt");
+      autoAdapt.checked = false;
+      autoAdapt.onchange({ target: autoAdapt });
+      const touch = document.getElementById("imageTouchGesture");
+      touch.checked = false;
+      touch.onchange({ target: touch });
     });
     await page.waitForTimeout(200);
     assert((await readStorage(serviceWorker, "imageTranslationEnabled")) === true, "options: enable not stored");
@@ -389,6 +411,8 @@ export async function run(scope) {
       JSON.stringify(await readStorage(serviceWorker, "imageToolsBlockedSites")) === JSON.stringify(["example.com"]),
       "options: blocked sites not stored normalized"
     );
+    assert((await readStorage(serviceWorker, "imageAutoAdapt")) === false, "options: auto-adapt toggle not stored");
+    assert((await readStorage(serviceWorker, "imageTouchGesture")) === false, "options: touch gesture toggle not stored");
 
     // Reload → values refill from storage.
     await page.goto(optionsUrl, { waitUntil: "load" });
@@ -399,12 +423,16 @@ export async function run(scope) {
       delay: document.getElementById("imageToolsDelayTime").value,
       blocked: Array.from(document.querySelectorAll("#imageToolsBlockedSitesList li span")).map((s) => s.textContent),
       permissionVisible: document.getElementById("imagePermissionGrant").style.display !== "none",
+      autoAdapt: document.getElementById("imageAutoAdapt").checked,
+      touchGesture: document.getElementById("imageTouchGesture").checked,
     }));
     assert(persisted.enabled === true, "options: enable refill failed");
     assert(persisted.provider === "local", "options: provider refill failed");
     assert(persisted.delay === "300", "options: delay refill failed");
     assert(persisted.blocked.includes("example.com"), "options: blocked site refill failed");
     assert(persisted.permissionVisible === true, "options: permission grant button should show when permission missing");
+    assert(persisted.autoAdapt === false, "options: auto-adapt refill failed");
+    assert(persisted.touchGesture === false, "options: touch gesture refill failed");
     await assertImageTranslationOptionsVisible(page);
     await screenshotCheckpoint(page, "image-translation-options", { scenario: name });
     await page.evaluate(() => {
@@ -423,6 +451,9 @@ export async function run(scope) {
     await writeStorage(serviceWorker, "imageToolsEnabled", true);
     await writeStorage(serviceWorker, "imageMangaEntry", true);
     await writeStorage(serviceWorker, "imageHoverTranslate", true);
+    await writeStorage(serviceWorker, "imageAutoAdapt", true);
+    await writeStorage(serviceWorker, "imageAutoAdaptRules", []);
+    await writeStorage(serviceWorker, "imageTouchGesture", true);
     await resetMockRequestLog();
     await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1500);
@@ -673,6 +704,317 @@ export async function run(scope) {
     assert(aiStatus.includes("supports image input"), `options: AI status must show vision support, got ${aiStatus}`);
     console.log("[image-translation] 7. options AI status row ✓");
 
+    // ── 7b. P2: persistent cache across reload + canvas / background ────
+    await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () => Boolean(document.getElementById("dualtran-image-entry-host")),
+      "entry host after reload (P2 cache check)"
+    );
+    await resetMockRequestLog();
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => {
+        const clone = document.querySelector("img.dualtran-img-translated");
+        return Boolean(clone && clone.naturalWidth === 480);
+      },
+      "persistent cache hit renders the translated clone"
+    );
+    await page.waitForTimeout(400);
+    assert(
+      visionRequests(await readMockRequestLog()).length === 0,
+      "persistent cache: fresh page reload must not issue a vision request"
+    );
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll(".dualtran-img-translated").length === 0,
+      "entry button restores images before canvas test"
+    );
+
+    const hookDataUrl = await page.evaluate(async () => {
+      const source = document.getElementById("test-image").src;
+      const canvas = document.createElement("canvas");
+      canvas.id = "hook-canvas";
+      canvas.width = 480;
+      canvas.height = 320;
+      canvas.style.display = "block";
+      document.body.appendChild(canvas);
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = source;
+      });
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0, 480, 320);
+      const bg = document.createElement("div");
+      bg.id = "bg-panel";
+      bg.style.cssText =
+        "width:480px;height:320px;background-size:100% 100%;background-image:url('" + source + "');";
+      document.body.appendChild(bg);
+      return canvas.getAttribute("data-dualtran-canvas");
+    });
+    assert(hookDataUrl, "page hook must record data-dualtran-canvas on drawImage");
+    await waitForPageState(
+      page,
+      () => {
+        const canvas = document.getElementById("hook-canvas");
+        const bg = document.getElementById("bg-panel");
+        return Boolean(
+          canvas &&
+            bg &&
+            canvas.width === 480 &&
+            bg.getBoundingClientRect().width >= 300
+        );
+      },
+      "canvas and background fixture ready"
+    );
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => {
+        const canvasClone = document.querySelector("canvas.dualtran-img-translated");
+        const bgClone = document.querySelector("div.dualtran-img-translated");
+        return Boolean(canvasClone && bgClone);
+      },
+      "page mode translates canvas and background-image targets",
+      null,
+      30000
+    );
+    await waitForPageState(
+      page,
+      () => {
+        const canvasClone = document.querySelector("canvas.dualtran-img-translated");
+        if (!canvasClone) return false;
+        const blank = document.createElement("canvas");
+        blank.width = 480;
+        blank.height = 320;
+        return canvasClone.toDataURL() !== blank.toDataURL();
+      },
+      "translated canvas clone has drawn pixels"
+    );
+    const targetState = await page.evaluate(() => {
+      const canvas = document.getElementById("hook-canvas");
+      const bg = document.getElementById("bg-panel");
+      const canvasClone = document.querySelector("canvas.dualtran-img-translated");
+      const bgClone = document.querySelector("div.dualtran-img-translated");
+      return {
+        canvasHidden: canvas.style.display === "none",
+        bgHidden: bg.style.display === "none",
+        canvasCloneWidth: canvasClone.width,
+        canvasCloneHeight: canvasClone.height,
+        bgCloneImage: bgClone.style.backgroundImage,
+      };
+    });
+    assert(targetState.canvasHidden, "canvas target: original must be hidden");
+    assert(targetState.bgHidden, "background target: original must be hidden");
+    assert(
+      targetState.canvasCloneWidth === 480 && targetState.canvasCloneHeight === 320,
+      "canvas clone must keep the original size"
+    );
+    assert(
+      String(targetState.bgCloneImage).includes("blob:"),
+      "background clone must use the translated blob URL"
+    );
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () =>
+        document.querySelectorAll(".dualtran-img-translated").length === 0 &&
+        document.getElementById("hook-canvas").style.display !== "none" &&
+        document.getElementById("bg-panel").style.display !== "none",
+      "canvas and background targets restore"
+    );
+    console.log("[image-translation] 7b. persistent cache reload + canvas/background targets ✓");
+
+    // Clear the persistent cache from options and confirm the next translate refetches.
+    await page.goto(optionsUrl, { waitUntil: "load" });
+    await waitForOptionsSelectReady(page, "imageTranslationProvider");
+    await page.waitForTimeout(200);
+    await page.click("#imageCacheClear");
+    await page.waitForFunction(
+      () => {
+        const status = document.getElementById("imageCacheClearStatus");
+        return Boolean(status && status.textContent && status.textContent.length > 0);
+      },
+      null,
+      { timeout: 10000 }
+    );
+    await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () => Boolean(document.getElementById("dualtran-image-entry-host")),
+      "entry host after cache clear"
+    );
+    await resetMockRequestLog();
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => {
+        const clone = document.querySelector("img.dualtran-img-translated");
+        return Boolean(clone && clone.naturalWidth === 480);
+      },
+      "translation after cache clear"
+    );
+    await page.waitForTimeout(300);
+    assert(
+      visionRequests(await readMockRequestLog()).length >= 1,
+      "cache clear: next translation must issue a fresh vision request"
+    );
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll(".dualtran-img-translated").length === 0,
+      "restore after cache clear check"
+    );
+
+    // ── 7c. P2: auto-adapt manga detect → confirm/dismiss → manage ─────
+    const dataUrlMatch = fixtureHtml.match(/src="(data:image\/png;base64,[^"]+)"/);
+    assert(dataUrlMatch, "fixture must embed a data URL PNG");
+    const readerImageDataUrl = dataUrlMatch[1];
+    const readerHtml = `<!doctype html><html><head><meta charset="utf-8"><title>Reader fixture</title></head><body>
+      <h1>Chapter 12</h1>
+      <p>Short chapter page.</p>
+      <main id="reader">
+        <img src="${readerImageDataUrl}" width="480" height="320" />
+        <img src="${readerImageDataUrl}" width="480" height="320" />
+        <img src="${readerImageDataUrl}" width="480" height="320" />
+      </main>
+      <nav><a rel="next" href="/chapter/13">Next chapter</a></nav>
+    </body></html>`;
+    const readerRoute = async (route) => {
+      const url = route.request().url();
+      if (url.includes("/chapter/")) {
+        return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: readerHtml });
+      }
+      return route.fulfill({ status: 404, contentType: "text/plain", body: "not found" });
+    };
+    await page.route("https://manga-reader.example/**", readerRoute);
+    await page.route("https://ignored-reader.example/**", readerRoute);
+    await writeStorage(serviceWorker, "imageAutoAdapt", true);
+    await writeStorage(serviceWorker, "imageAutoAdaptRules", []);
+    await page.goto("https://manga-reader.example/chapter/12", { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () => {
+        const host = document.getElementById("dualtran-image-auto-adapt-host");
+        return Boolean(host && host.shadowRoot && host.shadowRoot.querySelector('[data-action="confirm"]'));
+      },
+      "auto-adapt banner appears on an unadapted manga reader",
+      null,
+      15000
+    );
+    const bannerInfo = await page.evaluate(() => {
+      const host = document.getElementById("dualtran-image-auto-adapt-host");
+      return {
+        className: host.className,
+        translate: host.getAttribute("translate"),
+        title: host.shadowRoot.querySelector("[data-dualtran-auto-adapt-title]")?.textContent || "",
+      };
+    });
+    assert(String(bannerInfo.className).includes("notranslate"), "auto-adapt banner must be .notranslate");
+    assert(bannerInfo.translate === "no", "auto-adapt banner must be translate=no");
+    assert(bannerInfo.title.length > 0, "auto-adapt banner title missing");
+    await page.evaluate(() => {
+      const host = document.getElementById("dualtran-image-auto-adapt-host");
+      host.shadowRoot.querySelector('[data-action="confirm"]').click();
+    });
+    await waitForPageState(
+      page,
+      () => {
+        const host = document.getElementById("dualtran-image-entry-host");
+        const button = host?.shadowRoot?.getElementById("dualtran-image-entry-btn");
+        return Boolean(button && button.getAttribute("data-state") === "translated");
+      },
+      "confirming auto-adapt shows the entry and translates the chapter",
+      null,
+      30000
+    );
+    const autoRules = await readStorage(serviceWorker, "imageAutoAdaptRules");
+    assert(Array.isArray(autoRules) && autoRules.length === 1, "auto-adapt rule must be saved");
+    assert(autoRules[0].host === "manga-reader.example", `auto-adapt host mismatch: ${autoRules[0].host}`);
+    assert(autoRules[0].kind === "manga", `auto-adapt kind mismatch: ${autoRules[0].kind}`);
+    assert(autoRules[0].selectors?.images === "main img", "auto-adapt selector must be main img");
+    assert(
+      autoRules[0].expiresAt > Date.now() + 80 * 24 * 60 * 60 * 1000,
+      "auto-adapt rule must expire in ~90 days"
+    );
+    const chapterClones = await page.evaluate(
+      () => document.querySelectorAll("img.dualtran-img-translated").length
+    );
+    assert(chapterClones >= 3, `auto-adapt confirm must translate 3 images, got ${chapterClones}`);
+
+    // Options page lists the auto-adapted site and can delete it.
+    await page.goto(optionsUrl, { waitUntil: "load" });
+    await waitForOptionsSelectReady(page, "imageTranslationProvider");
+    await page.waitForFunction(
+      () => Boolean(document.querySelector('#imageAutoAdaptedSitesList li[data-host="manga-reader.example"]')),
+      null,
+      { timeout: 10000 }
+    );
+    const listedRule = await page.evaluate(() => {
+      const row = document.querySelector('#imageAutoAdaptedSitesList li[data-host="manga-reader.example"]');
+      return {
+        text: row?.textContent || "",
+        emptyVisible:
+          getComputedStyle(document.getElementById("imageAutoAdaptedSitesEmpty")).display !== "none",
+        readapt: Boolean(row?.querySelector('[data-action="readapt"]')),
+        deleteBtn: Boolean(row?.querySelector('[data-action="delete"]')),
+      };
+    });
+    assert(listedRule.text.includes("manga-reader.example"), "options: auto-adapted host not listed");
+    assert(listedRule.emptyVisible === false, "options: empty state must hide when a rule exists");
+    assert(listedRule.readapt && listedRule.deleteBtn, "options: readapt/delete buttons missing");
+    await page.click('#imageAutoAdaptedSitesList li[data-host="manga-reader.example"] [data-action="delete"]');
+    await page.waitForTimeout(300);
+    const rulesAfterDelete = await readStorage(serviceWorker, "imageAutoAdaptRules");
+    assert(
+      Array.isArray(rulesAfterDelete) && rulesAfterDelete.length === 0,
+      "options: deleting the auto-adapted site must remove the rule"
+    );
+    const emptyAfterDelete = await page.evaluate(
+      () => getComputedStyle(document.getElementById("imageAutoAdaptedSitesEmpty")).display !== "none"
+    );
+    assert(emptyAfterDelete, "options: empty state must return after deleting the last rule");
+
+    // Dismiss flow: ignore this site for the session, no rule saved, no repeat prompt.
+    await page.goto("https://ignored-reader.example/chapter/2", { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () => {
+        const host = document.getElementById("dualtran-image-auto-adapt-host");
+        return Boolean(host && host.shadowRoot && host.shadowRoot.querySelector('[data-action="dismiss"]'));
+      },
+      "auto-adapt banner appears on the second unadapted site",
+      null,
+      15000
+    );
+    await page.evaluate(() => {
+      const host = document.getElementById("dualtran-image-auto-adapt-host");
+      host.shadowRoot.querySelector('[data-action="dismiss"]').click();
+    });
+    await waitForPageState(
+      page,
+      () => !document.getElementById("dualtran-image-auto-adapt-host"),
+      "dismiss removes the banner"
+    );
+    const rulesAfterDismiss = await readStorage(serviceWorker, "imageAutoAdaptRules");
+    assert(
+      Array.isArray(rulesAfterDismiss) && rulesAfterDismiss.length === 0,
+      "dismiss must not save an auto-adapt rule"
+    );
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(1500);
+    const dismissReload = await page.evaluate(() => ({
+      banner: Boolean(document.getElementById("dualtran-image-auto-adapt-host")),
+      entry: Boolean(document.getElementById("dualtran-image-entry-host")),
+    }));
+    assert(dismissReload.banner === false, "dismissed host must not prompt again in the same session");
+    assert(dismissReload.entry === false, "dismissed host must not become a manga site");
+    console.log("[image-translation] 7c. auto-adapt detect / confirm / manage / dismiss ✓");
+
     // ── 8. Disabling the master switch removes hosts & restores images ──
     await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });
     await waitForPageState(
@@ -705,5 +1047,7 @@ export async function run(scope) {
   } finally {
     await removeGoogleMock(serviceWorker).catch(() => {});
     await page.unroute("https://www.pixiv.net/**").catch(() => {});
+    await page.unroute("https://manga-reader.example/**").catch(() => {});
+    await page.unroute("https://ignored-reader.example/**").catch(() => {});
   }
 }
