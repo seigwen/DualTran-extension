@@ -13,6 +13,7 @@ module.exports = {
     // 用 chunkLoading: 'import' 让 webpack 通过 ES import() 加载动态 chunk，与 ESM SW 兼容。
     // 之前用 'import-scripts' 会在 ESM 上下文中触发 "Module scripts don't support importScripts()"。
     "/background/sw.js": { import: '/src/background/sw.js', chunkLoading: 'import' },
+    "/background/offscreen-ocr.js": '/src/background/offscreen-ocr.js',
     "/contentScript/contentScript.js": '/src/contentScript/contentScript.js',
     "/videoSubtitle/pageHook.js": '/src/videoSubtitle/pageHook.js',
     "/popup/old-popup.js": '/src/popup/old-popup.js',
@@ -42,6 +43,12 @@ module.exports = {
         { from: 'src/background/offscreen-audio.html', to: 'background/offscreen-audio.html' },
         { from: 'src/background/offscreen-audio.js', to: 'background/offscreen-audio.js' },
         { from: 'src/background/audioQueue.js', to: 'background/audioQueue.js' },
+        // Tesseract.js assets for local image OCR (plan 152 P1). The offscreen
+        // bundle loads these from extension URLs; nothing is fetched from CDNs.
+        { from: 'node_modules/tesseract.js/dist/worker.min.js', to: 'vendor/tesseract/worker.min.js' },
+        { from: 'node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js', to: 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js' },
+        { from: 'node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm', to: 'vendor/tesseract/tesseract-core-simd-lstm.wasm' },
+        { from: 'node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz', to: 'vendor/tesseract/lang/eng.traineddata.gz' },
         { from: 'src/contentScript/css', to: 'contentScript/css' },
         { from: 'src/contentScript/checkScriptIsInjected.js', to: 'contentScript/checkScriptIsInjected.js' },
         { from: 'src/contentScript/deepl.js', to: 'contentScript/deepl.js' },

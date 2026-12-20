@@ -105,6 +105,13 @@ const expectedConfigKeys = [
   "videoSubtitleMeetingAutoEnable",
   "videoSubtitleWindowPosition",
   "videoSubtitleReadingSpeed",
+  "imageTranslationEnabled",
+  "imageMangaEntry",
+  "imageToolsEnabled",
+  "imageToolsBlockedSites",
+  "imageHoverTranslate",
+  "imageToolsDelayTime",
+  "imageTranslationProvider",
 ];
 
 const mockState = vi.hoisted(() => ({

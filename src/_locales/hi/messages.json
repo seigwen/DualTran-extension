@@ -1380,5 +1380,313 @@
   "videoSubtitleShortcutToggle": {
     "message": "वीडियो सबटाइटल दिखाएँ या छिपाएँ",
     "description": "Keyboard shortcut command description: show or hide video subtitles"
+  },
+  "navMangaImage": {
+    "message": "मंगा / चित्र",
+    "description": "Options sidebar entry: manga and image translation settings page"
+  },
+  "mangaImagePageTitle": {
+    "message": "मंगा / चित्र",
+    "description": "Options page heading for manga and image translation"
+  },
+  "mangaImagePageDesc": {
+    "message": "मंगा संवाद, वेब चित्र और स्वतंत्र चित्रों का अनुवाद करें।",
+    "description": "Options page description for manga and image translation"
+  },
+  "imageGroupEntry": {
+    "message": "प्रवेश बिंदु",
+    "description": "Options section heading: image translation entry points"
+  },
+  "imageTranslationEnabled": {
+    "message": "मंगा / चित्र अनुवाद सक्षम करें",
+    "description": "Master toggle enabling all manga and image translation features (default off)"
+  },
+  "imageTranslationEnabledDesc": {
+    "message": "मुख्य स्विच। बंद होने पर कोई प्रविष्टि नहीं दिखती और किसी भी पेज पर कोई चित्र प्राप्त या अनुवादित नहीं किया जाता।",
+    "description": "Options note under the image translation master switch"
+  },
+  "imageMangaEntry": {
+    "message": "मंगा अनुवाद प्रविष्टि",
+    "description": "Options toggle: show a translation entry on supported manga sites"
+  },
+  "imageMangaEntryDesc": {
+    "message": "समर्थित मंगा साइटों पर अनुवाद प्रविष्टि दिखाएँ।",
+    "description": "Options note under the manga translation entry toggle"
+  },
+  "imageToolsEnabled": {
+    "message": "चित्र अनुवाद बटन दिखाएँ",
+    "description": "Options toggle: show a quick translate button on hovered images"
+  },
+  "imageToolsEnabledDesc": {
+    "message": "माउस किसी चित्र पर रुकने पर त्वरित अनुवाद बटन दिखाएँ।",
+    "description": "Options note under the image quick-translate button toggle"
+  },
+  "imageToolsBlockedSites": {
+    "message": "वे साइटें जहाँ चित्र त्वरित-अनुवाद बटन अक्षम है",
+    "description": "Options label: hostname list where the image quick-translate button is hidden"
+  },
+  "imageToolsBlockedSitesDesc": {
+    "message": "इन साइटों पर त्वरित बटन छिपा रहता है। hostname जैसे example.com दर्ज करें।",
+    "description": "Options note under the blocked image-button sites list"
+  },
+  "imageHoverTranslate": {
+    "message": "शॉर्टकट से होवर करते समय चित्र अनुवाद करें",
+    "description": "Options toggle: translate an image when pointing at it and double-pressing Ctrl"
+  },
+  "imageHoverTranslateDesc": {
+    "message": "\"Ctrl दो बार दबाने पर माउस के नीचे का टेक्स्ट अनुवाद करें\" के साथ मिलकर काम करता है: किसी चित्र की ओर इशारा करते हुए Ctrl दो बार दबाकर उसका अनुवाद करें।",
+    "description": "Options note under the hover image translation toggle"
+  },
+  "imageGroupProvider": {
+    "message": "चित्र अनुवाद विधि",
+    "description": "Options section heading: image translation method and response settings"
+  },
+  "imageGroupProviderDesc": {
+    "message": "चित्र अनुवाद विधि चुनें और प्रविष्टि प्रतिक्रिया समायोजित करें।",
+    "description": "Options section description for the image translation method group"
+  },
+  "imageTranslationProvider": {
+    "message": "चित्र अनुवाद विधि",
+    "description": "Options label: engine used to translate images"
+  },
+  "imageTranslationProviderDesc": {
+    "message": "Auto वर्तमान AI मॉडल के चित्र इनपुट स्वीकार करने पर AI vision का उपयोग करता है; अन्यथा मुफ़्त स्थानीय पहचान।",
+    "description": "Options note under the image translation method select"
+  },
+  "imageTranslationProviderAuto": {
+    "message": "स्वतः (अनुशंसित)",
+    "description": "Image translation method option: pick AI vision or local recognition automatically"
+  },
+  "imageTranslationProviderAi": {
+    "message": "AI vision (वर्तमान AI प्रदाता और मॉडल)",
+    "description": "Image translation method option: use the configured AI provider and model with image input"
+  },
+  "imageTranslationProviderLocal": {
+    "message": "स्थानीय पहचान (निःशुल्क)",
+    "description": "Image translation method option: recognize text locally with Tesseract and translate it"
+  },
+  "imageTranslationAiCurrent": {
+    "message": "वर्तमान AI: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Status row showing the configured AI provider and model for image translation"
+  },
+  "imageTranslationAiVisionYes": {
+    "message": "छवि इनपुट समर्थित है",
+    "description": "Status suffix when the configured model accepts image input"
+  },
+  "imageTranslationAiVisionNo": {
+    "message": "छवि इनपुट समर्थित नहीं है; कोई विज़न मॉडल चुनें या स्थानीय पहचान का उपयोग करें",
+    "description": "Status suffix when the configured model rejects image input"
+  },
+  "imageTranslationAiVisionUnknown": {
+    "message": "इस मॉडल के लिए छवि इनपुट समर्थन अज्ञात है",
+    "description": "Status suffix when the model capability is not in the catalog"
+  },
+  "imageTranslationAiNotConfigured": {
+    "message": "कोई AI प्रदाता कॉन्फ़िगर नहीं है। कॉन्फ़िगर करने के लिए AI सेटिंग्स खोलें।",
+    "description": "Status row when no AI provider has been configured yet"
+  },
+  "imageTranslationOpenAiSettings": {
+    "message": "AI सेटिंग्स खोलें",
+    "description": "Link that opens the AI settings section"
+  },
+  "imageToolsDelayTime": {
+    "message": "टूल दिखने में देरी (ms)",
+    "description": "Options label: delay before the image quick button appears"
+  },
+  "imageToolsDelayTimeDesc": {
+    "message": "क्विक बटन दिखने से पहले माउस को छवि पर कितनी देर रुकना है (0-5000 ms)।",
+    "description": "Options note under the tool appearance delay input"
+  },
+  "imageGroupSupported": {
+    "message": "समर्थित सीमा",
+    "description": "Options section heading: supported manga sites"
+  },
+  "imageSupportedSites": {
+    "message": "समर्थित मंगा साइटें",
+    "description": "Options label: table of sites where the manga entry button is shown"
+  },
+  "imageSupportedSitesDesc": {
+    "message": "मंगा एंट्री बटन इन साइटों पर दिखाया जाता है। अन्य साइटें अभी भी छवि बटन, संदर्भ मेनू या होवर शॉर्टकट का उपयोग कर सकती हैं।",
+    "description": "Options note for the supported manga sites table"
+  },
+  "imageSupportedSitesSite": {
+    "message": "साइट",
+    "description": "Supported manga sites table column header: website"
+  },
+  "imageSupportedSitesType": {
+    "message": "मंगा प्रकार",
+    "description": "Supported manga sites table column header: manga type"
+  },
+  "imageSupportedSitesRegion": {
+    "message": "मुख्य क्षेत्र",
+    "description": "Supported manga sites table column header: main region"
+  },
+  "imageRequestSite": {
+    "message": "अधिक साइटों के लिए समर्थन का अनुरोध करें",
+    "description": "Button: open a prefilled GitHub issue requesting more manga sites"
+  },
+  "imageRequestSiteBody": {
+    "message": "मैं चाहता हूँ कि DualTran छवि अनुवाद इस मंगा साइट का समर्थन करे:",
+    "description": "Prefilled GitHub issue body for requesting a new manga site"
+  },
+  "imageSiteTypeManga": {
+    "message": "मंगा",
+    "description": "Manga site type: Japanese manga"
+  },
+  "imageSiteTypeManhwa": {
+    "message": "मन्ह्वा",
+    "description": "Manga site type: Korean manhwa"
+  },
+  "imageSiteTypeManhua": {
+    "message": "मन्हुआ",
+    "description": "Manga site type: Chinese manhua"
+  },
+  "imageSiteTypeComic": {
+    "message": "कॉमिक",
+    "description": "Manga site type: Western comic"
+  },
+  "imageSiteTypeWebtoon": {
+    "message": "वेबटून",
+    "description": "Manga site type: webtoon"
+  },
+  "imageSiteRegionJp": {
+    "message": "जापान",
+    "description": "Manga site main region: Japan"
+  },
+  "imageSiteRegionKr": {
+    "message": "कोरिया",
+    "description": "Manga site main region: Korea"
+  },
+  "imageSiteRegionCn": {
+    "message": "चीन",
+    "description": "Manga site main region: China"
+  },
+  "imageSiteRegionEn": {
+    "message": "अंग्रेज़ी",
+    "description": "Manga site main region: English-language sites"
+  },
+  "imageSiteRegionGlobal": {
+    "message": "वैश्विक",
+    "description": "Manga site main region: global"
+  },
+  "imageErrorPermissionGrant": {
+    "message": "इमेज एक्सेस की अनुमति दें",
+    "description": "Button: request the optional host permission needed to read images from other sites"
+  },
+  "imagePermissionMissing": {
+    "message": "इमेज एक्सेस की अनुमति अभी तक नहीं दी गई है। क्रॉस-साइट इमेज के लिए इसकी आवश्यकता है।",
+    "description": "Options status line when the optional image host permission was not granted"
+  },
+  "imageContextMenuTranslate": {
+    "message": "इमेज अनुवाद करें / मूल दिखाएँ",
+    "description": "Context menu item: translate the image under the cursor, or show the original when already translated"
+  },
+  "imageContextMenuTranslatePage": {
+    "message": "इस पेज की इमेज का अनुवाद करें",
+    "description": "Context menu item: translate all images on the current page"
+  },
+  "imageEntryTranslate": {
+    "message": "मंगा इमेज का अनुवाद करें",
+    "description": "Floating entry button on manga sites: translate the page images"
+  },
+  "imageEntryRestore": {
+    "message": "मूल मंगा दिखाएँ",
+    "description": "Floating entry button on manga sites: restore the original images"
+  },
+  "imageEntryTranslating": {
+    "message": "इमेज का अनुवाद हो रहा है $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "12"
+      }
+    },
+    "description": "Floating entry button status while page images are being translated"
+  },
+  "imageToolsTranslate": {
+    "message": "इमेज का अनुवाद करें",
+    "description": "Image quick button: translate this image"
+  },
+  "imageToolsShowOriginal": {
+    "message": "मूल दिखाएँ",
+    "description": "Image quick button: show the original image"
+  },
+  "imageToolsRetranslate": {
+    "message": "फिर से अनुवाद करें",
+    "description": "Image quick button: translate the image again"
+  },
+  "imageStateTranslating": {
+    "message": "अनुवाद हो रहा है...",
+    "description": "Per-image status pill: translation in progress"
+  },
+  "imageStateReading": {
+    "message": "इमेज पढ़ी जा रही है...",
+    "description": "Per-image status pill: fetching the image bytes"
+  },
+  "imageStateRecognizing": {
+    "message": "टेक्स्ट पहचाना जा रहा है...",
+    "description": "Per-image status pill: local OCR in progress"
+  },
+  "imageStateQueued": {
+    "message": "कतर में",
+    "description": "Per-image status pill: waiting in the page queue"
+  },
+  "imageStateNoText": {
+    "message": "इस छवि में कोई टेक्स्ट नहीं मिला",
+    "description": "Per-image status pill: OCR found no text"
+  },
+  "imageStateError": {
+    "message": "छवि अनुवाद विफल हुआ",
+    "description": "Per-image status pill: image translation failed"
+  },
+  "imageStateRetry": {
+    "message": "पुनः प्रयास करें",
+    "description": "Per-image status pill button: retry image translation"
+  },
+  "imageErrorTooLarge": {
+    "message": "छवि अनुवाद के लिए बहुत बड़ी है",
+    "description": "Image translation error: image exceeds the size limit"
+  },
+  "imageErrorGifNotSupported": {
+    "message": "GIF छवियाँ समर्थित नहीं हैं",
+    "description": "Image translation error: animated GIF refused"
+  },
+  "imageErrorFetchFailed": {
+    "message": "यह छवि पढ़ी नहीं जा सकी",
+    "description": "Image translation error: fetching the image failed"
+  },
+  "imageErrorNoVision": {
+    "message": "वर्तमान AI मॉडल छवि इनपुट समर्थित नहीं करता। कोई विज़न मॉडल चुनें या स्थानीय पहचान पर स्विच करें।",
+    "description": "Image translation error: configured model cannot accept images"
+  },
+  "imageErrorProviderRequired": {
+    "message": "सेटिंग्स में एक AI प्रदाता चुनें, या छवि अनुवाद को स्थानीय पहचान पर स्विच करें।",
+    "description": "Image translation error: no AI provider configured"
+  },
+  "imageErrorLocalLangUnsupported": {
+    "message": "स्थानीय पहचान केवल अंग्रेज़ी और लैटिन लिपि के टेक्स्ट को समर्थित करती है। इस छवि के लिए AI विज़न पर स्विच करें।",
+    "description": "Image translation error: local OCR cannot read this script"
+  },
+  "imageErrorPermissionNeeded": {
+    "message": "DualTran को अन्य साइटों की छवियाँ पढ़ने की अनुमति चाहिए। इसे देने के लिए सेटिंग्स खोलें।",
+    "description": "Image translation error: optional host permission missing"
+  },
+  "imageErrorOcrUnavailable": {
+    "message": "इस ब्राउज़र में स्थानीय पहचान उपलब्ध नहीं है। इसके बजाय AI विज़न का उपयोग करें।",
+    "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
   }
 }

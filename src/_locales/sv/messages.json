@@ -1380,5 +1380,313 @@
   "videoSubtitleShortcutToggle": {
     "message": "Visa eller dölj videoundertexter",
     "description": "Keyboard shortcut command description: show or hide video subtitles"
+  },
+  "navMangaImage": {
+    "message": "Manga / bilder",
+    "description": "Options sidebar entry: manga and image translation settings page"
+  },
+  "mangaImagePageTitle": {
+    "message": "Manga / bilder",
+    "description": "Options page heading for manga and image translation"
+  },
+  "mangaImagePageDesc": {
+    "message": "Översätt mangadialog, webbbilder och fristående bilder.",
+    "description": "Options page description for manga and image translation"
+  },
+  "imageGroupEntry": {
+    "message": "Ingångspunkter",
+    "description": "Options section heading: image translation entry points"
+  },
+  "imageTranslationEnabled": {
+    "message": "Aktivera översättning av manga / bilder",
+    "description": "Master toggle enabling all manga and image translation features (default off)"
+  },
+  "imageTranslationEnabledDesc": {
+    "message": "Huvudbrytare. När den är av visas ingen ingång och ingen bild hämtas eller översätts på någon sida.",
+    "description": "Options note under the image translation master switch"
+  },
+  "imageMangaEntry": {
+    "message": "Ingång för mangaöversättning",
+    "description": "Options toggle: show a translation entry on supported manga sites"
+  },
+  "imageMangaEntryDesc": {
+    "message": "Visa en översättningsingång på mangasajter som stöds.",
+    "description": "Options note under the manga translation entry toggle"
+  },
+  "imageToolsEnabled": {
+    "message": "Visa knapp för bildöversättning",
+    "description": "Options toggle: show a quick translate button on hovered images"
+  },
+  "imageToolsEnabledDesc": {
+    "message": "Visa en snabböversättningsknapp när musen vilar över en bild.",
+    "description": "Options note under the image quick-translate button toggle"
+  },
+  "imageToolsBlockedSites": {
+    "message": "Sajter där snabböversättningsknappen för bilder är avstängd",
+    "description": "Options label: hostname list where the image quick-translate button is hidden"
+  },
+  "imageToolsBlockedSitesDesc": {
+    "message": "Snabbknappen är dold på dessa sajter. Ange ett värdnamn, t.ex. example.com.",
+    "description": "Options note under the blocked image-button sites list"
+  },
+  "imageHoverTranslate": {
+    "message": "Översätt bild när du håller muspekaren över den med genvägen",
+    "description": "Options toggle: translate an image when pointing at it and double-pressing Ctrl"
+  },
+  "imageHoverTranslateDesc": {
+    "message": "Fungerar tillsammans med \"Översätt texten under musen vid dubbeltryck på Ctrl\": tryck två gånger på Ctrl medan du pekar på en bild för att översätta den.",
+    "description": "Options note under the hover image translation toggle"
+  },
+  "imageGroupProvider": {
+    "message": "Metod för bildöversättning",
+    "description": "Options section heading: image translation method and response settings"
+  },
+  "imageGroupProviderDesc": {
+    "message": "Välj metod för bildöversättning och justera ingångens respons.",
+    "description": "Options section description for the image translation method group"
+  },
+  "imageTranslationProvider": {
+    "message": "Metod för bildöversättning",
+    "description": "Options label: engine used to translate images"
+  },
+  "imageTranslationProviderDesc": {
+    "message": "Auto använder AI-seende när den aktuella AI-modellen accepterar bildinmatning; annars gratis lokal igenkänning.",
+    "description": "Options note under the image translation method select"
+  },
+  "imageTranslationProviderAuto": {
+    "message": "Auto (rekommenderas)",
+    "description": "Image translation method option: pick AI vision or local recognition automatically"
+  },
+  "imageTranslationProviderAi": {
+    "message": "AI-seende (nuvarande AI-leverantör och modell)",
+    "description": "Image translation method option: use the configured AI provider and model with image input"
+  },
+  "imageTranslationProviderLocal": {
+    "message": "Lokal igenkänning (gratis)",
+    "description": "Image translation method option: recognize text locally with Tesseract and translate it"
+  },
+  "imageTranslationAiCurrent": {
+    "message": "Nuvarande AI: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Status row showing the configured AI provider and model for image translation"
+  },
+  "imageTranslationAiVisionYes": {
+    "message": "stöder bildinmatning",
+    "description": "Status suffix when the configured model accepts image input"
+  },
+  "imageTranslationAiVisionNo": {
+    "message": "stöder inte bildinmatning; välj en vision-modell eller använd lokal igenkänning",
+    "description": "Status suffix when the configured model rejects image input"
+  },
+  "imageTranslationAiVisionUnknown": {
+    "message": "stöd för bildinmatning är okänt för denna modell",
+    "description": "Status suffix when the model capability is not in the catalog"
+  },
+  "imageTranslationAiNotConfigured": {
+    "message": "Ingen AI-leverantör är konfigurerad. Öppna AI-inställningarna för att konfigurera en.",
+    "description": "Status row when no AI provider has been configured yet"
+  },
+  "imageTranslationOpenAiSettings": {
+    "message": "Öppna AI-inställningar",
+    "description": "Link that opens the AI settings section"
+  },
+  "imageToolsDelayTime": {
+    "message": "Fördröjning för verktygets visning (ms)",
+    "description": "Options label: delay before the image quick button appears"
+  },
+  "imageToolsDelayTimeDesc": {
+    "message": "Hur länge musen måste vila på en bild innan snabbknappen visas (0–5000 ms).",
+    "description": "Options note under the tool appearance delay input"
+  },
+  "imageGroupSupported": {
+    "message": "Stödt omfång",
+    "description": "Options section heading: supported manga sites"
+  },
+  "imageSupportedSites": {
+    "message": "Stödda mangasajter",
+    "description": "Options label: table of sites where the manga entry button is shown"
+  },
+  "imageSupportedSitesDesc": {
+    "message": "Manga-startknappen visas på dessa sajter. Andra sajter kan fortfarande använda bildknappen, snabbmenyn eller hovragenvägen.",
+    "description": "Options note for the supported manga sites table"
+  },
+  "imageSupportedSitesSite": {
+    "message": "Sajt",
+    "description": "Supported manga sites table column header: website"
+  },
+  "imageSupportedSitesType": {
+    "message": "Mangatyp",
+    "description": "Supported manga sites table column header: manga type"
+  },
+  "imageSupportedSitesRegion": {
+    "message": "Huvudregion",
+    "description": "Supported manga sites table column header: main region"
+  },
+  "imageRequestSite": {
+    "message": "Begär stöd för fler sajter",
+    "description": "Button: open a prefilled GitHub issue requesting more manga sites"
+  },
+  "imageRequestSiteBody": {
+    "message": "Jag vill att DualTrans bildöversättning ska stödja denna mangasajt:",
+    "description": "Prefilled GitHub issue body for requesting a new manga site"
+  },
+  "imageSiteTypeManga": {
+    "message": "Manga",
+    "description": "Manga site type: Japanese manga"
+  },
+  "imageSiteTypeManhwa": {
+    "message": "Manhwa",
+    "description": "Manga site type: Korean manhwa"
+  },
+  "imageSiteTypeManhua": {
+    "message": "Manhua",
+    "description": "Manga site type: Chinese manhua"
+  },
+  "imageSiteTypeComic": {
+    "message": "Tecknad serie",
+    "description": "Manga site type: Western comic"
+  },
+  "imageSiteTypeWebtoon": {
+    "message": "Webtoon",
+    "description": "Manga site type: webtoon"
+  },
+  "imageSiteRegionJp": {
+    "message": "Japan",
+    "description": "Manga site main region: Japan"
+  },
+  "imageSiteRegionKr": {
+    "message": "Korea",
+    "description": "Manga site main region: Korea"
+  },
+  "imageSiteRegionCn": {
+    "message": "Kina",
+    "description": "Manga site main region: China"
+  },
+  "imageSiteRegionEn": {
+    "message": "Engelska",
+    "description": "Manga site main region: English-language sites"
+  },
+  "imageSiteRegionGlobal": {
+    "message": "Global",
+    "description": "Manga site main region: global"
+  },
+  "imageErrorPermissionGrant": {
+    "message": "Bevilja åtkomst till bilder",
+    "description": "Button: request the optional host permission needed to read images from other sites"
+  },
+  "imagePermissionMissing": {
+    "message": "Behörighet för bildåtkomst har inte beviljats ännu. Den krävs för bilder på andra webbplatser.",
+    "description": "Options status line when the optional image host permission was not granted"
+  },
+  "imageContextMenuTranslate": {
+    "message": "Översätt bild / visa original",
+    "description": "Context menu item: translate the image under the cursor, or show the original when already translated"
+  },
+  "imageContextMenuTranslatePage": {
+    "message": "Översätt bilder på den här sidan",
+    "description": "Context menu item: translate all images on the current page"
+  },
+  "imageEntryTranslate": {
+    "message": "Översätt manga-bilder",
+    "description": "Floating entry button on manga sites: translate the page images"
+  },
+  "imageEntryRestore": {
+    "message": "Visa originalmanga",
+    "description": "Floating entry button on manga sites: restore the original images"
+  },
+  "imageEntryTranslating": {
+    "message": "Översätter bilder $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "12"
+      }
+    },
+    "description": "Floating entry button status while page images are being translated"
+  },
+  "imageToolsTranslate": {
+    "message": "Översätt bild",
+    "description": "Image quick button: translate this image"
+  },
+  "imageToolsShowOriginal": {
+    "message": "Visa original",
+    "description": "Image quick button: show the original image"
+  },
+  "imageToolsRetranslate": {
+    "message": "Översätt igen",
+    "description": "Image quick button: translate the image again"
+  },
+  "imageStateTranslating": {
+    "message": "Översätter...",
+    "description": "Per-image status pill: translation in progress"
+  },
+  "imageStateReading": {
+    "message": "Läser bild...",
+    "description": "Per-image status pill: fetching the image bytes"
+  },
+  "imageStateRecognizing": {
+    "message": "Identifierar text...",
+    "description": "Per-image status pill: local OCR in progress"
+  },
+  "imageStateQueued": {
+    "message": "I kö",
+    "description": "Per-image status pill: waiting in the page queue"
+  },
+  "imageStateNoText": {
+    "message": "Ingen text hittades i bilden",
+    "description": "Per-image status pill: OCR found no text"
+  },
+  "imageStateError": {
+    "message": "Bildöversättningen misslyckades",
+    "description": "Per-image status pill: image translation failed"
+  },
+  "imageStateRetry": {
+    "message": "Försök igen",
+    "description": "Per-image status pill button: retry image translation"
+  },
+  "imageErrorTooLarge": {
+    "message": "Bilden är för stor för att översättas",
+    "description": "Image translation error: image exceeds the size limit"
+  },
+  "imageErrorGifNotSupported": {
+    "message": "GIF-bilder stöds inte",
+    "description": "Image translation error: animated GIF refused"
+  },
+  "imageErrorFetchFailed": {
+    "message": "Det gick inte att läsa denna bild",
+    "description": "Image translation error: fetching the image failed"
+  },
+  "imageErrorNoVision": {
+    "message": "Den aktuella AI-modellen stöder inte bildinmatning. Välj en vision-modell eller byt till lokal igenkänning.",
+    "description": "Image translation error: configured model cannot accept images"
+  },
+  "imageErrorProviderRequired": {
+    "message": "Välj en AI-leverantör i inställningarna, eller byt bildöversättning till lokal igenkänning.",
+    "description": "Image translation error: no AI provider configured"
+  },
+  "imageErrorLocalLangUnsupported": {
+    "message": "Lokal igenkänning stöder endast engelska och text på latinskt alfabet. Byt till AI-vision för denna bild.",
+    "description": "Image translation error: local OCR cannot read this script"
+  },
+  "imageErrorPermissionNeeded": {
+    "message": "DualTran behöver behörighet att läsa bilder från andra webbplatser. Öppna inställningarna för att ge den.",
+    "description": "Image translation error: optional host permission missing"
+  },
+  "imageErrorOcrUnavailable": {
+    "message": "Lokal igenkänning är inte tillgänglig i denna webbläsare. Använd AI-vision istället.",
+    "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
   }
 }

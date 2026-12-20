@@ -1380,5 +1380,313 @@
   "videoSubtitleShortcutToggle": {
     "message": "แสดงหรือซ่อนคำบรรยายวิดีโอ",
     "description": "Keyboard shortcut command description: show or hide video subtitles"
+  },
+  "navMangaImage": {
+    "message": "มังงะ / รูปภาพ",
+    "description": "Options sidebar entry: manga and image translation settings page"
+  },
+  "mangaImagePageTitle": {
+    "message": "มังงะ / รูปภาพ",
+    "description": "Options page heading for manga and image translation"
+  },
+  "mangaImagePageDesc": {
+    "message": "แปลบทสนทนาในมังงะ รูปภาพบนเว็บ และรูปภาพแยกเดี่ยว",
+    "description": "Options page description for manga and image translation"
+  },
+  "imageGroupEntry": {
+    "message": "จุดเข้าถึงการแปล",
+    "description": "Options section heading: image translation entry points"
+  },
+  "imageTranslationEnabled": {
+    "message": "เปิดใช้การแปลมังงะ / รูปภาพ",
+    "description": "Master toggle enabling all manga and image translation features (default off)"
+  },
+  "imageTranslationEnabledDesc": {
+    "message": "สวิตช์หลัก เมื่อปิดอยู่ จะไม่แสดงจุดเข้าถึง และจะไม่มีการดึงหรือแปลรูปภาพบนหน้าใดๆ",
+    "description": "Options note under the image translation master switch"
+  },
+  "imageMangaEntry": {
+    "message": "จุดเข้าถึงการแปลมังงะ",
+    "description": "Options toggle: show a translation entry on supported manga sites"
+  },
+  "imageMangaEntryDesc": {
+    "message": "แสดงจุดเข้าถึงการแปลบนเว็บไซต์มังงะที่รองรับ",
+    "description": "Options note under the manga translation entry toggle"
+  },
+  "imageToolsEnabled": {
+    "message": "แสดงปุ่มแปลรูปภาพ",
+    "description": "Options toggle: show a quick translate button on hovered images"
+  },
+  "imageToolsEnabledDesc": {
+    "message": "แสดงปุ่มแปลด่วนเมื่อเมาส์ชี้อยู่บนรูปภาพ",
+    "description": "Options note under the image quick-translate button toggle"
+  },
+  "imageToolsBlockedSites": {
+    "message": "เว็บไซต์ที่ปิดใช้ปุ่มแปลรูปภาพด่วน",
+    "description": "Options label: hostname list where the image quick-translate button is hidden"
+  },
+  "imageToolsBlockedSitesDesc": {
+    "message": "ปุ่มด่วนจะถูกซ่อนบนเว็บไซต์เหล่านี้ โปรดกรอกชื่อโฮสต์ เช่น example.com",
+    "description": "Options note under the blocked image-button sites list"
+  },
+  "imageHoverTranslate": {
+    "message": "แปลรูปภาพเมื่อชี้พร้อมกดปุ่มลัด",
+    "description": "Options toggle: translate an image when pointing at it and double-pressing Ctrl"
+  },
+  "imageHoverTranslateDesc": {
+    "message": "ทำงานร่วมกับ \"แปลข้อความใต้เมาส์เมื่อกด Ctrl สองครั้ง\": ชี้ไปที่รูปภาพแล้วกด Ctrl สองครั้งเพื่อแปล",
+    "description": "Options note under the hover image translation toggle"
+  },
+  "imageGroupProvider": {
+    "message": "วิธีการแปลรูปภาพ",
+    "description": "Options section heading: image translation method and response settings"
+  },
+  "imageGroupProviderDesc": {
+    "message": "เลือกวิธีการแปลรูปภาพและปรับการตอบสนองของจุดเข้าถึง",
+    "description": "Options section description for the image translation method group"
+  },
+  "imageTranslationProvider": {
+    "message": "วิธีการแปลรูปภาพ",
+    "description": "Options label: engine used to translate images"
+  },
+  "imageTranslationProviderDesc": {
+    "message": "โหมดอัตโนมัติจะใช้ AI vision เมื่อโมเดล AI ปัจจุบันรับอินพุตรูปภาพได้ มิฉะนั้นจะใช้การจดจำในเครื่องฟรี",
+    "description": "Options note under the image translation method select"
+  },
+  "imageTranslationProviderAuto": {
+    "message": "อัตโนมัติ (แนะนำ)",
+    "description": "Image translation method option: pick AI vision or local recognition automatically"
+  },
+  "imageTranslationProviderAi": {
+    "message": "AI vision (ผู้ให้บริการ AI และโมเดลปัจจุบัน)",
+    "description": "Image translation method option: use the configured AI provider and model with image input"
+  },
+  "imageTranslationProviderLocal": {
+    "message": "จดจำข้อความในเครื่อง (ฟรี)",
+    "description": "Image translation method option: recognize text locally with Tesseract and translate it"
+  },
+  "imageTranslationAiCurrent": {
+    "message": "AI ปัจจุบัน: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Status row showing the configured AI provider and model for image translation"
+  },
+  "imageTranslationAiVisionYes": {
+    "message": "รองรับการป้อนรูปภาพ",
+    "description": "Status suffix when the configured model accepts image input"
+  },
+  "imageTranslationAiVisionNo": {
+    "message": "ไม่รองรับการป้อนรูปภาพ; โปรดเลือกโมเดลแบบวิชันหรือใช้การจดจำในเครื่อง",
+    "description": "Status suffix when the configured model rejects image input"
+  },
+  "imageTranslationAiVisionUnknown": {
+    "message": "ไม่ทราบว่าโมเดลนี้รองรับการป้อนรูปภาพหรือไม่",
+    "description": "Status suffix when the model capability is not in the catalog"
+  },
+  "imageTranslationAiNotConfigured": {
+    "message": "ยังไม่ได้ตั้งค่าผู้ให้บริการ AI เปิดการตั้งค่า AI เพื่อกำหนดค่า",
+    "description": "Status row when no AI provider has been configured yet"
+  },
+  "imageTranslationOpenAiSettings": {
+    "message": "เปิดการตั้งค่า AI",
+    "description": "Link that opens the AI settings section"
+  },
+  "imageToolsDelayTime": {
+    "message": "ความหน่วงก่อนแสดงเครื่องมือ (มิลลิวินาที)",
+    "description": "Options label: delay before the image quick button appears"
+  },
+  "imageToolsDelayTimeDesc": {
+    "message": "ระยะเวลาที่เมาส์ต้องวางนิ่งบนรูปภาพก่อนที่ปุ่มด่วนจะปรากฏ (0–5000 มิลลิวินาที)",
+    "description": "Options note under the tool appearance delay input"
+  },
+  "imageGroupSupported": {
+    "message": "ช่วงที่รองรับ",
+    "description": "Options section heading: supported manga sites"
+  },
+  "imageSupportedSites": {
+    "message": "เว็บไซต์การ์ตูนที่รองรับ",
+    "description": "Options label: table of sites where the manga entry button is shown"
+  },
+  "imageSupportedSitesDesc": {
+    "message": "ปุ่มเข้าสู่โหมดการ์ตูนจะแสดงบนเว็บไซต์เหล่านี้ เว็บไซต์อื่นยังคงใช้ปุ่มรูปภาพ เมนูคลิกขวา หรือทางลัดเมื่อชี้เมาส์ได้",
+    "description": "Options note for the supported manga sites table"
+  },
+  "imageSupportedSitesSite": {
+    "message": "เว็บไซต์",
+    "description": "Supported manga sites table column header: website"
+  },
+  "imageSupportedSitesType": {
+    "message": "ประเภทการ์ตูน",
+    "description": "Supported manga sites table column header: manga type"
+  },
+  "imageSupportedSitesRegion": {
+    "message": "ภูมิภาคหลัก",
+    "description": "Supported manga sites table column header: main region"
+  },
+  "imageRequestSite": {
+    "message": "ขอรองรับเว็บไซต์เพิ่มเติม",
+    "description": "Button: open a prefilled GitHub issue requesting more manga sites"
+  },
+  "imageRequestSiteBody": {
+    "message": "ฉันอยากให้การแปลรูปภาพของ DualTran รองรับเว็บไซต์การ์ตูนนี้:",
+    "description": "Prefilled GitHub issue body for requesting a new manga site"
+  },
+  "imageSiteTypeManga": {
+    "message": "มังงะ",
+    "description": "Manga site type: Japanese manga"
+  },
+  "imageSiteTypeManhwa": {
+    "message": "มันฮวา",
+    "description": "Manga site type: Korean manhwa"
+  },
+  "imageSiteTypeManhua": {
+    "message": "มันฮัว",
+    "description": "Manga site type: Chinese manhua"
+  },
+  "imageSiteTypeComic": {
+    "message": "การ์ตูน",
+    "description": "Manga site type: Western comic"
+  },
+  "imageSiteTypeWebtoon": {
+    "message": "เว็บตูน",
+    "description": "Manga site type: webtoon"
+  },
+  "imageSiteRegionJp": {
+    "message": "ญี่ปุ่น",
+    "description": "Manga site main region: Japan"
+  },
+  "imageSiteRegionKr": {
+    "message": "เกาหลี",
+    "description": "Manga site main region: Korea"
+  },
+  "imageSiteRegionCn": {
+    "message": "จีน",
+    "description": "Manga site main region: China"
+  },
+  "imageSiteRegionEn": {
+    "message": "อังกฤษ",
+    "description": "Manga site main region: English-language sites"
+  },
+  "imageSiteRegionGlobal": {
+    "message": "ทั่วโลก",
+    "description": "Manga site main region: global"
+  },
+  "imageErrorPermissionGrant": {
+    "message": "ให้สิทธิ์เข้าถึงรูปภาพ",
+    "description": "Button: request the optional host permission needed to read images from other sites"
+  },
+  "imagePermissionMissing": {
+    "message": "ยังไม่ได้ให้สิทธิ์เข้าถึงรูปภาพ ซึ่งจำเป็นสำหรับรูปภาพจากไซต์อื่น",
+    "description": "Options status line when the optional image host permission was not granted"
+  },
+  "imageContextMenuTranslate": {
+    "message": "แปลรูปภาพ / แสดงต้นฉบับ",
+    "description": "Context menu item: translate the image under the cursor, or show the original when already translated"
+  },
+  "imageContextMenuTranslatePage": {
+    "message": "แปลรูปภาพในหน้านี้",
+    "description": "Context menu item: translate all images on the current page"
+  },
+  "imageEntryTranslate": {
+    "message": "แปลรูปภาพมังงะ",
+    "description": "Floating entry button on manga sites: translate the page images"
+  },
+  "imageEntryRestore": {
+    "message": "แสดงมังงะต้นฉบับ",
+    "description": "Floating entry button on manga sites: restore the original images"
+  },
+  "imageEntryTranslating": {
+    "message": "กำลังแปลรูปภาพ $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "12"
+      }
+    },
+    "description": "Floating entry button status while page images are being translated"
+  },
+  "imageToolsTranslate": {
+    "message": "แปลรูปภาพ",
+    "description": "Image quick button: translate this image"
+  },
+  "imageToolsShowOriginal": {
+    "message": "แสดงต้นฉบับ",
+    "description": "Image quick button: show the original image"
+  },
+  "imageToolsRetranslate": {
+    "message": "แปลอีกครั้ง",
+    "description": "Image quick button: translate the image again"
+  },
+  "imageStateTranslating": {
+    "message": "กำลังแปล...",
+    "description": "Per-image status pill: translation in progress"
+  },
+  "imageStateReading": {
+    "message": "กำลังอ่านรูปภาพ...",
+    "description": "Per-image status pill: fetching the image bytes"
+  },
+  "imageStateRecognizing": {
+    "message": "กำลังจดจำข้อความ...",
+    "description": "Per-image status pill: local OCR in progress"
+  },
+  "imageStateQueued": {
+    "message": "อยู่ในคิว",
+    "description": "Per-image status pill: waiting in the page queue"
+  },
+  "imageStateNoText": {
+    "message": "ไม่พบข้อความในภาพนี้",
+    "description": "Per-image status pill: OCR found no text"
+  },
+  "imageStateError": {
+    "message": "การแปลภาพล้มเหลว",
+    "description": "Per-image status pill: image translation failed"
+  },
+  "imageStateRetry": {
+    "message": "ลองอีกครั้ง",
+    "description": "Per-image status pill button: retry image translation"
+  },
+  "imageErrorTooLarge": {
+    "message": "ภาพมีขนาดใหญ่เกินกว่าจะแปลได้",
+    "description": "Image translation error: image exceeds the size limit"
+  },
+  "imageErrorGifNotSupported": {
+    "message": "ไม่รองรับภาพ GIF",
+    "description": "Image translation error: animated GIF refused"
+  },
+  "imageErrorFetchFailed": {
+    "message": "ไม่สามารถอ่านภาพนี้ได้",
+    "description": "Image translation error: fetching the image failed"
+  },
+  "imageErrorNoVision": {
+    "message": "โมเดล AI ปัจจุบันไม่รองรับการป้อนภาพ โปรดเลือกโมเดลที่รองรับภาพ (vision) หรือสลับไปใช้การจดจำในเครื่อง",
+    "description": "Image translation error: configured model cannot accept images"
+  },
+  "imageErrorProviderRequired": {
+    "message": "เลือกผู้ให้บริการ AI ในการตั้งค่า หรือสลับการแปลภาพไปใช้การจดจำในเครื่อง",
+    "description": "Image translation error: no AI provider configured"
+  },
+  "imageErrorLocalLangUnsupported": {
+    "message": "การจดจำในเครื่องรองรับเฉพาะภาษาอังกฤษและข้อความอักษรละติน โปรดสลับไปใช้ AI vision สำหรับภาพนี้",
+    "description": "Image translation error: local OCR cannot read this script"
+  },
+  "imageErrorPermissionNeeded": {
+    "message": "DualTran ต้องการสิทธิ์ในการอ่านภาพจากเว็บไซต์อื่น เปิดการตั้งค่าเพื่อให้สิทธิ์",
+    "description": "Image translation error: optional host permission missing"
+  },
+  "imageErrorOcrUnavailable": {
+    "message": "การจดจำในเครื่องไม่พร้อมใช้งานในเบราว์เซอร์นี้ โปรดใช้ AI vision แทน",
+    "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
   }
 }

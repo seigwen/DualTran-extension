@@ -3,6 +3,7 @@ import {
   buildPopupMenuExecution,
   buildTranslateSelectedPopupConfig,
   resolveBasicMenuClickAction,
+  resolveImageMenuClickAction,
   resolvePdfMenuAction,
   resolvePdfMenuExecution,
   resolvePdfMenuExecutionFromStorage,
@@ -331,5 +332,34 @@ describe("menuClickHelpers", () => {
     ).toEqual({
       type: "missing-mime-type",
     });
+  });
+
+  it("routes image context menu clicks to tab messages (translate image / translate page)", () => {
+    expect(
+      resolveImageMenuClickAction({
+        menuItemId: "dualtran-translate-image",
+        tabId: 7,
+        srcUrl: "https://example.com/a.png",
+      })
+    ).toEqual({
+      type: "send-tab-message",
+      tabId: 7,
+      message: { action: "dualtranImageCommand", cmd: "translate", srcUrl: "https://example.com/a.png" },
+    });
+    expect(
+      resolveImageMenuClickAction({ menuItemId: "dualtran-translate-image", tabId: 7 })
+    ).toEqual({
+      type: "send-tab-message",
+      tabId: 7,
+      message: { action: "dualtranImageCommand", cmd: "translate", srcUrl: "" },
+    });
+    expect(
+      resolveImageMenuClickAction({ menuItemId: "dualtran-translate-page-images", tabId: 7 })
+    ).toEqual({
+      type: "send-tab-message",
+      tabId: 7,
+      message: { action: "dualtranImageCommand", cmd: "translatePage" },
+    });
+    expect(resolveImageMenuClickAction({ menuItemId: "translate-web-page", tabId: 7 })).toBeNull();
   });
 });

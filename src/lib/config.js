@@ -74,6 +74,15 @@ const twpConfig = (function () {
     videoSubtitleMeetingAutoEnable: true, // P3: auto-enable on Teams/Zoom/Google Meet
     videoSubtitleWindowPosition: null, // P3: { leftPct, bottomPct } | null
     videoSubtitleReadingSpeed: {}, // P3: { ja: 7 } extra display seconds per language
+    // Image / manga translation (plan 152 P1). Disabled by default: no entry,
+    // no image fetch and no request until the user enables it.
+    imageTranslationEnabled: false,
+    imageMangaEntry: true,
+    imageToolsEnabled: false,
+    imageToolsBlockedSites: [],
+    imageHoverTranslate: true,
+    imageToolsDelayTime: 200,
+    imageTranslationProvider: "auto", // auto | ai | local
     pageTranslatorService: "google", // google yandex microsoft
     googleTransport: "batch", // batch | legacy — hidden rollback switch, no options UI
     textTranslatorService: "google", // google yandex bing deepl microsoft

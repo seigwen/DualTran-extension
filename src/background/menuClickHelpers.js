@@ -38,6 +38,31 @@ export function buildPopupMenuExecution({ menuItemId, tabId }) {
   return null;
 }
 
+export function resolveImageMenuClickAction({ menuItemId, tabId, srcUrl }) {
+  if (menuItemId === "dualtran-translate-image") {
+    return {
+      type: "send-tab-message",
+      tabId,
+      message: {
+        action: "dualtranImageCommand",
+        cmd: "translate",
+        srcUrl: typeof srcUrl === "string" ? srcUrl : "",
+      },
+    };
+  }
+  if (menuItemId === "dualtran-translate-page-images") {
+    return {
+      type: "send-tab-message",
+      tabId,
+      message: {
+        action: "dualtranImageCommand",
+        cmd: "translatePage",
+      },
+    };
+  }
+  return null;
+}
+
 export function resolveBasicMenuClickAction({ menuItemId, tabId, tabUrl, optionsPageUrl }) {
   if (menuItemId === "translate-web-page") {
     return {

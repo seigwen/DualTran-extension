@@ -44,13 +44,21 @@ import {
   buildTranslatePageContextMenuRefreshPlan,
   buildTranslateSelectedContextMenuEffects,
   buildTranslateSelectedContextMenuRefreshPlan,
-} from "../background/contextMenuExecutionHelpers.js"
+  buildImageTranslationContextMenuRefreshPlan,
+} from "../background/contextMenuExecutionHelpers.js";
 import {
   resolveBasicMenuClickAction,
+  resolveImageMenuClickAction,
   resolvePdfMenuExecutionFromStorage,
   resolveTranslateSelectedMenuClick,
   resolveTranslateSelectedMenuClickFromStorage,
-} from "../background/menuClickHelpers.js"
+} from "../background/menuClickHelpers.js";
+import { createImageFetchHandler } from "../background/imageFetch.js";
+import {
+  createImageOcrBridge,
+  ensureOcrOffscreenDocument,
+} from "../background/imageOcr.js";
+import { DEFAULT_IMAGE_TRANSLATION_OPTIONS } from "../core/imageTranslation/options.js";
 import {
   buildBasicMenuEffectPlan,
   createMenuEffectExecutor,
@@ -317,6 +325,60 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   return false;
 })
 
+// Image translation (plan 152 P1): background image fetch (optional host
+// permission) and the local OCR bridge to the offscreen document. Both
+// handlers return null for unrelated messages; validation lives in the helpers.
+const handleImageFetchRequest = createImageFetchHandler({
+  fetchImpl: (...args) => fetch(...args),
+  maxBytes: DEFAULT_IMAGE_TRANSLATION_OPTIONS.maxFetchBytes,
+  hasHostPermission: () =>
+    new Promise((resolve) => {
+      try {
+        chrome.permissions.contains(
+          { origins: ["https://*/*", "http://*/*"] },
+          (granted) => resolve(granted === true)
+        );
+      } catch (_) {
+        resolve(false);
+      }
+    }),
+});
+
+const handleImageOcrRecognizeRequest = createImageOcrBridge({
+  ensureOffscreen: () =>
+    ensureOcrOffscreenDocument({
+      offscreen: chrome["offscreen"],
+      documentUrl: chrome.runtime.getURL("/background/offscreen-audio.html"),
+    }),
+  sendToOffscreen: (message) =>
+    new Promise((resolve, reject) => {
+      try {
+        chrome.runtime.sendMessage(message, (response) => {
+          if (chrome.runtime.lastError) {
+            reject(new Error(chrome.runtime.lastError.message));
+            return;
+          }
+          resolve(response || null);
+        });
+      } catch (error) {
+        reject(error);
+      }
+    }),
+});
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (!request || typeof request !== "object") return false;
+  if (request.action !== "imageFetch" && request.action !== "imageOcrRecognize") {
+    return false;
+  }
+  const handler =
+    request.action === "imageFetch" ? handleImageFetchRequest : handleImageOcrRecognizeRequest;
+  Promise.resolve(handler(request))
+    .then((result) => sendResponse(result || { ok: false, error: "failed" }))
+    .catch(() => sendResponse({ ok: false, error: "failed" }));
+  return true;
+});
+
 // Listen for messages (from background or content scripts)
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   const runRuntimeMessageEffects = createRuntimeMessageEffectExecutor({
@@ -421,6 +483,27 @@ function updateTranslateSelectedContextMenu() {
       createCallback: () => chrome.runtime.lastError,
     })
   }
+}
+
+/**
+ * Update the image-translation context menus (plan 152 P1). Both entries exist
+ * only while the imageTranslationEnabled master switch is on.
+ */
+function updateImageTranslationContextMenus() {
+  if (typeof chrome.contextMenus === "undefined") return;
+  executeContextMenuEffects(
+    buildImageTranslationContextMenuRefreshPlan({
+      isEnabled: twpConfig.get("imageTranslationEnabled") === true,
+      translateTitle: chrome.i18n.getMessage("imageContextMenuTranslate"),
+      pageTitle: chrome.i18n.getMessage("imageContextMenuTranslatePage"),
+    }),
+    {
+      removeContextMenu: chrome.contextMenus.remove,
+      createContextMenu: chrome.contextMenus.create,
+      removeCallback: checkedLastError,
+      createCallback: () => chrome.runtime.lastError,
+    }
+  );
 }
 
 /**
@@ -618,6 +701,16 @@ if (typeof chrome.contextMenus !== "undefined") {
 
   // Context menu click event handler
   chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+    const imageAction = resolveImageMenuClickAction({
+      menuItemId: info.menuItemId,
+      tabId: tab.id,
+      srcUrl: info.srcUrl,
+    })
+    const imageEffects = buildBasicMenuEffectPlan(imageAction)
+    if (imageEffects.length) {
+      runMenuEffects(imageEffects)
+      return
+    }
     const basicAction = resolveBasicMenuClickAction({
       menuItemId: info.menuItemId,
       tabId: tab.id,
@@ -972,12 +1065,18 @@ twpConfig.onReady(async () => {
   updateContextMenu();
   // Update translate-selected context menu
   updateTranslateSelectedContextMenu();
+  // Update image-translation context menus (only while enabled)
+  updateImageTranslationContextMenus();
 
   // Listen for context menu config changes
   twpConfig.onChanged((name, newvalue) => {
     // Update translate-selected context menu
     if (name === "showTranslateSelectedContextMenu") {
       updateTranslateSelectedContextMenu();
+    }
+    // Register / remove the image-translation menus with the master switch
+    if (name === "imageTranslationEnabled") {
+      updateImageTranslationContextMenus();
     }
   });
 

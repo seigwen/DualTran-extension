@@ -51,3 +51,13 @@ export function buildRestoreOriginalConfig(isEnabled, title) {
   if (!isEnabled) return null;
   return { id: "restore-original", title, contexts: ["page", "frame"] };
 }
+
+export function buildTranslateImageContextMenuConfig(isEnabled, title) {
+  if (!isEnabled) return null;
+  return { id: "dualtran-translate-image", title, contexts: ["image"] };
+}
+
+export function buildTranslatePageImagesContextMenuConfig(isEnabled, title) {
+  if (!isEnabled) return null;
+  return { id: "dualtran-translate-page-images", title, contexts: ["page", "frame"] };
+}

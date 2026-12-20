@@ -5,6 +5,7 @@ import {
   buildTranslatePageContextMenuRefreshPlan,
   buildTranslateSelectedContextMenuEffects,
   buildTranslateSelectedContextMenuRefreshPlan,
+  buildImageTranslationContextMenuRefreshPlan,
   executeActivatedContextMenuRefresh,
   executeContextMenuEffects,
   executeStaticContextMenuRegistration,
@@ -261,5 +262,35 @@ describe("contextMenuExecutionHelpers", () => {
     ).resolves.toBeNull();
 
     expect(applyContextMenuRefresh).not.toHaveBeenCalled();
+  });
+
+  it("builds image translation context menu refresh effects gated by the master switch", () => {
+    const disabled = buildImageTranslationContextMenuRefreshPlan({
+      isEnabled: false,
+      translateTitle: "Translate image",
+      pageTitle: "Translate page images",
+    });
+    expect(disabled).toEqual([
+      { type: "remove-context-menu", menuId: "dualtran-translate-image" },
+      { type: "remove-context-menu", menuId: "dualtran-translate-page-images" },
+    ]);
+
+    const enabled = buildImageTranslationContextMenuRefreshPlan({
+      isEnabled: true,
+      translateTitle: "Translate image",
+      pageTitle: "Translate page images",
+    });
+    expect(enabled).toEqual([
+      { type: "remove-context-menu", menuId: "dualtran-translate-image" },
+      {
+        type: "create-context-menu",
+        config: { id: "dualtran-translate-image", title: "Translate image", contexts: ["image"] },
+      },
+      { type: "remove-context-menu", menuId: "dualtran-translate-page-images" },
+      {
+        type: "create-context-menu",
+        config: { id: "dualtran-translate-page-images", title: "Translate page images", contexts: ["page", "frame"] },
+      },
+    ]);
   });
 });
