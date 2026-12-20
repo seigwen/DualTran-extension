@@ -15,6 +15,34 @@ export const IMAGE_BLOCK_LIMITS = Object.freeze({
   maxBlocks: DEFAULT_IMAGE_TRANSLATION_OPTIONS.maxBlocks,
 });
 
+/**
+ * Parse a `data:` image URL into base64 + media type. Returns null when the
+ * URL is not a base64-encoded data image.
+ */
+export function parseImageDataUrl(dataUrl) {
+  if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:")) return null;
+  const comma = dataUrl.indexOf(",");
+  if (comma === -1) return null;
+  const header = dataUrl.slice(5, comma);
+  if (!header.includes(";base64")) return null;
+  const mediaType = header.split(";")[0].trim().toLowerCase() || "image/png";
+  const base64 = dataUrl.slice(comma + 1).trim();
+  if (!base64) return null;
+  return { base64, mediaType };
+}
+
+/** Local OCR filter: drop punctuation-only, numeric-only and single-char texts. */
+export function filterLocalOcrBlocks(blocks) {
+  if (!Array.isArray(blocks)) return [];
+  return blocks.filter((block) => {
+    const text = String((block && block.original) || "").trim();
+    if (!text) return false;
+    if (Array.from(text).length <= 1) return false;
+    if (!/\p{L}/u.test(text)) return false;
+    return true;
+  });
+}
+
 export function clampNumber(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }

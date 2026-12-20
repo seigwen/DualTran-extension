@@ -33,6 +33,7 @@
       <a href="#sites" class="w3-bar-item " data-i18n="msgSites">Sites</a>
       <a href="#translations" class="w3-bar-item " data-i18n="msgTranslations">Translations</a>
       <a href="#videoSubtitles" class="w3-bar-item " data-i18n="navVideoSubtitles">Video subtitles</a>
+      <a href="#mangaImage" class="w3-bar-item " data-i18n="navMangaImage">Manga / images</a>
       <a href="#ai" class="w3-bar-item " data-i18n="msgAi">AI</a>
       <a href="#style" class="w3-bar-item " data-i18n="msgStyle">Style</a>
       <a href="#hotkeys" class="w3-bar-item  desktopOnly" data-i18n="msgHotkeys">Hotkeys</a>
@@ -611,6 +612,78 @@
         <p class="w3-small w3-text-grey" data-i18n="videoSubtitleSiteOverridesNote">Override whether subtitles turn on automatically for each site. Sites without an explicit override follow the global auto-enable switch.</p>
         <div id="videoSubtitleSiteOverridesList" class="w3-card w3-padding w3-margin-bottom"></div>
         <p><button id="videoSubtitleResetSiteOverrides" class="w3-button w3-round w3-light-grey" data-i18n="videoSubtitleResetSiteOverrides">Reset all site overrides</button></p>
+      </div>
+
+      <div id="mangaImage" class="w3-container">
+        <p><b data-i18n="mangaImagePageTitle">Manga / images</b></p>
+        <p class="w3-small w3-text-grey" data-i18n="mangaImagePageDesc">Translate manga dialogue, web images and standalone images.</p>
+
+        <h4 class="dt-sub-group-title" data-i18n="imageGroupEntry">Entry points</h4>
+        <p>
+          <input type="checkbox" class="check" id="imageTranslationEnabled" />
+          <label for="imageTranslationEnabled" data-i18n="imageTranslationEnabled">Enable manga / image translation</label>
+        </p>
+        <p class="w3-small w3-text-grey" data-i18n="imageTranslationEnabledDesc">Master switch. When off, no entry is shown and no image is fetched or translated on any page.</p>
+        <p id="imagePermissionRow">
+          <span id="imagePermissionStatus" class="w3-small w3-text-grey"></span>
+          <button id="imagePermissionGrant" class="w3-button w3-round w3-light-grey" data-i18n="imageErrorPermissionGrant">Grant image access</button>
+        </p>
+        <p>
+          <input type="checkbox" class="check" id="imageMangaEntry" />
+          <label for="imageMangaEntry" data-i18n="imageMangaEntry">Manga translation entry</label>
+        </p>
+        <p class="w3-small w3-text-grey" data-i18n="imageMangaEntryDesc">Show a translation entry on supported manga sites.</p>
+        <p>
+          <input type="checkbox" class="check" id="imageToolsEnabled" />
+          <label for="imageToolsEnabled" data-i18n="imageToolsEnabled">Show image translation button</label>
+        </p>
+        <p class="w3-small w3-text-grey" data-i18n="imageToolsEnabledDesc">Show a quick translate button when the mouse rests on an image.</p>
+        <p><b data-i18n="imageToolsBlockedSites">Sites where the image quick-translate button is disabled</b></p>
+        <p class="w3-small w3-text-grey" data-i18n="imageToolsBlockedSitesDesc">The quick button is hidden on these sites. Enter a hostname such as example.com.</p>
+        <div class="w3-display-container w3-padding w3-margin-top dt-add-row">
+          <div class="w3-display-left">
+            <input id="imageToolsBlockedSiteInput" type="text" class="w3-input w3-border">
+          </div>
+          <div class="w3-display-right">
+            <button id="imageToolsBlockedSiteAdd" class="w3-round w3-margin-right add" data-i18n="lblAdd">Add</button>
+          </div>
+        </div>
+        <ul id="imageToolsBlockedSitesList" class="w3-ul w3-card-4 w3-margin w3-round list"></ul>
+        <p>
+          <input type="checkbox" class="check" id="imageHoverTranslate" />
+          <label for="imageHoverTranslate" data-i18n="imageHoverTranslate">Translate image when hovering with the shortcut</label>
+        </p>
+        <p class="w3-small w3-text-grey" data-i18n="imageHoverTranslateDesc">Works together with "Translate the text under the mouse when pressing Ctrl twice": double-press Ctrl while pointing at an image to translate it.</p>
+
+        <h4 class="dt-sub-group-title" data-i18n="imageGroupProvider">Image translation method</h4>
+        <p class="w3-small w3-text-grey" data-i18n="imageGroupProviderDesc">Choose the image translation method and adjust entry response.</p>
+        <p><b data-i18n="imageTranslationProvider">Image translation method</b></p>
+        <select id="imageTranslationProvider" class="w3-select w3-margin">
+          <option value="auto" data-i18n="imageTranslationProviderAuto">Auto (recommended)</option>
+          <option value="ai" data-i18n="imageTranslationProviderAi">AI vision (current AI provider and model)</option>
+          <option value="local" data-i18n="imageTranslationProviderLocal">Local recognition (free)</option>
+        </select>
+        <p class="w3-small w3-text-grey" data-i18n="imageTranslationProviderDesc">Auto uses AI vision when the current AI model accepts image input; otherwise free local recognition.</p>
+        <p id="imageTranslationAiStatus" class="w3-small"></p>
+        <p id="imageTranslationAiSettingsRow"><a href="#ai" id="imageTranslationOpenAiSettings" data-i18n="imageTranslationOpenAiSettings">Open AI settings</a></p>
+        <p><b data-i18n="imageToolsDelayTime">Tool appearance delay (ms)</b></p>
+        <input id="imageToolsDelayTime" type="number" min="0" max="5000" step="50" class="w3-input w3-margin">
+        <p class="w3-small w3-text-grey" data-i18n="imageToolsDelayTimeDesc">How long the mouse must rest on an image before the quick button appears (0-5000 ms).</p>
+
+        <h4 class="dt-sub-group-title" data-i18n="imageGroupSupported">Supported range</h4>
+        <p><b data-i18n="imageSupportedSites">Supported manga sites</b></p>
+        <p class="w3-small w3-text-grey" data-i18n="imageSupportedSitesDesc">The manga entry button is shown on these sites. Other sites can still use the image button, context menu or hover shortcut.</p>
+        <table class="w3-table w3-card w3-margin-bottom" id="imageSupportedSitesTable">
+          <thead>
+            <tr>
+              <th data-i18n="imageSupportedSitesSite">Site</th>
+              <th data-i18n="imageSupportedSitesType">Manga type</th>
+              <th data-i18n="imageSupportedSitesRegion">Main region</th>
+            </tr>
+          </thead>
+          <tbody id="imageSupportedSitesBody"></tbody>
+        </table>
+        <p><button id="imageRequestSite" class="w3-button w3-round w3-light-grey" data-i18n="imageRequestSite">Request support for more sites</button></p>
       </div>
 
       <div id="ai" class="w3-container">

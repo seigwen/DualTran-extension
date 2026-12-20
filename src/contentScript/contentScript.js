@@ -6,3 +6,4 @@ import(/* webpackMode: "eager" */ "./showTranslated.js") // Hover to show transl
 import(/* webpackMode: "eager" */ "./translateSelected.js") // Translate selected text
 import(/* webpackMode: "eager" */ "./floatingBtn.js") // Floating button, click to translate page text
 import(/* webpackMode: "eager" */ "../videoSubtitle/content.js") // Video subtitles (YouTube; host-gated + opt-in)
+import(/* webpackMode: "eager" */ "./imageTranslation/content.js") // Manga / image translation (opt-in, default off)

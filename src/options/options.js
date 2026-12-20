@@ -437,6 +437,19 @@ import {
   VIDEO_SUBTITLE_REGION_KEYS,
   VIDEO_SUBTITLE_SITE_TYPE_KEYS,
 } from "../core/videoSubtitle/sites.js";
+import {
+  MANGA_SITES,
+  MANGA_SITE_REGION_KEYS,
+  MANGA_SITE_TYPE_KEYS,
+} from "../core/imageTranslation/sites.js";
+import {
+  addImageToolsBlockedSite,
+  normalizeImageToolsBlockedSites,
+  normalizeImageToolsDelayTime,
+  normalizeImageTranslationProvider,
+  removeImageToolsBlockedSite,
+} from "../core/imageTranslation/options.js";
+import { LEGACY_MODEL_KEYS, checkVisionSupport } from "../core/imageTranslation/provider.js";
 import 'toolcool-color-picker'; // Import third-party color picker component (custom element)
 
 // Execute main initialization logic after config is loaded
@@ -454,6 +467,7 @@ twpConfig.onReady(function () {
     "sites",
     "translations",
     "videoSubtitles",
+    "mangaImage",
     "ai",
     "style",
     "hotkeys",
@@ -3496,6 +3510,254 @@ twpConfig.onReady(function () {
 
     renderSupportedSitesTable();
     renderSiteOverrides();
+  })();
+
+  // ── Image / manga translation section (plan 152 P1) ──────────────────
+  (function wireImageTranslationOptions() {
+    const BOOL_KEYS = [
+      "imageTranslationEnabled",
+      "imageMangaEntry",
+      "imageToolsEnabled",
+      "imageHoverTranslate",
+    ];
+    const permissionStatus = $("#imagePermissionStatus");
+    const permissionGrantBtn = $("#imagePermissionGrant");
+
+    function hasImageHostPermission() {
+      return new Promise((resolve) => {
+        try {
+          chrome.permissions.contains(
+            { origins: ["https://*/*", "http://*/*"] },
+            (granted) => resolve(granted === true)
+          );
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    function updatePermissionStatus() {
+      hasImageHostPermission().then((granted) => {
+        if (granted) {
+          permissionStatus.textContent = "";
+          permissionStatus.style.display = "none";
+          permissionGrantBtn.style.display = "none";
+        } else {
+          permissionStatus.textContent = i18nOrDefault(
+            "imagePermissionMissing",
+            "Image access permission is not granted yet. Cross-site images need it."
+          );
+          permissionStatus.style.display = "";
+          permissionGrantBtn.style.display = "inline-block";
+        }
+      });
+    }
+
+    function requestImageHostPermission() {
+      try {
+        chrome.permissions.request(
+          { origins: ["https://*/*", "http://*/*"] },
+          () => updatePermissionStatus()
+        );
+      } catch (_) {
+        updatePermissionStatus();
+      }
+    }
+
+    permissionGrantBtn.onclick = () => requestImageHostPermission();
+
+    for (const key of BOOL_KEYS) {
+      const el = $(`#${key}`);
+      el.checked = twpConfig.get(key) === true;
+      el.onchange = (event) => {
+        const next = event.target.checked === true;
+        twpConfig.set(key, next);
+        if (key === "imageTranslationEnabled" && next) {
+          // Click gesture: request the optional host permission immediately.
+          requestImageHostPermission();
+        }
+      };
+    }
+    updatePermissionStatus();
+
+    // ── blocked-sites list ────────────────────────────────────────────
+    const blockedInput = $("#imageToolsBlockedSiteInput");
+    const blockedList = $("#imageToolsBlockedSitesList");
+
+    function renderBlockedSites() {
+      blockedList.textContent = "";
+      const sites = normalizeImageToolsBlockedSites(twpConfig.get("imageToolsBlockedSites"));
+      for (const host of sites) {
+        const li = document.createElement("li");
+        li.className = "w3-display-container";
+        const label = document.createElement("span");
+        label.textContent = host;
+        const removeBtn = document.createElement("span");
+        removeBtn.setAttribute("class", "w3-button w3-transparent w3-display-right");
+        removeBtn.setAttribute("data-hostname", host);
+        removeBtn.textContent = "\u00d7";
+        removeBtn.onclick = () => {
+          twpConfig.set(
+            "imageToolsBlockedSites",
+            removeImageToolsBlockedSite(twpConfig.get("imageToolsBlockedSites"), host)
+          );
+          renderBlockedSites();
+        };
+        li.append(label, removeBtn);
+        blockedList.appendChild(li);
+      }
+    }
+
+    function addBlockedSiteFromInput() {
+      const before = normalizeImageToolsBlockedSites(twpConfig.get("imageToolsBlockedSites"));
+      const next = addImageToolsBlockedSite(before, blockedInput.value);
+      if (next.length === before.length) return;
+      twpConfig.set("imageToolsBlockedSites", next);
+      blockedInput.value = "";
+      renderBlockedSites();
+    }
+
+    $("#imageToolsBlockedSiteAdd").onclick = addBlockedSiteFromInput;
+    blockedInput.onkeydown = (event) => {
+      if (event && event.key === "Enter") addBlockedSiteFromInput();
+    };
+    renderBlockedSites();
+
+    // ── provider + delay + AI status row ──────────────────────────────
+    const providerSelect = $("#imageTranslationProvider");
+    providerSelect.value = normalizeImageTranslationProvider(
+      twpConfig.get("imageTranslationProvider")
+    );
+    providerSelect.onchange = (event) => {
+      twpConfig.set(
+        "imageTranslationProvider",
+        normalizeImageTranslationProvider(event.target.value)
+      );
+      updateAiStatus();
+    };
+
+    const delayInput = $("#imageToolsDelayTime");
+    delayInput.value = String(normalizeImageToolsDelayTime(twpConfig.get("imageToolsDelayTime")));
+    delayInput.onchange = (event) => {
+      const value = normalizeImageToolsDelayTime(event.target.value);
+      event.target.value = String(value);
+      twpConfig.set("imageToolsDelayTime", value);
+    };
+
+    const aiStatus = $("#imageTranslationAiStatus");
+
+    function currentAiSelection() {
+      const providerId = String(twpConfig.get("aiProvider") || "").trim();
+      const providerConfigs = twpConfig.get("providerConfigs") || {};
+      const providerConfig = (providerId && providerConfigs[providerId]) || {};
+      const legacyKey = LEGACY_MODEL_KEYS[providerId];
+      const legacyModel = legacyKey ? twpConfig.get(legacyKey) : "";
+      return { providerId, model: String(providerConfig.model || legacyModel || "").trim() };
+    }
+
+    function renderAiStatus(providersData) {
+      const { providerId, model } = currentAiSelection();
+      if (!providerId) {
+        aiStatus.textContent = i18nOrDefault(
+          "imageTranslationAiNotConfigured",
+          "No AI provider is configured. Open AI settings to configure one."
+        );
+        return;
+      }
+      const providerName = resolveProviderDisplayName(providerId);
+      const base = i18nOrDefault(
+        "imageTranslationAiCurrent",
+        "Current AI: $PROVIDER_NAME$ / $MODEL_NAME$",
+        [providerName, model || "-"]
+      );
+      const vision = checkVisionSupport({ providerId, model, providersData });
+      let suffix;
+      if (vision.known && vision.supported) {
+        suffix = i18nOrDefault("imageTranslationAiVisionYes", "supports image input");
+      } else if (vision.known && !vision.supported) {
+        suffix = i18nOrDefault(
+          "imageTranslationAiVisionNo",
+          "does not support image input; choose a vision model or use local recognition"
+        );
+      } else {
+        suffix = i18nOrDefault(
+          "imageTranslationAiVisionUnknown",
+          "image input support unknown for this model"
+        );
+      }
+      aiStatus.textContent = `${base} (${suffix})`;
+    }
+
+    function updateAiStatus() {
+      try {
+        chrome.storage.local.get("modelsdev:providers", (cache) => {
+          const entry = cache && cache["modelsdev:providers"];
+          renderAiStatus((entry && entry.data) || null);
+        });
+      } catch (_) {
+        renderAiStatus(null);
+      }
+    }
+
+    updateAiStatus();
+    try {
+      chrome.storage.onChanged.addListener((changes, area) => {
+        if (area !== "local" || !changes) return;
+        if (
+          changes["modelsdev:providers"] ||
+          changes.aiProvider ||
+          changes.providerConfigs
+        ) {
+          updateAiStatus();
+        }
+      });
+    } catch (_) {
+      /* ignore */
+    }
+
+    // ── supported sites table ─────────────────────────────────────────
+    const supportedSitesBody = $("#imageSupportedSitesBody");
+    const TYPE_FALLBACKS = { manga: "Manga", manhwa: "Manhwa", manhua: "Manhua", comic: "Comic", webtoon: "Webtoon" };
+    const REGION_FALLBACKS = { jp: "Japan", kr: "Korea", cn: "China", en: "English", global: "Global" };
+
+    function renderSupportedSites() {
+      supportedSitesBody.textContent = "";
+      for (const site of MANGA_SITES) {
+        const row = document.createElement("tr");
+        row.setAttribute("data-site-id", site.id);
+        const nameCell = document.createElement("td");
+        nameCell.textContent = site.name;
+        const typeCell = document.createElement("td");
+        typeCell.textContent = i18nOrDefault(
+          MANGA_SITE_TYPE_KEYS[site.type] || site.type,
+          TYPE_FALLBACKS[site.type] || site.type
+        );
+        const regionCell = document.createElement("td");
+        regionCell.textContent = i18nOrDefault(
+          MANGA_SITE_REGION_KEYS[site.region] || site.region,
+          REGION_FALLBACKS[site.region] || site.region
+        );
+        row.append(nameCell, typeCell, regionCell);
+        supportedSitesBody.appendChild(row);
+      }
+    }
+    renderSupportedSites();
+
+    const btnRequestSite = $("#imageRequestSite");
+    btnRequestSite.onclick = () => {
+      const title = encodeURIComponent(
+        i18nOrDefault("imageRequestSite", "Request support for more sites")
+      );
+      const body = encodeURIComponent(
+        i18nOrDefault(
+          "imageRequestSiteBody",
+          "I would like DualTran image translation to support this manga site: "
+        )
+      );
+      chrome.tabs.create({
+        url: `https://github.com/seigwen/DualTran-extension/issues/new?title=${title}&body=${body}`,
+      });
+    };
   })();
 
   // ── Feedback section (plan 35 — user feedback channel) ──────────────

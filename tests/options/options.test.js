@@ -106,6 +106,13 @@ const state = vi.hoisted(() => {
     videoSubtitleMeetingAutoEnable: true,
     videoSubtitleWindowPosition: null,
     videoSubtitleReadingSpeed: {},
+    imageTranslationEnabled: false,
+    imageMangaEntry: true,
+    imageToolsEnabled: false,
+    imageToolsBlockedSites: [],
+    imageHoverTranslate: true,
+    imageToolsDelayTime: 200,
+    imageTranslationProvider: "auto",
   });
 
   const configValues = defaultConfigValues();
@@ -435,6 +442,7 @@ function createOptionsDom() {
       <a href="#sites">Sites</a>
       <a href="#translations">Translations</a>
       <a href="#videoSubtitles">Video subtitles</a>
+      <a href="#mangaImage">Manga / images</a>
       <a href="#ai">AI</a>
       <a href="#style">Style</a>
       <a href="#hotkeys">Hotkeys</a>
@@ -446,6 +454,7 @@ function createOptionsDom() {
     <section id="sites"></section>
     <section id="translations"></section>
     <section id="videoSubtitles"></section>
+    <section id="mangaImage"></section>
     <section id="ai"></section>
     <section id="style"></section>
     <section id="hotkeys"></section>
@@ -631,6 +640,26 @@ function createOptionsDom() {
     <div id="videoSubtitleSiteOverridesList"></div>
     <button id="videoSubtitleResetSiteOverrides"></button>
     <button id="videoSubtitleRequestSite"></button>
+
+    <input id="imageTranslationEnabled" type="checkbox" />
+    <input id="imageMangaEntry" type="checkbox" />
+    <input id="imageToolsEnabled" type="checkbox" />
+    <input id="imageHoverTranslate" type="checkbox" />
+    <span id="imagePermissionStatus"></span>
+    <button id="imagePermissionGrant"></button>
+    <input id="imageToolsBlockedSiteInput" />
+    <button id="imageToolsBlockedSiteAdd"></button>
+    <ul id="imageToolsBlockedSitesList"></ul>
+    <select id="imageTranslationProvider">
+      <option value="auto">auto</option>
+      <option value="ai">ai</option>
+      <option value="local">local</option>
+    </select>
+    <p id="imageTranslationAiStatus"></p>
+    <p id="imageTranslationAiSettingsRow"><a id="imageTranslationOpenAiSettings" href="#ai">AI settings</a></p>
+    <input id="imageToolsDelayTime" type="number" />
+    <table id="imageSupportedSitesTable"><tbody id="imageSupportedSitesBody"></tbody></table>
+    <button id="imageRequestSite"></button>
   `;
 
   document.querySelectorAll("#aiProvider, #apiKeyOpenAI, #apiKeyOpenRouter, #apiKeyAnthropic, #apiKeyGoogleGemini, #apiKeyAzureOpenAI, #apiKeyDeepSeek, #apiKeyGrok").forEach((element) => {
@@ -681,7 +710,9 @@ function installBrowserGlobals({
         const message = messages[key] ?? "";
         if (!message || substitutions === undefined) return message;
         const values = Array.isArray(substitutions) ? substitutions : [substitutions];
-        return message.replace(/\$PROVIDER_NAME\$/g, String(values[0] ?? ""));
+        return message
+          .replace(/\$PROVIDER_NAME\$/g, String(values[0] ?? ""))
+          .replace(/\$MODEL_NAME\$/g, String(values[1] ?? ""));
       }),
     },
     // Chrome 148+ shape: the `commands` namespace exists (getAll) but has no
@@ -2681,5 +2712,156 @@ describe("video subtitle options (plan 148 P1)", () => {
     const khan = document.getElementById("videoSubtitleSiteOverride-khanacademy");
     expect(khan.checked).toBe(false);
     expect(khan.indeterminate).toBe(true);
+  });
+});
+
+describe("image / manga translation options (plan 152 P1)", () => {
+  it("initializes every control from config defaults", async () => {
+    await loadOptionsModule();
+    expect(document.getElementById("imageTranslationEnabled").checked).toBe(false);
+    expect(document.getElementById("imageMangaEntry").checked).toBe(true);
+    expect(document.getElementById("imageToolsEnabled").checked).toBe(false);
+    expect(document.getElementById("imageHoverTranslate").checked).toBe(true);
+    expect(document.getElementById("imageTranslationProvider").value).toBe("auto");
+    expect(document.getElementById("imageToolsDelayTime").value).toBe("200");
+    expect(document.getElementById("imageToolsBlockedSitesList").children).toHaveLength(0);
+  });
+
+  it("persists toggles, requests host permission on enable and clamps the delay", async () => {
+    await loadOptionsModule();
+    const enabled = document.getElementById("imageTranslationEnabled");
+    enabled.checked = true;
+    enabled.onchange({ target: enabled });
+    expect(state.configValues.imageTranslationEnabled).toBe(true);
+    expect(chrome.permissions.request).toHaveBeenCalledWith(
+      { origins: ["https://*/*", "http://*/*"] },
+      expect.any(Function)
+    );
+
+    const tools = document.getElementById("imageToolsEnabled");
+    tools.checked = true;
+    tools.onchange({ target: tools });
+    expect(state.configValues.imageToolsEnabled).toBe(true);
+
+    const hover = document.getElementById("imageHoverTranslate");
+    hover.checked = false;
+    hover.onchange({ target: hover });
+    expect(state.configValues.imageHoverTranslate).toBe(false);
+
+    const entry = document.getElementById("imageMangaEntry");
+    entry.checked = false;
+    entry.onchange({ target: entry });
+    expect(state.configValues.imageMangaEntry).toBe(false);
+
+    const provider = document.getElementById("imageTranslationProvider");
+    provider.value = "local";
+    provider.onchange({ target: provider });
+    expect(state.configValues.imageTranslationProvider).toBe("local");
+
+    const delay = document.getElementById("imageToolsDelayTime");
+    delay.value = "99999";
+    delay.onchange({ target: delay });
+    expect(state.configValues.imageToolsDelayTime).toBe(5000);
+    expect(delay.value).toBe("5000");
+    delay.value = "-5";
+    delay.onchange({ target: delay });
+    expect(state.configValues.imageToolsDelayTime).toBe(0);
+  });
+
+  it("adds and removes blocked sites in normalized form", async () => {
+    await loadOptionsModule({ imageToolsBlockedSites: ["figma.com"] });
+    const list = document.getElementById("imageToolsBlockedSitesList");
+    expect(Array.from(list.children).map((li) => li.querySelector("span").textContent)).toEqual(["figma.com"]);
+
+    const input = document.getElementById("imageToolsBlockedSiteInput");
+    const addBtn = document.getElementById("imageToolsBlockedSiteAdd");
+    input.value = "https://www.dribbble.com/shots";
+    addBtn.onclick();
+    expect(state.configValues.imageToolsBlockedSites).toEqual(["figma.com", "dribbble.com"]);
+    expect(Array.from(list.children).map((li) => li.querySelector("span").textContent)).toEqual([
+      "figma.com",
+      "dribbble.com",
+    ]);
+
+    // duplicate add is a no-op
+    input.value = "figma.com";
+    addBtn.onclick();
+    expect(state.configValues.imageToolsBlockedSites).toEqual(["figma.com", "dribbble.com"]);
+
+    list.querySelector('[data-hostname="figma.com"]').onclick();
+    expect(state.configValues.imageToolsBlockedSites).toEqual(["dribbble.com"]);
+    expect(list.children).toHaveLength(1);
+  });
+
+  it("renders the built-in supported sites table with three columns per row", async () => {
+    await loadOptionsModule();
+    const rows = document.querySelectorAll("#imageSupportedSitesBody tr");
+    expect(rows.length).toBeGreaterThanOrEqual(45);
+    expect(rows.length).toBeLessThanOrEqual(70);
+    for (const row of rows) {
+      expect(row.querySelectorAll("td")).toHaveLength(3);
+      expect(row.querySelector("td").textContent.length).toBeGreaterThan(0);
+    }
+    const pixiv = document.querySelector('#imageSupportedSitesBody tr[data-site-id="pixiv"]');
+    expect(pixiv.querySelectorAll("td")[0].textContent).toBe("Pixiv");
+  });
+
+  it("shows the AI status row for not-configured, vision and non-vision models", async () => {
+    await loadOptionsModule({ aiProvider: "" });
+    expect(document.getElementById("imageTranslationAiStatus").textContent).toBe(
+      "No AI provider is configured. Open AI settings to configure one."
+    );
+
+    await loadOptionsModule(
+      { aiProvider: "openai", providerConfigs: { openai: { model: "gpt-4o" } } },
+      {
+        modelsDevProviders: {
+          openai: { models: { "gpt-4o": { modalities: { input: ["text", "image"] } } } },
+        },
+        messageOverrides: {
+          imageTranslationAiCurrent: "Current AI: $PROVIDER_NAME$ / $MODEL_NAME$",
+          imageTranslationAiVisionYes: "supports image input",
+        },
+      }
+    );
+    expect(document.getElementById("imageTranslationAiStatus").textContent).toBe(
+      "Current AI: OpenAI / gpt-4o (supports image input)"
+    );
+
+    await loadOptionsModule(
+      { aiProvider: "openai", providerConfigs: { openai: { model: "gpt-3.5" } } },
+      {
+        modelsDevProviders: {
+          openai: { models: { "gpt-3.5": { modalities: { input: ["text"] } } } },
+        },
+        messageOverrides: {
+          imageTranslationAiCurrent: "Current AI: $PROVIDER_NAME$ / $MODEL_NAME$",
+          imageTranslationAiVisionNo: "does not support image input",
+        },
+      }
+    );
+    expect(document.getElementById("imageTranslationAiStatus").textContent).toBe(
+      "Current AI: OpenAI / gpt-3.5 (does not support image input)"
+    );
+  });
+
+  it("opens the prefilled GitHub issue when requesting more sites", async () => {
+    await loadOptionsModule();
+    document.getElementById("imageRequestSite").onclick();
+    expect(chrome.tabs.create).toHaveBeenCalledTimes(1);
+    const url = chrome.tabs.create.mock.calls[0][0].url;
+    expect(url.startsWith("https://github.com/seigwen/DualTran-extension/issues/new?title=")).toBe(true);
+    expect(url).toContain("body=");
+  });
+
+  it("registers the mangaImage section in navigation (sidebar entry + hash switch)", async () => {
+    await loadOptionsModule();
+    const link = document.querySelector('nav a[href="#mangaImage"]');
+    expect(link).not.toBeNull();
+    expect(link.textContent.trim()).toBe("Manga / images");
+    window.location.hash = "#mangaImage";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(document.querySelector("#mangaImage").style.display).toBe("block");
+    expect(link.classList.contains("w3-light-grey")).toBe(true);
   });
 });

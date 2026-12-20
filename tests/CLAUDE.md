@@ -534,6 +534,12 @@ newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md�
 | singletonBtnGroup | duplicate | 单元（双 flavor + 懒触发保持）+ E2E ×2 触发 | `singletonBtnGroup.test.js`「duplicate hosts」3 个（健康优先 / 空壳优先 / NO interaction 保持）；`self-heal-matrix.mjs` duplicate 行 |
 | controller | absent | 单元 + E2E | `content.integration.test.js`「does nothing at all when videoSubtitleEnabled is false」+「deactivates cleanly: removes host, native hiding and restores DOM」；`video-subtitle.mjs` 第 1/5 步 |
 | controller | healthy | 单元 + E2E | `content.integration.test.js`「activates on enable, mounts the overlay and hides native captions once cues exist」及同文件其余 18 格；`video-subtitle.mjs` 第 2–4/6 步 |
+| imageTools | absent | 单元 | `imageTools.test.js`「hides after pointerout (with grace delay) and removes the host on disable」 |
+| imageTools | healthy | 单元 | `imageTools.test.js`「shows the translate button after the configured delay and triggers onTranslate」+「renders translated / loading / retranslate button states」 |
+| entryButton | absent | 单元 | `overlays.test.js`「renders localized titles per state and toggles on click」 |
+| entryButton | healthy | 单元 | `overlays.test.js`「renders localized titles per state and toggles on click」 |
+| statusPill | absent | 单元 | `overlays.test.js`「shows status text, hides, and wires the retry button」 |
+| statusPill | healthy | 单元 | `overlays.test.js`「shows status text, hides, and wires the retry button」+「destroy removes every pill host」 |
 
 **注入器（S2, issue #49）：** `injectHostState(page, component, state)` / `readHostState(page, component)` 落 `tests/browser-e2e/setup.mjs`——DOM 形状直造失败态，不复现旅程。复用 2 处：`self-heal-matrix.mjs`（主矩阵）+ `navigation-recovery.mjs`（Scene 1 Step 5）。
 

@@ -14,6 +14,17 @@ import {
 /** P1 local OCR ships only the English (Latin-script) model. */
 export const LOCAL_OCR_LANGS = Object.freeze(["en"]);
 
+/** Legacy per-provider model config keys (fallback when providerConfigs has no model). */
+export const LEGACY_MODEL_KEYS = Object.freeze({
+  openai: "openAiModel",
+  openrouter: "openRouterModel",
+  deepseek: "deepSeekModel",
+  grok: "grokModel",
+  "azure-openai": "azureOpenAIModel",
+  anthropic: "anthropicModel",
+  "google-gemini": "googleGeminiModel",
+});
+
 export const LOCAL_OCR_SCRIPT_KEYS = Object.freeze([
   "\u3040-\u30ff", // Hiragana + Katakana
   "\u3400-\u4dbf", // CJK Extension A

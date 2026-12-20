@@ -25,6 +25,7 @@ import {
 import { aiTranslateWord } from "./translateSelected.js"
 import wordsCount from "../util/globalWordsCount.js"
 import { showToast } from "./toast.js";
+import { tryTranslateHoveredImage } from "./imageTranslation/imageHover.js";
 
 const TRANSLATION_TIMEOUT_MS = 10000; // Timeout duration (milliseconds)
 
@@ -944,6 +945,9 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
 
         const elements = document.querySelectorAll(":hover");
         if (elements.length > 0) {
+          // Double-Ctrl over an image (or an ancestor image) routes to image
+          // translation while the feature is enabled (plan 152 P1).
+          if (tryTranslateHoveredImage(elements)) return;
           destroy();
           translateThisNode(elements[elements.length - 1]);
         }
