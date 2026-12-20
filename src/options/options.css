@@ -364,7 +364,8 @@ select {
     min-height: 44px;
   }
 
-  #videoSubtitles .w3-button {
+  #videoSubtitles .w3-button,
+  #mangaImage .w3-button {
     min-height: 44px;
   }
 
@@ -584,7 +585,8 @@ select {
     min-height: 48px;
   }
 
-  #videoSubtitles .w3-button {
+  #videoSubtitles .w3-button,
+  #mangaImage .w3-button {
     min-height: 48px;
   }
 

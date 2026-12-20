@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Staðarathugun er ekki tiltæk í þessum vafra. Notaðu AI-sjón í staðinn.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Aðlaga mangasíður sjálfkrafa",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Þegar síða lítur út eins og óaðlagaður mangalesari er spurt hvort eigi að kveikja á mangaþýðingu fyrir þetta vefsvæði. Vistaðar reglur fyrir vefsvæði renna út eftir 90 daga.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Vefsvæði aðlagað sjálfkrafa",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Vefsvæði sem þú staðfestir í spurningunni um sjálfvirka aðlögun. Enduraðlögun keyrir greiningu aftur á vefsvæðinu og uppfærir reglu þess.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Engin vefsvæði hafa enn verið aðlögð sjálfkrafa.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Enduraðlaga",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Eyða",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Rennur út",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Canvas-lesari",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Mangasíða uppgötvað",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Þessi síða lítur út eins og mangalesari. Kveikja á mangaþýðingu fyrir $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Kveikja",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Hunsa þetta vefsvæði",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Enginn mangalesari fannst á þessari síðu.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Regla mangavefsvæðis uppfærð.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Snertitil marks þýðingar (snertifæripækki)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Langþýtt á mynd til að þýða hana; langþýttu aftur eða pikkaðu á þýddu myndina til að sýna upprunalegu.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Myndskyndiminni",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Hreinsa myndskyndiminni þýðinga",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Þýddar myndir eru geymdar í skyndiminni á þessu tæki til að forðast endurteknar beiðnir. Hreinsun fjarlægir öll skyndiminni-úrslit.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Skyndiminni myndþýðingar hreinsað",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Þetta canvas er með neitt skráðan mynduppruna til að þýða.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Ekki tókst að endurgera canvas-myndina.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

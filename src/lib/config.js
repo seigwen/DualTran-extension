@@ -83,6 +83,11 @@ const twpConfig = (function () {
     imageHoverTranslate: true,
     imageToolsDelayTime: 200,
     imageTranslationProvider: "auto", // auto | ai | local
+    // P2: auto-adapt detected manga readers + saved 90-day site rules,
+    // touch long-press gesture toggle (shown on touch devices only).
+    imageAutoAdapt: true,
+    imageAutoAdaptRules: [],
+    imageTouchGesture: true,
     pageTranslatorService: "google", // google yandex microsoft
     googleTransport: "batch", // batch | legacy — hidden rollback switch, no options UI
     textTranslatorService: "google", // google yandex bing deepl microsoft

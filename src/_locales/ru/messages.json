@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Локальное распознавание недоступно в этом браузере. Используйте AI-зрение.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Автоадаптация страниц манги",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Если страница похожа на неадаптированный каталог манги, предложить включить перевод манги для этого сайта. Сохранённые правила для сайтов действуют 90 дней.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Автоадаптированные сайты с мангой",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Сайты, подтверждённые вами в запросе автоадаптации. «Переадаптировать» заново запускает обнаружение на сайте и обновляет его правило.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Автоадаптированных сайтов с мангой пока нет.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Переадаптировать",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Удалить",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Истекает",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Читалка на canvas",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Обнаружена страница манги",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Эта страница похожа на читалку манги. Включить перевод манги для $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Включить",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Игнорировать этот сайт",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "На этой странице читалка манги не обнаружена.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Правило для сайта с мангой обновлено.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Жест перевода касанием (сенсорные устройства)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Долгое нажатие на изображение переводит его; повторное долгое нажатие или касание переведённого изображения возвращает оригинал.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Кэш изображений",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Очистить кэш перевода изображений",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Переведённые изображения кэшируются на этом устройстве, чтобы избежать повторных запросов. Очистка удалит все кэшированные результаты.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Кэш перевода изображений очищен",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "У этого canvas нет записанного источника изображения для перевода.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Не удалось восстановить изображение canvas.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

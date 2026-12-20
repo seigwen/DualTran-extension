@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "A helyi felismerés nem érhető el ebben a böngészőben. Használjon helyette AI vision-t.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Mangaoldalak automatikus felismerése",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Ha egy oldal nem átalakított mangaolvasónak tűnik, felajánlja a mangafordítás bekapcsolását az adott oldalon. A mentett oldal szabályok 90 nap után lejárnak.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Automatikusan felismert mangaoldalak",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Azok az oldalak, amelyeket az automatikus felismerés ablakában megerősített. Az újra-felismerés újrafuttatja az észlelést az oldalon, és frissíti a szabályát.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Még nincsenek automatikusan felismert mangaoldalak.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Újra-felismerés",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Törlés",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Lejárat",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Vászon alapú olvasó",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Mangaoldal észlelve",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Ez az oldal mangaolvasónak tűnik. Bekapcsolja a mangafordítást itt: $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Bekapcsolás",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Oldal mellőzése",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Ezen az oldalon nem észlelhető mangaolvasó.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Mangaoldal szabály frissítve.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Fordítási touch-gesztus (érintéses eszközök)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Egy kép hosszú megnyomásával elindíthatja a fordítást; hosszú megnyomással vagy a lefordított képre koppintva visszatérhet az eredetihez.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Képgyorsítótár",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Képfordítási gyorsítótár törlése",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "A lefordított képek ezen az eszközön gyorsítótárazódnak az ismételt kérések elkerülése érdekében. A törlés minden tárolt eredményt eltávolít.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "A képfordítási gyorsítótár törölve",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Ennek a vászonnak nincs rögzített képforrása a fordításhoz.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "A vászonkép újbóli felépítése nem sikerült.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

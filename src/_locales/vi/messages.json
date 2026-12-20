@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Nhận diện cục bộ không khả dụng trên trình duyệt này. Hãy dùng thị giác AI thay thế.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Tự động nhận diện trang truyện tranh",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Khi một trang có vẻ là trình đọc truyện tranh chưa được điều chỉnh, sẽ hỏi có bật dịch truyện tranh cho trang web này không. Quy tắc đã lưu sẽ hết hạn sau 90 ngày.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Các trang truyện tranh đã tự động điều chỉnh",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Các trang bạn đã xác nhận trong lời nhắc tự động điều chỉnh. Điều chỉnh lại sẽ chạy lại nhận diện trên trang và làm mới quy tắc của trang đó.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Chưa có trang truyện tranh nào được tự động điều chỉnh.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Điều chỉnh lại",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Xóa",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Hết hạn",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Trình đọc canvas",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Phát hiện trang truyện tranh",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Trang này có vẻ là trình đọc truyện tranh. Bật dịch truyện tranh cho $HOST$ không?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Bật",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Bỏ qua trang này",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Không phát hiện trình đọc truyện tranh trên trang này.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Đã cập nhật quy tắc của trang truyện tranh.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Cử chỉ dịch bằng chạm (thiết bị cảm ứng)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Nhấn giữ một ảnh để dịch; nhấn giữ lần nữa hoặc nhấn vào ảnh đã dịch để hiển thị bản gốc.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Bộ nhớ đệm ảnh",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Xóa bộ nhớ đệm dịch ảnh",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Các ảnh đã dịch được lưu vào bộ nhớ đệm trên thiết bị này để tránh yêu cầu lặp lại. Xóa sẽ loại bỏ tất cả kết quả đã lưu.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Đã xóa bộ nhớ đệm dịch hình ảnh",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Canvas này không có nguồn hình ảnh được ghi lại để dịch.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Không thể dựng lại hình ảnh từ canvas.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

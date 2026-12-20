@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "التعرف المحلي غير متاح في هذا المتصفح. استخدم الرؤية بالذكاء الاصطناعي بدلًا من ذلك.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "التكيف التلقائي مع صفحات المانجا",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "عندما تبدو الصفحة كقارئ مانجا غير مُكيَّف، اسأل ما إذا كان تفعيل ترجمة المانجا لهذا الموقع. تنتهي صلاحية قواعد المواقع المحفوظة بعد 90 يومًا.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "مواقع المانجا المُكيَّفة تلقائيًا",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "المواقع التي أكدتها في مطالبة التكيف التلقائي. يعيد زر إعادة التكيف تشغيل الكشف على الموقع ويحدّث قاعدته.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "لا توجد مواقع مانجا مُكيَّفة تلقائيًا بعد.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "إعادة التكيف",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "حذف",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "تنتهي",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "قارئ canvas",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "تم اكتشاف صفحة مانجا",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "تبدو هذه الصفحة كقارئ مانجا. هل تريد تفعيل ترجمة المانجا لـ $HOST$؟",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "تفعيل",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "تجاهل هذا الموقع",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "لم يتم اكتشاف قارئ مانجا في هذه الصفحة.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "تم تحديث قاعدة موقع المانجا.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "إيماءة ترجمة باللمس (الأجهزة اللمسية)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "اضغط مع الاستمرار على صورة لترجمتها؛ اضغط مع الاستمرار مجددًا أو انقر الصورة المترجمة لعرض الأصلية.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "ذاكرة التخزين المؤقت للصور",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "مسح ذاكرة التخزين المؤقت لترجمة الصور",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "يتم تخزين الصور المترجمة مؤقتًا على هذا الجهاز لتفادي الطلبات المتكررة. يؤدي المسح إلى إزالة جميع النتائج المخزنة.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "تم مسح ذاكرة التخزين المؤقت لترجمة الصور",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "لا يحتوي هذا اللوحة القماشية على مصدر صورة مسجّل لترجمته.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "تعذّر إعادة بناء صورة اللوحة القماشية.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

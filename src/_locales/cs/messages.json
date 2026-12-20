@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Místní rozpoznávání v tomto prohlížeči není dostupné. Použijte místo něj AI vidění.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Automaticky přizpůsobovat stránky s mangou",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Pokud stránka vypadá jako nepřizpůsobená čtečka mangy, zeptá se, zda pro tento web zapnout překlad mangy. Uložená pravidla webů vyprší po 90 dnech.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Automaticky přizpůsobené weby s mangou",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Weby, které jste potvrdili v dotazu na automatické přizpůsobení. Opětovné přizpůsobení znovu spustí detekci na webu a obnoví jeho pravidlo.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Zatím žádné automaticky přizpůsobené weby s mangou.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Přizpůsobit znovu",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Smazat",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Vyprší",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Čtečka na plátně",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Zjištěna stránka s mangou",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Tato stránka vypadá jako čtečka mangy. Zapnout překlad mangy pro $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Zapnout",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Ignorovat tento web",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Na této stránce nebyla zjištěna žádná čtečka mangy.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Pravidlo webu s mangou bylo aktualizováno.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Gesta dotykového překladu (dotyková zařízení)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Dlouhým stiskem obrázku jej přeložíte; dalším dlouhým stiskem nebo klepnutím na přeložený obrázek zobrazíte originál.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Mezipaměť obrázků",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Vymazat mezipaměť překladů obrázků",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Přeložené obrázky se ukládají do mezipaměti v tomto zařízení, aby se předešlo opakovaným požadavkům. Vymazáním se odstraní všechny uložené výsledky.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Mezipaměť překladu obrázků byla vymazána",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Toto plátno nemá zaznamenaný zdroj obrázku k překladu.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Obrázek plátna se nepodařilo znovu sestavit.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

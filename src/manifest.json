@@ -198,6 +198,19 @@
       "all_frames": true,
       "world": "MAIN",
       "js": ["/videoSubtitle/pageHook.js"]
+    },
+    {
+      // Image translation canvas hook (plan 152 P2). The script is intentionally
+      // inert until the isolated content script sends a token-validated enable
+      // after checking imageTranslationEnabled: while the master switch is off
+      // it patches no prototypes, records nothing and posts no messages (same
+      // zero-active-work stance as checkScriptIsInjected.js which already loads
+      // on <all_urls> at document_start).
+      "matches": ["<all_urls>"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN",
+      "js": ["/imageTranslation/pageHook.js"]
     }
   ],
 

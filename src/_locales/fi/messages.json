@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Paikallinen tunnistus ei ole käytettävissä tässä selaimessa. Käytä sen sijaan AI-visionia.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Mukauta mangasivut automaattisesti",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Kun sivu näyttää mukautumattomalta mangalukijalta, kysytään, otetaanko mangakääntö käyttöön tällä sivustolla. Tallennetut sivustosäännöt vanhenevat 90 päivän jälkeen.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Automaattisesti mukautetut mangasivustot",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Sivustot, jotka vahvistit automaattisen mukauttamisen kehotteessa. Uudelleenmukauta suorittaa tunnistuksen sivustolla uudelleen ja päivittää sen säännön.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Ei vielä automaattisesti mukautettuja mangasivustoja.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Mukauta uudelleen",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Poista",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Vanhenee",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Canvas-lukija",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Mangasivu havaittu",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Tämä sivu näyttää mangalukijalta. Ottaako manga-käännös käyttöön sivustolla $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Ota käyttöön",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Ohita tämä sivusto",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Mangalukijaa ei havaittu tällä sivulla.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Mangasivuston sääntö päivitetty.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Kosketuskäännösele (kosketuslaitteet)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Käännä kuva painamalla sitä pitkään; paina uudelleen pitkään tai napauta käännettyä kuvaa näyttääksesi alkuperäisen.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Kuvien välimuisti",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Tyhjennä kuvakäännösten välimuisti",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Käännetyt kuvat tallennetaan välimuistiin tällä laitteella toistuvien pyyntöjen välttämiseksi. Tyhjennys poistaa kaikki välimuistissa olevat tulokset.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Kuvien käännösvälimuisti tyhjennetty",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Tällä canvas-elementillä ei ole tallennettua kuvalähdettä käännettäväksi.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Canvas-kuvan uudelleenrakentaminen epäonnistui.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

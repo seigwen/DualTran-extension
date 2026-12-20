@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "تشخیص محلی در این مرورگر در دسترس نیست. به‌جای آن از vision مبتنی بر AI استفاده کنید.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "تطبیق خودکار صفحات مانگا",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "وقتی صفحه‌ای شبیه یک کتابخانه‌ی مانگای تطبیق‌نیافته به نظر برسد، پرسیده می‌شود که آیا ترجمه‌ی مانگا برای این سایت فعال شود. قواعد ذخیره‌شده‌ی سایت‌ها پس از ۹۰ روز منقضی می‌شوند.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "سایت‌های مانگای تطبیق‌یافته‌ی خودکار",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "سایت‌هایی که در پیام تطبیق خودکار تأیید کرده‌اید. تطبیق مجدد، تشخیص را روی سایت اجرا کرده و قاعده‌ی آن را به‌روزرسانی می‌کند.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "هنوز سایت مانگای تطبیق‌یافته‌ی خودکاری وجود ندارد.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "تطبیق مجدد",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "حذف",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "انقضا",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "کتابخانه‌ی بوم (Canvas)",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "صفحه‌ی مانگا شناسایی شد",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "این صفحه شبیه یک کتابخانه‌ی مانگا است. ترجمه‌ی مانگا برای $HOST$ فعال شود؟",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "فعال کن",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "نادیده گرفتن این سایت",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "کتابخانه‌ی مانگایی در این صفحه شناسایی نشد.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "قاعده‌ی سایت مانگا به‌روزرسانی شد.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "ژست ترجمه با لمس (دستگاه‌های لمسی)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "برای ترجمه‌ی تصویر، آن را طولانی فشار دهید؛ برای نمایش نسخه‌ی اصلی، دوباره طولانی فشار دهید یا روی تصویر ترجمه‌شده ضربه بزنید.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "حافظه‌ی نهان تصویر",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "پاک کردن حافظه‌ی نهان ترجمه‌ی تصویر",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "تصاویر ترجمه‌شده برای جلوگیری از درخواست‌های تکراری روی این دستگاه ذخیره می‌شوند. پاک کردن، همه‌ی نتایج ذخیره‌شده را حذف می‌کند.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "حافظه‌ی نهان ترجمه‌ی تصویر پاک شد",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "این بوم هیچ منبع تصویر ثبت‌شده‌ای برای ترجمه ندارد.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "بازسازی تصویر بوم ممکن نشد.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

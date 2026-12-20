@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Lokale herkenning is niet beschikbaar in deze browser. Gebruik in plaats daarvan AI vision.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Mangapagina's automatisch aanpassen",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Wanneer een pagina eruitziet als een niet-aangepaste manga-lezer, vragen of mangavertaling voor deze site moet worden ingeschakeld. Opgeslagen siteregels verlopen na 90 dagen.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Automatisch aangepaste mangasites",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Sites die je heeft bevestigd in de prompt voor automatische aanpassing. Opnieuw aanpassen voert de detectie op de site opnieuw uit en vernieuwt de regel.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Nog geen automatisch aangepaste mangasites.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Opnieuw aanpassen",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Verwijderen",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Verloopt",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Canvas-lezer",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Mangapagina gedetecteerd",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Deze pagina lijkt op een manga-lezer. Mangavertaling inschakelen voor $HOST$?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Inschakelen",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Deze site negeren",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Geen manga-lezer gedetecteerd op deze pagina.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Regel voor mangasite bijgewerkt.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Touch-vertaalgebare (astraakapparaten)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Houd een afbeelding lang ingedrukt om deze te vertalen; houd opnieuw ingedrukt of tik op de vertaalde afbeelding om het origineel te tonen.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Afbeeldingscache",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Cache van afbeeldingsvertalingen wissen",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Vertaalde afbeeldingen worden op dit apparaat gecachet om herhaalde verzoeken te voorkomen. Wissen verwijdert alle gecachete resultaten.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Afbeeldingsvertaalcache gewist",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Dit canvas heeft geen geregistreerde afbeeldingsbron om te vertalen.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Kan de canvasafbeelding niet opnieuw opbouwen.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

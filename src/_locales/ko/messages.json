@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "이 브라우저에서는 로컬 인식을 사용할 수 없습니다. 대신 AI 비전을 사용하세요.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "만화 페이지 자동 적응",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "페이지가 적응되지 않은 만화 뷰어처럼 보이면 이 사이트에 만화 번역을 켤지 물어봅니다. 저장된 사이트 규칙은 90일 후 만료됩니다.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "자동 적응된 만화 사이트",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "자동 적응 확인 시 승인한 사이트입니다. 다시 적응을 누르면 사이트에서 감지를 다시 실행하고 규칙을 갱신합니다.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "아직 자동 적응된 만화 사이트가 없습니다.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "다시 적응",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "삭제",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "만료",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "캔버스 뷰어",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "만화 페이지 감지됨",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "이 페이지는 만화 뷰어로 보입니다. $HOST$에서 만화 번역을 켜시겠습니까?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "켜기",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "이 사이트 무시",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "이 페이지에서 만화 뷰어가 감지되지 않았습니다.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "만화 사이트 규칙이 업데이트되었습니다.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "터치 번역 제스처 (터치 기기)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "이미지를 길게 눌러 번역하고, 다시 길게 누르거나 번역된 이미지를 탭하면 원본이 표시됩니다.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "이미지 캐시",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "이미지 번역 캐시 지우기",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "번역된 이미지는 반복 요청을 줄이기 위해 이 기기에 캐시됩니다. 지우면 캐시된 모든 결과가 삭제됩니다.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "이미지 번역 캐시가 삭제되었습니다",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "이 캔버스에는 번역할 기록된 이미지 소스가 없습니다.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "캔버스 이미지를 다시 구성할 수 없습니다.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

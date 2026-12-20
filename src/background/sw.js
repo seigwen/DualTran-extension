@@ -55,6 +55,10 @@ import {
 } from "../background/menuClickHelpers.js";
 import { createImageFetchHandler } from "../background/imageFetch.js";
 import {
+  createImageCacheHandler,
+  createImageCacheStore,
+} from "../background/imageCache.js";
+import {
   createImageOcrBridge,
   ensureOcrOffscreenDocument,
 } from "../background/imageOcr.js";
@@ -366,13 +370,28 @@ const handleImageOcrRecognizeRequest = createImageOcrBridge({
     }),
 });
 
+const handleImageCacheRequest = createImageCacheHandler({
+  store: createImageCacheStore(),
+});
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (!request || typeof request !== "object") return false;
-  if (request.action !== "imageFetch" && request.action !== "imageOcrRecognize") {
+  const isImageAction =
+    request.action === "imageFetch" ||
+    request.action === "imageOcrRecognize" ||
+    request.action === "imageCacheGet" ||
+    request.action === "imageCacheSet" ||
+    request.action === "imageCacheClear" ||
+    request.action === "imageCacheStats";
+  if (!isImageAction) {
     return false;
   }
   const handler =
-    request.action === "imageFetch" ? handleImageFetchRequest : handleImageOcrRecognizeRequest;
+    request.action === "imageFetch"
+      ? handleImageFetchRequest
+      : request.action === "imageOcrRecognize"
+        ? handleImageOcrRecognizeRequest
+        : handleImageCacheRequest;
   Promise.resolve(handler(request))
     .then((result) => sendResponse(result || { ok: false, error: "failed" }))
     .catch(() => sendResponse({ ok: false, error: "failed" }));

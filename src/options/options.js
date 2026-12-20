@@ -450,6 +450,10 @@ import {
   removeImageToolsBlockedSite,
 } from "../core/imageTranslation/options.js";
 import { LEGACY_MODEL_KEYS, checkVisionSupport } from "../core/imageTranslation/provider.js";
+import {
+  normalizeAutoAdaptRules,
+  removeAutoAdaptRule,
+} from "../core/imageTranslation/autoAdapt.js";
 import 'toolcool-color-picker'; // Import third-party color picker component (custom element)
 
 // Execute main initialization logic after config is loaded
@@ -3519,6 +3523,8 @@ twpConfig.onReady(function () {
       "imageMangaEntry",
       "imageToolsEnabled",
       "imageHoverTranslate",
+      "imageAutoAdapt",
+      "imageTouchGesture",
     ];
     const permissionStatus = $("#imagePermissionStatus");
     const permissionGrantBtn = $("#imagePermissionGrant");
@@ -3579,6 +3585,17 @@ twpConfig.onReady(function () {
       };
     }
     updatePermissionStatus();
+
+    // Touch gesture row is only meaningful on touch / mobile devices.
+    const touchRow = $("#imageTouchGestureRow");
+    if (touchRow) {
+      const touchCapable = Boolean(
+        (platformInfo.isMobile && platformInfo.isMobile.any) ||
+          (typeof window.matchMedia === "function" &&
+            window.matchMedia("(pointer: coarse)").matches)
+      );
+      touchRow.style.display = touchCapable ? "" : "none";
+    }
 
     // ── blocked-sites list ────────────────────────────────────────────
     const blockedInput = $("#imageToolsBlockedSiteInput");
@@ -3758,6 +3775,117 @@ twpConfig.onReady(function () {
         url: `https://github.com/seigwen/DualTran-extension/issues/new?title=${title}&body=${body}`,
       });
     };
+
+    // ── auto-adapted manga sites + persistent cache clear (P2) ─────────
+    const autoAdaptedList = $("#imageAutoAdaptedSitesList");
+    const autoAdaptedEmpty = $("#imageAutoAdaptedSitesEmpty");
+    const AUTO_ADAPT_KIND_FALLBACKS = { manga: "Manga", webtoon: "Webtoon", reader: "Reader" };
+    const AUTO_ADAPT_KIND_KEYS = {
+      manga: "imageSiteTypeManga",
+      webtoon: "imageSiteTypeWebtoon",
+      reader: "imageAutoAdaptKindReader",
+    };
+
+    function formatRuleDate(timestamp) {
+      try {
+        return new Date(Number(timestamp)).toISOString().slice(0, 10);
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function renderAutoAdaptedSites() {
+      if (!autoAdaptedList) return;
+      autoAdaptedList.textContent = "";
+      const rules = normalizeAutoAdaptRules(twpConfig.get("imageAutoAdaptRules"));
+      if (autoAdaptedEmpty) autoAdaptedEmpty.style.display = rules.length === 0 ? "" : "none";
+      if (autoAdaptedList.style) autoAdaptedList.style.display = rules.length === 0 ? "none" : "";
+      for (const rule of rules) {
+        const li = document.createElement("li");
+        li.className = "w3-display-container w3-padding-small dt-auto-adapt-row";
+        li.setAttribute("data-host", rule.host);
+        const info = document.createElement("div");
+        info.style.cssText =
+          "display: flex; flex-wrap: wrap; gap: 6px; align-items: center;";
+        const hostSpan = document.createElement("span");
+        hostSpan.textContent = rule.host;
+        hostSpan.style.fontWeight = "600";
+        const kindSpan = document.createElement("span");
+        kindSpan.className = "w3-small w3-text-grey";
+        kindSpan.textContent = i18nOrDefault(
+          AUTO_ADAPT_KIND_KEYS[rule.kind] || rule.kind,
+          AUTO_ADAPT_KIND_FALLBACKS[rule.kind] || rule.kind
+        );
+        const expirySpan = document.createElement("span");
+        expirySpan.className = "w3-small w3-text-grey";
+        expirySpan.setAttribute("data-expires-at", String(rule.expiresAt));
+        expirySpan.textContent = `${i18nOrDefault("imageAutoAdaptedSiteExpires", "Expires")}: ${formatRuleDate(
+          rule.expiresAt
+        )}`;
+        const actions = document.createElement("span");
+        actions.style.cssText = "display: inline-flex; gap: 6px; flex-wrap: wrap;";
+        const readaptBtn = document.createElement("button");
+        readaptBtn.type = "button";
+        readaptBtn.className = "w3-button w3-round w3-light-grey w3-small";
+        readaptBtn.setAttribute("data-action", "readapt");
+        readaptBtn.setAttribute("data-host", rule.host);
+        readaptBtn.textContent = i18nOrDefault("imageAutoAdaptReadapt", "Re-adapt");
+        readaptBtn.onclick = () => {
+          const retry = { host: rule.host, at: Date.now() };
+          const openTarget = () => {
+            try {
+              chrome.tabs.create({ url: rule.reopenUrl || `https://${rule.host}/` });
+            } catch (_) {
+              /* ignore */
+            }
+          };
+          try {
+            chrome.storage.local.set({ imageAutoAdaptRetry: retry }, openTarget);
+          } catch (_) {
+            openTarget();
+          }
+        };
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "w3-button w3-round w3-light-grey w3-small";
+        deleteBtn.setAttribute("data-action", "delete");
+        deleteBtn.setAttribute("data-host", rule.host);
+        deleteBtn.textContent = i18nOrDefault("imageAutoAdaptDelete", "Delete");
+        deleteBtn.onclick = () => {
+          twpConfig.set(
+            "imageAutoAdaptRules",
+            removeAutoAdaptRule(twpConfig.get("imageAutoAdaptRules"), rule.host)
+          );
+          renderAutoAdaptedSites();
+        };
+        actions.append(readaptBtn, deleteBtn);
+        info.append(hostSpan, kindSpan, expirySpan, actions);
+        li.appendChild(info);
+        autoAdaptedList.appendChild(li);
+      }
+    }
+    renderAutoAdaptedSites();
+
+    const cacheClearBtn = $("#imageCacheClear");
+    const cacheClearStatus = $("#imageCacheClearStatus");
+    const showCacheCleared = () => {
+      if (cacheClearStatus) {
+        cacheClearStatus.textContent = i18nOrDefault(
+          "imageCacheCleared",
+          "Image translation cache cleared"
+        );
+      }
+    };
+    if (cacheClearBtn) {
+      cacheClearBtn.onclick = () => {
+        if (cacheClearStatus) cacheClearStatus.textContent = "";
+        try {
+          chrome.runtime.sendMessage({ action: "imageCacheClear" }, showCacheCleared);
+        } catch (_) {
+          showCacheCleared();
+        }
+      };
+    }
   })();
 
   // ── Feedback section (plan 35 — user feedback channel) ──────────────

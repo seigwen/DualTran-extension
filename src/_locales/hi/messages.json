@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "इस ब्राउज़र में स्थानीय पहचान उपलब्ध नहीं है। इसके बजाय AI विज़न का उपयोग करें।",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "मांगा पेजों को स्वतः अनुकूलित करें",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "जब कोई पेज अनुकूलित न हुए मांगा रीडर जैसा दिखे, तो इस साइट के लिए मांगा अनुवाद चालू करने के बारे में पूछें। सहेजे गए साइट नियम 90 दिनों के बाद समाप्त हो जाते हैं।",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "स्वतः अनुकूलित मांगा साइटें",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "वे साइटें जिनकी आपने स्वतः अनुकूलन संकेत में पुष्टि की थी। पुनः अनुकूलित करने पर साइट पर पहचान फिर से चलती है और उसका नियम ताज़ा हो जाता है।",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "अभी कोई स्वतः अनुकूलित मांगा साइट नहीं है।",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "पुनः अनुकूलित करें",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "हटाएँ",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "समाप्ति",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "कैनवस रीडर",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "मांगा पेज पाया गया",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "यह पेज मांगा रीडर जैसा प्रतीत होता है। $HOST$ के लिए मांगा अनुवाद चालू करें?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "चालू करें",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "इस साइट को अनदेखा करें",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "इस पेज पर कोई मांगा रीडर नहीं मिला।",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "मांगा साइट नियम अपडेट किया गया।",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "टच अनुवाद जेस्चर (टच डिवाइस)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "किसी छवि का अनुवाद करने के लिए उसे देर तक दबाए रखें; मूल दिखाने के लिए फिर से देर तक दबाए रखें या अनूदित छवि पर टैप करें।",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "छवि कैश",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "छवि अनुवाद कैश साफ़ करें",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "बार-बार अनुरोध से बचने के लिए अनूदित छवियाँ इस डिवाइस पर कैश की जाती हैं। साफ़ करने से सभी कैश किए गए परिणाम हट जाते हैं।",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "इमेज अनुवाद कैश साफ़ कर दिया गया",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "इस कैनवस में अनुवाद के लिए कोई दर्ज इमेज स्रोत नहीं है।",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "कैनवस इमेज फिर से बनाया नहीं जा सका।",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }

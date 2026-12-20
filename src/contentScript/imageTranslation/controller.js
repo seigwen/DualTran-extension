@@ -14,7 +14,7 @@
  * tests. Text is written with textContent only — never innerHTML.
  */
 
-import { DEFAULT_IMAGE_TRANSLATION_OPTIONS, isImageToolsBlockedHost } from "../../core/imageTranslation/options.js";
+import { DEFAULT_IMAGE_TRANSLATION_OPTIONS, isImageToolsBlockedHost, normalizeSiteHost } from "../../core/imageTranslation/options.js";
 import { filterLocalOcrBlocks, ocrLinesToBlocks } from "../../core/imageTranslation/blocks.js";
 import {
   LEGACY_MODEL_KEYS,
@@ -22,16 +22,32 @@ import {
   isLocalOcrTextSupported,
   resolveImageTranslationProvider,
 } from "../../core/imageTranslation/provider.js";
-import { getMangaSite } from "../../core/imageTranslation/sites.js";
+import { getMangaSite, resolveSiteRules } from "../../core/imageTranslation/sites.js";
 import {
-  applyTranslatedImage,
-  replaceTranslatedImageUrl,
+  createAutoAdaptRule,
+  detectMangaReader,
+  findAutoAdaptRule,
+  normalizeAutoAdaptRules,
+  upsertAutoAdaptRule,
+} from "../../core/imageTranslation/autoAdapt.js";
+import { computeImageCacheKey } from "../../core/imageTranslation/cachePolicy.js";
+import { base64ToBytes, sha256Hex } from "../../core/imageTranslation/hash.js";
+import {
+  CANVAS_RECORD_ATTRIBUTE,
+  decodeCanvasRecord,
+  parseBackgroundImageUrl,
+} from "../../core/imageTranslation/canvasArgs.js";
+import {
+  applyTranslatedTarget,
+  replaceTranslatedTargetUrl,
   restoreTranslatedImage,
 } from "./renderDom.js";
 import { createImageTools } from "./imageTools.js";
 import { createImageEntryButton } from "./entryButton.js";
 import { createImageStatusLayer } from "./statusPill.js";
 import { findHoveredImage, setImageHoverHandler } from "./imageHover.js";
+import { reconstructCanvasImage } from "./canvasSource.js";
+import { createTouchGesture } from "./touchGesture.js";
 
 export const PAGE_STATES = Object.freeze({
   original: "original",
@@ -55,6 +71,8 @@ export const IMAGE_ERROR_KEYS = Object.freeze({
   local_lang_unsupported: "imageErrorLocalLangUnsupported",
   ocr_unavailable: "imageErrorOcrUnavailable",
   no_target_language: "alertSpecifyTargetLanguage",
+  no_canvas_source: "imageErrorNoCanvasSource",
+  canvas_reconstruct_failed: "imageErrorCanvasReconstruct",
 });
 
 const PENDING_STATUSES = new Set(["queued", "reading", "recognizing", "translating"]);
@@ -87,6 +105,7 @@ export function createImageTranslationController(deps = {}) {
     win,
     config,
     hostname = "",
+    pageUrl = "",
     t = (key) => key,
     fetchImage = async () => ({ ok: false, error: "fetch_failed" }),
     readLocalImage = async () => ({ ok: false, error: "fetch_failed" }),
@@ -102,6 +121,17 @@ export function createImageTranslationController(deps = {}) {
     clearTimeoutFn = (id) => clearTimeout(id),
     MutationObserverImpl = typeof MutationObserver !== "undefined" ? MutationObserver : null,
     URLImpl = typeof URL !== "undefined" ? URL : null,
+    now = () => Date.now(),
+    isTouchDevice = () => false,
+    cacheStore = null,
+    reconstructCanvas = reconstructCanvasImage,
+    collectAutoAdaptInput = () => null,
+    createAutoAdaptPrompt = null,
+    isAutoAdaptIgnored = () => false,
+    markAutoAdaptIgnored = () => {},
+    getAutoAdaptRetry = async () => null,
+    clearAutoAdaptRetry = async () => {},
+    pageHook = null,
   } = deps;
 
   const options = DEFAULT_IMAGE_TRANSLATION_OPTIONS;
@@ -119,13 +149,23 @@ export function createImageTranslationController(deps = {}) {
   let tools = null;
   let entryButton = null;
   let statusLayer = null;
+  let touchGesture = null;
+  let autoAdaptPrompt = null;
+  let autoAdaptDetection = null;
+  let autoAdaptTimer = null;
+  let autoAdaptLoadListener = null;
+  let autoAdaptRetryPromise = null;
 
   function isEnabled() {
     return config.get("imageTranslationEnabled") === true;
   }
 
+  function getSiteRule() {
+    return resolveSiteRules(hostname, config.get("imageAutoAdaptRules"), now());
+  }
+
   function isMangaSite() {
-    return Boolean(getMangaSite(hostname));
+    return Boolean(getSiteRule());
   }
 
   function resolveOriginalImage(img) {
@@ -190,7 +230,7 @@ export function createImageTranslationController(deps = {}) {
     return { engine, providerId, model, vision, providersData };
   }
 
-  async function loadImageBytes(img, srcUrl) {
+  async function loadUrlBytes(srcUrl) {
     if (srcUrl.startsWith("data:")) {
       const parsed = parseDataUrl(srcUrl);
       if (parsed) return { ok: true, ...parsed };
@@ -235,6 +275,52 @@ export function createImageTranslationController(deps = {}) {
     return { base64, mediaType };
   }
 
+  function getBackgroundUrl(element) {
+    if (!element || typeof element !== "object") return "";
+    let parsed = null;
+    try {
+      if (win && typeof win.getComputedStyle === "function") {
+        const computed = win.getComputedStyle(element);
+        if (computed && computed.backgroundImage && computed.backgroundImage !== "none") {
+          parsed = parseBackgroundImageUrl(computed.backgroundImage);
+        }
+      }
+    } catch (_) {
+      parsed = null;
+    }
+    if (parsed) return parsed;
+    try {
+      const inline = (element.style && element.style.backgroundImage) || element.getAttribute("style") || "";
+      parsed = parseBackgroundImageUrl(inline);
+    } catch (_) {
+      parsed = null;
+    }
+    return parsed || "";
+  }
+
+  /** Target kind for a candidate element: img | canvas | background | null. */
+  function getTargetKind(element) {
+    if (!element || typeof element !== "object") return null;
+    if (element.tagName === "IMG") return "img";
+    if (element.tagName === "CANVAS") return "canvas";
+    if (getBackgroundUrl(element)) return "background";
+    return null;
+  }
+
+  function getTargetSourceKey(element) {
+    const kind = getTargetKind(element);
+    if (kind === "img") return String(element.currentSrc || element.src || "");
+    if (kind === "canvas") {
+      const raw = element.getAttribute ? element.getAttribute(CANVAS_RECORD_ATTRIBUTE) || "" : "";
+      return raw ? `canvas:${raw}` : "";
+    }
+    if (kind === "background") {
+      const url = getBackgroundUrl(element);
+      return url ? `bg:${url}` : "";
+    }
+    return "";
+  }
+
   async function renderAndApply(img, { base64, mediaType, blocks }) {
     let rendered;
     try {
@@ -245,9 +331,15 @@ export function createImageTranslationController(deps = {}) {
     if (!rendered || rendered.ok !== true || !rendered.url) return false;
     const state = ensureState(img);
     if (state.imageState && state.imageState.clone) {
-      replaceTranslatedImageUrl({ img, state: state.imageState, url: rendered.url, URLImpl });
+      await replaceTranslatedTargetUrl({
+        doc: document,
+        target: img,
+        state: state.imageState,
+        url: rendered.url,
+        URLImpl,
+      });
     } else {
-      state.imageState = applyTranslatedImage({ doc: document, img, url: rendered.url });
+      state.imageState = await applyTranslatedTarget({ doc: document, target: img, url: rendered.url });
     }
     return true;
   }
@@ -274,7 +366,9 @@ export function createImageTranslationController(deps = {}) {
 
   async function translateImage(rawImg, { force = false } = {}) {
     const img = resolveOriginalImage(rawImg);
-    if (!isEnabled() || !img || img.tagName !== "IMG") return;
+    if (!isEnabled() || !img) return;
+    const kind = getTargetKind(img);
+    if (!kind) return;
     const existing = stateMap.get(img);
     if (existing && PENDING_STATUSES.has(existing.status)) return;
     if (existing && existing.status === "translated" && !force) return;
@@ -283,12 +377,13 @@ export function createImageTranslationController(deps = {}) {
       showToast(t("alertSpecifyTargetLanguage"));
       return;
     }
-    const srcUrl = String(img.currentSrc || img.src || "");
+    const srcUrl = getTargetSourceKey(img);
     if (!srcUrl) return;
     tracked.add(img);
 
     const state = setStatus(img, "queued", {
       srcUrl,
+      targetKind: kind,
       targetLanguage,
       errorCode: null,
       errorMessage: null,
@@ -341,12 +436,96 @@ export function createImageTranslationController(deps = {}) {
     try {
       setStatus(img, "reading");
       showStatus(img, "reading");
-      const bytes = await loadImageBytes(img, srcUrl);
+      let bytes;
+      if (kind === "canvas") {
+        const record = decodeCanvasRecord(
+          img.getAttribute ? img.getAttribute(CANVAS_RECORD_ATTRIBUTE) : null
+        );
+        if (!record) throw createImageTranslationError("no_canvas_source");
+        let reconstructed;
+        try {
+          reconstructed = await reconstructCanvas({
+            doc: document,
+            record,
+            loadUrlBytes,
+            fallbackWidth: Number(img.width || img.getAttribute("width")) || 0,
+            fallbackHeight: Number(img.height || img.getAttribute("height")) || 0,
+          });
+        } catch (_) {
+          reconstructed = { ok: false, error: "canvas_reconstruct_failed" };
+        }
+        if (isStale()) return;
+        if (!reconstructed || reconstructed.ok !== true || typeof reconstructed.base64 !== "string" || !reconstructed.base64) {
+          throw createImageTranslationError(
+            (reconstructed && reconstructed.error) || "canvas_reconstruct_failed"
+          );
+        }
+        bytes = { ok: true, base64: reconstructed.base64, mediaType: reconstructed.mediaType || "image/png" };
+      } else {
+        bytes = await loadUrlBytes(kind === "background" ? getBackgroundUrl(img) || srcUrl : srcUrl);
+      }
       if (isStale()) return;
       if (!bytes || bytes.ok !== true) {
         throw createImageTranslationError(
           bytes && bytes.error === "permission_denied" ? "permission_needed" : (bytes && bytes.error) || "fetch_failed"
         );
+      }
+
+      const providerModelKey = engine === "ai" ? `${ctx.providerId}/${ctx.model}` : "local";
+      let persistentKey = "";
+      if (cacheStore && typeof bytes.base64 === "string" && bytes.base64) {
+        try {
+          const contentHash = sha256Hex(base64ToBytes(bytes.base64));
+          persistentKey = computeImageCacheKey({
+            contentHash,
+            targetLanguage,
+            engine,
+            model: providerModelKey,
+          });
+        } catch (_) {
+          persistentKey = "";
+        }
+      }
+      if (!force && persistentKey && cacheStore) {
+        let cached = null;
+        try {
+          cached = await cacheStore.get(persistentKey);
+        } catch (_) {
+          cached = null;
+        }
+        if (isStale()) return;
+        if (
+          cached &&
+          Array.isArray(cached.blocks) &&
+          cached.blocks.length > 0 &&
+          typeof cached.base64 === "string" &&
+          cached.base64
+        ) {
+          const entry = {
+            blocks: cached.blocks,
+            base64: cached.base64,
+            mediaType: cached.mediaType || bytes.mediaType,
+          };
+          cache.set(cacheKey, entry);
+          setStatus(img, "translating");
+          showStatus(img, "translating");
+          const applied = await renderAndApply(img, entry);
+          if (isStale()) return;
+          if (applied) {
+            setStatus(img, "translated", {
+              blocks: entry.blocks,
+              errorCode: null,
+              errorMessage: null,
+              abort: null,
+              cacheSource: "persistent",
+            });
+            if (statusLayer) statusLayer.hide(img);
+            refreshTools(img);
+            return;
+          }
+          failImage(img, createImageTranslationError("render_failed"));
+          return;
+        }
       }
 
       let blocks;
@@ -403,6 +582,23 @@ export function createImageTranslationController(deps = {}) {
       if (isStale()) return;
       const cacheEntry = { blocks, base64: bytes.base64, mediaType: bytes.mediaType };
       cache.set(cacheKey, cacheEntry);
+      if (persistentKey && cacheStore) {
+        try {
+          await cacheStore.set(persistentKey, {
+            blocks,
+            base64: bytes.base64,
+            mediaType: bytes.mediaType,
+            targetLanguage,
+            engine,
+            model: providerModelKey,
+            createdAt: now(),
+            lastUsedAt: now(),
+          });
+        } catch (_) {
+          /* persistence failure must never block translation */
+        }
+        if (isStale()) return;
+      }
       const applied = await renderAndApply(img, cacheEntry);
       if (isStale()) return;
       if (!applied) throw createImageTranslationError("render_failed");
@@ -445,25 +641,78 @@ export function createImageTranslationController(deps = {}) {
 
   // ── Page-level manga mode ────────────────────────────────────────────────
 
+  function querySelectorAllSafe(selector, root = document) {
+    if (!selector) return [];
+    try {
+      return Array.from(root.querySelectorAll(selector));
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function currentImageSelectors() {
+    const rules = getSiteRule();
+    if (rules && rules.imageSelectors) return rules.imageSelectors;
+    return "img, canvas[data-dualtran-canvas]";
+  }
+
+  function currentBackgroundSelectors() {
+    const rules = getSiteRule();
+    if (rules && rules.backgroundSelectors) return rules.backgroundSelectors;
+    return '[style*="background"]';
+  }
+
+  function collectPageTargets(root = document) {
+    const seen = new Set();
+    const out = [];
+    for (const element of [
+      ...querySelectorAllSafe(currentImageSelectors(), root),
+      ...querySelectorAllSafe(currentBackgroundSelectors(), root),
+    ]) {
+      if (!seen.has(element)) {
+        seen.add(element);
+        out.push(element);
+      }
+    }
+    return out;
+  }
+
   function isPageCandidate(img) {
-    if (!img || img.tagName !== "IMG") return false;
+    const kind = getTargetKind(img);
+    if (!kind) return false;
     if (img.classList && img.classList.contains("dualtran-img-translated")) return false;
     if (img.hasAttribute && img.hasAttribute("data-dualtran-image-translation")) return false;
     if (typeof img.closest === "function" && img.closest(".notranslate")) return false;
-    const width = Number(img.naturalWidth || 0);
-    const height = Number(img.naturalHeight || 0);
+    let width = 0;
+    let height = 0;
+    if (kind === "img") {
+      width = Number(img.naturalWidth || 0);
+      height = Number(img.naturalHeight || 0);
+    } else if (kind === "canvas") {
+      width = Number(img.width || img.getAttribute("width")) || 0;
+      height = Number(img.height || img.getAttribute("height")) || 0;
+      if (!decodeCanvasRecord(img.getAttribute(CANVAS_RECORD_ATTRIBUTE))) return false;
+    } else {
+      const rect = typeof img.getBoundingClientRect === "function" ? img.getBoundingClientRect() : null;
+      width = rect ? Number(rect.width) || 0 : 0;
+      height = rect ? Number(rect.height) || 0 : 0;
+    }
     if (width < options.mangaMinSize || height < options.mangaMinSize) return false;
-    const src = String(img.currentSrc || img.src || "");
+    const src = getTargetSourceKey(img);
     if (!src) return false;
-    if (/\.gif(\?|#|$)/i.test(src) || src.startsWith("data:image/gif")) return false;
+    if (kind === "img") {
+      if (/\.gif(\?|#|$)/i.test(src) || src.startsWith("data:image/gif")) return false;
+    } else if (kind === "background") {
+      const url = getBackgroundUrl(img);
+      if (!url || /\.gif(\?|#|$)/i.test(url) || url.startsWith("data:image/gif")) return false;
+    }
     const state = stateMap.get(img);
     if (state && state.status === "translated") return false;
     return true;
   }
 
   function collectPageImageCandidates() {
-    const images = document.images ? Array.from(document.images) : [];
-    return images.filter((img) => isPageCandidate(img));
+    return collectPageTargets(document).filter((img) => isPageCandidate(img));
   }
 
   function updateEntryButtonState() {
@@ -510,6 +759,52 @@ export function createImageTranslationController(deps = {}) {
     if (pageActive === 0 && pageQueue.length === 0) finishPageTranslation();
   }
 
+  function enqueueCandidatesWithin(root) {
+    if (!root || root.nodeType !== 1) return false;
+    let added = false;
+    if (isPageCandidate(root) && !pageQueue.includes(root)) {
+      enqueuePageImage(root);
+      added = true;
+    }
+    for (const element of collectPageTargets(root)) {
+      if (!isPageCandidate(element)) continue;
+      if (pageQueue.includes(element)) continue;
+      enqueuePageImage(element);
+      added = true;
+    }
+    return added;
+  }
+
+  function rescanPageCandidates() {
+    if (!active || !isEnabled() || pageState === PAGE_STATES.original) return;
+    let added = false;
+    for (const element of collectPageImageCandidates()) {
+      if (pageQueue.includes(element)) continue;
+      const state = stateMap.get(element);
+      if (state && state.status === "translated") continue;
+      enqueuePageImage(element);
+      added = true;
+    }
+    if (added) pumpPageQueue();
+  }
+
+  function onDocumentClick(event) {
+    if (!active || !isEnabled() || pageState === PAGE_STATES.original) return;
+    const rules = getSiteRule();
+    const selector = rules && rules.refreshSelectors;
+    if (!selector) return;
+    const target = event && event.target;
+    if (!target || typeof target.closest !== "function") return;
+    let matched = null;
+    try {
+      matched = target.closest(selector);
+    } catch (_) {
+      matched = null;
+    }
+    if (!matched) return;
+    rescanPageCandidates();
+  }
+
   function startPageObserver() {
     if (pageObserver || !MutationObserverImpl) return;
     pageObserver = new MutationObserverImpl((mutations) => {
@@ -526,19 +821,7 @@ export function createImageTranslationController(deps = {}) {
         }
         for (const node of mutation.addedNodes || []) {
           if (!node || node.nodeType !== 1) continue;
-          if (node.tagName === "IMG") {
-            if (isPageCandidate(node)) {
-              enqueuePageImage(node);
-              added = true;
-            }
-          } else if (typeof node.querySelectorAll === "function") {
-            for (const img of Array.from(node.querySelectorAll("img"))) {
-              if (isPageCandidate(img)) {
-                enqueuePageImage(img);
-                added = true;
-              }
-            }
-          }
+          if (enqueueCandidatesWithin(node)) added = true;
         }
       }
       if (added) pumpPageQueue();
@@ -548,7 +831,14 @@ export function createImageTranslationController(deps = {}) {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["src", "srcset", "data-src", "style"],
+      attributeFilter: [
+        "src",
+        "srcset",
+        "data-src",
+        "style",
+        "class",
+        CANVAS_RECORD_ATTRIBUTE,
+      ],
     });
   }
 
@@ -631,6 +921,192 @@ export function createImageTranslationController(deps = {}) {
     }
   }
 
+  // ── Auto-adapt manga (plan 152 P2) ───────────────────────────────────────
+
+  function cleanupAutoAdaptPrompt() {
+    if (autoAdaptPrompt && typeof autoAdaptPrompt.destroy === "function") {
+      try {
+        autoAdaptPrompt.destroy();
+      } catch (_) {
+        /* ignore */
+      }
+    }
+    autoAdaptPrompt = null;
+    autoAdaptDetection = null;
+  }
+
+  function handleAutoAdaptConfirm(detection) {
+    if (!active || !isEnabled() || !detection) return;
+    const created = createAutoAdaptRule({
+      host: hostname,
+      kind: detection.kind,
+      selectors: { images: detection.containerSelector || "img" },
+      url: pageUrl,
+      now: now(),
+    });
+    if (!created) {
+      cleanupAutoAdaptPrompt();
+      return;
+    }
+    const nextRules = upsertAutoAdaptRule(config.get("imageAutoAdaptRules"), created, now());
+    config.set("imageAutoAdaptRules", nextRules);
+    cleanupAutoAdaptPrompt();
+    updateEntryButtonVisibility();
+    if (pageState === PAGE_STATES.original) translatePageImages();
+  }
+
+  function handleAutoAdaptDismiss() {
+    markAutoAdaptIgnored(hostname);
+    cleanupAutoAdaptPrompt();
+  }
+
+  async function checkAutoAdapt() {
+    const notPrompted = (extra = {}) => ({ prompted: false, ...extra });
+    if (!active || !isEnabled()) return notPrompted();
+    if (config.get("imageAutoAdapt") === false) return notPrompted();
+    if (getMangaSite(hostname)) return notPrompted();
+    if (findAutoAdaptRule(config.get("imageAutoAdaptRules"), hostname, now())) return notPrompted();
+    if (isAutoAdaptIgnored(hostname)) return notPrompted();
+    if (autoAdaptPrompt) return notPrompted({ detection: autoAdaptDetection });
+    let input = null;
+    try {
+      input = collectAutoAdaptInput();
+    } catch (_) {
+      input = null;
+    }
+    if (!input) return notPrompted();
+    const detection = detectMangaReader(input);
+    if (!detection.detected) return notPrompted({ detection });
+    if (typeof createAutoAdaptPrompt !== "function") return notPrompted({ detection });
+    autoAdaptDetection = detection;
+    let prompt = null;
+    try {
+      prompt = createAutoAdaptPrompt({
+        detection,
+        host: hostname,
+        onConfirm: () => handleAutoAdaptConfirm(detection),
+        onDismiss: () => handleAutoAdaptDismiss(),
+      });
+    } catch (_) {
+      prompt = null;
+    }
+    autoAdaptPrompt = prompt || null;
+    return { prompted: Boolean(prompt), detection };
+  }
+
+  async function performAutoAdaptRetry() {
+    let retry = null;
+    try {
+      retry = await getAutoAdaptRetry();
+    } catch (_) {
+      retry = null;
+    }
+    if (!retry || typeof retry !== "object") return false;
+    const host = normalizeSiteHost(retry.host);
+    if (!host || host !== normalizeSiteHost(hostname)) return false;
+    try {
+      await clearAutoAdaptRetry();
+    } catch (_) {
+      /* ignore */
+    }
+    let input = null;
+    try {
+      input = collectAutoAdaptInput();
+    } catch (_) {
+      input = null;
+    }
+    const detection = input ? detectMangaReader(input) : { detected: false, kind: null };
+    if (!detection.detected) {
+      showToast(t("imageAutoAdaptRetryNotFound"));
+      return false;
+    }
+    const created = createAutoAdaptRule({
+      host: hostname,
+      kind: detection.kind,
+      selectors: { images: detection.containerSelector || "img" },
+      url: pageUrl,
+      now: now(),
+    });
+    if (!created) return false;
+    config.set(
+      "imageAutoAdaptRules",
+      upsertAutoAdaptRule(config.get("imageAutoAdaptRules"), created, now())
+    );
+    updateEntryButtonVisibility();
+    showToast(t("imageAutoAdaptUpdated"));
+    return true;
+  }
+
+  function runAutoAdaptRetry() {
+    if (!autoAdaptRetryPromise) autoAdaptRetryPromise = performAutoAdaptRetry();
+    return autoAdaptRetryPromise;
+  }
+
+  function autoAdaptEligible() {
+    if (!active || !isEnabled()) return false;
+    if (config.get("imageAutoAdapt") === false) return false;
+    if (getMangaSite(hostname)) return false;
+    if (findAutoAdaptRule(config.get("imageAutoAdaptRules"), hostname, now())) return false;
+    if (isAutoAdaptIgnored(hostname)) return false;
+    if (typeof createAutoAdaptPrompt !== "function") return false;
+    return true;
+  }
+
+  function clearAutoAdaptSchedule() {
+    if (autoAdaptTimer !== null) {
+      try {
+        clearTimeoutFn(autoAdaptTimer);
+      } catch (_) {
+        /* ignore */
+      }
+      autoAdaptTimer = null;
+    }
+    if (autoAdaptLoadListener) {
+      try {
+        if (win && typeof win.removeEventListener === "function") {
+          win.removeEventListener("load", autoAdaptLoadListener);
+        }
+      } catch (_) {
+        /* ignore */
+      }
+      autoAdaptLoadListener = null;
+    }
+  }
+
+  function scheduleAutoAdaptCheck() {
+    if (autoAdaptTimer !== null || !autoAdaptEligible()) return;
+    autoAdaptTimer = setTimeoutFn(() => {
+      autoAdaptTimer = null;
+      checkAutoAdapt().catch(() => {});
+    }, 500);
+    try {
+      if (
+        win &&
+        typeof win.addEventListener === "function" &&
+        autoAdaptLoadListener === null &&
+        typeof document !== "undefined" &&
+        document.readyState !== "complete"
+      ) {
+        autoAdaptLoadListener = () => {
+          autoAdaptLoadListener = null;
+          if (!active) return;
+          if (autoAdaptTimer !== null) {
+            try {
+              clearTimeoutFn(autoAdaptTimer);
+            } catch (_) {
+              /* ignore */
+            }
+            autoAdaptTimer = null;
+          }
+          checkAutoAdapt().catch(() => {});
+        };
+        win.addEventListener("load", autoAdaptLoadListener, { once: true });
+      }
+    } catch (_) {
+      /* ignore */
+    }
+  }
+
   function updateEntryButtonVisibility() {
     if (!entryButton) return;
     const shouldShow =
@@ -650,6 +1126,17 @@ export function createImageTranslationController(deps = {}) {
       const blocked = isImageToolsBlockedHost(hostname, config.get("imageToolsBlockedSites"));
       if (config.get("imageToolsEnabled") === true && !blocked) tools.enable();
       else tools.disable();
+    }
+    if (touchGesture) {
+      const touchShould = config.get("imageTouchGesture") !== false && isTouchDevice();
+      if (touchShould) touchGesture.enable();
+      else touchGesture.disable();
+    }
+    if (config.get("imageAutoAdapt") === false) {
+      clearAutoAdaptSchedule();
+      cleanupAutoAdaptPrompt();
+    } else if (!autoAdaptPrompt) {
+      scheduleAutoAdaptCheck();
     }
     updateEntryButtonVisibility();
     if (
@@ -694,13 +1181,66 @@ export function createImageTranslationController(deps = {}) {
         else restorePageImages();
       },
     });
+    touchGesture = createTouchGesture({
+      document,
+      win,
+      t,
+      getEnabled: () =>
+        Boolean(
+          active &&
+            isEnabled() &&
+            config.get("imageTouchGesture") !== false &&
+            isTouchDevice()
+        ),
+      getState: (element) => getState(element),
+      minSize: options.hoverMinSize,
+      onLongPress: (element) => {
+        translateImage(element);
+      },
+      onRestore: (element) => {
+        restoreImage(element);
+      },
+      setTimeoutFn,
+      clearTimeoutFn,
+    });
+    if (pageHook && typeof pageHook.setHandler === "function") {
+      pageHook.setHandler(({ canvasId }) => {
+        if (!active || !isEnabled() || pageState === PAGE_STATES.original) return;
+        if (!canvasId) return;
+        const selector = `[data-dualtran-canvas-id="${String(canvasId).replace(/"/g, '\\"')}"]`;
+        const canvas = querySelectorAllSafe(selector, document)[0] || null;
+        if (!canvas || !isPageCandidate(canvas) || pageQueue.includes(canvas)) return;
+        enqueuePageImage(canvas);
+        pumpPageQueue();
+      });
+    }
+    if (pageHook && typeof pageHook.enable === "function") pageHook.enable();
+    try {
+      document.addEventListener("click", onDocumentClick, true);
+    } catch (_) {
+      /* ignore */
+    }
     setImageHoverHandler(handleHoverElements);
     syncFromConfig();
+    runAutoAdaptRetry().catch(() => {});
   }
 
   function destroy() {
     if (!active) return;
     active = false;
+    clearAutoAdaptSchedule();
+    cleanupAutoAdaptPrompt();
+    try {
+      document.removeEventListener("click", onDocumentClick, true);
+    } catch (_) {
+      /* ignore */
+    }
+    if (pageHook && typeof pageHook.setHandler === "function") pageHook.setHandler(null);
+    if (pageHook && typeof pageHook.disable === "function") pageHook.disable();
+    if (touchGesture) {
+      touchGesture.disable();
+      touchGesture = null;
+    }
     restorePageImages();
     for (const img of Array.from(tracked)) restoreImage(img);
     tracked.clear();
@@ -733,6 +1273,9 @@ export function createImageTranslationController(deps = {}) {
     handleRuntimeCommand,
     handleHoverElements,
     getState,
+    getSiteRule,
+    checkAutoAdapt,
+    runAutoAdaptRetry,
     getPageState: () => pageState,
     getPageStats: () => ({ done: pageDone, total: pageTotal, errors: pageErrors }),
     getTools: () => tools,

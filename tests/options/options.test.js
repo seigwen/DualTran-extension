@@ -113,6 +113,9 @@ const state = vi.hoisted(() => {
     imageHoverTranslate: true,
     imageToolsDelayTime: 200,
     imageTranslationProvider: "auto",
+    imageAutoAdapt: true,
+    imageAutoAdaptRules: [],
+    imageTouchGesture: true,
   });
 
   const configValues = defaultConfigValues();
@@ -658,8 +661,16 @@ function createOptionsDom() {
     <p id="imageTranslationAiStatus"></p>
     <p id="imageTranslationAiSettingsRow"><a id="imageTranslationOpenAiSettings" href="#ai">AI settings</a></p>
     <input id="imageToolsDelayTime" type="number" />
+    <div id="imageTouchGestureRow">
+      <input id="imageTouchGesture" type="checkbox" />
+    </div>
+    <button id="imageCacheClear"></button>
+    <span id="imageCacheClearStatus"></span>
     <table id="imageSupportedSitesTable"><tbody id="imageSupportedSitesBody"></tbody></table>
     <button id="imageRequestSite"></button>
+    <input id="imageAutoAdapt" type="checkbox" />
+    <p id="imageAutoAdaptedSitesEmpty"></p>
+    <ul id="imageAutoAdaptedSitesList"></ul>
   `;
 
   document.querySelectorAll("#aiProvider, #apiKeyOpenAI, #apiKeyOpenRouter, #apiKeyAnthropic, #apiKeyGoogleGemini, #apiKeyAzureOpenAI, #apiKeyDeepSeek, #apiKeyGrok").forEach((element) => {
@@ -744,6 +755,10 @@ function installBrowserGlobals({
           }
           if (typeof cb === "function") { cb(value); return undefined; }
           return Promise.resolve(value);
+        }),
+        set: vi.fn((items, cb) => {
+          if (typeof cb === "function") cb();
+          return Promise.resolve();
         }),
       },
     },
@@ -2863,5 +2878,102 @@ describe("image / manga translation options (plan 152 P1)", () => {
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     expect(document.querySelector("#mangaImage").style.display).toBe("block");
     expect(link.classList.contains("w3-light-grey")).toBe(true);
+  });
+});
+
+describe("image / manga translation options (plan 152 P2)", () => {
+  const now = 1_900_000_000_000;
+  const activeRule = {
+    id: "image-auto-adapt:v1:reader.example.com",
+    host: "reader.example.com",
+    kind: "manga",
+    selectors: { images: "main img" },
+    reopenUrl: "https://reader.example.com/manga/1/chapter-2",
+    createdAt: now - 1000,
+    expiresAt: now + 90 * 24 * 60 * 60 * 1000,
+  };
+
+  it("initializes the P2 controls and hides the touch-gesture row on desktop", async () => {
+    await loadOptionsModule();
+    expect(document.getElementById("imageAutoAdapt").checked).toBe(true);
+    expect(document.getElementById("imageTouchGesture").checked).toBe(true);
+    expect(document.getElementById("imageTouchGestureRow").style.display).toBe("none");
+    expect(document.getElementById("imageAutoAdaptedSitesList").children).toHaveLength(0);
+    expect(document.getElementById("imageAutoAdaptedSitesEmpty").style.display).toBe("");
+    expect(document.getElementById("imageCacheClear")).toBeTruthy();
+    expect(document.getElementById("imageCacheClearStatus").textContent).toBe("");
+  });
+
+  it("shows the touch-gesture row on touch / mobile devices", async () => {
+    await loadOptionsModule({}, { matchMediaMatches: true });
+    expect(document.getElementById("imageTouchGestureRow").style.display).not.toBe("none");
+  });
+
+  it("persists the auto-adapt and touch-gesture switches", async () => {
+    await loadOptionsModule();
+    const autoAdapt = document.getElementById("imageAutoAdapt");
+    autoAdapt.checked = false;
+    autoAdapt.onchange({ target: autoAdapt });
+    expect(state.configValues.imageAutoAdapt).toBe(false);
+
+    const touch = document.getElementById("imageTouchGesture");
+    touch.checked = false;
+    touch.onchange({ target: touch });
+    expect(state.configValues.imageTouchGesture).toBe(false);
+  });
+
+  it("lists auto-adapted sites with host, kind and expiry, then deletes a rule", async () => {
+    await loadOptionsModule({
+      imageAutoAdaptRules: [
+        activeRule,
+        { ...activeRule, id: "image-auto-adapt:v1:other.example.com", host: "other.example.com", kind: "webtoon" },
+      ],
+    });
+    const list = document.getElementById("imageAutoAdaptedSitesList");
+    expect(list.children).toHaveLength(2);
+    expect(document.getElementById("imageAutoAdaptedSitesEmpty").style.display).toBe("none");
+    const first = list.querySelector('li[data-host="reader.example.com"]');
+    expect(first).not.toBeNull();
+    expect(first.textContent).toContain("reader.example.com");
+    expect(first.textContent).toContain(new Date(activeRule.expiresAt).toISOString().slice(0, 10));
+    expect(first.querySelector('[data-action="readapt"]')).not.toBeNull();
+    const deleteBtn = first.querySelector('[data-action="delete"]');
+    deleteBtn.onclick();
+    expect(state.configValues.imageAutoAdaptRules.map((rule) => rule.host)).toEqual(["other.example.com"]);
+    expect(list.children).toHaveLength(1);
+  });
+
+  it("shows the empty state when no valid auto-adapted rules exist", async () => {
+    await loadOptionsModule({ imageAutoAdaptRules: [null, "junk", { bad: true }] });
+    expect(document.getElementById("imageAutoAdaptedSitesList").children).toHaveLength(0);
+    expect(document.getElementById("imageAutoAdaptedSitesEmpty").style.display).toBe("");
+  });
+
+  it("re-adapt marks the host in storage and opens the saved URL", async () => {
+    await loadOptionsModule({ imageAutoAdaptRules: [activeRule] });
+    const readapt = document.querySelector('#imageAutoAdaptedSitesList [data-action="readapt"]');
+    readapt.onclick();
+    expect(chrome.storage.local.set).toHaveBeenCalledWith(
+      { imageAutoAdaptRetry: expect.objectContaining({ host: "reader.example.com", at: expect.any(Number) }) },
+      expect.any(Function)
+    );
+    expect(chrome.tabs.create).toHaveBeenCalledWith(
+      { url: "https://reader.example.com/manga/1/chapter-2" }
+    );
+  });
+
+  it("clears the persistent image cache and reports the result", async () => {
+    await loadOptionsModule(
+      {},
+      { messageOverrides: { imageCacheCleared: "Image translation cache cleared" } }
+    );
+    document.getElementById("imageCacheClear").onclick();
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledWith(
+      { action: "imageCacheClear" },
+      expect.any(Function)
+    );
+    expect(document.getElementById("imageCacheClearStatus").textContent).toBe(
+      "Image translation cache cleared"
+    );
   });
 });

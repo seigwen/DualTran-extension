@@ -1688,5 +1688,103 @@
   "imageErrorOcrUnavailable": {
     "message": "Yerel tanıma bu tarayıcıda kullanılamıyor. Bunun yerine AI vision kullanın.",
     "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
+  },
+  "imageAutoAdapt": {
+    "message": "Manga sayfalarını otomatik uyarla",
+    "description": "Options toggle: detect unadapted manga readers and prompt to adapt the site (default on)"
+  },
+  "imageAutoAdaptDesc": {
+    "message": "Bir sayfa uyarlanmamış bir manga okuyucu gibi göründüğünde, bu site için manga çevirisinin açılıp açılmayacağını sorar. Kaydedilen site kuralları 90 gün sonra geçersiz olur.",
+    "description": "Options description for the auto-adapt manga toggle"
+  },
+  "imageAutoAdaptedSites": {
+    "message": "Otomatik uyarlanan manga siteleri",
+    "description": "Options heading for the list of auto-adapted manga sites"
+  },
+  "imageAutoAdaptedSitesDesc": {
+    "message": "Otomatik uyarlama isteminde onayladığınız siteler. Yeniden uyarla, site üzerinde tespiti yeniden çalıştırır ve kuralını günceller.",
+    "description": "Options description for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptedSitesEmpty": {
+    "message": "Henüz otomatik uyarlanan manga sitesi yok.",
+    "description": "Options empty state for the auto-adapted manga sites list"
+  },
+  "imageAutoAdaptReadapt": {
+    "message": "Yeniden uyarla",
+    "description": "Button: re-run manga detection on this auto-adapted site"
+  },
+  "imageAutoAdaptDelete": {
+    "message": "Sil",
+    "description": "Button: delete this auto-adapted site rule"
+  },
+  "imageAutoAdaptedSiteExpires": {
+    "message": "Geçerlilik",
+    "description": "Label before the expiry date of an auto-adapted site rule"
+  },
+  "imageAutoAdaptKindReader": {
+    "message": "Canvas okuyucu",
+    "description": "Auto-adapt detection kind: canvas-based reader"
+  },
+  "imageAutoAdaptBannerTitle": {
+    "message": "Manga sayfası algılandı",
+    "description": "Title of the in-page auto-adapt manga prompt"
+  },
+  "imageAutoAdaptBannerBody": {
+    "message": "Bu sayfa bir manga okuyucu gibi görünüyor. $HOST$ için manga çevirisi açılsın mı?",
+    "placeholders": {
+      "HOST": {
+        "content": "$1",
+        "example": "reader.example.com"
+      }
+    },
+    "description": "Body of the in-page auto-adapt manga prompt; $HOST$ is the site hostname"
+  },
+  "imageAutoAdaptConfirm": {
+    "message": "Aç",
+    "description": "Button: confirm auto-adapting this manga site"
+  },
+  "imageAutoAdaptDismiss": {
+    "message": "Bu siteyi yoksay",
+    "description": "Button: dismiss the auto-adapt prompt for this session"
+  },
+  "imageAutoAdaptRetryNotFound": {
+    "message": "Bu sayfada manga okuyucu algılanmadı.",
+    "description": "Toast when re-adapting a site finds no manga reader"
+  },
+  "imageAutoAdaptUpdated": {
+    "message": "Manga sitesi kuralı güncellendi.",
+    "description": "Toast after re-adapting a manga site updates its rule"
+  },
+  "imageTouchGesture": {
+    "message": "Dokunma çeviri hareketi (dokunmatik cihazlar)",
+    "description": "Options toggle: long-press image translation gesture on touch devices"
+  },
+  "imageTouchGestureDesc": {
+    "message": "Çevirmek için bir görsele uzun basın; yeniden uzun basarak veya çevrilmiş görsele dokunarak özgünü gösterin.",
+    "description": "Options description for the touch translation gesture toggle"
+  },
+  "imageCacheGroup": {
+    "message": "Görsel önbelleği",
+    "description": "Options group heading for the persistent image translation cache"
+  },
+  "imageCacheClear": {
+    "message": "Görsel çeviri önbelleğini temizle",
+    "description": "Button: clear the persistent image translation cache"
+  },
+  "imageCacheClearDesc": {
+    "message": "Tekrarlanan istekleri önlemek için çevrilmiş görseller bu cihazda önbelleğe alınır. Temizlemek tüm önbelleğe alınmış sonuçları kaldırır.",
+    "description": "Options description for clearing the persistent image translation cache"
+  },
+  "imageCacheCleared": {
+    "message": "Görsel çeviri önbelleği temizlendi",
+    "description": "Status message after clearing the image translation cache"
+  },
+  "imageErrorNoCanvasSource": {
+    "message": "Bu canvas'ta çevrilecek kaydedilmiş görsel kaynağı yok.",
+    "description": "Image translation error: canvas without a recorded drawImage source"
+  },
+  "imageErrorCanvasReconstruct": {
+    "message": "Canvas görseli yeniden oluşturulamadı.",
+    "description": "Image translation error: canvas source reconstruction failed"
   }
 }
