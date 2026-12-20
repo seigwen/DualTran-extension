@@ -187,7 +187,6 @@ async function waitForToolsButton(page, action, timeout = 10000) {
         const host = document.getElementById("dualtran-image-tools-host");
         const img = document.getElementById("test-image");
         return {
-          pointerover: window.__imageTranslationPoDebug || [],
           host: host
             ? { display: host.style.display, html: host.shadowRoot ? host.shadowRoot.innerHTML.slice(0, 200) : "no-shadow" }
             : null,
