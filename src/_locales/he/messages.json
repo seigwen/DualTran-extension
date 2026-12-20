@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "לא ניתן היה לבנות מחדש את תמונת הקנבס.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "צייר מחדש תמונות באמצעות מודל פלט תמונות",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "השתמש במודל פלט התמונות שלך כדי ליצור מחדש את התמונה עם טקסט מתורגם במקום לצייר מחדש בלוקי טקסט. כבוי כברירת מחדל; התמונות מחויבות על ידי ספק ה-AI שלך.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "מודל פלט תמונות",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "מזהה מודל המשמש לציור מחדש של תמונות, לדוגמה gemini-2.5-flash-image או gpt-image-2. השאר ריק כדי להשתמש במודל ה-AI הנוכחי.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "מודל פלט תמונות: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "לא הוגדר ספק AI לפלט תמונות.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "תומך בפלט תמונות",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "אינו תומך בפלט תמונות; בחר מודל פלט תמונות",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "תמיכת פלט תמונות אינה ידועה עבור מודל זה",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "מודל ה-AI הנוכחי אינו תומך בפלט תמונות. הפעל מודל עם פלט תמונות או השתמש בשכבת טקסט.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "ציור התמונה מחדש נכשל. משתמש בשכבת טקסט במקום.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "ציור התמונה מחדש פג זמן. משתמש בשכבת טקסט במקום.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "מילון מונחים והוראות מותאמות אישית",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "מילון מונחים",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "רשומה אחת בכל שורה: מקור = תרגום. הרשומות נשלחות עם כל בקשת תרגום תמונות ב-AI כדי ששמות ומונחים יישארו עקביים.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "הוראות נוספות",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "הוראות נוספות שמצורפות לכל בקשת תרגום תמונות ב-AI (עד 2000 תווים). השאר ריק כדי להשתמש בהתנהגות ברירת המחדל.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "שמור",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "נשמר",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "ייצוא",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "כדי לייצא תמונות מתורגמות בעמוד, לחץ על כפתור ההורדה שליד כפתור רשומת המנגה. קובץ ה-ZIP נוצר באופן מקומי ללא העלאה.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "ייצא תמונות מתורגמות כ-ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "אין תמונות מתורגמות לייצוא",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "יוצאו $COUNT$ תמונות מתורגמות",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "יוצאו $EXPORTED$ מתוך $TOTAL$ תמונות מתורגמות (הגעת למגבלת הגודל)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

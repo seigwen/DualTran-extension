@@ -259,6 +259,25 @@ function visionRequests(requests) {
   });
 }
 
+/** Read store-only ZIP local file headers until the central directory. */
+function readZipLocalEntries(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const decoder = new TextDecoder();
+  const entries = [];
+  let offset = 0;
+  while (offset + 30 <= bytes.length) {
+    if (view.getUint32(offset, true) !== 0x04034b50) break;
+    const size = view.getUint32(offset + 18, true);
+    const nameLength = view.getUint16(offset + 26, true);
+    const extraLength = view.getUint16(offset + 28, true);
+    const name = decoder.decode(bytes.subarray(offset + 30, offset + 30 + nameLength));
+    const dataStart = offset + 30 + nameLength + extraLength;
+    entries.push({ name, data: bytes.slice(dataStart, dataStart + size) });
+    offset = dataStart + size;
+  }
+  return entries;
+}
+
 async function waitForVisionRequestCount(expected, label, timeout = 15000) {
   const started = Date.now();
   for (;;) {
@@ -285,11 +304,18 @@ async function assertImageTranslationOptionsVisible(page) {
       "imageTranslationProvider",
       "imageToolsDelayTime",
       "imagePermissionStatus",
+      "imageInpaintEnabled",
+      "imageInpaintModel",
+      "imageInpaintStatus",
+      "imageGlossary",
+      "imageCustomPrompt",
+      "imagePromptSave",
+      "imageExportEntryNote",
     ].filter((id) => Boolean(document.getElementById(id))).length;
     return { section: Boolean(section), controls, table, groups };
   });
   assert(view.section, "visual: #mangaImage section missing");
-  assert(view.controls === 8, `visual: expected 8 image controls, got ${view.controls}`);
+  assert(view.controls === 15, `visual: expected 15 image controls, got ${view.controls}`);
   assert(view.table >= 45, `visual: supported sites table rows ${view.table}`);
 }
 
@@ -328,6 +354,11 @@ export async function run(scope) {
     imageAutoAdapt: true,
     imageAutoAdaptRules: [],
     imageTouchGesture: true,
+    imageInpaintEnabled: false,
+    imageInpaintModel: "",
+    imageInpaintTimeoutMs: 120000,
+    imageGlossary: [],
+    imageCustomPrompt: "",
   };
   const openrouterBase = mockServerConfig.openRouterApiBase;
 
@@ -364,6 +395,12 @@ export async function run(scope) {
       autoAdaptedEmptyVisible:
         getComputedStyle(document.getElementById("imageAutoAdaptedSitesEmpty")).display !== "none",
       cacheClearBtn: Boolean(document.getElementById("imageCacheClear")),
+      inpaintEnabled: document.getElementById("imageInpaintEnabled").checked,
+      inpaintModel: document.getElementById("imageInpaintModel").value,
+      inpaintStatus: document.getElementById("imageInpaintStatus").textContent,
+      glossary: document.getElementById("imageGlossary").value,
+      customPrompt: document.getElementById("imageCustomPrompt").value,
+      exportNote: Boolean(document.getElementById("imageExportEntryNote")),
     }));
     assert(initial.enabled === false, "options: master switch default must be off");
     assert(initial.mangaEntry === true, "options: manga entry default must be on");
@@ -381,6 +418,12 @@ export async function run(scope) {
     assert(initial.autoAdaptedListRows === 0, "options: auto-adapted list must start empty");
     assert(initial.autoAdaptedEmptyVisible, "options: auto-adapted empty state must be visible");
     assert(initial.cacheClearBtn, "options: cache clear button missing");
+    assert(initial.inpaintEnabled === false, "options: inpainting toggle default must be off");
+    assert(initial.inpaintModel === "", "options: inpainting model default must be empty");
+    assert(initial.inpaintStatus.length > 0, "options: inpainting status row must render text");
+    assert(initial.glossary === "", "options: glossary editor default must be empty");
+    assert(initial.customPrompt === "", "options: custom prompt editor default must be empty");
+    assert(initial.exportNote === true, "options: export entry note missing");
 
     // Persist: toggle master switch, provider, delay and add a blocked site.
     await page.evaluate(() => {
@@ -402,6 +445,15 @@ export async function run(scope) {
       const touch = document.getElementById("imageTouchGesture");
       touch.checked = false;
       touch.onchange({ target: touch });
+      const inpaint = document.getElementById("imageInpaintEnabled");
+      inpaint.checked = true;
+      inpaint.onchange({ target: inpaint });
+      const inpaintModel = document.getElementById("imageInpaintModel");
+      inpaintModel.value = "gpt-image-2";
+      inpaintModel.onchange({ target: inpaintModel });
+      document.getElementById("imageGlossary").value = "Hello => 你好";
+      document.getElementById("imageCustomPrompt").value = "Keep honorifics";
+      document.getElementById("imagePromptSave").onclick();
     });
     await page.waitForTimeout(200);
     assert((await readStorage(serviceWorker, "imageTranslationEnabled")) === true, "options: enable not stored");
@@ -413,6 +465,13 @@ export async function run(scope) {
     );
     assert((await readStorage(serviceWorker, "imageAutoAdapt")) === false, "options: auto-adapt toggle not stored");
     assert((await readStorage(serviceWorker, "imageTouchGesture")) === false, "options: touch gesture toggle not stored");
+    assert((await readStorage(serviceWorker, "imageInpaintEnabled")) === true, "options: inpainting toggle not stored");
+    assert((await readStorage(serviceWorker, "imageInpaintModel")) === "gpt-image-2", "options: inpainting model not stored");
+    assert(
+      JSON.stringify(await readStorage(serviceWorker, "imageGlossary")) === JSON.stringify([{ from: "Hello", to: "你好" }]),
+      "options: glossary not stored normalized"
+    );
+    assert((await readStorage(serviceWorker, "imageCustomPrompt")) === "Keep honorifics", "options: custom prompt not stored");
 
     // Reload → values refill from storage.
     await page.goto(optionsUrl, { waitUntil: "load" });
@@ -425,6 +484,10 @@ export async function run(scope) {
       permissionVisible: document.getElementById("imagePermissionGrant").style.display !== "none",
       autoAdapt: document.getElementById("imageAutoAdapt").checked,
       touchGesture: document.getElementById("imageTouchGesture").checked,
+      inpaintEnabled: document.getElementById("imageInpaintEnabled").checked,
+      inpaintModel: document.getElementById("imageInpaintModel").value,
+      glossary: document.getElementById("imageGlossary").value,
+      customPrompt: document.getElementById("imageCustomPrompt").value,
     }));
     assert(persisted.enabled === true, "options: enable refill failed");
     assert(persisted.provider === "local", "options: provider refill failed");
@@ -433,6 +496,10 @@ export async function run(scope) {
     assert(persisted.permissionVisible === true, "options: permission grant button should show when permission missing");
     assert(persisted.autoAdapt === false, "options: auto-adapt refill failed");
     assert(persisted.touchGesture === false, "options: touch gesture refill failed");
+    assert(persisted.inpaintEnabled === true, "options: inpainting toggle refill failed");
+    assert(persisted.inpaintModel === "gpt-image-2", "options: inpainting model refill failed");
+    assert(persisted.glossary === "Hello => 你好", "options: glossary refill failed");
+    assert(persisted.customPrompt === "Keep honorifics", "options: custom prompt refill failed");
     await assertImageTranslationOptionsVisible(page);
     await screenshotCheckpoint(page, "image-translation-options", { scenario: name });
     await page.evaluate(() => {
@@ -454,6 +521,11 @@ export async function run(scope) {
     await writeStorage(serviceWorker, "imageAutoAdapt", true);
     await writeStorage(serviceWorker, "imageAutoAdaptRules", []);
     await writeStorage(serviceWorker, "imageTouchGesture", true);
+    await writeStorage(serviceWorker, "imageInpaintEnabled", false);
+    await writeStorage(serviceWorker, "imageInpaintModel", "");
+    await writeStorage(serviceWorker, "imageInpaintTimeoutMs", 120000);
+    await writeStorage(serviceWorker, "imageGlossary", []);
+    await writeStorage(serviceWorker, "imageCustomPrompt", "");
     await resetMockRequestLog();
     await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1500);
@@ -1014,6 +1086,193 @@ export async function run(scope) {
     assert(dismissReload.banner === false, "dismissed host must not prompt again in the same session");
     assert(dismissReload.entry === false, "dismissed host must not become a manga site");
     console.log("[image-translation] 7c. auto-adapt detect / confirm / manage / dismiss ✓");
+
+    // ── 7d. P3: BYOK image-output inpainting + failure fallback ─────────
+    const p3ModelsDevData = {
+      openrouter: {
+        npm: "@ai-sdk/openai-compatible",
+        models: {
+          "openai/gpt-4o-mini": { modalities: { input: ["text", "image"], output: ["text"] } },
+          "google/gemini-2.5-flash-image": {
+            modalities: { input: ["text", "image"], output: ["text", "image"] },
+          },
+        },
+      },
+    };
+    for (let i = 0; i < 12; i += 1) p3ModelsDevData[`_pad_${i}`] = { models: {} };
+    await writeStorage(serviceWorker, "modelsdev:providers", {
+      data: p3ModelsDevData,
+      ts: Date.now(),
+    });
+    await writeStorage(serviceWorker, "imageTranslationProvider", "ai");
+    await writeStorage(serviceWorker, "imageInpaintEnabled", true);
+    await writeStorage(serviceWorker, "imageInpaintModel", "google/gemini-2.5-flash-image");
+    await writeStorage(serviceWorker, "imageGlossary", [{ from: "Hello", to: "你好" }]);
+    await writeStorage(serviceWorker, "imageCustomPrompt", "");
+    await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () => Boolean(document.getElementById("dualtran-image-entry-host")),
+      "entry host for inpainting"
+    );
+    await resetMockRequestLog();
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => {
+        const clone = document.querySelector("img.dualtran-img-translated");
+        return Boolean(clone && clone.naturalWidth === 480 && clone.naturalHeight === 320);
+      },
+      "inpainting clone appears",
+      null,
+      30000
+    );
+    await page.waitForTimeout(400);
+    let p3Log = await readMockRequestLog();
+    const inpaintRequests = p3Log.filter((entry) => String(entry.pathname).endsWith("/images/edits"));
+    assert(
+      inpaintRequests.length === 1,
+      `inpainting: expected 1 image-edits request, got ${inpaintRequests.length}`
+    );
+    const inpaintBody = String(inpaintRequests[0].body || "");
+    assert(
+      inpaintBody.includes("Chinese (Simplified)"),
+      "inpainting: prompt must name the target language"
+    );
+    assert(
+      inpaintBody.includes("Hello") && inpaintBody.includes("你好"),
+      "inpainting: prompt must carry the glossary entry"
+    );
+    assert(
+      visionRequests(p3Log).length === 0,
+      "inpainting: no text-vision request expected on success"
+    );
+
+    // Retranslate with the fail marker → mock 500 → automatic overlay fallback.
+    await writeStorage(serviceWorker, "imageCustomPrompt", "DT-INPAINT-FAIL");
+    await page.waitForTimeout(300);
+    const cloneSrcBeforeFallback = await page.evaluate(
+      () => document.querySelector("img.dualtran-img-translated")?.getAttribute("src") || ""
+    );
+    await hoverTestImage(page);
+    await clickToolsButton(page, "retranslate");
+    await waitForVisionRequestCount(1, "inpainting fallback vision request");
+    await waitForPageState(
+      page,
+      (before) => {
+        const clone = document.querySelector("img.dualtran-img-translated");
+        return Boolean(
+          clone &&
+            clone.naturalWidth === 480 &&
+            clone.getAttribute("src") &&
+            clone.getAttribute("src") !== before
+        );
+      },
+      "inpainting fallback replaces the clone with the overlay result",
+      cloneSrcBeforeFallback,
+      30000
+    );
+    p3Log = await readMockRequestLog();
+    assert(
+      p3Log.some(
+        (entry) =>
+          String(entry.pathname).endsWith("/images/edits") &&
+          String(entry.body || "").includes("DT-INPAINT-FAIL")
+      ),
+      "inpainting fallback: expected the failed image-edits request"
+    );
+    assert(
+      visionRequests(p3Log).length === 1,
+      "inpainting fallback: expected one vision overlay request"
+    );
+    await writeStorage(serviceWorker, "imageCustomPrompt", "");
+    await page.waitForTimeout(300);
+    console.log("[image-translation] 7d. BYOK inpainting + failure fallback to overlay ✓");
+
+    // ── 7e. P3: chapter export ZIP (document order, manifest, zero network)
+    await writeStorage(serviceWorker, "imageInpaintEnabled", false);
+    await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });
+    await waitForPageState(
+      page,
+      () => Boolean(document.getElementById("dualtran-image-entry-host")),
+      "entry host for chapter export"
+    );
+    await page.evaluate(() => {
+      const source = document.getElementById("test-image");
+      const extra = document.createElement("img");
+      extra.id = "export-image";
+      extra.width = 480;
+      extra.height = 320;
+      extra.src = source.src;
+      document.body.appendChild(extra);
+    });
+    await clickEntryButton(page);
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll("img.dualtran-img-translated").length >= 2,
+      "two translated clones before export",
+      null,
+      30000
+    );
+    await page.waitForTimeout(400);
+    const exportButtonState = await page.evaluate(() => {
+      const host = document.getElementById("dualtran-image-entry-host");
+      const btn = host?.shadowRoot?.getElementById("dualtran-image-entry-export-btn");
+      return {
+        exists: Boolean(btn),
+        disabled: btn ? btn.disabled : true,
+        title: btn?.getAttribute("title") || "",
+      };
+    });
+    assert(exportButtonState.exists, "export: entry export button missing");
+    assert(
+      exportButtonState.disabled === false && exportButtonState.title.length > 0,
+      "export: entry export button must be enabled after translation"
+    );
+    await resetMockRequestLog();
+    const downloadPromise = page.waitForEvent("download", { timeout: 15000 });
+    await page.evaluate(() => {
+      const host = document.getElementById("dualtran-image-entry-host");
+      host.shadowRoot.getElementById("dualtran-image-entry-export-btn").click();
+    });
+    const download = await downloadPromise;
+    const suggestedName = download.suggestedFilename();
+    assert(/\.zip$/.test(suggestedName), `export: expected a .zip download, got ${suggestedName}`);
+    const downloadPath = await download.path();
+    assert(Boolean(downloadPath), "export: download path missing");
+    const zipBytes = new Uint8Array(fs.readFileSync(downloadPath));
+    const zipEntries = readZipLocalEntries(zipBytes);
+    const zipNames = zipEntries.map((entry) => entry.name);
+    assert(
+      zipNames[0] === "001.png" &&
+        zipNames[1] === "002.png" &&
+        zipNames[2] === "manifest.json",
+      `export: unexpected zip entries ${zipNames.join(",")}`
+    );
+    const exportManifest = JSON.parse(new TextDecoder().decode(zipEntries[2].data));
+    assert(exportManifest.targetLanguage === "zh-CN", "export: manifest targetLanguage mismatch");
+    assert(
+      Array.isArray(exportManifest.images) && exportManifest.images.length === 2,
+      "export: manifest must list two images"
+    );
+    assert(
+      exportManifest.images[0].translatedFileName === "001.png" &&
+        exportManifest.images[1].translatedFileName === "002.png",
+      "export: manifest ordering mismatch"
+    );
+    assert(
+      zipEntries[0].data[0] === 0x89 &&
+        zipEntries[0].data[1] === 0x50 &&
+        zipEntries[0].data[2] === 0x4e &&
+        zipEntries[0].data[3] === 0x47,
+      "export: 001.png must be a valid PNG"
+    );
+    const exportRequests = await readMockRequestLog();
+    assert(
+      exportRequests.length === 0,
+      `export: must be zero-network, got ${exportRequests.length} requests`
+    );
+    console.log("[image-translation] 7e. chapter export ZIP (order, manifest, zero network) ✓");
 
     // ── 8. Disabling the master switch removes hosts & restores images ──
     await page.goto(FIXTURE_URL, { waitUntil: "domcontentloaded" });

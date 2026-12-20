@@ -115,6 +115,11 @@ const state = vi.hoisted(() => {
     imageTranslationProvider: "auto",
     imageAutoAdapt: true,
     imageAutoAdaptRules: [],
+    imageInpaintEnabled: false,
+    imageInpaintModel: "",
+    imageInpaintTimeoutMs: 120000,
+    imageGlossary: [],
+    imageCustomPrompt: "",
     imageTouchGesture: true,
   });
 
@@ -671,6 +676,14 @@ function createOptionsDom() {
     <input id="imageAutoAdapt" type="checkbox" />
     <p id="imageAutoAdaptedSitesEmpty"></p>
     <ul id="imageAutoAdaptedSitesList"></ul>
+    <input id="imageInpaintEnabled" type="checkbox" />
+    <input id="imageInpaintModel" type="text" />
+    <p id="imageInpaintStatus"></p>
+    <textarea id="imageGlossary"></textarea>
+    <textarea id="imageCustomPrompt"></textarea>
+    <button id="imagePromptSave"></button>
+    <span id="imagePromptStatus"></span>
+    <p id="imageExportEntryNote"></p>
   `;
 
   document.querySelectorAll("#aiProvider, #apiKeyOpenAI, #apiKeyOpenRouter, #apiKeyAnthropic, #apiKeyGoogleGemini, #apiKeyAzureOpenAI, #apiKeyDeepSeek, #apiKeyGrok").forEach((element) => {
@@ -2858,6 +2871,77 @@ describe("image / manga translation options (plan 152 P1)", () => {
     expect(document.getElementById("imageTranslationAiStatus").textContent).toBe(
       "Current AI: OpenAI / gpt-3.5 (does not support image input)"
     );
+  });
+
+  it("wires the P3 inpainting toggle/model/status and glossary/custom prompt controls", async () => {
+    await loadOptionsModule({
+      aiProvider: "",
+      imageInpaintEnabled: false,
+      imageInpaintModel: "",
+      imageGlossary: [],
+      imageCustomPrompt: "",
+    });
+    expect(document.getElementById("imageInpaintEnabled").checked).toBe(false);
+    expect(document.getElementById("imageInpaintModel").value).toBe("");
+    expect(document.getElementById("imageInpaintStatus").textContent).toBe(
+      "No AI provider is configured for image output."
+    );
+    expect(document.getElementById("imageGlossary").value).toBe("");
+    expect(document.getElementById("imageCustomPrompt").value).toBe("");
+    expect(document.getElementById("imageExportEntryNote")).not.toBeNull();
+
+    await loadOptionsModule(
+      {
+        aiProvider: "openai",
+        providerConfigs: { openai: { model: "gpt-4o" } },
+        imageGlossary: [{ from: "Luffy", to: "路飞" }],
+        imageCustomPrompt: "Keep honorifics",
+      },
+      {
+        modelsDevProviders: {
+          openai: {
+            models: {
+              "gpt-4o": { modalities: { input: ["text", "image"], output: ["text"] } },
+              "gpt-image-2": { modalities: { input: ["text", "image"], output: ["image"] } },
+            },
+          },
+        },
+        messageOverrides: {
+          imageInpaintStatusCurrent: "Image output model: $PROVIDER_NAME$ / $MODEL_NAME$",
+          imageInpaintStatusUnsupported: "does not support image output",
+          imageInpaintStatusSupported: "supports image output",
+        },
+      }
+    );
+    expect(document.getElementById("imageInpaintStatus").textContent).toBe(
+      "Image output model: OpenAI / gpt-4o (does not support image output)"
+    );
+    expect(document.getElementById("imageGlossary").value).toBe("Luffy => 路飞");
+    expect(document.getElementById("imageCustomPrompt").value).toBe("Keep honorifics");
+
+    const modelInput = document.getElementById("imageInpaintModel");
+    modelInput.value = "gpt-image-2";
+    modelInput.onchange({ target: modelInput });
+    expect(state.configValues.imageInpaintModel).toBe("gpt-image-2");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.getElementById("imageInpaintStatus").textContent).toBe(
+      "Image output model: OpenAI / gpt-image-2 (supports image output)"
+    );
+
+    const enabled = document.getElementById("imageInpaintEnabled");
+    enabled.checked = true;
+    enabled.onchange({ target: enabled });
+    expect(state.configValues.imageInpaintEnabled).toBe(true);
+
+    document.getElementById("imageGlossary").value = "Luffy => 路飞\nNami = 娜美\nbad line";
+    document.getElementById("imageCustomPrompt").value = "  Formal tone  ";
+    document.getElementById("imagePromptSave").onclick();
+    expect(state.configValues.imageGlossary).toEqual([
+      { from: "Luffy", to: "路飞" },
+      { from: "Nami", to: "娜美" },
+    ]);
+    expect(state.configValues.imageCustomPrompt).toBe("Formal tone");
+    expect(document.getElementById("imagePromptStatus").textContent).toBe("Saved");
   });
 
   it("opens the prefilled GitHub issue when requesting more sites", async () => {

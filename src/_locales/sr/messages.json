@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Није успело обновљавање слике са canvas-а.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Поново нацртај слике помоћу модела за излаз слика",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Користите сопствени модел за излаз слика да бисте поново генерисали слику са преведеним текстом уместо да поново цртате текстуалне блокове. Подразумевано искључено; слике се наплаћују од стране вашег AI провајдера.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Модел за излаз слика",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "ID модела који се користи за поновно цртање слике, на пример gemini-2.5-flash-image или gpt-image-2. Оставите празно да бисте користили тренутни AI модел.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Модел за излаз слика: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Ниједан AI провајдер није конфигурисан за излаз слика.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "подржава излаз слика",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "не подржава излаз слика; изаберите модел за излаз слика",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "подршка за излаз слика је непозната за овај модел",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Тренутни AI модел не подржава излаз слика. Омогућите модел са излазом слика или користите текстуални преклоп.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Поновно цртање слике није успело. Уместо тога се користи текстуални преклоп.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Поновно цртање слике је истекло. Уместо тога се користи текстуални преклоп.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Речник и прилагођена упутства",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Речник",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Један унос по реду: извор = превод. Уноси се шаљу уз сваки захтев за AI превођење слика како би називи и термини остали доследни.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Додатна упутства",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Додатна упутства која се додају уз сваки захтев за AI превођење слика (до 2000 знакова). Оставите празно за подразумевано понашање.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Сачувај",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Сачувано",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Извоз",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Да бисте извезли преведене слике на страници, кликните на дугме за преузимање поред дугмета за мангу. ZIP се креира локално без отпремања.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Извези преведене слике као ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Нема преведених слика за извоз",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Извезено $COUNT$ преведених слика",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Извезено је $EXPORTED$ од $TOTAL$ преведених слика (достигнуто ограничење величине)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

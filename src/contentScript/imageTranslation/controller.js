@@ -18,6 +18,7 @@ import { DEFAULT_IMAGE_TRANSLATION_OPTIONS, isImageToolsBlockedHost, normalizeSi
 import { filterLocalOcrBlocks, ocrLinesToBlocks } from "../../core/imageTranslation/blocks.js";
 import {
   LEGACY_MODEL_KEYS,
+  checkImageOutputSupport,
   checkVisionSupport,
   isLocalOcrTextSupported,
   resolveImageTranslationProvider,
@@ -40,8 +41,10 @@ import {
 import {
   applyTranslatedTarget,
   replaceTranslatedTargetUrl,
+  renderInpaintedImageFromBase64,
   restoreTranslatedImage,
 } from "./renderDom.js";
+import { buildChapterExport } from "../../core/imageTranslation/exportChapter.js";
 import { createImageTools } from "./imageTools.js";
 import { createImageEntryButton } from "./entryButton.js";
 import { createImageStatusLayer } from "./statusPill.js";
@@ -73,6 +76,10 @@ export const IMAGE_ERROR_KEYS = Object.freeze({
   no_target_language: "alertSpecifyTargetLanguage",
   no_canvas_source: "imageErrorNoCanvasSource",
   canvas_reconstruct_failed: "imageErrorCanvasReconstruct",
+  no_image_output: "imageErrorNoImageOutput",
+  inpaint_failed: "imageErrorInpaintFailed",
+  inpaint_timeout: "imageErrorInpaintTimeout",
+  inpaint_invalid: "imageErrorInpaintFailed",
 });
 
 const PENDING_STATUSES = new Set(["queued", "reading", "recognizing", "translating"]);
@@ -111,9 +118,17 @@ export function createImageTranslationController(deps = {}) {
     readLocalImage = async () => ({ ok: false, error: "fetch_failed" }),
     getProvidersData = async () => null,
     translateVision = async () => ({ blocks: [] }),
+    inpaintImage = async () => {
+      const error = new Error("inpaint_failed");
+      error.code = "inpaint_failed";
+      throw error;
+    },
     recognizeLocal = async () => ({ ok: false, error: "ocr_unavailable" }),
     translateTexts = async () => [],
     renderImage = async () => ({ ok: false, error: "render_failed" }),
+    renderInpaintedImage = renderInpaintedImageFromBase64,
+    readTranslatedBytes = async () => ({ ok: false, error: "fetch_failed" }),
+    downloadFile = null,
     openOptions = () => {},
     showToast = () => {},
     AbortControllerImpl = typeof AbortController !== "undefined" ? AbortController : null,
@@ -155,6 +170,7 @@ export function createImageTranslationController(deps = {}) {
   let autoAdaptTimer = null;
   let autoAdaptLoadListener = null;
   let autoAdaptRetryPromise = null;
+  let inpaintNoticeShown = false;
 
   function isEnabled() {
     return config.get("imageTranslationEnabled") === true;
@@ -192,7 +208,23 @@ export function createImageTranslationController(deps = {}) {
     state.status = status;
     Object.assign(state, extra);
     if (tools) tools.refresh(img);
+    updateEntryButtonState();
     return state;
+  }
+
+  function countTranslatedImages() {
+    let count = 0;
+    for (const img of tracked) {
+      const state = stateMap.get(img);
+      if (state && state.status === "translated" && state.imageState) count += 1;
+    }
+    return count;
+  }
+
+  function notifyInpaintUnavailable() {
+    if (inpaintNoticeShown) return;
+    inpaintNoticeShown = true;
+    showToast(t("imageErrorNoImageOutput"));
   }
 
   function refreshTools(img) {
@@ -227,7 +259,13 @@ export function createImageTranslationController(deps = {}) {
       providersData,
     });
     const vision = checkVisionSupport({ providerId, model, providersData });
-    return { engine, providerId, model, vision, providersData };
+    const inpaintModel = String(config.get("imageInpaintModel") || "").trim() || model;
+    const imageOutput = checkImageOutputSupport({
+      providerId,
+      model: inpaintModel,
+      providersData,
+    });
+    return { engine, providerId, model, vision, providersData, inpaintModel, imageOutput };
   }
 
   async function loadUrlBytes(srcUrl) {
@@ -321,10 +359,14 @@ export function createImageTranslationController(deps = {}) {
     return "";
   }
 
-  async function renderAndApply(img, { base64, mediaType, blocks }) {
+  async function renderAndApply(img, { base64, mediaType, blocks, kind }) {
     let rendered;
     try {
-      rendered = await renderImage({ base64, mediaType, blocks });
+      if (kind === "inpaint") {
+        rendered = await renderInpaintedImage({ base64, mediaType });
+      } else {
+        rendered = await renderImage({ base64, mediaType, blocks });
+      }
     } catch (_) {
       rendered = { ok: false, error: "render_failed" };
     }
@@ -407,7 +449,15 @@ export function createImageTranslationController(deps = {}) {
       }
     }
 
-    const cacheKey = `${srcUrl}|${targetLanguage}|${engine}|${engine === "ai" ? ctx.model : "local"}`;
+    const wantInpaint = engine === "ai" && config.get("imageInpaintEnabled") === true;
+    const canInpaint = wantInpaint && ctx.imageOutput && ctx.imageOutput.supported === true;
+    if (wantInpaint && !canInpaint) {
+      state.inpaintFallback = "no_image_output";
+      notifyInpaintUnavailable();
+    }
+
+    const inpaintTag = canInpaint ? `|inpaint:${ctx.inpaintModel}` : "";
+    const cacheKey = `${srcUrl}|${targetLanguage}|${engine}|${engine === "ai" ? ctx.model : "local"}${inpaintTag}`;
     state.cacheKey = cacheKey;
 
     if (!force && cache.has(cacheKey)) {
@@ -417,7 +467,12 @@ export function createImageTranslationController(deps = {}) {
       const applied = await renderAndApply(img, entry);
       if (state.aborted || stateMap.get(img) !== state) return;
       if (applied) {
-        setStatus(img, "translated", { blocks: entry.blocks, errorCode: null, errorMessage: null });
+        setStatus(img, "translated", {
+          blocks: entry.blocks || [],
+          mode: entry.kind === "inpaint" ? "inpaint" : "overlay",
+          errorCode: null,
+          errorMessage: null,
+        });
         if (statusLayer) statusLayer.hide(img);
         refreshTools(img);
         return;
@@ -472,6 +527,7 @@ export function createImageTranslationController(deps = {}) {
       }
 
       const providerModelKey = engine === "ai" ? `${ctx.providerId}/${ctx.model}` : "local";
+      const cacheModelKey = canInpaint ? `${ctx.providerId}/${ctx.inpaintModel}` : providerModelKey;
       let persistentKey = "";
       if (cacheStore && typeof bytes.base64 === "string" && bytes.base64) {
         try {
@@ -480,7 +536,8 @@ export function createImageTranslationController(deps = {}) {
             contentHash,
             targetLanguage,
             engine,
-            model: providerModelKey,
+            model: cacheModelKey,
+            mode: canInpaint ? "inpaint" : "",
           });
         } catch (_) {
           persistentKey = "";
@@ -494,18 +551,32 @@ export function createImageTranslationController(deps = {}) {
           cached = null;
         }
         if (isStale()) return;
+        const cachedIsInpaint = Boolean(cached && cached.kind === "inpaint");
+        const cachedIsOverlay = Boolean(
+          cached &&
+            !cachedIsInpaint &&
+            Array.isArray(cached.blocks) &&
+            cached.blocks.length > 0
+        );
         if (
           cached &&
-          Array.isArray(cached.blocks) &&
-          cached.blocks.length > 0 &&
           typeof cached.base64 === "string" &&
-          cached.base64
+          cached.base64 &&
+          (cachedIsInpaint || cachedIsOverlay)
         ) {
-          const entry = {
-            blocks: cached.blocks,
-            base64: cached.base64,
-            mediaType: cached.mediaType || bytes.mediaType,
-          };
+          const entry = cachedIsInpaint
+            ? {
+                kind: "inpaint",
+                blocks: [],
+                base64: cached.base64,
+                mediaType: cached.mediaType || "image/png",
+              }
+            : {
+                kind: "overlay",
+                blocks: cached.blocks,
+                base64: cached.base64,
+                mediaType: cached.mediaType || bytes.mediaType,
+              };
           cache.set(cacheKey, entry);
           setStatus(img, "translating");
           showStatus(img, "translating");
@@ -514,6 +585,7 @@ export function createImageTranslationController(deps = {}) {
           if (applied) {
             setStatus(img, "translated", {
               blocks: entry.blocks,
+              mode: entry.kind,
               errorCode: null,
               errorMessage: null,
               abort: null,
@@ -528,19 +600,53 @@ export function createImageTranslationController(deps = {}) {
         }
       }
 
-      let blocks;
+      let blocks = [];
+      let inpaintResult = null;
       if (engine === "ai") {
-        setStatus(img, "translating");
-        showStatus(img, "translating");
-        const result = await translateVision({
-          base64: bytes.base64,
-          mediaType: bytes.mediaType,
-          signal: controller ? controller.signal : undefined,
-        });
-        if (isStale()) return;
-        blocks = normalizeVisionResult(result);
-        if (!Array.isArray(blocks) || blocks.length === 0) {
-          throw createImageTranslationError("vision_parse_failed");
+        if (canInpaint) {
+          setStatus(img, "translating");
+          showStatus(img, "translating");
+          try {
+            const generated = await inpaintImage({
+              base64: bytes.base64,
+              mediaType: bytes.mediaType,
+              model: ctx.inpaintModel,
+              signal: controller ? controller.signal : undefined,
+            });
+            if (isStale()) return;
+            if (!generated || typeof generated.base64 !== "string" || !generated.base64) {
+              throw createImageTranslationError("inpaint_invalid");
+            }
+            inpaintResult = {
+              kind: "inpaint",
+              blocks: [],
+              base64: generated.base64,
+              mediaType: generated.mediaType || "image/png",
+            };
+            state.inpaintError = null;
+          } catch (error) {
+            if (isStale()) return;
+            const code = (error && error.code) || "inpaint_failed";
+            state.inpaintError = code;
+            state.inpaintFallback = "request_failed";
+            const described = describeImageError(createImageTranslationError(code), t);
+            showToast(described.text);
+            inpaintResult = null;
+          }
+        }
+        if (!inpaintResult) {
+          setStatus(img, "translating");
+          showStatus(img, "translating");
+          const result = await translateVision({
+            base64: bytes.base64,
+            mediaType: bytes.mediaType,
+            signal: controller ? controller.signal : undefined,
+          });
+          if (isStale()) return;
+          blocks = normalizeVisionResult(result);
+          if (!Array.isArray(blocks) || blocks.length === 0) {
+            throw createImageTranslationError("vision_parse_failed");
+          }
         }
       } else {
         setStatus(img, "recognizing");
@@ -580,17 +686,25 @@ export function createImageTranslationController(deps = {}) {
       }
 
       if (isStale()) return;
-      const cacheEntry = { blocks, base64: bytes.base64, mediaType: bytes.mediaType };
+      const cacheEntry =
+        inpaintResult || {
+          kind: "overlay",
+          blocks,
+          base64: bytes.base64,
+          mediaType: bytes.mediaType,
+        };
       cache.set(cacheKey, cacheEntry);
+      const outputBlocks = cacheEntry.kind === "inpaint" ? [] : blocks;
       if (persistentKey && cacheStore) {
         try {
           await cacheStore.set(persistentKey, {
-            blocks,
-            base64: bytes.base64,
-            mediaType: bytes.mediaType,
+            kind: cacheEntry.kind,
+            blocks: outputBlocks,
+            base64: cacheEntry.base64,
+            mediaType: cacheEntry.mediaType,
             targetLanguage,
             engine,
-            model: providerModelKey,
+            model: cacheModelKey,
             createdAt: now(),
             lastUsedAt: now(),
           });
@@ -602,7 +716,13 @@ export function createImageTranslationController(deps = {}) {
       const applied = await renderAndApply(img, cacheEntry);
       if (isStale()) return;
       if (!applied) throw createImageTranslationError("render_failed");
-      setStatus(img, "translated", { blocks, errorCode: null, errorMessage: null, abort: null });
+      setStatus(img, "translated", {
+        blocks: outputBlocks,
+        mode: cacheEntry.kind,
+        errorCode: null,
+        errorMessage: null,
+        abort: null,
+      });
       if (statusLayer) statusLayer.hide(img);
       refreshTools(img);
     } catch (error) {
@@ -633,10 +753,150 @@ export function createImageTranslationController(deps = {}) {
     state.errorMessage = null;
     if (statusLayer) statusLayer.hide(img);
     refreshTools(img);
+    updateEntryButtonState();
   }
 
   function retranslateImage(img) {
     return translateImage(img, { force: true });
+  }
+
+  // ── Chapter export (plan 152 P3) ─────────────────────────────────────────
+
+  function collectTranslatedInDocumentOrder() {
+    const items = [];
+    for (const img of Array.from(tracked)) {
+      const state = stateMap.get(img);
+      if (!state || state.status !== "translated") continue;
+      if (!state.imageState || !state.imageState.blobUrl) continue;
+      items.push({ img, state });
+    }
+    items.sort((a, b) => {
+      if (a.img === b.img) return 0;
+      try {
+        const position = a.img.compareDocumentPosition(b.img);
+        if (position & 4) return -1; // b follows a
+        if (position & 2) return 1; // b precedes a
+      } catch (_) {
+        /* ignore */
+      }
+      return 0;
+    });
+    return items;
+  }
+
+  async function exportTranslatedImages() {
+    const targetLanguage = String(config.get("targetLanguage") || "");
+    const translated = collectTranslatedInDocumentOrder();
+    const skipped = [];
+    for (const img of Array.from(tracked)) {
+      const state = stateMap.get(img);
+      if (!state || state.status === "translated") continue;
+      skipped.push({
+        sourceUrl: state.srcUrl || "",
+        status: state.status || "skipped",
+        error: state.errorCode || null,
+      });
+    }
+    if (translated.length === 0) {
+      showToast(t("imageExportNone"));
+      return { ok: false, reason: "empty", fileName: "", count: 0, skipped: [] };
+    }
+    const images = [];
+    for (const { img, state } of translated) {
+      let read = null;
+      try {
+        read = await readTranslatedBytes({
+          url: state.imageState.blobUrl,
+          img,
+          state,
+        });
+      } catch (_) {
+        read = null;
+      }
+      if (!read || read.ok !== true || typeof read.base64 !== "string" || !read.base64) {
+        skipped.push({
+          sourceUrl: state.srcUrl || "",
+          status: "export_failed",
+          error: (read && read.error) || "fetch_failed",
+        });
+        continue;
+      }
+      let data = null;
+      try {
+        data = base64ToBytes(read.base64);
+      } catch (_) {
+        data = null;
+      }
+      if (!data || data.length === 0) {
+        skipped.push({
+          sourceUrl: state.srcUrl || "",
+          status: "export_failed",
+          error: "invalid_base64",
+        });
+        continue;
+      }
+      images.push({
+        sourceUrl: state.srcUrl || "",
+        mediaType: read.mediaType || (state.imageState && state.imageState.mediaType) || "image/png",
+        data,
+        mode: state.mode || "overlay",
+      });
+    }
+    if (images.length === 0) {
+      showToast(t("imageExportNone"));
+      return { ok: false, reason: "empty", fileName: "", count: 0, skipped };
+    }
+    const exported = buildChapterExport({
+      title: (document && document.title) || "",
+      host: hostname,
+      pageUrl,
+      targetLanguage,
+      date: new Date(now()),
+      images,
+      skipped,
+    });
+    let blob = null;
+    try {
+      if (typeof Blob !== "undefined") {
+        blob = new Blob([exported.zipBytes], { type: "application/zip" });
+      }
+    } catch (_) {
+      blob = null;
+    }
+    if (typeof downloadFile === "function") {
+      await downloadFile({
+        fileName: exported.fileName,
+        blob,
+        zipBytes: exported.zipBytes,
+        manifest: exported.manifest,
+      });
+    } else if (URLImpl && typeof URLImpl.createObjectURL === "function" && document) {
+      try {
+        const url = URLImpl.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = exported.fileName;
+        anchor.style.display = "none";
+        (document.body || document.documentElement).appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        if (typeof URLImpl.revokeObjectURL === "function") URLImpl.revokeObjectURL(url);
+      } catch (_) {
+        /* download failure must not throw out of export */
+      }
+    }
+    if (exported.truncated) {
+      showToast(t("imageExportPartial", [String(exported.exportedCount), String(images.length)]));
+    } else {
+      showToast(t("imageExportDone", [String(exported.exportedCount)]));
+    }
+    return {
+      ok: true,
+      fileName: exported.fileName,
+      count: exported.exportedCount,
+      skipped: exported.manifest.skipped,
+      partial: exported.truncated,
+    };
   }
 
   // ── Page-level manga mode ────────────────────────────────────────────────
@@ -717,7 +977,11 @@ export function createImageTranslationController(deps = {}) {
 
   function updateEntryButtonState() {
     if (!entryButton) return;
-    entryButton.setState(pageState, { done: pageDone, total: pageTotal });
+    entryButton.setState(pageState, {
+      done: pageDone,
+      total: pageTotal,
+      translatedCount: countTranslatedImages(),
+    });
     entryButton.refresh();
   }
 
@@ -1180,6 +1444,9 @@ export function createImageTranslationController(deps = {}) {
         if (pageState === PAGE_STATES.original) translatePageImages();
         else restorePageImages();
       },
+      onExport: () => {
+        exportTranslatedImages().catch(() => {});
+      },
     });
     touchGesture = createTouchGesture({
       document,
@@ -1270,6 +1537,8 @@ export function createImageTranslationController(deps = {}) {
     retranslateImage,
     translatePageImages,
     restorePageImages,
+    exportTranslatedImages,
+    getTranslatedCount: () => countTranslatedImages(),
     handleRuntimeCommand,
     handleHoverElements,
     getState,

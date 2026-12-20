@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "A vászonkép újbóli felépítése nem sikerült.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Képek újrarajzolása képkimeneti modellel",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Saját képkimeneti modell használatával generálja újra a képet lefordított szöveggel a szövegblokkok újrarajzolása helyett. Alapértelmezés szerint kikapcsolva; a képek költségét az AI-szolgáltatója számlázza.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Képkimeneti modell",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "A kép újrarajzolásához használt modell azonosítója, például gemini-2.5-flash-image vagy gpt-image-2. Hagyja üresen az aktuális AI-modell használatához.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Képkimeneti modell: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Nincs beállítva AI-szolgáltató a képkimenethez.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "támogatja a képkimenetet",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "nem támogatja a képkimenetet; válasszon képkimeneti modellt",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "a képkimenet támogatása ismeretlen ennél a modellnél",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Az aktuális AI-modell nem támogatja a képkimenetet. Engedélyezzen egy képkimenetet támogató modellt, vagy használjon szövegátfedést.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "A kép újrarajzolása sikertelen. Helyette szövegátfedés lesz használva.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "A kép újrarajzolása időtúllépés miatt megszakadt. Helyette szövegátfedés lesz használva.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Szójegyzék és egyéni utasítások",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Szójegyzék",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Soronként egy bejegyzés: forrás = fordítás. A bejegyzések minden AI-képes fordítási kéréshez hozzáadódnak, hogy a nevek és kifejezések egységesek maradjanak.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "További utasítások",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Minden AI-képes fordítási kéréshez hozzáfűzött további utasítások (legfeljebb 2000 karakter). Hagyja üresen az alapértelmezett működéshez.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Mentés",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Mentve",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Exportálás",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "A lefordított képek oldalon történő exportálásához kattintson a manga bejegyzés gombja melletti letöltés gombra. A ZIP helyben készül el, feltöltés nélkül.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Lefordított képek exportálása ZIP-fájlként",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Nincs exportálható lefordított kép",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "$COUNT$ lefordított kép exportálva",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "A lefordított képek közül $EXPORTED$ / $TOTAL$ exportálva (elérte a méretkorlátot)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Ekki tókst að endurgera canvas-myndina.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Endurteikna myndir með myndúttakslíkani",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Notaðu þitt eigið myndúttakslíkan til að endurnýja myndina með þýddum texta í stað þess að endurteikna textablokkir. Slökkt sjálfgefið; myndir eru rukkaðar af AI-veitanda þínum.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Myndúttakslíkan",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Líkanaauðkenni sem notað er við endurteikningu mynda, til dæmis gemini-2.5-flash-image eða gpt-image-2. Skildu eftir autt til að nota núverandi AI-líkan.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Myndúttakslíkan: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Enginn AI-veitandi er stilltur fyrir myndúttak.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "styður myndúttak",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "styður ekki myndúttak; veldu myndúttakslíkan",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "myndúttaksstuðningur óþekktur fyrir þetta líkan",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Núverandi AI-líkan styður ekki myndúttak. Virkjaðu líkan með myndúttaki eða notaðu textahulu.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Endurteikning myndar mistókst. Nota textahulu í staðinn.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Endurteikning myndar rann út á tíma. Nota textahulu í staðinn.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Orðasafn og sérsniðnar leiðbeiningar",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Orðasafn",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Ein færsla í hverri línu: uppruni = þýðing. Færslur eru sendar með hverri beiðni um AI-þýðingu mynda svo nöfn og hugtök haldist samkvæm.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Viðbótarleiðbeiningar",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Viðbótarleiðbeiningar bætt við hverja beiðni um AI-þýðingu mynda (allt að 2000 stafir). Láttu autt fyrir sjálfgefna hegðun.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Vista",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Vistað",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Flytja út",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Til að flytja út þýddar myndir á síðu skaltu smella á niðurhalshnappinn við hlið manga-færsluhnappsins. ZIP-skráin er búin til á tækinu án upphleðslu.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Flytja út þýddar myndir sem ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Engar þýddar myndir til að flytja út",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Flutti út $COUNT$ þýddar myndir",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Flutti út $EXPORTED$ af $TOTAL$ þýddum myndum (stærðartak náð)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

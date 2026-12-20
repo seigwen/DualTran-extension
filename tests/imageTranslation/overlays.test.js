@@ -41,6 +41,33 @@ describe("image entry button (manga sites)", () => {
     entry.destroy();
     expect(document.getElementById("dualtran-image-entry-host")).toBeNull();
   });
+
+  it("renders the chapter export button disabled until translated images exist", () => {
+    const onToggle = vi.fn();
+    const onExport = vi.fn();
+    const t = (key, subs) => (subs ? `${key}:${subs.join("/")}` : key);
+    const entry = createImageEntryButton({ document, t, onToggle, onExport });
+    entry.show();
+    const exportButton = entry.getExportButton();
+    expect(exportButton).not.toBeNull();
+    expect(exportButton.id).toBe("dualtran-image-entry-export-btn");
+    expect(exportButton.disabled).toBe(true);
+    expect(exportButton.getAttribute("title")).toBe("imageExportNone");
+
+    entry.setState("translated", { done: 2, total: 2, translatedCount: 2 });
+    entry.refresh();
+    expect(exportButton.disabled).toBe(false);
+    expect(exportButton.getAttribute("title")).toBe("imageExportChapter");
+    exportButton.click();
+    expect(onExport).toHaveBeenCalledTimes(1);
+    expect(onToggle).not.toHaveBeenCalled();
+
+    entry.setState("original", { translatedCount: 0 });
+    entry.refresh();
+    expect(exportButton.disabled).toBe(true);
+    entry.destroy();
+    expect(document.getElementById("dualtran-image-entry-host")).toBeNull();
+  });
 });
 
 describe("per-image status pill", () => {

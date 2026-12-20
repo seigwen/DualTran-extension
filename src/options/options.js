@@ -444,12 +444,19 @@ import {
 } from "../core/imageTranslation/sites.js";
 import {
   addImageToolsBlockedSite,
+  formatImageGlossaryText,
+  normalizeImageCustomPrompt,
   normalizeImageToolsBlockedSites,
   normalizeImageToolsDelayTime,
   normalizeImageTranslationProvider,
+  parseImageGlossaryText,
   removeImageToolsBlockedSite,
 } from "../core/imageTranslation/options.js";
-import { LEGACY_MODEL_KEYS, checkVisionSupport } from "../core/imageTranslation/provider.js";
+import {
+  LEGACY_MODEL_KEYS,
+  checkImageOutputSupport,
+  checkVisionSupport,
+} from "../core/imageTranslation/provider.js";
 import {
   normalizeAutoAdaptRules,
   removeAutoAdaptRule,
@@ -3525,6 +3532,7 @@ twpConfig.onReady(function () {
       "imageHoverTranslate",
       "imageAutoAdapt",
       "imageTouchGesture",
+      "imageInpaintEnabled",
     ];
     const permissionStatus = $("#imagePermissionStatus");
     const permissionGrantBtn = $("#imagePermissionGrant");
@@ -3582,6 +3590,7 @@ twpConfig.onReady(function () {
           // Click gesture: request the optional host permission immediately.
           requestImageHostPermission();
         }
+        if (key === "imageInpaintEnabled") updateInpaintStatus();
       };
     }
     updatePermissionStatus();
@@ -3726,11 +3735,88 @@ twpConfig.onReady(function () {
           changes.providerConfigs
         ) {
           updateAiStatus();
+          updateInpaintStatus();
         }
       });
     } catch (_) {
       /* ignore */
     }
+
+    // ── P3: inpainting model + status row ─────────────────────────────
+    const inpaintModelInput = $("#imageInpaintModel");
+    const inpaintStatus = $("#imageInpaintStatus");
+    inpaintModelInput.value = String(twpConfig.get("imageInpaintModel") || "");
+
+    function renderInpaintStatus(providersData) {
+      const { providerId, model: currentModel } = currentAiSelection();
+      if (!providerId) {
+        inpaintStatus.textContent = i18nOrDefault(
+          "imageInpaintStatusNotConfigured",
+          "No AI provider is configured for image output."
+        );
+        return;
+      }
+      const override = String(twpConfig.get("imageInpaintModel") || "").trim();
+      const model = override || currentModel;
+      const providerName = resolveProviderDisplayName(providerId);
+      const base = i18nOrDefault(
+        "imageInpaintStatusCurrent",
+        "Image output model: $PROVIDER_NAME$ / $MODEL_NAME$",
+        [providerName, model || "-"]
+      );
+      const support = checkImageOutputSupport({ providerId, model, providersData });
+      let suffix;
+      if (support.known && support.supported) {
+        suffix = i18nOrDefault("imageInpaintStatusSupported", "supports image output");
+      } else if (support.known && !support.supported) {
+        suffix = i18nOrDefault(
+          "imageInpaintStatusUnsupported",
+          "does not support image output; select an image output model"
+        );
+      } else {
+        suffix = i18nOrDefault(
+          "imageInpaintStatusUnknown",
+          "image output support unknown for this model"
+        );
+      }
+      inpaintStatus.textContent = `${base} (${suffix})`;
+    }
+
+    function updateInpaintStatus() {
+      try {
+        chrome.storage.local.get("modelsdev:providers", (cache) => {
+          const entry = cache && cache["modelsdev:providers"];
+          renderInpaintStatus((entry && entry.data) || null);
+        });
+      } catch (_) {
+        renderInpaintStatus(null);
+      }
+    }
+
+    inpaintModelInput.onchange = (event) => {
+      const value = String(event.target.value || "").trim();
+      event.target.value = value;
+      twpConfig.set("imageInpaintModel", value);
+      updateInpaintStatus();
+    };
+    renderInpaintStatus(null);
+    updateInpaintStatus();
+
+    // ── P3: glossary + custom prompt ───────────────────────────────────
+    const glossaryInput = $("#imageGlossary");
+    const customPromptInput = $("#imageCustomPrompt");
+    const promptStatus = $("#imagePromptStatus");
+    glossaryInput.value = formatImageGlossaryText(twpConfig.get("imageGlossary"));
+    customPromptInput.value = String(twpConfig.get("imageCustomPrompt") || "");
+    $("#imagePromptSave").onclick = () => {
+      const glossary = parseImageGlossaryText(glossaryInput.value);
+      const customPrompt = normalizeImageCustomPrompt(customPromptInput.value);
+      glossaryInput.value = formatImageGlossaryText(glossary);
+      customPromptInput.value = customPrompt;
+      twpConfig.set("imageGlossary", glossary);
+      twpConfig.set("imageCustomPrompt", customPrompt);
+      promptStatus.textContent = i18nOrDefault("imagePromptSaved", "Saved");
+    };
 
     // ── supported sites table ─────────────────────────────────────────
     const supportedSitesBody = $("#imageSupportedSitesBody");

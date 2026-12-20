@@ -115,6 +115,11 @@ const expectedConfigKeys = [
   "imageAutoAdapt",
   "imageAutoAdaptRules",
   "imageTouchGesture",
+  "imageInpaintEnabled",
+  "imageInpaintModel",
+  "imageInpaintTimeoutMs",
+  "imageGlossary",
+  "imageCustomPrompt",
 ];
 
 const mockState = vi.hoisted(() => ({

@@ -54,6 +54,8 @@ import {
   resolveTranslateSelectedMenuClickFromStorage,
 } from "../background/menuClickHelpers.js";
 import { createImageFetchHandler } from "../background/imageFetch.js";
+import { createImageInpaintHandler } from "../background/imageInpaint.js";
+import { generateAiImage } from "../background/aiProxy.js";
 import {
   createImageCacheHandler,
   createImageCacheStore,
@@ -374,11 +376,16 @@ const handleImageCacheRequest = createImageCacheHandler({
   store: createImageCacheStore(),
 });
 
+const handleImageInpaintRequest = createImageInpaintHandler({
+  generateImage: (payload) => generateAiImage(payload),
+});
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (!request || typeof request !== "object") return false;
   const isImageAction =
     request.action === "imageFetch" ||
     request.action === "imageOcrRecognize" ||
+    request.action === "imageInpaint" ||
     request.action === "imageCacheGet" ||
     request.action === "imageCacheSet" ||
     request.action === "imageCacheClear" ||
@@ -391,7 +398,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       ? handleImageFetchRequest
       : request.action === "imageOcrRecognize"
         ? handleImageOcrRecognizeRequest
-        : handleImageCacheRequest;
+        : request.action === "imageInpaint"
+          ? handleImageInpaintRequest
+          : handleImageCacheRequest;
   Promise.resolve(handler(request))
     .then((result) => sendResponse(result || { ok: false, error: "failed" }))
     .catch(() => sendResponse({ ok: false, error: "failed" }));

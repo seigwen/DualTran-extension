@@ -6,15 +6,17 @@
  * clicking again restores all originals.
  */
 
-export function createImageEntryButton({ document, t, onToggle }) {
+export function createImageEntryButton({ document, t, onToggle, onExport }) {
   let host = null;
   let shadow = null;
   let button = null;
   let glyph = null;
   let progress = null;
+  let exportButton = null;
   let state = "original";
   let done = 0;
   let total = 0;
+  let translatedCount = 0;
   let visible = false;
 
   function ensure() {
@@ -65,6 +67,34 @@ export function createImageEntryButton({ document, t, onToggle }) {
       onToggle();
     });
     shadow.appendChild(button);
+    exportButton = doc.createElement("button");
+    exportButton.id = "dualtran-image-entry-export-btn";
+    exportButton.type = "button";
+    exportButton.setAttribute("data-dualtran-image-entry-export", "1");
+    exportButton.style.cssText = [
+      "all: initial",
+      "display: block",
+      "width: 40px",
+      "height: 40px",
+      "margin-top: 8px",
+      "border-radius: 999px",
+      "background: #f3f4f6",
+      "color: #1f2937",
+      "box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18)",
+      "cursor: pointer",
+      "user-select: none",
+      "font-size: 18px",
+      "line-height: 40px",
+      "text-align: center",
+    ].join(";");
+    exportButton.textContent = "\u2913";
+    exportButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (exportButton.disabled) return;
+      if (typeof onExport === "function") onExport();
+    });
+    shadow.appendChild(exportButton);
     const root = doc.documentElement || doc.body;
     if (root) root.appendChild(host);
   }
@@ -88,6 +118,15 @@ export function createImageEntryButton({ document, t, onToggle }) {
     }
     button.setAttribute("aria-label", label);
     button.setAttribute("title", label);
+    if (exportButton) {
+      const canExport = translatedCount > 0;
+      const exportLabel = canExport ? t("imageExportChapter") : t("imageExportNone");
+      exportButton.disabled = !canExport;
+      exportButton.setAttribute("aria-label", exportLabel);
+      exportButton.setAttribute("title", exportLabel);
+      exportButton.style.opacity = canExport ? "1" : "0.5";
+      exportButton.style.cursor = canExport ? "pointer" : "default";
+    }
     host.style.display = visible ? "" : "none";
   }
 
@@ -95,6 +134,7 @@ export function createImageEntryButton({ document, t, onToggle }) {
     state = next === "translating" || next === "translated" ? next : "original";
     if (typeof details.done === "number") done = details.done;
     if (typeof details.total === "number") total = details.total;
+    if (typeof details.translatedCount === "number") translatedCount = details.translatedCount;
     if (state !== "translating") {
       done = state === "translated" ? total : 0;
     }
@@ -119,6 +159,7 @@ export function createImageEntryButton({ document, t, onToggle }) {
     button = null;
     glyph = null;
     progress = null;
+    exportButton = null;
   }
 
   function refresh() {
@@ -134,6 +175,7 @@ export function createImageEntryButton({ document, t, onToggle }) {
     getState: () => state,
     getHost: () => host,
     getButton: () => button,
+    getExportButton: () => exportButton,
     isVisible: () => Boolean(visible && host && host.style.display !== "none"),
   };
 }

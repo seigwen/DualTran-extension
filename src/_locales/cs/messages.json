@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Obrázek plátna se nepodařilo znovu sestavit.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Překreslovat obrázky pomocí modelu pro výstup obrázků",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Použijte vlastní model pro výstup obrázků k opětovnému vygenerování obrázku s přeloženým textem namísto překreslování textových bloků. Ve výchozím nastavení vypnuto; obrázky se účtují u vašeho poskytovatele AI.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Model pro výstup obrázků",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "ID modelu použitého pro překreslení obrázku, například gemini-2.5-flash-image nebo gpt-image-2. Ponechte prázdné pro použití aktuálního modelu AI.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Model pro výstup obrázků: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Pro výstup obrázků není nakonfigurován žádný poskytovatel AI.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "podporuje výstup obrázků",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "nepodporuje výstup obrázků; vyberte model pro výstup obrázků",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "podpora výstupu obrázků u tohoto modelu není známa",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Aktuální model AI nepodporuje výstup obrázků. Povolte model s výstupem obrázků nebo použijte textové překrytí.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Překreslení obrázku se nezdařilo. Místo toho se použije textové překrytí.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Překreslení obrázku vypršelo. Místo toho se použije textové překrytí.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Glosář a vlastní pokyny",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Glosář",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Jeden záznam na řádek: zdroj = překlad. Záznamy se odesílají s každým požadavkem na překlad obrázku pomocí AI, aby názvy a termíny zůstaly konzistentní.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Dodatečné pokyny",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Dodatečné pokyny připojené ke každému požadavku na překlad obrázku pomocí AI (až 2000 znaků). Ponechte prázdné pro výchozí chování.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Uložit",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Uloženo",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Export",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Chcete-li na stránce exportovat přeložené obrázky, klikněte na tlačítko stahování vedle tlačítka záznamu mangy. ZIP se vytvoří lokálně bez nahrávání.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Exportovat přeložené obrázky jako ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Žádné přeložené obrázky k exportu",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Exportováno $COUNT$ přeložených obrázků",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Exportováno $EXPORTED$ z $TOTAL$ přeložených obrázků (dosažen limit velikosti)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

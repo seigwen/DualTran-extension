@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Nie udało się odtworzyć obrazu płótna.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Przerysuj obrazy modelem generowania obrazów",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Użyj własnego modelu generowania obrazów, aby odtworzyć obraz z przetłumaczonym tekstem zamiast przerysowywać bloki tekstu. Domyślnie wyłączone; obrazy są rozliczane przez Twojego dostawcę AI.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Model generowania obrazów",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Identyfikator modelu używany do przerysowywania obrazów, na przykład gemini-2.5-flash-image lub gpt-image-2. Pozostaw puste, aby użyć bieżącego modelu AI.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Model generowania obrazów: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Nie skonfigurowano dostawcy AI do generowania obrazów.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "obsługuje generowanie obrazów",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "nie obsługuje generowania obrazów; wybierz model generowania obrazów",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "obsługa generowania obrazów nieznana dla tego modelu",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Bieżący model AI nie obsługuje generowania obrazów. Włącz model z generowaniem obrazów lub użyj nakładki tekstowej.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Przerysowanie obrazu nie powiodło się. Zamiast tego użyto nakładki tekstowej.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Przerysowanie obrazu przekroczyło limit czasu. Zamiast tego użyto nakładki tekstowej.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Słownik i instrukcje niestandardowe",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Słownik",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Jeden wpis w wierszu: źródło = tłumaczenie. Wpisy są wysyłane z każdym żądaniem tłumaczenia obrazu przez AI, aby nazwy i terminy pozostały spójne.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Dodatkowe instrukcje",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Dodatkowe instrukcje dołączane do każdego żądania tłumaczenia obrazu przez AI (do 2000 znaków). Pozostaw puste, aby użyć domyślnego zachowania.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Zapisz",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Zapisano",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Eksport",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Aby wyeksportować przetłumaczone obrazy na stronie, kliknij przycisk pobierania obok przycisku wpisu mangi. Plik ZIP jest tworzony lokalnie bez przesyłania.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Eksportuj przetłumaczone obrazy jako ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Brak przetłumaczonych obrazów do wyeksportowania",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Wyeksportowano przetłumaczone obrazy: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Wyeksportowano $EXPORTED$ z $TOTAL$ przetłumaczonych obrazów (osiągnięto limit rozmiaru)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

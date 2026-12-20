@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Không thể dựng lại hình ảnh từ canvas.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Vẽ lại hình ảnh bằng mô hình xuất hình ảnh",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Sử dụng mô hình xuất hình ảnh của riêng bạn để tạo lại hình ảnh với văn bản đã dịch thay vì vẽ lại các khối văn bản. Mặc định tắt; hình ảnh sẽ được tính phí bởi nhà cung cấp AI của bạn.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Mô hình xuất hình ảnh",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "ID mô hình dùng để vẽ lại hình ảnh, ví dụ gemini-2.5-flash-image hoặc gpt-image-2. Để trống để dùng mô hình AI hiện tại.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Mô hình xuất hình ảnh: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Chưa cấu hình nhà cung cấp AI nào cho việc xuất hình ảnh.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "hỗ trợ xuất hình ảnh",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "không hỗ trợ xuất hình ảnh; hãy chọn một mô hình xuất hình ảnh",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "chưa rõ khả năng hỗ trợ xuất hình ảnh của mô hình này",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Mô hình AI hiện tại không hỗ trợ xuất hình ảnh. Hãy bật một mô hình có xuất hình ảnh hoặc dùng lớp phủ văn bản.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Vẽ lại hình ảnh thất bại. Chuyển sang dùng lớp phủ văn bản.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Vẽ lại hình ảnh quá thời gian chờ. Chuyển sang dùng lớp phủ văn bản.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Bảng thuật ngữ và hướng dẫn tùy chỉnh",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Bảng thuật ngữ",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Mỗi dòng một mục: nguồn = bản dịch. Các mục được gửi kèm mọi yêu cầu dịch hình ảnh bằng AI để tên và thuật ngữ luôn nhất quán.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Hướng dẫn bổ sung",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Hướng dẫn thêm được nối vào mỗi yêu cầu dịch hình ảnh bằng AI (tối đa 2000 ký tự). Để trống để dùng hành vi mặc định.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Lưu",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Đã lưu",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Xuất",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Để xuất hình ảnh đã dịch trên một trang, hãy nhấp vào nút tải xuống bên cạnh nút mục truyện tranh. Tệp ZIP được tạo cục bộ, không tải lên.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Xuất hình ảnh đã dịch dưới dạng ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Không có hình ảnh đã dịch để xuất",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Đã xuất $COUNT$ hình ảnh đã dịch",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Đã xuất $EXPORTED$ trên $TOTAL$ hình ảnh đã dịch (đã đạt giới hạn kích thước)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

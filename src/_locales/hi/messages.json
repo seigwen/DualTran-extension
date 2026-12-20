@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "कैनवस इमेज फिर से बनाया नहीं जा सका।",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "छवि आउटपुट मॉडल से छवियाँ फिर से बनाएँ",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "पाठ ब्लॉक फिर से बनाने के बजाय अनुवादित पाठ के साथ छवि को पुनः उत्पन्न करने के लिए अपने स्वयं के छवि आउटपुट मॉडल का उपयोग करें। डिफ़ॉल्ट रूप से बंद; छवियों का बिल आपका AI प्रदाता लेगा।",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "छवि आउटपुट मॉडल",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "छवि पुनः बनाने के लिए उपयोग किया जाने वाला मॉडल ID, उदाहरण के लिए gemini-2.5-flash-image या gpt-image-2। वर्तमान AI मॉडल का उपयोग करने के लिए खाली छोड़ें।",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "छवि आउटपुट मॉडल: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "छवि आउटपुट के लिए कोई AI प्रदाता कॉन्फ़िगर नहीं है।",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "छवि आउटपुट का समर्थन करता है",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "छवि आउटपुट का समर्थन नहीं करता; कोई छवि आउटपुट मॉडल चुनें",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "इस मॉडल के लिए छवि आउटपुट समर्थन अज्ञात है",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "वर्तमान AI मॉडल छवि आउटपुट का समर्थन नहीं करता। छवि आउटपुट वाला मॉडल सक्षम करें या पाठ ओवरले का उपयोग करें।",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "छवि पुनः बनाना विफल रहा। इसके बजाय पाठ ओवरले का उपयोग किया जा रहा है।",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "छवि पुनः बनाने का समय समाप्त हो गया। इसके बजाय पाठ ओवरले का उपयोग किया जा रहा है।",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "शब्दावली और कस्टम निर्देश",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "शब्दावली",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "प्रति पंक्ति एक प्रविष्टि: स्रोत = अनुवाद। प्रत्येक AI छवि अनुवाद अनुरोध के साथ प्रविष्टियाँ भेजी जाती हैं ताकि नाम और शब्दावली एक समान रहें।",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "अतिरिक्त निर्देश",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "प्रत्येक AI छवि अनुवाद अनुरोध में जोड़े जाने वाले अतिरिक्त निर्देश (अधिकतम 2000 अक्षर)। डिफ़ॉल्ट व्यवहार के लिए खाली छोड़ें।",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "सहेजें",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "सहेजा गया",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "निर्यात",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "किसी पृष्ठ पर अनुवादित छवियों को निर्यात करने के लिए, मांगा प्रविष्टि बटन के बगल में डाउनलोड बटन पर क्लिक करें। ZIP स्थानीय रूप से बनाई जाती है, कोई अपलोड नहीं होता।",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "अनुवादित छवियों को ZIP के रूप में निर्यात करें",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "निर्यात करने के लिए कोई अनुवादित छवि नहीं",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "$COUNT$ अनुवादित छवियाँ निर्यात की गईं",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "$TOTAL$ में से $EXPORTED$ अनुवादित छवियाँ निर्यात की गईं (आकार सीमा पूरी हो गई)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

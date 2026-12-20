@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Nevarēja atjaunot audekla attēlu.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Pārzīmēt attēlus ar attēlu izvades modeli",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Izmantojiet savu attēlu izvades modeli, lai atjaunotu attēlu ar tulkotu tekstu, nevis pārzīmētu teksta blokus. Pēc noklusējuma izslēgts; attēlus apmaksā jūsu AI nodrošinātājs.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Attēlu izvades modelis",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "Attēlu pārzīmēšanai izmantotais modeļa ID, piemēram, gemini-2.5-flash-image vai gpt-image-2. Atstājiet tukšu, lai izmantotu pašreizējo AI modeli.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Attēlu izvades modelis: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Nav konfigurēts neviens AI nodrošinātājs attēlu izvadei.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "atbalsta attēlu izvadi",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "neatbalsta attēlu izvadi; izvēlieties attēlu izvades modeli",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "šim modelim attēlu izvades atbalsts nav zināms",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Pašreizējais AI modelis neatbalsta attēlu izvadi. Iespējojiet modeli ar attēlu izvadi vai izmantojiet teksta pārklājumu.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Attēla pārzīmēšana neizdevās. Tā vietā tiek izmantots teksta pārklājums.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Attēla pārzīmēšanas taimauts. Tā vietā tiek izmantots teksta pārklājums.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Glosārijs un pielāgotas instrukcijas",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Glosārijs",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Viens ieraksts katrā rindā: oriģināls = tulkojums. Ieraksti tiek nosūtīti ar katru AI attēlu tulkošanas pieprasījumu, lai nosaukumi un termini paliktu konsekventi.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Papildu instrukcijas",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Papildu instrukcijas, kas tiek pievienotas katram AI attēlu tulkošanas pieprasījumam (līdz 2000 rakstzīmēm). Atstājiet tukšu, lai izmantotu noklusējuma darbību.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Saglabāt",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Saglabāts",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Eksportēt",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Lai eksportētu tulkotos attēlus lapā, noklikšķiniet uz lejupielādes pogas blakus mangas ieraksta pogai. ZIP fails tiek izveidots lokāli bez augšupielādes.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Eksportēt tulkotos attēlus kā ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Nav tulkotu attēlu, ko eksportēt",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Eksportēti $COUNT$ tulkoti attēli",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Eksportēti $EXPORTED$ no $TOTAL$ tulkotajiem attēliem (sasniegts izmēra ierobežojums)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

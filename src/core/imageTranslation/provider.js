@@ -89,6 +89,42 @@ export function modelSupportsImageInput(modelInfo) {
 }
 
 /**
+ * Whether a models.dev model entry supports image output (P3 inpainting).
+ * Only `modalities.output` is trusted; returns null when the catalog has no
+ * capability data, false when known to be text-only.
+ */
+export function modelSupportsImageOutput(modelInfo) {
+  if (!modelInfo || typeof modelInfo !== "object") return null;
+  const modalities = modelInfo.modalities;
+  if (modalities && Array.isArray(modalities.output)) {
+    return modalities.output.includes("image");
+  }
+  return null;
+}
+
+/**
+ * Image-output capability summary for inpainting. Unlike vision support this
+ * requires an explicitly known capable model: an unknown model is not offered
+ * for inpainting because the request would fail or silently return text.
+ */
+export function checkImageOutputSupport({ providerId, model, providersData }) {
+  const provider = String(providerId || "").trim();
+  const modelId = String(model || "").trim();
+  if (!provider || !modelId) {
+    return { configured: false, supported: false, known: false, reason: "not_configured" };
+  }
+  const info = getModelInfo(providersData, provider, modelId);
+  const supported = modelSupportsImageOutput(info);
+  if (supported === true) {
+    return { configured: true, supported: true, known: true, reason: "image_output" };
+  }
+  if (supported === false) {
+    return { configured: true, supported: false, known: true, reason: "no_image_output" };
+  }
+  return { configured: true, supported: false, known: false, reason: "unknown" };
+}
+
+/**
  * Vision capability summary for the configured AI provider/model.
  * @returns {{configured: boolean, supported: boolean, known: boolean, reason: string}}
  */

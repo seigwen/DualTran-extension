@@ -88,6 +88,12 @@ const twpConfig = (function () {
     imageAutoAdapt: true,
     imageAutoAdaptRules: [],
     imageTouchGesture: true,
+    // P3: opt-in BYOK image-output redraw (default off) + glossary/custom prompt.
+    imageInpaintEnabled: false,
+    imageInpaintModel: "",
+    imageInpaintTimeoutMs: 120000,
+    imageGlossary: [],
+    imageCustomPrompt: "",
     pageTranslatorService: "google", // google yandex microsoft
     googleTransport: "batch", // batch | legacy — hidden rollback switch, no options UI
     textTranslatorService: "google", // google yandex bing deepl microsoft

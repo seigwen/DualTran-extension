@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Slike platna ni bilo mogoče ponovno zgraditi.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Ponovno nariši slike z modelom za izpis slik",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Uporabite svoj model za izpis slik, da sliko obnovite s prevedenim besedilom namesto prerisovanja besedilnih blokov. Privzeto izklopljeno; slike vam zaračuna vaš ponudnik AI.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Model za izpis slik",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "ID modela, ki se uporablja za ponovno risanje slik, na primer gemini-2.5-flash-image ali gpt-image-2. Pustite prazno za uporabo trenutnega modela AI.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Model za izpis slik: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Za izpis slik ni nastavljen noben ponudnik AI.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "podpira izpis slik",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "ne podpira izpisa slik; izberite model za izpis slik",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "podpora za izpis slik za ta model ni znana",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Trenutni model AI ne podpira izpisa slik. Omogočite model z izpisom slik ali uporabite prekritje besedila.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Ponovno risanje slike ni uspelo. Namesto tega se uporabi prekritje besedila.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Ponovno risanje slike je poteklo. Namesto tega se uporabi prekritje besedila.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Slovarček in navodila po meri",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Slovarček",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "En vnos na vrstico: izvirnik = prevod. Vnosi se pošljejo z vsako zahtevo za prevajanje slik z AI, da ostanejo imena in izrazi dosledni.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Dodatna navodila",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Dodatna navodila, dodana vsaki zahtevi za prevajanje slik z AI (do 2000 znakov). Pustite prazno za privzeto delovanje.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Shrani",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Shranjeno",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Izvoz",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Za izvoz prevedenih slik na strani kliknite gumb za prenos poleg gumba za vnos mange. Datoteka ZIP se ustvari lokalno brez nalaganja.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Izvozi prevedene slike kot ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Ni prevedenih slik za izvoz",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Izvoženih $COUNT$ prevedenih slik",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Izvoženih $EXPORTED$ od $TOTAL$ prevedenih slik (dosežena omejitev velikosti)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

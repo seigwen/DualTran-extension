@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "Не удалось восстановить изображение canvas.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "Перерисовывать изображения моделью вывода изображений",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "Используйте собственную модель вывода изображений, чтобы воссоздать изображение с переведённым текстом вместо перерисовки текстовых блоков. По умолчанию выключено; изображения оплачиваются вашим провайдером AI.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "Модель вывода изображений",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "ID модели для перерисовки изображений, например gemini-2.5-flash-image или gpt-image-2. Оставьте пустым, чтобы использовать текущую модель AI.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "Модель вывода изображений: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "Провайдер AI для вывода изображений не настроен.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "поддерживает вывод изображений",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "не поддерживает вывод изображений; выберите модель вывода изображений",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "поддержка вывода изображений для этой модели неизвестна",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "Текущая модель AI не поддерживает вывод изображений. Включите модель с поддержкой вывода изображений или используйте текстовое наложение.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "Не удалось перерисовать изображение. Используется текстовое наложение.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "Время перерисовки изображения истекло. Используется текстовое наложение.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "Глоссарий и дополнительные инструкции",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "Глоссарий",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "Одна запись на строку: оригинал = перевод. Записи отправляются с каждым запросом перевода изображений с помощью AI, чтобы имена и термины оставались единообразными.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "Дополнительные инструкции",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "Дополнительные инструкции, добавляемые к каждому запросу перевода изображений с помощью AI (до 2000 символов). Оставьте пустым для поведения по умолчанию.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "Сохранить",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "Сохранено",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "Экспорт",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "Чтобы экспортировать переведённые изображения на странице, нажмите кнопку загрузки рядом с кнопкой записи манги. ZIP-архив создаётся локально без загрузки на сервер.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "Экспортировать переведённые изображения в ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "Нет переведённых изображений для экспорта",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "Экспортировано переведённых изображений: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "Экспортировано $EXPORTED$ из $TOTAL$ переведённых изображений (достигнут лимит размера)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

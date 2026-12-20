@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "تعذّر إعادة بناء صورة اللوحة القماشية.",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "إعادة رسم الصور باستخدام نموذج إخراج الصور",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "استخدم نموذج إخراج الصور الخاص بك لإعادة إنشاء الصورة بالنص المترجم بدلاً من إعادة رسم كتل النص. معطّل افتراضيًا؛ وتُحتسب تكلفة الصور من مزوّد AI الخاص بك.",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "نموذج إخراج الصور",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "معرّف النموذج المستخدم لإعادة رسم الصور، مثل gemini-2.5-flash-image أو gpt-image-2. اتركه فارغًا لاستخدام نموذج AI الحالي.",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "نموذج إخراج الصور: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "لم يتم تكوين أي مزوّد AI لإخراج الصور.",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "يدعم إخراج الصور",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "لا يدعم إخراج الصور؛ اختر نموذج إخراج صور",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "دعم إخراج الصور غير معروف لهذا النموذج",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "نموذج AI الحالي لا يدعم إخراج الصور. فعّل نموذجًا يدعم إخراج الصور أو استخدم تراكب النص.",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "فشلت إعادة رسم الصورة. سيتم استخدام تراكب النص بدلاً من ذلك.",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "انتهت مهلة إعادة رسم الصورة. سيتم استخدام تراكب النص بدلاً من ذلك.",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "المصطلحات والتعليمات المخصصة",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "المصطلحات",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "إدخال واحد في كل سطر: المصدر = الترجمة. تُرسل الإدخالات مع كل طلب ترجمة صور بالذكاء الاصطناعي لتبقى الأسماء والمصطلحات متسقة.",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "تعليمات إضافية",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "تعليمات إضافية تُضاف إلى كل طلب ترجمة صور بالذكاء الاصطناعي (حتى 2000 حرف). اتركه فارغًا للسلوك الافتراضي.",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "حفظ",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "تم الحفظ",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "التصدير",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "لتصدير الصور المترجمة في صفحة ما، انقر زر التنزيل بجوار زر إدخال المانغا. يُنشأ ملف ZIP محليًا دون رفع.",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "تصدير الصور المترجمة كملف ZIP",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "لا توجد صور مترجمة للتصدير",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "تم تصدير $COUNT$ صورة مترجمة",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "تم تصدير $EXPORTED$ من $TOTAL$ من الصور المترجمة (تم بلوغ حد الحجم)",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }

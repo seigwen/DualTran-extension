@@ -1786,5 +1786,131 @@
   "imageErrorCanvasReconstruct": {
     "message": "キャンバスの画像を再構築できませんでした。",
     "description": "Image translation error: canvas source reconstruction failed"
+  },
+  "imageInpaintEnabled": {
+    "message": "画像出力モデルで画像を再描画",
+    "description": "Options label: opt-in BYOK image-output redraw (inpainting) toggle"
+  },
+  "imageInpaintEnabledDesc": {
+    "message": "テキストブロックを描き直す代わりに、ご自身の画像出力モデルを使って翻訳後のテキストで画像を再生成します。デフォルトではオフです。画像の料金はAIプロバイダーから請求されます。",
+    "description": "Options note under the inpainting toggle"
+  },
+  "imageInpaintModel": {
+    "message": "画像出力モデル",
+    "description": "Options label: model ID used for inpainting"
+  },
+  "imageInpaintModelDesc": {
+    "message": "画像の再描画に使用するモデルID (例: gemini-2.5-flash-image、gpt-image-2)。空欄の場合は現在のAIモデルを使用します。",
+    "description": "Options note under the image output model input"
+  },
+  "imageInpaintStatusCurrent": {
+    "message": "画像出力モデル: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Options status row: current model used for inpainting"
+  },
+  "imageInpaintStatusNotConfigured": {
+    "message": "画像出力用のAIプロバイダーが設定されていません。",
+    "description": "Options status row: no AI provider configured"
+  },
+  "imageInpaintStatusSupported": {
+    "message": "画像出力に対応しています",
+    "description": "Options status suffix: model supports image output"
+  },
+  "imageInpaintStatusUnsupported": {
+    "message": "画像出力に対応していません。画像出力モデルを選択してください",
+    "description": "Options status suffix: model does not support image output"
+  },
+  "imageInpaintStatusUnknown": {
+    "message": "このモデルの画像出力対応状況は不明です",
+    "description": "Options status suffix: image output support unknown"
+  },
+  "imageErrorNoImageOutput": {
+    "message": "現在のAIモデルは画像出力に対応していません。画像出力に対応したモデルを有効にするか、テキストオーバーレイを使用してください。",
+    "description": "Image translation error: inpainting enabled but the model cannot output images"
+  },
+  "imageErrorInpaintFailed": {
+    "message": "画像の再描画に失敗しました。代わりにテキストオーバーレイを使用します。",
+    "description": "Image translation error: image redraw failed and fell back to overlay"
+  },
+  "imageErrorInpaintTimeout": {
+    "message": "画像の再描画がタイムアウトしました。代わりにテキストオーバーレイを使用します。",
+    "description": "Image translation error: image redraw timed out and fell back to overlay"
+  },
+  "imagePromptGroup": {
+    "message": "用語集とカスタム指示",
+    "description": "Options sub-group title for glossary and custom prompt"
+  },
+  "imageGlossary": {
+    "message": "用語集",
+    "description": "Options label: glossary editor"
+  },
+  "imageGlossaryDesc": {
+    "message": "1行に1項目: 原文 = 訳文。入力内容はAI画像翻訳のリクエストごとに送信され、固有名詞や用語の一貫性が保たれます。",
+    "description": "Options note under the glossary editor"
+  },
+  "imageCustomPrompt": {
+    "message": "追加指示",
+    "description": "Options label: custom prompt editor"
+  },
+  "imageCustomPromptDesc": {
+    "message": "AI画像翻訳のリクエストごとに追加される指示です (最大2000文字)。空欄の場合はデフォルトの動作になります。",
+    "description": "Options note under the custom prompt editor"
+  },
+  "imagePromptSave": {
+    "message": "保存",
+    "description": "Options button: save glossary and custom prompt"
+  },
+  "imagePromptSaved": {
+    "message": "保存しました",
+    "description": "Options status: glossary and custom prompt saved"
+  },
+  "imageExportGroup": {
+    "message": "エクスポート",
+    "description": "Options sub-group title for chapter export"
+  },
+  "imageExportEntryNote": {
+    "message": "ページ上の翻訳済み画像をエクスポートするには、マンガのエントリーボタンの横にあるダウンロードボタンをクリックしてください。ZIPはアップロードなしでローカルに作成されます。",
+    "description": "Options note explaining where the chapter export entry is"
+  },
+  "imageExportChapter": {
+    "message": "翻訳済み画像をZIPでエクスポート",
+    "description": "Page entry button tooltip: export translated images"
+  },
+  "imageExportNone": {
+    "message": "エクスポートする翻訳済み画像がありません",
+    "description": "Page entry button tooltip/status when nothing is translated"
+  },
+  "imageExportDone": {
+    "message": "翻訳済み画像を$COUNT$枚エクスポートしました",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "3"
+      }
+    },
+    "description": "Toast after exporting translated images"
+  },
+  "imageExportPartial": {
+    "message": "翻訳済み画像 $TOTAL$ 件中 $EXPORTED$ 件をエクスポートしました（サイズ上限に達しました）",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "5"
+      }
+    },
+    "description": "Toast when the export stops at the size limit"
   }
 }
