@@ -13,7 +13,9 @@
  *   3. AI vision via the aimock server → quick button (hover) → clone swap +
  *      restore + retranslate + cache hit (no extra vision request)
  *   4. manga entry button → page mode → observer translates newly added
- *      images → second click restores everything
+ *      images → 4a: "Show original" sticks while page mode stays on, then
+ *      re-translate (cache hit) and "Translate again" still work (DUAA-46)
+ *      → second click restores everything
  *   5. context-menu commands (`dualtranImageCommand`: translate / translatePage)
  *   6. local OCR path (Tesseract.js in the offscreen document) → Google mock →
  *      redraw
@@ -664,6 +666,73 @@ export async function run(scope) {
       },
       "observer auto-translates newly added image"
     );
+
+    // DUAA-46: in page mode "Show original" must stick. The restore writes
+    // `style.display` back on the original; the page observer must ignore that
+    // mutation instead of re-enqueueing (and instantly re-translating) it.
+    await hoverTestImage(page);
+    await clickToolsButton(page, "show-original");
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll("img.dualtran-img-translated").length === 1,
+      "page mode: show original removes one clone"
+    );
+    await page.waitForTimeout(1500);
+    const afterShowOriginal = await readImagePageState(page);
+    assert(
+      afterShowOriginal.cloneCount === 1,
+      `page mode: restored image must stay original, got ${afterShowOriginal.cloneCount} clone(s)`
+    );
+    assert(
+      afterShowOriginal.originalDisplay === "",
+      `page mode: restored original display must be empty, got "${afterShowOriginal.originalDisplay}"`
+    );
+    assert(
+      afterShowOriginal.entryState === "translated",
+      `page mode: entry button must stay translated, got ${afterShowOriginal.entryState}`
+    );
+
+    // Hover the restored original → "Translate image" → cache hit (no request).
+    const restoredBox = await page.evaluate(() => {
+      const img = document.getElementById("test-image");
+      img.scrollIntoView({ block: "center" });
+      const rect = img.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    });
+    await page.mouse.move(2, 2);
+    await page.mouse.move(restoredBox.x, restoredBox.y);
+    await page.mouse.move(restoredBox.x + 2, restoredBox.y + 2);
+    await clickToolsButton(page, "translate");
+    await waitForPageState(
+      page,
+      () => document.querySelectorAll("img.dualtran-img-translated").length === 2,
+      "page mode: restored image translates again on demand"
+    );
+    requests = visionRequests(await readMockRequestLog());
+    assert(requests.length === 2, `page mode: re-translate cache hit must not request, got ${requests.length}`);
+
+    // "Translate again" still forces a fresh request in page mode.
+    const pageCloneSrcBeforeRetranslate = await page.evaluate(
+      () => document.querySelector("img.dualtran-img-translated")?.getAttribute("src") || ""
+    );
+    await hoverTestImage(page);
+    await clickToolsButton(page, "retranslate");
+    await waitForVisionRequestCount(3, "page mode retranslate vision request");
+    await waitForPageState(
+      page,
+      (before) => {
+        const clone = document.querySelector("img.dualtran-img-translated");
+        return Boolean(
+          clone &&
+            clone.naturalWidth === 480 &&
+            clone.getAttribute("src") &&
+            clone.getAttribute("src") !== before
+        );
+      },
+      "page mode retranslate replaces the clone blob URL",
+      pageCloneSrcBeforeRetranslate
+    );
+    console.log("[image-translation] 4a. page mode show-original stays + re-translate / retranslate ✓");
 
     await clickEntryButton(page);
     await waitForPageState(

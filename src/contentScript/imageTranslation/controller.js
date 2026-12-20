@@ -161,6 +161,11 @@ export function createImageTranslationController(deps = {}) {
   let pageTotal = 0;
   let pageErrors = 0;
   let pageObserver = null;
+  // Elements the user restored to the original in page mode (DUAA-46). Keyed by
+  // original element → { srcKey }. The page observer must ignore mutations on
+  // these elements until the user explicitly translates them again or their
+  // source changes.
+  let manualRestoreMarks = new WeakMap();
   let tools = null;
   let entryButton = null;
   let statusLayer = null;
@@ -408,6 +413,7 @@ export function createImageTranslationController(deps = {}) {
 
   async function translateImage(rawImg, { force = false } = {}) {
     const img = resolveOriginalImage(rawImg);
+    if (img) manualRestoreMarks.delete(img);
     if (!isEnabled() || !img) return;
     const kind = getTargetKind(img);
     if (!kind) return;
@@ -731,10 +737,13 @@ export function createImageTranslationController(deps = {}) {
     }
   }
 
-  function restoreImage(rawImg) {
+  function restoreImage(rawImg, { manual = true } = {}) {
     const img = resolveOriginalImage(rawImg);
     const state = stateMap.get(img);
     if (!state) return;
+    if (manual && active && pageState !== PAGE_STATES.original) {
+      manualRestoreMarks.set(img, { srcKey: state.srcUrl || getTargetSourceKey(img) });
+    }
     state.aborted = true;
     if (state.abort && typeof state.abort.abort === "function") {
       try {
@@ -937,6 +946,25 @@ export function createImageTranslationController(deps = {}) {
     return out;
   }
 
+  function isManuallyRestored(img) {
+    const mark = manualRestoreMarks.get(img);
+    if (!mark) return false;
+    const current = stateMap.get(img) && stateMap.get(img).srcUrl;
+    if (mark.srcKey && current && current !== mark.srcKey) {
+      manualRestoreMarks.delete(img);
+      return false;
+    }
+    if (mark.srcKey && getTargetSourceKey(img) !== mark.srcKey) {
+      manualRestoreMarks.delete(img);
+      return false;
+    }
+    return true;
+  }
+
+  function clearAllManualRestores() {
+    manualRestoreMarks = new WeakMap();
+  }
+
   function isPageCandidate(img) {
     const kind = getTargetKind(img);
     if (!kind) return false;
@@ -967,7 +995,8 @@ export function createImageTranslationController(deps = {}) {
       if (!url || /\.gif(\?|#|$)/i.test(url) || url.startsWith("data:image/gif")) return false;
     }
     const state = stateMap.get(img);
-    if (state && state.status === "translated") return false;
+    if (state && (state.status === "translated" || PENDING_STATUSES.has(state.status))) return false;
+    if (isManuallyRestored(img)) return false;
     return true;
   }
 
@@ -1119,6 +1148,7 @@ export function createImageTranslationController(deps = {}) {
   function translatePageImages() {
     if (!isEnabled()) return;
     if (pageState === PAGE_STATES.translating) return;
+    clearAllManualRestores();
     pageQueue = [];
     pageActive = 0;
     pageDone = 0;
@@ -1134,12 +1164,13 @@ export function createImageTranslationController(deps = {}) {
 
   function restorePageImages() {
     stopPageObserver();
+    clearAllManualRestores();
     pageQueue = [];
     pageActive = 0;
     pageDone = 0;
     pageTotal = 0;
     pageErrors = 0;
-    for (const img of Array.from(tracked)) restoreImage(img);
+    for (const img of Array.from(tracked)) restoreImage(img, { manual: false });
     tracked.clear();
     pageState = PAGE_STATES.original;
     updateEntryButtonState();
