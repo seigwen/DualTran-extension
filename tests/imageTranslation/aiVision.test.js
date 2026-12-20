@@ -18,6 +18,7 @@ vi.mock("../../src/lib/languages.js", () => ({
 vi.mock("../../src/lib/ai/sseClient.js", () => ({
   fetchSSE: (...args) => state.fetchSSE(...args),
 }));
+// mock-fidelity-allow: _resolveProviderSettings is stubbed so the test drives the AI-vision request/parse/retry orchestration with fixed settings; real provider resolution is covered by fetchSSE/settings tests.
 vi.mock("../../src/contentScript/fetchSSE.js", () => ({
   _resolveProviderSettings: () => state.settings,
 }));
