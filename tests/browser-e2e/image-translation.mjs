@@ -24,7 +24,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readStorage, writeStorage, waitForOptionsSelectReady } from "./setup.mjs";
+import { readStorage, writeStorage, screenshotCheckpoint, waitForOptionsSelectReady } from "./setup.mjs";
 
 export const name = "image-translation";
 export const needsMock = true;
@@ -272,6 +272,44 @@ async function waitForVisionRequestCount(expected, label, timeout = 15000) {
   }
 }
 
+async function assertImageTranslationOptionsVisible(page) {
+  const view = await page.evaluate(() => {
+    const section = document.getElementById("mangaImage");
+    const groups = section ? section.querySelectorAll(".w3-row-padding, .w3-card, .w3-panel").length : 0;
+    const table = document.querySelectorAll("#imageSupportedSitesBody tr").length;
+    const controls = [
+      "imageTranslationEnabled",
+      "imageMangaEntry",
+      "imageToolsEnabled",
+      "imageToolsBlockedSitesList",
+      "imageHoverTranslate",
+      "imageTranslationProvider",
+      "imageToolsDelayTime",
+      "imagePermissionStatus",
+    ].filter((id) => Boolean(document.getElementById(id))).length;
+    return { section: Boolean(section), controls, table, groups };
+  });
+  assert(view.section, "visual: #mangaImage section missing");
+  assert(view.controls === 8, `visual: expected 8 image controls, got ${view.controls}`);
+  assert(view.table >= 45, `visual: supported sites table rows ${view.table}`);
+}
+
+async function assertTranslatedImageVisible(page) {
+  const view = await page.evaluate(() => {
+    const clone = document.querySelector("img.dualtran-img-translated");
+    const original = document.getElementById("test-image");
+    return {
+      clone: Boolean(clone),
+      loaded: Boolean(clone && clone.naturalWidth === 480 && clone.naturalHeight === 320),
+      blob: Boolean(clone && String(clone.getAttribute("src")).startsWith("blob:")),
+      originalHidden: Boolean(original && original.style.display === "none"),
+    };
+  });
+  assert(view.clone && view.loaded, "visual: translated clone must be loaded at 480x320");
+  assert(view.blob, "visual: translated clone must use a blob URL");
+  assert(view.originalHidden, "visual: original image must stay hidden");
+}
+
 export async function run(scope) {
   const { page, serviceWorker, extensionId, mockServerConfig } = scope;
   const fixtureHtml = fs.readFileSync(FIXTURE_PATH, "utf8");
@@ -368,6 +406,14 @@ export async function run(scope) {
     assert(persisted.delay === "300", "options: delay refill failed");
     assert(persisted.blocked.includes("example.com"), "options: blocked site refill failed");
     assert(persisted.permissionVisible === true, "options: permission grant button should show when permission missing");
+    await assertImageTranslationOptionsVisible(page);
+    await screenshotCheckpoint(page, "image-translation-options", { scenario: name });
+    await page.evaluate(() => {
+      document.getElementById("imageSupportedSitesBody").closest("table").scrollIntoView({ block: "center" });
+    });
+    await assertImageTranslationOptionsVisible(page);
+    await screenshotCheckpoint(page, "image-translation-options-support", { scenario: name });
+    await page.evaluate(() => window.scrollTo(0, 0));
     console.log("[image-translation] 1. options page (defaults, persistence, table, blocked sites) ✓");
 
     // ── 2. Disabled by default: no hosts, no requests ──────────────────
@@ -433,6 +479,8 @@ export async function run(scope) {
     let requests = visionRequests(await readMockRequestLog());
     assert(requests.length === 1, `vision: expected 1 vision request, got ${requests.length}`);
     assert(String(requests[0].body).includes("Chinese (Simplified)"), "vision: system prompt must name the target language");
+    await assertTranslatedImageVisible(page);
+    await screenshotCheckpoint(page, "image-translation-translated", { scenario: name });
     console.log("[image-translation] 3a. AI vision → clone swap + request shape ✓");
 
     // Show original restores the DOM.

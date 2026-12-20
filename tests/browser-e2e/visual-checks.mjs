@@ -34,6 +34,47 @@
 
 export const CHECKPOINTS = [
   {
+    id: "image-translation-options",
+    scenario: "image-translation",
+    capture: {
+      page: "options.html#mangaImage (desktop)",
+      when: "after enabling the master switch with a blocked site stored",
+    },
+    programmatic: ["assertImageTranslationOptionsVisible"],
+    expect: [
+      "Sidebar entry 'Manga / images' is highlighted; section title and description are visible",
+      "Entry points group shows the enabled master switch with permission row, manga entry toggle, hover-button toggle, blocked-site list with example.com, and the shortcut hover toggle",
+      "No controls are clipped or overlapping; the 'Image translation method' group starts below",
+    ],
+  },
+  {
+    id: "image-translation-options-support",
+    scenario: "image-translation",
+    capture: {
+      page: "options.html#mangaImage (desktop, scrolled to the supported sites table)",
+      when: "after enabling the master switch with a blocked site stored",
+    },
+    programmatic: ["assertImageTranslationOptionsVisible"],
+    expect: [
+      "Supported manga sites table rows show site names, manga type (Manga / Manhua) and region in three aligned columns",
+      "No horizontal clipping or overlapping text in the table; sidebar keeps 'Manga / images' highlighted",
+    ],
+  },
+  {
+    id: "image-translation-translated",
+    scenario: "image-translation",
+    capture: {
+      page: "extra/e2e/image-translation.html (pixiv fixture)",
+      when: "after AI vision translation swapped in the clone",
+    },
+    programmatic: ["assertTranslatedImageVisible"],
+    expect: [
+      "The translated image is visible in place of the original with redrawn text blocks (no blank box, no broken-image icon)",
+      "No status pill or error overlay remains over the image",
+    ],
+  },
+
+  {
     id: "baseline-untranslated",
     scenario: "visual-audit",
     capture: {
@@ -260,7 +301,7 @@ export const CHECKPOINTS = [
     },
     expect: [
       "Black DualTran app bar with a 56dp class title; Settings heading visible; no back arrow",
-      "Exactly 8 full-width rows, each with a right chevron; labels legible and not clipped",
+      "Exactly 10 full-width rows (including Manga / images), each with a right chevron; labels legible and not clipped",
       "No horizontal scrollbar, no zoomed-out/desktop-width content, no blank or duplicated rows",
     ],
   },

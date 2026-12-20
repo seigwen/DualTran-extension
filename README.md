@@ -43,6 +43,7 @@ Based on [Traduzir-paginas-web](https://github.com/FilipePS/Traduzir-paginas-web
 - ⌨️ **Keyboard Shortcuts** - `Alt+T` toggle, `Alt+S` translate selection, `Alt+Q` switch service, `Alt+U` show/hide video subtitles
 - 🌍 **Multi-language Support** - Supports 100+ languages
 - 🎨 **Customizable Display** - Configure how translations appear (side-by-side, replace, etc.)
+- 🖼️ **Manga / Image Translation** - Translate text inside comics and web images with your AI vision model (BYOK, recommended) or free local OCR (English/Latin) and redraw it on the image (opt-in: Settings → Manga / images)
 
 ## Installation
 
@@ -169,6 +170,8 @@ This project is licensed under the Mozilla Public License 2.0 - see the [LICENSE
 - AI SDK: [Vercel AI SDK](https://sdk.vercel.ai/)
 
 ## Privacy
+
+When image translation is enabled, images you translate are sent only to the AI provider you configured (AI vision mode), or processed locally by the bundled OCR engine and only the recognized text is sent to Google Translate (local OCR mode). No images are uploaded to DualTran servers.
 
 See [Privacy Policy](privacy-policies/index.html) for details on data handling.
 

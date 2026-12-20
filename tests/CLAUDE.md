@@ -172,6 +172,14 @@ newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md�
 - **manifest：** `tests/manifest/videoSubtitlePageHook.test.js` — pageHook 仅 1 条、`document_start`、`all_frames`、`world: MAIN`、matches 必须等于 `getPageHookMatchPatterns()`（禁止 `<all_urls>`；TED/Khan/通用站/会议站无 pageHook；Chrome/Firefox 透传一致）；`manifestValidation.test.js` 断言带 `suggested_key` 的命令 ≤4（P3 的 `hotkey-toggle-video-subtitle` = Alt+U 使总数到 4），`tests/background/commandHelpers.test.js` 断言它映射到 `{action:"toggle-video-subtitle"}`。
 - **不变量：** 默认关时零 host / 零 timedtext 请求 / 通用站零 controller 零 VTT 请求；`videoSubtitleStyle` 写回必须经 `normalizeVideoSubtitleStyle`（存储恒为规范化值）；覆盖层文本只走 `textContent`；同语言字幕轨/捕获轨 `skipTranslation=true` 不发翻译请求；跨域/抛错 `<track>` 静默跳过并置 `videoSubtitleSubtitlesUnreadable` 状态，不阻塞页面。P3：AI 分句开关关时零请求、失败/超时不阻塞且保留合并 cue、未配 provider 才显式报错；会议站关闭自动开启时零 cue 零翻译；直播无字幕轨才置 `liveUnsupported`，滚动窗口按 id 合并、翻译/失败集随 cue 淘汰；下载零网络请求、失败只写面板状态；快捷键 toggle 不写持久配置；窗口位置写入/渲染都经 clamp。
 
+### 漫画/图片翻译（Image Translation，plan 152 / DUAA-32）
+
+- **单元（纯函数，`src/core/imageTranslation/*`）：** `tests/imageTranslation/{blocks,prompt,render,sites,provider,options}.test.js` — 0–1000 坐标校验/clamp/上限、AI 视觉 prompt 与 JSON 提取/解析/重试判定（含截断、缺块、0 块）、主色/字号拟合/换行（CJK/拉丁/标点/避头尾/RTL）、约 50 站 host 匹配、auto 方式决议与本地语言门槛、blocked-sites 规范化。
+- **jsdom 集成：** `tests/imageTranslation/{controller.integration,imageTools,overlays,renderDom,aiVision,localOcr,imageHover}.test.js` — 总开关关零动作、队列并发与缓存、克隆替换/还原/重译、失败态与重试、可见 clone 映射回原图状态（`clone.dualtranOriginalImage`）、悬停按钮延迟与三态、漫画入口状态机、双击 Ctrl 悬停桥、本地 OCR 分批与语言门槛。
+- **background：** `tests/background/{imageFetch,imageOcr,offscreenOcr}.test.js` 与 `contextMenuHelpers.test.js`/`menuClickHelpers.test.js` 追加用例 — 抓图校验（GIF/SVG/大小/权限）、offscreen 桥在监听未就绪时有限重试并透传错误、Tesseract 行提取、两个右键菜单的注册/刷新计划/点击分发。
+- **E2E：** `tests/browser-e2e/image-translation.mjs`（`needsMock=true`：aimock 对带 image part 的请求回显固定 JSON blocks）— fixture `extra/e2e/image-translation.html`（480×320 真实 PNG `#test-image`，路由到 `https://www.pixiv.net/dualtran-image-translation-fixture`）；步骤：options 默认值/切换持久化/blocked sites/站点表/权限行 → 默认关零 host 零请求 → AI 视觉：悬停（先移到图外再移入才会重新触发 pointerover）→ 快捷按钮 → clone 替换（`id` 移除、原图 `display:none`）→ 显示原图/缓存命中/重译新请求 → 漫画入口整页模式 + 新图续译 → 右键命令（SW 无 tabs 权限拿不到 `tab.url`，遍历 `chrome.tabs.query({})` 逐个 `sendMessage`）→ 本地 OCR（真实 Tesseract + Google mock + 重绘）→ options AI 状态行 → 总开关关移除 host 并还原。同步断言：`options-mobile` 首页 10 行（含 `mangaImage`）。
+- **不变量：** 总开关关零 host/零请求/零菜单；clone 去 `id`/`srcset`，原图 `src` 不变；同图同语言同 provider/model 命中缓存（重译绕过）；本地 OCR 仅英文/拉丁，非 Chrome 返回 `ocr_unavailable`；所有注入 UI 根 `.notranslate` + `translate="no"` + `textContent`。
+
 ### 空译文失败不变量（Blank Translation Result Invariants，#259）
 
 非空源文（trim 后非空）的空/纯空白译文是**引擎失败**，不是成功译文——负向不变量：禁止把空串写入 `.dualtran-google` / 显示空 `<translated>` 块（newLine 的 `<translated>` 必须保持 `display:none` 且探针高度不增加）、禁止清空 replaceOriginal 源文或属性值、禁止写入持久缓存、禁止把空行 outcome 报成 complete。
