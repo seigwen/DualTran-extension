@@ -1380,5 +1380,313 @@
   "videoSubtitleShortcutToggle": {
     "message": "نمایش یا پنهان کردن زیرنویس‌های ویدیو",
     "description": "Keyboard shortcut command description: show or hide video subtitles"
+  },
+  "navMangaImage": {
+    "message": "مانگا / تصاویر",
+    "description": "Options sidebar entry: manga and image translation settings page"
+  },
+  "mangaImagePageTitle": {
+    "message": "مانگا / تصاویر",
+    "description": "Options page heading for manga and image translation"
+  },
+  "mangaImagePageDesc": {
+    "message": "ترجمه‌ی گفتگوهای مانگا، تصاویر وب و تصاویر مستقل.",
+    "description": "Options page description for manga and image translation"
+  },
+  "imageGroupEntry": {
+    "message": "نقاط دسترسی",
+    "description": "Options section heading: image translation entry points"
+  },
+  "imageTranslationEnabled": {
+    "message": "فعال‌سازی ترجمه‌ی مانگا / تصاویر",
+    "description": "Master toggle enabling all manga and image translation features (default off)"
+  },
+  "imageTranslationEnabledDesc": {
+    "message": "کلید اصلی. وقتی خاموش باشد، هیچ گزینه‌ای نمایش داده نمی‌شود و در هیچ صفحه‌ای تصویری دریافت یا ترجمه نمی‌شود.",
+    "description": "Options note under the image translation master switch"
+  },
+  "imageMangaEntry": {
+    "message": "گزینه‌ی ترجمه‌ی مانگا",
+    "description": "Options toggle: show a translation entry on supported manga sites"
+  },
+  "imageMangaEntryDesc": {
+    "message": "نمایش گزینه‌ی ترجمه در سایت‌های مانگای پشتیبانی‌شده.",
+    "description": "Options note under the manga translation entry toggle"
+  },
+  "imageToolsEnabled": {
+    "message": "نمایش دکمه‌ی ترجمه‌ی تصویر",
+    "description": "Options toggle: show a quick translate button on hovered images"
+  },
+  "imageToolsEnabledDesc": {
+    "message": "نمایش دکمه‌ی ترجمه‌ی سریع وقتی نشانگر ماوس روی یک تصویر می‌ماند.",
+    "description": "Options note under the image quick-translate button toggle"
+  },
+  "imageToolsBlockedSites": {
+    "message": "سایت‌هایی که دکمه‌ی ترجمه‌ی سریع تصویر در آن‌ها غیرفعال است",
+    "description": "Options label: hostname list where the image quick-translate button is hidden"
+  },
+  "imageToolsBlockedSitesDesc": {
+    "message": "دکمه‌ی سریع در این سایت‌ها پنهان می‌شود. نام میزبان مانند example.com وارد کنید.",
+    "description": "Options note under the blocked image-button sites list"
+  },
+  "imageHoverTranslate": {
+    "message": "ترجمه‌ی تصویر هنگام اشاره با کلید میان‌بر",
+    "description": "Options toggle: translate an image when pointing at it and double-pressing Ctrl"
+  },
+  "imageHoverTranslateDesc": {
+    "message": "همراه با گزینه‌ی «ترجمه‌ی متن زیر نشانگر موس با فشردن دوبار Ctrl» کار می‌کند: دوبار Ctrl را فشار دهید تا تصویر ترجمه شود.",
+    "description": "Options note under the hover image translation toggle"
+  },
+  "imageGroupProvider": {
+    "message": "روش ترجمه‌ی تصویر",
+    "description": "Options section heading: image translation method and response settings"
+  },
+  "imageGroupProviderDesc": {
+    "message": "روش ترجمه‌ی تصویر را انتخاب کنید و واکنش ورودی را تنظیم کنید.",
+    "description": "Options section description for the image translation method group"
+  },
+  "imageTranslationProvider": {
+    "message": "روش ترجمه‌ی تصویر",
+    "description": "Options label: engine used to translate images"
+  },
+  "imageTranslationProviderDesc": {
+    "message": "حالت خودکار از بینایی AI زمانی استفاده می‌کند که مدل AI فعلی ورودی تصویر را بپذیرد؛ در غیر این صورت تشخیص رایگان محلی.",
+    "description": "Options note under the image translation method select"
+  },
+  "imageTranslationProviderAuto": {
+    "message": "خودکار (توصیه‌شده)",
+    "description": "Image translation method option: pick AI vision or local recognition automatically"
+  },
+  "imageTranslationProviderAi": {
+    "message": "بینایی AI (سرویس‌دهنده و مدل AI فعلی)",
+    "description": "Image translation method option: use the configured AI provider and model with image input"
+  },
+  "imageTranslationProviderLocal": {
+    "message": "بازشناسی محلی (رایگان)",
+    "description": "Image translation method option: recognize text locally with Tesseract and translate it"
+  },
+  "imageTranslationAiCurrent": {
+    "message": "هوش مصنوعی فعلی: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Status row showing the configured AI provider and model for image translation"
+  },
+  "imageTranslationAiVisionYes": {
+    "message": "ورودی تصویر را پشتیبانی می‌کند",
+    "description": "Status suffix when the configured model accepts image input"
+  },
+  "imageTranslationAiVisionNo": {
+    "message": "ورودی تصویر را پشتیبانی نمی‌کند؛ یک مدل بینایی انتخاب کنید یا از بازشناسی محلی استفاده کنید",
+    "description": "Status suffix when the configured model rejects image input"
+  },
+  "imageTranslationAiVisionUnknown": {
+    "message": "پشتیبانی ورودی تصویر برای این مدل نامشخص است",
+    "description": "Status suffix when the model capability is not in the catalog"
+  },
+  "imageTranslationAiNotConfigured": {
+    "message": "هیچ سرویس‌دهنده‌ی هوش مصنوعی پیکربندی نشده است. برای پیکربندی، تنظیمات AI را باز کنید.",
+    "description": "Status row when no AI provider has been configured yet"
+  },
+  "imageTranslationOpenAiSettings": {
+    "message": "باز کردن تنظیمات AI",
+    "description": "Link that opens the AI settings section"
+  },
+  "imageToolsDelayTime": {
+    "message": "تأخیر در نمایش ابزار (میلی‌ثانیه)",
+    "description": "Options label: delay before the image quick button appears"
+  },
+  "imageToolsDelayTimeDesc": {
+    "message": "چه مدت باید نشانگر موس روی تصویر بماند تا دکمه‌ی سریع نمایان شود (۰ تا ۵۰۰۰ میلی‌ثانیه).",
+    "description": "Options note under the tool appearance delay input"
+  },
+  "imageGroupSupported": {
+    "message": "دامنه‌ی پشتیبانی‌شده",
+    "description": "Options section heading: supported manga sites"
+  },
+  "imageSupportedSites": {
+    "message": "سایت‌های مانگای پشتیبانی‌شده",
+    "description": "Options label: table of sites where the manga entry button is shown"
+  },
+  "imageSupportedSitesDesc": {
+    "message": "دکمه‌ی ورود مانگا در این سایت‌ها نمایش داده می‌شود. سایت‌های دیگر همچنان می‌توانند از دکمه‌ی تصویر، منوی راست‌کلیک یا میان‌بر شناور استفاده کنند.",
+    "description": "Options note for the supported manga sites table"
+  },
+  "imageSupportedSitesSite": {
+    "message": "سایت",
+    "description": "Supported manga sites table column header: website"
+  },
+  "imageSupportedSitesType": {
+    "message": "نوع مانگا",
+    "description": "Supported manga sites table column header: manga type"
+  },
+  "imageSupportedSitesRegion": {
+    "message": "منطقه‌ی اصلی",
+    "description": "Supported manga sites table column header: main region"
+  },
+  "imageRequestSite": {
+    "message": "درخواست پشتیبانی برای سایت‌های بیشتر",
+    "description": "Button: open a prefilled GitHub issue requesting more manga sites"
+  },
+  "imageRequestSiteBody": {
+    "message": "دوست دارم ترجمه‌ی تصویر DualTran از این سایت مانگا پشتیبانی کند:",
+    "description": "Prefilled GitHub issue body for requesting a new manga site"
+  },
+  "imageSiteTypeManga": {
+    "message": "مانگا",
+    "description": "Manga site type: Japanese manga"
+  },
+  "imageSiteTypeManhwa": {
+    "message": "مانهاوا",
+    "description": "Manga site type: Korean manhwa"
+  },
+  "imageSiteTypeManhua": {
+    "message": "مانهوا",
+    "description": "Manga site type: Chinese manhua"
+  },
+  "imageSiteTypeComic": {
+    "message": "کمیک",
+    "description": "Manga site type: Western comic"
+  },
+  "imageSiteTypeWebtoon": {
+    "message": "وبتون",
+    "description": "Manga site type: webtoon"
+  },
+  "imageSiteRegionJp": {
+    "message": "ژاپن",
+    "description": "Manga site main region: Japan"
+  },
+  "imageSiteRegionKr": {
+    "message": "کره",
+    "description": "Manga site main region: Korea"
+  },
+  "imageSiteRegionCn": {
+    "message": "چین",
+    "description": "Manga site main region: China"
+  },
+  "imageSiteRegionEn": {
+    "message": "انگلیسی",
+    "description": "Manga site main region: English-language sites"
+  },
+  "imageSiteRegionGlobal": {
+    "message": "جهانی",
+    "description": "Manga site main region: global"
+  },
+  "imageErrorPermissionGrant": {
+    "message": "اعطای دسترسی به تصاویر",
+    "description": "Button: request the optional host permission needed to read images from other sites"
+  },
+  "imagePermissionMissing": {
+    "message": "اجازه‌ی دسترسی به تصاویر هنوز داده نشده است. تصاویر بین‌سایتی به آن نیاز دارند.",
+    "description": "Options status line when the optional image host permission was not granted"
+  },
+  "imageContextMenuTranslate": {
+    "message": "ترجمه‌ی تصویر / نمایش نسخه‌ی اصلی",
+    "description": "Context menu item: translate the image under the cursor, or show the original when already translated"
+  },
+  "imageContextMenuTranslatePage": {
+    "message": "ترجمه‌ی تصاویر این صفحه",
+    "description": "Context menu item: translate all images on the current page"
+  },
+  "imageEntryTranslate": {
+    "message": "ترجمه‌ی تصاویر مانگا",
+    "description": "Floating entry button on manga sites: translate the page images"
+  },
+  "imageEntryRestore": {
+    "message": "نمایش مانگای اصلی",
+    "description": "Floating entry button on manga sites: restore the original images"
+  },
+  "imageEntryTranslating": {
+    "message": "در حال ترجمه‌ی تصاویر $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "12"
+      }
+    },
+    "description": "Floating entry button status while page images are being translated"
+  },
+  "imageToolsTranslate": {
+    "message": "ترجمه‌ی تصویر",
+    "description": "Image quick button: translate this image"
+  },
+  "imageToolsShowOriginal": {
+    "message": "نمایش نسخه‌ی اصلی",
+    "description": "Image quick button: show the original image"
+  },
+  "imageToolsRetranslate": {
+    "message": "ترجمه‌ی مجدد",
+    "description": "Image quick button: translate the image again"
+  },
+  "imageStateTranslating": {
+    "message": "در حال ترجمه...",
+    "description": "Per-image status pill: translation in progress"
+  },
+  "imageStateReading": {
+    "message": "در حال خواندن تصویر...",
+    "description": "Per-image status pill: fetching the image bytes"
+  },
+  "imageStateRecognizing": {
+    "message": "در حال تشخیص متن...",
+    "description": "Per-image status pill: local OCR in progress"
+  },
+  "imageStateQueued": {
+    "message": "در صف",
+    "description": "Per-image status pill: waiting in the page queue"
+  },
+  "imageStateNoText": {
+    "message": "متنی در این تصویر یافت نشد",
+    "description": "Per-image status pill: OCR found no text"
+  },
+  "imageStateError": {
+    "message": "ترجمه‌ی تصویر ناموفق بود",
+    "description": "Per-image status pill: image translation failed"
+  },
+  "imageStateRetry": {
+    "message": "تلاش دوباره",
+    "description": "Per-image status pill button: retry image translation"
+  },
+  "imageErrorTooLarge": {
+    "message": "تصویر برای ترجمه بیش از حد بزرگ است",
+    "description": "Image translation error: image exceeds the size limit"
+  },
+  "imageErrorGifNotSupported": {
+    "message": "تصاویر GIF پشتیبانی نمی‌شوند",
+    "description": "Image translation error: animated GIF refused"
+  },
+  "imageErrorFetchFailed": {
+    "message": "خواندن این تصویر ممکن نبود",
+    "description": "Image translation error: fetching the image failed"
+  },
+  "imageErrorNoVision": {
+    "message": "مدل AI فعلی از ورودی تصویر پشتیبانی نمی‌کند. یک مدل بینایی انتخاب کنید یا به تشخیص محلی سوئیچ کنید.",
+    "description": "Image translation error: configured model cannot accept images"
+  },
+  "imageErrorProviderRequired": {
+    "message": "در تنظیمات یک ارائه‌دهنده‌ی AI انتخاب کنید، یا ترجمه‌ی تصویر را به تشخیص محلی منتقل کنید.",
+    "description": "Image translation error: no AI provider configured"
+  },
+  "imageErrorLocalLangUnsupported": {
+    "message": "تشخیص محلی فقط از متن انگلیسی و الفبای لاتین پشتیبانی می‌کند. برای این تصویر از vision مبتنی بر AI استفاده کنید.",
+    "description": "Image translation error: local OCR cannot read this script"
+  },
+  "imageErrorPermissionNeeded": {
+    "message": "برای خواندن تصاویر از سایت‌های دیگر، DualTran به دسترسی نیاز دارد. برای اعطای آن، تنظیمات را باز کنید.",
+    "description": "Image translation error: optional host permission missing"
+  },
+  "imageErrorOcrUnavailable": {
+    "message": "تشخیص محلی در این مرورگر در دسترس نیست. به‌جای آن از vision مبتنی بر AI استفاده کنید.",
+    "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
   }
 }

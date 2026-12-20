@@ -1380,5 +1380,313 @@
   "videoSubtitleShortcutToggle": {
     "message": "Afficher ou masquer les sous-titres vidéo",
     "description": "Keyboard shortcut command description: show or hide video subtitles"
+  },
+  "navMangaImage": {
+    "message": "Manga / images",
+    "description": "Options sidebar entry: manga and image translation settings page"
+  },
+  "mangaImagePageTitle": {
+    "message": "Manga / images",
+    "description": "Options page heading for manga and image translation"
+  },
+  "mangaImagePageDesc": {
+    "message": "Traduisez les dialogues de manga, les images web et les images autonomes.",
+    "description": "Options page description for manga and image translation"
+  },
+  "imageGroupEntry": {
+    "message": "Points d'entrée",
+    "description": "Options section heading: image translation entry points"
+  },
+  "imageTranslationEnabled": {
+    "message": "Activer la traduction de manga / images",
+    "description": "Master toggle enabling all manga and image translation features (default off)"
+  },
+  "imageTranslationEnabledDesc": {
+    "message": "Interrupteur principal. Lorsqu'il est désactivé, aucun point d'entrée n'est affiché et aucune image n'est récupérée ni traduite sur une page.",
+    "description": "Options note under the image translation master switch"
+  },
+  "imageMangaEntry": {
+    "message": "Point d'entrée de traduction de manga",
+    "description": "Options toggle: show a translation entry on supported manga sites"
+  },
+  "imageMangaEntryDesc": {
+    "message": "Afficher un point d'entrée de traduction sur les sites de manga pris en charge.",
+    "description": "Options note under the manga translation entry toggle"
+  },
+  "imageToolsEnabled": {
+    "message": "Afficher le bouton de traduction d'image",
+    "description": "Options toggle: show a quick translate button on hovered images"
+  },
+  "imageToolsEnabledDesc": {
+    "message": "Afficher un bouton de traduction rapide au survol d'une image par la souris.",
+    "description": "Options note under the image quick-translate button toggle"
+  },
+  "imageToolsBlockedSites": {
+    "message": "Sites où le bouton de traduction rapide d'image est désactivé",
+    "description": "Options label: hostname list where the image quick-translate button is hidden"
+  },
+  "imageToolsBlockedSitesDesc": {
+    "message": "Le bouton rapide est masqué sur ces sites. Saisissez un nom d'hôte tel que example.com.",
+    "description": "Options note under the blocked image-button sites list"
+  },
+  "imageHoverTranslate": {
+    "message": "Traduire l'image au survol avec le raccourci",
+    "description": "Options toggle: translate an image when pointing at it and double-pressing Ctrl"
+  },
+  "imageHoverTranslateDesc": {
+    "message": "Fonctionne avec « Traduire le texte sous la souris en appuyant deux fois sur Ctrl » : appuyez deux fois sur Ctrl en pointant vers une image pour la traduire.",
+    "description": "Options note under the hover image translation toggle"
+  },
+  "imageGroupProvider": {
+    "message": "Méthode de traduction d'image",
+    "description": "Options section heading: image translation method and response settings"
+  },
+  "imageGroupProviderDesc": {
+    "message": "Choisissez la méthode de traduction d'image et ajustez la réactivité des points d'entrée.",
+    "description": "Options section description for the image translation method group"
+  },
+  "imageTranslationProvider": {
+    "message": "Méthode de traduction d'image",
+    "description": "Options label: engine used to translate images"
+  },
+  "imageTranslationProviderDesc": {
+    "message": "Auto utilise la vision AI lorsque le modèle AI actuel accepte les images en entrée ; sinon, reconnaissance locale gratuite.",
+    "description": "Options note under the image translation method select"
+  },
+  "imageTranslationProviderAuto": {
+    "message": "Auto (recommandé)",
+    "description": "Image translation method option: pick AI vision or local recognition automatically"
+  },
+  "imageTranslationProviderAi": {
+    "message": "Vision AI (fournisseur et modèle AI actuels)",
+    "description": "Image translation method option: use the configured AI provider and model with image input"
+  },
+  "imageTranslationProviderLocal": {
+    "message": "Reconnaissance locale (gratuit)",
+    "description": "Image translation method option: recognize text locally with Tesseract and translate it"
+  },
+  "imageTranslationAiCurrent": {
+    "message": "IA actuelle : $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Status row showing the configured AI provider and model for image translation"
+  },
+  "imageTranslationAiVisionYes": {
+    "message": "prend en charge l'entrée d'image",
+    "description": "Status suffix when the configured model accepts image input"
+  },
+  "imageTranslationAiVisionNo": {
+    "message": "ne prend pas en charge l'entrée d'image ; choisissez un modèle vision ou utilisez la reconnaissance locale",
+    "description": "Status suffix when the configured model rejects image input"
+  },
+  "imageTranslationAiVisionUnknown": {
+    "message": "prise en charge de l'entrée d'image inconnue pour ce modèle",
+    "description": "Status suffix when the model capability is not in the catalog"
+  },
+  "imageTranslationAiNotConfigured": {
+    "message": "Aucun fournisseur IA n'est configuré. Ouvrez les paramètres IA pour en configurer un.",
+    "description": "Status row when no AI provider has been configured yet"
+  },
+  "imageTranslationOpenAiSettings": {
+    "message": "Ouvrir les paramètres IA",
+    "description": "Link that opens the AI settings section"
+  },
+  "imageToolsDelayTime": {
+    "message": "Délai d'apparition de l'outil (ms)",
+    "description": "Options label: delay before the image quick button appears"
+  },
+  "imageToolsDelayTimeDesc": {
+    "message": "Temps pendant lequel la souris doit rester sur une image avant l'apparition du bouton rapide (0-5000 ms).",
+    "description": "Options note under the tool appearance delay input"
+  },
+  "imageGroupSupported": {
+    "message": "Plage prise en charge",
+    "description": "Options section heading: supported manga sites"
+  },
+  "imageSupportedSites": {
+    "message": "Sites de manga pris en charge",
+    "description": "Options label: table of sites where the manga entry button is shown"
+  },
+  "imageSupportedSitesDesc": {
+    "message": "Le bouton d'entrée manga est affiché sur ces sites. Les autres sites peuvent toujours utiliser le bouton d'image, le menu contextuel ou le raccourci au survol.",
+    "description": "Options note for the supported manga sites table"
+  },
+  "imageSupportedSitesSite": {
+    "message": "Site",
+    "description": "Supported manga sites table column header: website"
+  },
+  "imageSupportedSitesType": {
+    "message": "Type de manga",
+    "description": "Supported manga sites table column header: manga type"
+  },
+  "imageSupportedSitesRegion": {
+    "message": "Région principale",
+    "description": "Supported manga sites table column header: main region"
+  },
+  "imageRequestSite": {
+    "message": "Demander la prise en charge de plus de sites",
+    "description": "Button: open a prefilled GitHub issue requesting more manga sites"
+  },
+  "imageRequestSiteBody": {
+    "message": "J'aimerais que la traduction d'images de DualTran prenne en charge ce site de manga :",
+    "description": "Prefilled GitHub issue body for requesting a new manga site"
+  },
+  "imageSiteTypeManga": {
+    "message": "Manga",
+    "description": "Manga site type: Japanese manga"
+  },
+  "imageSiteTypeManhwa": {
+    "message": "Manhwa",
+    "description": "Manga site type: Korean manhwa"
+  },
+  "imageSiteTypeManhua": {
+    "message": "Manhua",
+    "description": "Manga site type: Chinese manhua"
+  },
+  "imageSiteTypeComic": {
+    "message": "Comic",
+    "description": "Manga site type: Western comic"
+  },
+  "imageSiteTypeWebtoon": {
+    "message": "Webtoon",
+    "description": "Manga site type: webtoon"
+  },
+  "imageSiteRegionJp": {
+    "message": "Japon",
+    "description": "Manga site main region: Japan"
+  },
+  "imageSiteRegionKr": {
+    "message": "Corée",
+    "description": "Manga site main region: Korea"
+  },
+  "imageSiteRegionCn": {
+    "message": "Chine",
+    "description": "Manga site main region: China"
+  },
+  "imageSiteRegionEn": {
+    "message": "Anglophone",
+    "description": "Manga site main region: English-language sites"
+  },
+  "imageSiteRegionGlobal": {
+    "message": "Mondial",
+    "description": "Manga site main region: global"
+  },
+  "imageErrorPermissionGrant": {
+    "message": "Autoriser l'accès aux images",
+    "description": "Button: request the optional host permission needed to read images from other sites"
+  },
+  "imagePermissionMissing": {
+    "message": "L'autorisation d'accès aux images n'est pas encore accordée. Elle est nécessaire pour les images multi-sites.",
+    "description": "Options status line when the optional image host permission was not granted"
+  },
+  "imageContextMenuTranslate": {
+    "message": "Traduire l'image / afficher l'original",
+    "description": "Context menu item: translate the image under the cursor, or show the original when already translated"
+  },
+  "imageContextMenuTranslatePage": {
+    "message": "Traduire les images de cette page",
+    "description": "Context menu item: translate all images on the current page"
+  },
+  "imageEntryTranslate": {
+    "message": "Traduire les images du manga",
+    "description": "Floating entry button on manga sites: translate the page images"
+  },
+  "imageEntryRestore": {
+    "message": "Afficher le manga d'origine",
+    "description": "Floating entry button on manga sites: restore the original images"
+  },
+  "imageEntryTranslating": {
+    "message": "Traduction des images $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "12"
+      }
+    },
+    "description": "Floating entry button status while page images are being translated"
+  },
+  "imageToolsTranslate": {
+    "message": "Traduire l'image",
+    "description": "Image quick button: translate this image"
+  },
+  "imageToolsShowOriginal": {
+    "message": "Afficher l'original",
+    "description": "Image quick button: show the original image"
+  },
+  "imageToolsRetranslate": {
+    "message": "Traduire à nouveau",
+    "description": "Image quick button: translate the image again"
+  },
+  "imageStateTranslating": {
+    "message": "Traduction...",
+    "description": "Per-image status pill: translation in progress"
+  },
+  "imageStateReading": {
+    "message": "Lecture de l'image...",
+    "description": "Per-image status pill: fetching the image bytes"
+  },
+  "imageStateRecognizing": {
+    "message": "Reconnaissance du texte...",
+    "description": "Per-image status pill: local OCR in progress"
+  },
+  "imageStateQueued": {
+    "message": "En attente",
+    "description": "Per-image status pill: waiting in the page queue"
+  },
+  "imageStateNoText": {
+    "message": "Aucun texte trouvé dans cette image",
+    "description": "Per-image status pill: OCR found no text"
+  },
+  "imageStateError": {
+    "message": "Échec de la traduction de l'image",
+    "description": "Per-image status pill: image translation failed"
+  },
+  "imageStateRetry": {
+    "message": "Réessayer",
+    "description": "Per-image status pill button: retry image translation"
+  },
+  "imageErrorTooLarge": {
+    "message": "L'image est trop grande pour être traduite",
+    "description": "Image translation error: image exceeds the size limit"
+  },
+  "imageErrorGifNotSupported": {
+    "message": "Les images GIF ne sont pas prises en charge",
+    "description": "Image translation error: animated GIF refused"
+  },
+  "imageErrorFetchFailed": {
+    "message": "Impossible de lire cette image",
+    "description": "Image translation error: fetching the image failed"
+  },
+  "imageErrorNoVision": {
+    "message": "Le modèle d'IA actuel ne prend pas en charge les entrées d'images. Choisissez un modèle de vision ou passez à la reconnaissance locale.",
+    "description": "Image translation error: configured model cannot accept images"
+  },
+  "imageErrorProviderRequired": {
+    "message": "Choisissez un fournisseur d'IA dans les paramètres, ou passez la traduction d'images en reconnaissance locale.",
+    "description": "Image translation error: no AI provider configured"
+  },
+  "imageErrorLocalLangUnsupported": {
+    "message": "La reconnaissance locale ne prend en charge que le texte anglais et en alphabet latin. Utilisez l'IA de vision pour cette image.",
+    "description": "Image translation error: local OCR cannot read this script"
+  },
+  "imageErrorPermissionNeeded": {
+    "message": "DualTran a besoin de l'autorisation de lire les images d'autres sites. Ouvrez les paramètres pour l'accorder.",
+    "description": "Image translation error: optional host permission missing"
+  },
+  "imageErrorOcrUnavailable": {
+    "message": "La reconnaissance locale n'est pas disponible dans ce navigateur. Utilisez plutôt l'IA de vision.",
+    "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
   }
 }

@@ -3,6 +3,8 @@
 import {
   buildTranslatePageContextMenuConfig,
   buildTranslateSelectedContextMenuConfig,
+  buildTranslateImageContextMenuConfig,
+  buildTranslatePageImagesContextMenuConfig,
   getTranslatePageContextMenuTitle,
 } from "./contextMenuHelpers.js";
 import {
@@ -73,6 +75,23 @@ export function buildTranslatePageAiContextMenuEffects(config) {
 
 export function buildRestoreOriginalContextMenuEffects(config) {
   return buildContextMenuRefreshEffects("restore-original", config);
+}
+
+export function buildImageTranslationContextMenuRefreshPlan({
+  isEnabled,
+  translateTitle,
+  pageTitle,
+}) {
+  return [
+    ...buildContextMenuRefreshEffects(
+      "dualtran-translate-image",
+      buildTranslateImageContextMenuConfig(isEnabled, translateTitle)
+    ),
+    ...buildContextMenuRefreshEffects(
+      "dualtran-translate-page-images",
+      buildTranslatePageImagesContextMenuConfig(isEnabled, pageTitle)
+    ),
+  ];
 }
 
 export function buildTranslateSelectedContextMenuRefreshPlan({ isEnabled, title }) {

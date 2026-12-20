@@ -1380,5 +1380,313 @@
   "videoSubtitleShortcutToggle": {
     "message": "Videotondertitels tonen of verbergen",
     "description": "Keyboard shortcut command description: show or hide video subtitles"
+  },
+  "navMangaImage": {
+    "message": "Manga / afbeeldingen",
+    "description": "Options sidebar entry: manga and image translation settings page"
+  },
+  "mangaImagePageTitle": {
+    "message": "Manga / afbeeldingen",
+    "description": "Options page heading for manga and image translation"
+  },
+  "mangaImagePageDesc": {
+    "message": "Vertaal manga-dialoog, webafbeeldingen en losse afbeeldingen.",
+    "description": "Options page description for manga and image translation"
+  },
+  "imageGroupEntry": {
+    "message": "Toegangspunten",
+    "description": "Options section heading: image translation entry points"
+  },
+  "imageTranslationEnabled": {
+    "message": "Manga-/afbeeldingsvertaling inschakelen",
+    "description": "Master toggle enabling all manga and image translation features (default off)"
+  },
+  "imageTranslationEnabledDesc": {
+    "message": "Hoofdschakelaar. Wanneer uitgeschakeld, wordt geen item getoond en wordt geen afbeelding opgehaald of vertaald op enige pagina.",
+    "description": "Options note under the image translation master switch"
+  },
+  "imageMangaEntry": {
+    "message": "Toegangspunt manga-vertaling",
+    "description": "Options toggle: show a translation entry on supported manga sites"
+  },
+  "imageMangaEntryDesc": {
+    "message": "Toon een vertalingstoegangspunt op ondersteunde mangasites.",
+    "description": "Options note under the manga translation entry toggle"
+  },
+  "imageToolsEnabled": {
+    "message": "Knop voor afbeeldingsvertaling tonen",
+    "description": "Options toggle: show a quick translate button on hovered images"
+  },
+  "imageToolsEnabledDesc": {
+    "message": "Toon een snel vertaal-knop wanneer de muis op een afbeelding rust.",
+    "description": "Options note under the image quick-translate button toggle"
+  },
+  "imageToolsBlockedSites": {
+    "message": "Sites waarop de snelknop voor afbeeldingsvertaling is uitgeschakeld",
+    "description": "Options label: hostname list where the image quick-translate button is hidden"
+  },
+  "imageToolsBlockedSitesDesc": {
+    "message": "De snelknop is verborgen op deze sites. Voer een hostnaam in, zoals example.com.",
+    "description": "Options note under the blocked image-button sites list"
+  },
+  "imageHoverTranslate": {
+    "message": "Afbeelding vertalen bij aanwijzen met de sneltoets",
+    "description": "Options toggle: translate an image when pointing at it and double-pressing Ctrl"
+  },
+  "imageHoverTranslateDesc": {
+    "message": "Werkt samen met “Vertaal de tekst onder de muis door Ctrl tweemaal te drukken”: druk tweemaal op Ctrl terwijl u op een afbeelding wijst om deze te vertalen.",
+    "description": "Options note under the hover image translation toggle"
+  },
+  "imageGroupProvider": {
+    "message": "Methode voor afbeeldingsvertaling",
+    "description": "Options section heading: image translation method and response settings"
+  },
+  "imageGroupProviderDesc": {
+    "message": "Kies de methode voor afbeeldingsvertaling en pas de reactie van het toegangspunt aan.",
+    "description": "Options section description for the image translation method group"
+  },
+  "imageTranslationProvider": {
+    "message": "Methode voor afbeeldingsvertaling",
+    "description": "Options label: engine used to translate images"
+  },
+  "imageTranslationProviderDesc": {
+    "message": "Auto gebruikt AI-visie wanneer het huidige AI-model afbeeldingsinvoer accepteert; anders gratis lokale herkenning.",
+    "description": "Options note under the image translation method select"
+  },
+  "imageTranslationProviderAuto": {
+    "message": "Automatisch (aanbevolen)",
+    "description": "Image translation method option: pick AI vision or local recognition automatically"
+  },
+  "imageTranslationProviderAi": {
+    "message": "AI-visie (huidige AI-provider en -model)",
+    "description": "Image translation method option: use the configured AI provider and model with image input"
+  },
+  "imageTranslationProviderLocal": {
+    "message": "Lokale herkenning (gratis)",
+    "description": "Image translation method option: recognize text locally with Tesseract and translate it"
+  },
+  "imageTranslationAiCurrent": {
+    "message": "Huidige AI: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Status row showing the configured AI provider and model for image translation"
+  },
+  "imageTranslationAiVisionYes": {
+    "message": "ondersteunt afbeeldingsinvoer",
+    "description": "Status suffix when the configured model accepts image input"
+  },
+  "imageTranslationAiVisionNo": {
+    "message": "ondersteunt geen afbeeldingsinvoer; kies een vision-model of gebruik lokale herkenning",
+    "description": "Status suffix when the configured model rejects image input"
+  },
+  "imageTranslationAiVisionUnknown": {
+    "message": "ondersteuning voor afbeeldingsinvoer onbekend voor dit model",
+    "description": "Status suffix when the model capability is not in the catalog"
+  },
+  "imageTranslationAiNotConfigured": {
+    "message": "Er is geen AI-provider geconfigureerd. Open de AI-instellingen om er een in te stellen.",
+    "description": "Status row when no AI provider has been configured yet"
+  },
+  "imageTranslationOpenAiSettings": {
+    "message": "AI-instellingen openen",
+    "description": "Link that opens the AI settings section"
+  },
+  "imageToolsDelayTime": {
+    "message": "Vertraging hulpprogramma (ms)",
+    "description": "Options label: delay before the image quick button appears"
+  },
+  "imageToolsDelayTimeDesc": {
+    "message": "Hoe lang de muis op een afbeelding moet rusten voordat de snelle knop verschijnt (0-5000 ms).",
+    "description": "Options note under the tool appearance delay input"
+  },
+  "imageGroupSupported": {
+    "message": "Ondersteund bereik",
+    "description": "Options section heading: supported manga sites"
+  },
+  "imageSupportedSites": {
+    "message": "Ondersteunde mangasites",
+    "description": "Options label: table of sites where the manga entry button is shown"
+  },
+  "imageSupportedSitesDesc": {
+    "message": "De manga-ingangsknop wordt op deze sites weergegeven. Andere sites kunnen nog steeds de afbeeldingsknop, het contextmenu of de zweefsneltoets gebruiken.",
+    "description": "Options note for the supported manga sites table"
+  },
+  "imageSupportedSitesSite": {
+    "message": "Site",
+    "description": "Supported manga sites table column header: website"
+  },
+  "imageSupportedSitesType": {
+    "message": "Mangatype",
+    "description": "Supported manga sites table column header: manga type"
+  },
+  "imageSupportedSitesRegion": {
+    "message": "Hoofdregio",
+    "description": "Supported manga sites table column header: main region"
+  },
+  "imageRequestSite": {
+    "message": "Steun voor meer sites aanvragen",
+    "description": "Button: open a prefilled GitHub issue requesting more manga sites"
+  },
+  "imageRequestSiteBody": {
+    "message": "Ik zou willen dat DualTran-beeldvertaling deze mangasite ondersteunt:",
+    "description": "Prefilled GitHub issue body for requesting a new manga site"
+  },
+  "imageSiteTypeManga": {
+    "message": "Manga",
+    "description": "Manga site type: Japanese manga"
+  },
+  "imageSiteTypeManhwa": {
+    "message": "Manhwa",
+    "description": "Manga site type: Korean manhwa"
+  },
+  "imageSiteTypeManhua": {
+    "message": "Manhua",
+    "description": "Manga site type: Chinese manhua"
+  },
+  "imageSiteTypeComic": {
+    "message": "Strip",
+    "description": "Manga site type: Western comic"
+  },
+  "imageSiteTypeWebtoon": {
+    "message": "Webtoon",
+    "description": "Manga site type: webtoon"
+  },
+  "imageSiteRegionJp": {
+    "message": "Japan",
+    "description": "Manga site main region: Japan"
+  },
+  "imageSiteRegionKr": {
+    "message": "Korea",
+    "description": "Manga site main region: Korea"
+  },
+  "imageSiteRegionCn": {
+    "message": "China",
+    "description": "Manga site main region: China"
+  },
+  "imageSiteRegionEn": {
+    "message": "Engels",
+    "description": "Manga site main region: English-language sites"
+  },
+  "imageSiteRegionGlobal": {
+    "message": "Wereldwijd",
+    "description": "Manga site main region: global"
+  },
+  "imageErrorPermissionGrant": {
+    "message": "Toegang tot afbeeldingen verlenen",
+    "description": "Button: request the optional host permission needed to read images from other sites"
+  },
+  "imagePermissionMissing": {
+    "message": "Toestemming voor afbeeldingstoegang is nog niet verleend. Afbeeldingen van andere sites hebben die nodig.",
+    "description": "Options status line when the optional image host permission was not granted"
+  },
+  "imageContextMenuTranslate": {
+    "message": "Afbeelding vertalen / origineel tonen",
+    "description": "Context menu item: translate the image under the cursor, or show the original when already translated"
+  },
+  "imageContextMenuTranslatePage": {
+    "message": "Afbeeldingen op deze pagina vertalen",
+    "description": "Context menu item: translate all images on the current page"
+  },
+  "imageEntryTranslate": {
+    "message": "Manga-afbeeldingen vertalen",
+    "description": "Floating entry button on manga sites: translate the page images"
+  },
+  "imageEntryRestore": {
+    "message": "Originele manga tonen",
+    "description": "Floating entry button on manga sites: restore the original images"
+  },
+  "imageEntryTranslating": {
+    "message": "Afbeeldingen vertalen $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "12"
+      }
+    },
+    "description": "Floating entry button status while page images are being translated"
+  },
+  "imageToolsTranslate": {
+    "message": "Afbeelding vertalen",
+    "description": "Image quick button: translate this image"
+  },
+  "imageToolsShowOriginal": {
+    "message": "Origineel tonen",
+    "description": "Image quick button: show the original image"
+  },
+  "imageToolsRetranslate": {
+    "message": "Opnieuw vertalen",
+    "description": "Image quick button: translate the image again"
+  },
+  "imageStateTranslating": {
+    "message": "Vertalen...",
+    "description": "Per-image status pill: translation in progress"
+  },
+  "imageStateReading": {
+    "message": "Afbeelding lezen...",
+    "description": "Per-image status pill: fetching the image bytes"
+  },
+  "imageStateRecognizing": {
+    "message": "Tekst herkennen...",
+    "description": "Per-image status pill: local OCR in progress"
+  },
+  "imageStateQueued": {
+    "message": "In wachtrij",
+    "description": "Per-image status pill: waiting in the page queue"
+  },
+  "imageStateNoText": {
+    "message": "Geen tekst gevonden in deze afbeelding",
+    "description": "Per-image status pill: OCR found no text"
+  },
+  "imageStateError": {
+    "message": "Afbeeldingsvertaling mislukt",
+    "description": "Per-image status pill: image translation failed"
+  },
+  "imageStateRetry": {
+    "message": "Opnieuw proberen",
+    "description": "Per-image status pill button: retry image translation"
+  },
+  "imageErrorTooLarge": {
+    "message": "De afbeelding is te groot om te vertalen",
+    "description": "Image translation error: image exceeds the size limit"
+  },
+  "imageErrorGifNotSupported": {
+    "message": "GIF-afbeeldingen worden niet ondersteund",
+    "description": "Image translation error: animated GIF refused"
+  },
+  "imageErrorFetchFailed": {
+    "message": "Kan deze afbeelding niet lezen",
+    "description": "Image translation error: fetching the image failed"
+  },
+  "imageErrorNoVision": {
+    "message": "Het huidige AI-model ondersteunt geen afbeeldingsinvoer. Kies een vision-model of schakel over naar lokale herkenning.",
+    "description": "Image translation error: configured model cannot accept images"
+  },
+  "imageErrorProviderRequired": {
+    "message": "Kies een AI-provider in de instellingen, of schakel afbeeldingsvertaling over naar lokale herkenning.",
+    "description": "Image translation error: no AI provider configured"
+  },
+  "imageErrorLocalLangUnsupported": {
+    "message": "Lokale herkenning ondersteunt alleen Engelse tekst in Latijns schrift. Schakel voor deze afbeelding over naar AI vision.",
+    "description": "Image translation error: local OCR cannot read this script"
+  },
+  "imageErrorPermissionNeeded": {
+    "message": "DualTran heeft toestemming nodig om afbeeldingen van andere sites te lezen. Open de instellingen om dit toe te staan.",
+    "description": "Image translation error: optional host permission missing"
+  },
+  "imageErrorOcrUnavailable": {
+    "message": "Lokale herkenning is niet beschikbaar in deze browser. Gebruik in plaats daarvan AI vision.",
+    "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
   }
 }

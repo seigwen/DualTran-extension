@@ -1380,5 +1380,313 @@
   "videoSubtitleShortcutToggle": {
     "message": "سىن تارماق يېزىقلىرىنى كۆرسىتىش ياكى يوشۇرۇش",
     "description": "Keyboard shortcut command description: show or hide video subtitles"
+  },
+  "navMangaImage": {
+    "message": "مانگا / رەسىملەر",
+    "description": "Options sidebar entry: manga and image translation settings page"
+  },
+  "mangaImagePageTitle": {
+    "message": "مانگا / رەسىملەر",
+    "description": "Options page heading for manga and image translation"
+  },
+  "mangaImagePageDesc": {
+    "message": "مانگا دىئالوگلىرى، تور رەسىملىرى ۋە ئايرىم رەسىملەرنى تەرجىمە قىلىڭ.",
+    "description": "Options page description for manga and image translation"
+  },
+  "imageGroupEntry": {
+    "message": "كىرىش ئېغىزلىرى",
+    "description": "Options section heading: image translation entry points"
+  },
+  "imageTranslationEnabled": {
+    "message": "مانگا / رەسىم تەرجىمىسىنى قوزغىتىش",
+    "description": "Master toggle enabling all manga and image translation features (default off)"
+  },
+  "imageTranslationEnabledDesc": {
+    "message": "ئاساسىي تەگمە. ئېتىك بولغاندا ھېچقانداق كىرىش ئېغىزى كۆرسىتىلمەيدۇ ھەم ھېچقانداق بەتتە رەسىم ئېلىنمايدۇ ياكى تەرجىمە قىلىنمايدۇ.",
+    "description": "Options note under the image translation master switch"
+  },
+  "imageMangaEntry": {
+    "message": "مانگا تەرجىمىسى كىرىش ئېغىزى",
+    "description": "Options toggle: show a translation entry on supported manga sites"
+  },
+  "imageMangaEntryDesc": {
+    "message": "قوللايدىغان مانگا بەتلىرىدە تەرجىمە كىرىش ئېغىزى كۆرسىتىلىدۇ.",
+    "description": "Options note under the manga translation entry toggle"
+  },
+  "imageToolsEnabled": {
+    "message": "رەسىم تەرجىمە كۇنۇپكىسىنى كۆرسىتىش",
+    "description": "Options toggle: show a quick translate button on hovered images"
+  },
+  "imageToolsEnabledDesc": {
+    "message": "چاشقىنەك رەسىم ئۈستىدە تۇرغاندا تېز تەرجىمە كۇنۇپكىسى كۆرسىتىلىدۇ.",
+    "description": "Options note under the image quick-translate button toggle"
+  },
+  "imageToolsBlockedSites": {
+    "message": "رەسىم تېز تەرجىمە كۇنۇپكىسى چەكلەنگەن بەتلەر",
+    "description": "Options label: hostname list where the image quick-translate button is hidden"
+  },
+  "imageToolsBlockedSitesDesc": {
+    "message": "بۇ بەتلەردە تېز كۇنۇپكا يوشۇرۇلىدۇ. مەسىلەن example.com دېگەندەك دائىرە نامى كىرگۈزۈڭ.",
+    "description": "Options note under the blocked image-button sites list"
+  },
+  "imageHoverTranslate": {
+    "message": "تېزلەتمە كۇنۇپكا بىلەن رەسىم ئۈستىدە تۇرغاندا تەرجىمە قىلىش",
+    "description": "Options toggle: translate an image when pointing at it and double-pressing Ctrl"
+  },
+  "imageHoverTranslateDesc": {
+    "message": "\"Ctrl نى ئىككى قېتىم بېسىپ چاشقىنەك ئاستىدىكى تېكىستنى تەرجىمە قىلىش\" بىلەن بىللە ئىشلەيدۇ: رەسىم ئۈستىدە تۇرغاندا Ctrl نى ئىككى قېتىم بېسىپ ئۇنى تەرجىمە قىلىڭ.",
+    "description": "Options note under the hover image translation toggle"
+  },
+  "imageGroupProvider": {
+    "message": "رەسىم تەرجىمە ئۇسۇلى",
+    "description": "Options section heading: image translation method and response settings"
+  },
+  "imageGroupProviderDesc": {
+    "message": "رەسىم تەرجىمە ئۇسۇلىنى تاللاڭ ۋە كىرىش ئېغىزىنىڭ ئىنكاسىنى تەڭشەڭ.",
+    "description": "Options section description for the image translation method group"
+  },
+  "imageTranslationProvider": {
+    "message": "رەسىم تەرجىمە ئۇسۇلى",
+    "description": "Options label: engine used to translate images"
+  },
+  "imageTranslationProviderDesc": {
+    "message": "ئاپتوماتىك: نۆۋەتتىكى AI مودېلى رەسىم كىرگۈزۈشنى قوبۇل قىلسا AI كۆرۈش ئىقتىدارى ئىشلىتىلىدۇ؛ بولمىسا ھەقسىز يەرلىك تونۇش ئىشلىتىلىدۇ.",
+    "description": "Options note under the image translation method select"
+  },
+  "imageTranslationProviderAuto": {
+    "message": "ئاپتوماتىك (تەۋسىيەلىك)",
+    "description": "Image translation method option: pick AI vision or local recognition automatically"
+  },
+  "imageTranslationProviderAi": {
+    "message": "AI كۆرۈش ئىقتىدارى (نۆۋەتتىكى AI تەمىنلىگۈچى ۋە مودېل)",
+    "description": "Image translation method option: use the configured AI provider and model with image input"
+  },
+  "imageTranslationProviderLocal": {
+    "message": "يەرلىك تونۇش (ھەقسىز)",
+    "description": "Image translation method option: recognize text locally with Tesseract and translate it"
+  },
+  "imageTranslationAiCurrent": {
+    "message": "نۆۋەتتىكى AI: $PROVIDER_NAME$ / $MODEL_NAME$",
+    "placeholders": {
+      "PROVIDER_NAME": {
+        "content": "$1",
+        "example": "OpenAI"
+      },
+      "MODEL_NAME": {
+        "content": "$2",
+        "example": "gpt-4o"
+      }
+    },
+    "description": "Status row showing the configured AI provider and model for image translation"
+  },
+  "imageTranslationAiVisionYes": {
+    "message": "رەسىم كىرگۈزۈشنى قوللايدۇ",
+    "description": "Status suffix when the configured model accepts image input"
+  },
+  "imageTranslationAiVisionNo": {
+    "message": "رەسىم كىرگۈزۈشنى قوللىمايدۇ؛ كۆرۈش ئىقتىدارلىق model تاللاڭ ياكى يەرلىك تونۇشنى ئىشلىتىڭ",
+    "description": "Status suffix when the configured model rejects image input"
+  },
+  "imageTranslationAiVisionUnknown": {
+    "message": "بۇ model نىڭ رەسىم كىرگۈزۈشنى قوللاش ئەھۋالى نامەلۇم",
+    "description": "Status suffix when the model capability is not in the catalog"
+  },
+  "imageTranslationAiNotConfigured": {
+    "message": "AI تەمىنلىگۈچى تەڭشەلمىگەن. بىرنى تەڭشەش ئۈچۈن AI تەڭشەكلىرىنى ئېچىڭ.",
+    "description": "Status row when no AI provider has been configured yet"
+  },
+  "imageTranslationOpenAiSettings": {
+    "message": "AI تەڭشەكلىرىنى ئېچىش",
+    "description": "Link that opens the AI settings section"
+  },
+  "imageToolsDelayTime": {
+    "message": "قورال كۆرۈنۈش كېچىكتىشى (مىللىسېكۇنت)",
+    "description": "Options label: delay before the image quick button appears"
+  },
+  "imageToolsDelayTimeDesc": {
+    "message": "تېز كۇنۇپكا كۆرۈنۈشتىن بۇرۇن چاشقىنەك رەسىم ئۈستىدە قانچىلىك تۇرۇشى كېرەكلىكى (0-5000 مىللىسېكۇنت).",
+    "description": "Options note under the tool appearance delay input"
+  },
+  "imageGroupSupported": {
+    "message": "قوللاش دائىرىسى",
+    "description": "Options section heading: supported manga sites"
+  },
+  "imageSupportedSites": {
+    "message": "قوللايدىغان مانگا بەتلىرى",
+    "description": "Options label: table of sites where the manga entry button is shown"
+  },
+  "imageSupportedSitesDesc": {
+    "message": "مانگا كىرىش كۇنۇپكىسى مۇشۇ بەتلەردە كۆرسىتىلىدۇ. باشقا بەتلەردە يەنىلا رەسىم كۇنۇپكىسى، تىل تىزىملىكى ياكى mouse تېز كۇنۇپكىسىنى ئىشلەتكىلى بولىدۇ.",
+    "description": "Options note for the supported manga sites table"
+  },
+  "imageSupportedSitesSite": {
+    "message": "بەت",
+    "description": "Supported manga sites table column header: website"
+  },
+  "imageSupportedSitesType": {
+    "message": "مانگا تىپى",
+    "description": "Supported manga sites table column header: manga type"
+  },
+  "imageSupportedSitesRegion": {
+    "message": "ئاساسلىق رايون",
+    "description": "Supported manga sites table column header: main region"
+  },
+  "imageRequestSite": {
+    "message": "تېخىمۇ كۆپ بەت قوللىشى تەلەپ قىلىش",
+    "description": "Button: open a prefilled GitHub issue requesting more manga sites"
+  },
+  "imageRequestSiteBody": {
+    "message": "DualTran رەسىم تەرجىمىسىنىڭ بۇ مانگا بېتىنى قوللىشىنى ئۈمىد قىلىمەن:",
+    "description": "Prefilled GitHub issue body for requesting a new manga site"
+  },
+  "imageSiteTypeManga": {
+    "message": "مانگا",
+    "description": "Manga site type: Japanese manga"
+  },
+  "imageSiteTypeManhwa": {
+    "message": "مانخوا",
+    "description": "Manga site type: Korean manhwa"
+  },
+  "imageSiteTypeManhua": {
+    "message": "مانخۇا",
+    "description": "Manga site type: Chinese manhua"
+  },
+  "imageSiteTypeComic": {
+    "message": "كومىك",
+    "description": "Manga site type: Western comic"
+  },
+  "imageSiteTypeWebtoon": {
+    "message": "ۋېبتۇن",
+    "description": "Manga site type: webtoon"
+  },
+  "imageSiteRegionJp": {
+    "message": "ياپونىيە",
+    "description": "Manga site main region: Japan"
+  },
+  "imageSiteRegionKr": {
+    "message": "كورېيە",
+    "description": "Manga site main region: Korea"
+  },
+  "imageSiteRegionCn": {
+    "message": "جۇڭگو",
+    "description": "Manga site main region: China"
+  },
+  "imageSiteRegionEn": {
+    "message": "ئىنگلىزچە",
+    "description": "Manga site main region: English-language sites"
+  },
+  "imageSiteRegionGlobal": {
+    "message": "دۇنيا",
+    "description": "Manga site main region: global"
+  },
+  "imageErrorPermissionGrant": {
+    "message": "سۈرەت زىيارەت ھوقۇقى بېرىش",
+    "description": "Button: request the optional host permission needed to read images from other sites"
+  },
+  "imagePermissionMissing": {
+    "message": "سۈرەت زىيارەت ھوقۇقى تېخى بېرىلمىدى. باشقا بەتتىكى سۈرەتلەرگە كېرەك.",
+    "description": "Options status line when the optional image host permission was not granted"
+  },
+  "imageContextMenuTranslate": {
+    "message": "سۈرەتنى تەرجىمە قىلىش / ئەسلىسىنى كۆرسىتىش",
+    "description": "Context menu item: translate the image under the cursor, or show the original when already translated"
+  },
+  "imageContextMenuTranslatePage": {
+    "message": "بۇ بەتتىكى سۈرەتلەرنى تەرجىمە قىلىش",
+    "description": "Context menu item: translate all images on the current page"
+  },
+  "imageEntryTranslate": {
+    "message": "مانگا سۈرەتلىرىنى تەرجىمە قىلىش",
+    "description": "Floating entry button on manga sites: translate the page images"
+  },
+  "imageEntryRestore": {
+    "message": "ئەسلى مانگانى كۆرسىتىش",
+    "description": "Floating entry button on manga sites: restore the original images"
+  },
+  "imageEntryTranslating": {
+    "message": "سۈرەتلەر تەرجىمە قىلىنىۋاتىدۇ $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1",
+        "example": "3"
+      },
+      "TOTAL": {
+        "content": "$2",
+        "example": "12"
+      }
+    },
+    "description": "Floating entry button status while page images are being translated"
+  },
+  "imageToolsTranslate": {
+    "message": "سۈرەتنى تەرجىمە قىلىش",
+    "description": "Image quick button: translate this image"
+  },
+  "imageToolsShowOriginal": {
+    "message": "ئەسلىسىنى كۆرسىتىش",
+    "description": "Image quick button: show the original image"
+  },
+  "imageToolsRetranslate": {
+    "message": "قايتا تەرجىمە قىلىش",
+    "description": "Image quick button: translate the image again"
+  },
+  "imageStateTranslating": {
+    "message": "تەرجىمە قىلىنىۋاتىدۇ...",
+    "description": "Per-image status pill: translation in progress"
+  },
+  "imageStateReading": {
+    "message": "سۈرەت ئوقۇلۇۋاتىدۇ...",
+    "description": "Per-image status pill: fetching the image bytes"
+  },
+  "imageStateRecognizing": {
+    "message": "تېكىست تونۇلۇۋاتىدۇ...",
+    "description": "Per-image status pill: local OCR in progress"
+  },
+  "imageStateQueued": {
+    "message": "نۆۋەتتە",
+    "description": "Per-image status pill: waiting in the page queue"
+  },
+  "imageStateNoText": {
+    "message": "بۇ سۈرەتتە تېكىست تېپىلمىدى",
+    "description": "Per-image status pill: OCR found no text"
+  },
+  "imageStateError": {
+    "message": "سۈرەت تەرجىمىسى مەغلۇپ بولدى",
+    "description": "Per-image status pill: image translation failed"
+  },
+  "imageStateRetry": {
+    "message": "قايتا سىناش",
+    "description": "Per-image status pill button: retry image translation"
+  },
+  "imageErrorTooLarge": {
+    "message": "سۈرەت بەك چوڭ، تەرجىمە قىلغىلى بولمايدۇ",
+    "description": "Image translation error: image exceeds the size limit"
+  },
+  "imageErrorGifNotSupported": {
+    "message": "GIF سۈرەتلەر قوللىمايدۇ",
+    "description": "Image translation error: animated GIF refused"
+  },
+  "imageErrorFetchFailed": {
+    "message": "بۇ سۈرەتنى ئوقۇغىلى بولمىدى",
+    "description": "Image translation error: fetching the image failed"
+  },
+  "imageErrorNoVision": {
+    "message": "نۆۋەتتىكى AI مودېل سۈرەت كىرگۈزۈشنى قوللىمايدۇ. كۆرۈش ئىقتىدارى بار مودېل تاللاڭ ياكى يەرلىك تونۇشقا ئالماشتۇرۇڭ.",
+    "description": "Image translation error: configured model cannot accept images"
+  },
+  "imageErrorProviderRequired": {
+    "message": "تەڭشەكلەردە AI مۇلازىمەت تەمىنلىگۈچىنى تاللاڭ، ياكى سۈرەت تەرجىمىسىنى يەرلىك تونۇشقا ئالماشتۇرۇڭ.",
+    "description": "Image translation error: no AI provider configured"
+  },
+  "imageErrorLocalLangUnsupported": {
+    "message": "يەرلىك تونۇش پەقەت ئىنگلىزچە ۋە لاتىن يېزىقى تېكىستلىرىنى قوللايدۇ. بۇ سۈرەت ئۈچۈن AI كۆرۈش ئىقتىدارىغا ئالماشتۇرۇڭ.",
+    "description": "Image translation error: local OCR cannot read this script"
+  },
+  "imageErrorPermissionNeeded": {
+    "message": "DualTran باشقا بېكەتلەردىن سۈرەت ئوقۇش ئىجازىتىگە موھتاج. تەڭشەklەرنى ئېچىپ ئىجازەت بېرىڭ.",
+    "description": "Image translation error: optional host permission missing"
+  },
+  "imageErrorOcrUnavailable": {
+    "message": "بۇ توركۆرگۈچتە يەرلىك تونۇش مۇمكىن ئەمەس. ئۇنىڭ ئورنىغا AI كۆرۈش ئىقتىدارىنى ئىشلىتىڭ.",
+    "description": "Image translation error: offscreen OCR unavailable (e.g. Firefox)"
   }
 }

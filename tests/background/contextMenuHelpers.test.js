@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildTranslateImageContextMenuConfig,
   buildTranslatePageContextMenuConfig,
+  buildTranslatePageImagesContextMenuConfig,
   buildTranslateSelectedContextMenuConfig,
   getTranslatePageContextMenuTitle,
 } from "../../src/background/contextMenuHelpers.js";
@@ -42,6 +44,21 @@ describe("contextMenuHelpers", () => {
     expect(buildTranslatePageContextMenuConfig(true, "Translate to French")).toEqual({
       id: "translate-web-page",
       title: "Translate to French",
+      contexts: ["page", "frame"],
+    });
+  });
+
+  it("builds the image context menu configs only when image translation is enabled", () => {
+    expect(buildTranslateImageContextMenuConfig(false, "Translate image")).toBeNull();
+    expect(buildTranslateImageContextMenuConfig(true, "Translate image")).toEqual({
+      id: "dualtran-translate-image",
+      title: "Translate image",
+      contexts: ["image"],
+    });
+    expect(buildTranslatePageImagesContextMenuConfig(false, "Translate page images")).toBeNull();
+    expect(buildTranslatePageImagesContextMenuConfig(true, "Translate page images")).toEqual({
+      id: "dualtran-translate-page-images",
+      title: "Translate page images",
       contexts: ["page", "frame"],
     });
   });

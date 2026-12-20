@@ -283,6 +283,68 @@ function shouldAutoTaggedEcho(body) {
   return typeof body === "string" && body.includes("<译泽");
 }
 
+// ─── Vision image-translation auto echo (plan 152 P1) ─────────────────────
+
+/** True when the request carries an image content part (OpenAI/Anthropic/Gemini shapes). */
+function hasImageContentPart(parsed) {
+  const messages = Array.isArray(parsed?.messages) ? parsed.messages : [];
+  for (const message of messages) {
+    if (!Array.isArray(message?.content)) continue;
+    for (const part of message.content) {
+      if (!part || typeof part !== "object") continue;
+      if (part.type === "image" || part.type === "image_url" || part.type === "input_image") {
+        return true;
+      }
+    }
+  }
+  const contents = Array.isArray(parsed?.contents) ? parsed.contents : [];
+  for (const content of contents) {
+    for (const part of content?.parts || []) {
+      if (part && (part.inlineData || part.inline_data)) return true;
+    }
+  }
+  return false;
+}
+
+function shouldAutoVisionEcho(body) {
+  if (typeof body !== "string" || !body.includes("image")) return false;
+  try {
+    return hasImageContentPart(JSON.parse(body));
+  } catch (_) {
+    return false;
+  }
+}
+
+const VISION_TEST_BLOCKS = JSON.stringify({
+  blocks: [
+    { box: [100, 100, 900, 400], original: "Hello", translation: "\u{1F310}[aimock] \u4f60\u597d" },
+    { box: [100, 500, 900, 800], original: "World", translation: "\u{1F310}[aimock] \u4e16\u754c" },
+  ],
+});
+
+async function handleAutoVisionEcho(res, pathname) {
+  if (detectEndpointFormat(pathname) !== "openai") return false;
+  const sseChunks = createOpenAiChunksFromTagged([VISION_TEST_BLOCKS]);
+  res.writeHead(200, withCorsHeaders({
+    "Content-Type": "text/event-stream",
+    "Cache-Control": "no-cache",
+    "X-Accel-Buffering": "no",
+  }));
+  res.flushHeaders();
+  if (res.socket) res.socket.setNoDelay(true);
+  await new Promise((resolve) => {
+    let idx = 0;
+    const writeNext = () => {
+      if (idx >= sseChunks.length) { res.end(resolve); return; }
+      res.write(`data: ${sseChunks[idx]}\n\n`);
+      idx++;
+      setTimeout(writeNext, 5);
+    };
+    setTimeout(writeNext, 5);
+  });
+  return true;
+}
+
 // ─── 各格式 tagged-echo 响应构造 ─────────────────────────
 
 /**
@@ -719,6 +781,12 @@ async function createAimockLlmServer(port = DEFAULT_PORT) {
       return;
     }
 
+    // ── 自动检测图像翻译请求（plan 152 P1）──
+    // 图片翻译请求带 image content part → 回固定 JSON blocks。
+    if (route.type === "proxy" && shouldAutoVisionEcho(body)) {
+      if (await handleAutoVisionEcho(res, pathname)) return;
+    }
+
     // ── 自动检测 <译泽> 标签 ──
     // DualTran 的翻译请求体包含 <译泽> 标签。检测到时自动回显，
     // 无需 ?scenario=tagged-echo 参数。对所有提供商格式统一生效。
@@ -805,4 +873,6 @@ module.exports = {
   getAimockInstance,
   getAimockRequestLog,
   resetAimockRequestLog,
+  hasImageContentPart,
+  VISION_TEST_BLOCKS,
 };

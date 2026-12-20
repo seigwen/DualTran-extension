@@ -201,6 +201,13 @@
     }
   ],
 
+  // Wasm compilation is needed by the local OCR engine (Tesseract.js) in the
+  // offscreen document. MV3 allows only this narrower flag in addition to
+  // 'self' (never 'unsafe-eval' / 'unsafe-inline').
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+
   "background": {
     "service_worker": "/background/sw.js",
     "type": "module" 

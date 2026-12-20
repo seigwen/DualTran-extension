@@ -102,10 +102,31 @@ describeIfBuilt("dist/chrome ships no console references (plan 39, issue #131)",
   // enumerate the tests to mark them skipped), and CI runs `npm test` BEFORE
   // `npm run build` — so never touch the filesystem eagerly when the build is
   // absent. `hasDist() ? … : []` keeps the collection pass ENOENT-free.
-  const jsFiles = hasDist() ? listFiles(DIST_DIR, ".js") : [];
+  //
+  // vendor/ is excluded: Tesseract.js worker/core files are copied verbatim
+  // from node_modules and execute only inside the offscreen document's OCR
+  // worker (plan 152 P1). They are third-party artifacts, not our bundles and
+  // not touched by terser — their console calls cannot be removed without
+  // modifying the library. A sibling test pins the vendor files exist so the
+  // exclusion cannot silently hide a missing asset.
+  const isVendor = (file) => path.relative(DIST_DIR, file).replace(/\\/g, "/").startsWith("vendor/");
+  const jsFiles = hasDist() ? listFiles(DIST_DIR, ".js").filter((file) => !isVendor(file)) : [];
 
   it("at least the webpack entries are present to scan", () => {
     expect(jsFiles.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it("vendored Tesseract OCR assets are packed for the offscreen worker", () => {
+    if (!hasDist()) return;
+    const expected = [
+      "vendor/tesseract/worker.min.js",
+      "vendor/tesseract/tesseract-core-simd-lstm.wasm.js",
+      "vendor/tesseract/tesseract-core-simd-lstm.wasm",
+      "vendor/tesseract/lang/eng.traineddata.gz",
+    ];
+    for (const rel of expected) {
+      expect(fs.existsSync(path.join(DIST_DIR, rel)), `${rel} missing from dist/chrome`).toBe(true);
+    }
   });
 
   for (const file of jsFiles) {

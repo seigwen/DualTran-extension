@@ -294,11 +294,15 @@ describe("manifest MV3 constraints", () => {
     expect(manifest.background).not.toHaveProperty("page");
   });
 
-  it("CSP does not contain unsafe-eval or unsafe-inline", () => {
+  it("CSP allows wasm for the offscreen OCR engine but not unsafe-eval or unsafe-inline", () => {
     const csp = manifest.content_security_policy;
-    if (!csp) return;
+    expect(csp).toBeDefined();
     const cspStr = JSON.stringify(csp);
-    expect(cspStr).not.toContain("unsafe-eval");
+    expect(cspStr).toContain("wasm-unsafe-eval");
+    // wasm-unsafe-eval is the narrower MV3-only WASM flag; strip it before the
+    // unsafe-eval check so the substring match cannot mask a real occurrence.
+    const normalized = cspStr.split("wasm-unsafe-eval").join("");
+    expect(normalized).not.toContain("unsafe-eval");
     expect(cspStr).not.toContain("unsafe-inline");
   });
 });

@@ -2,7 +2,7 @@
  * options-mobile E2E — plan 120 mobile settings layout.
  *
  * Covers:
- *   - phone section home (9 rows, no Hotkeys) and drill-in/back
+ *   - phone section home (10 rows, no Hotkeys) and drill-in/back
  *   - every section at 360/412 without horizontal overflow
  *   - touch target sizes and the nine label + Add rows
  *   - 600/601 breakpoint, tablet drawer, desktop 1280 unchanged
@@ -220,7 +220,8 @@ export async function run(scope) {
       const m = await metrics(page);
       assertNoOverflow(m, "360 home");
       assert(m.homeDisplay !== "none", "360 home: home list hidden");
-      assert(m.rows.length === 9, `360 home: expected 9 rows, got ${m.rows.length}`);
+      assert(m.rows.length === 10, `360 home: expected 10 rows, got ${m.rows.length}`);
+      assert(m.rows.some((row) => row.id === "mangaImage"), "360 home: mangaImage row missing");
       assert(!m.rows.some((row) => row.id === "hotkeys"), "360 home: Hotkeys must be hidden on mobile UA");
       assert(m.backDisplay === "none", "360 home: back button must be hidden");
       assert(m.headerHeight === 56, `360 home: header height ${m.headerHeight}`);
@@ -299,7 +300,7 @@ export async function run(scope) {
     await withPage({ width: 412 }, async (page) => {
       let m = await metrics(page);
       assertNoOverflow(m, "412 home");
-      assert(m.rows.length === 9, `412 home: ${m.rows.length} rows`);
+      assert(m.rows.length === 10, `412 home: ${m.rows.length} rows`);
       for (const id of PHONE_SECTIONS) {
         await openSectionFromHome(page, id);
         m = await metrics(page);
@@ -316,7 +317,7 @@ export async function run(scope) {
       const m = await metrics(page);
       assertNoOverflow(m, "600");
       assert(m.bodyClass.includes("dt-mobile-home"), "600: expected phone home");
-      assert(m.rows.length === 9, `600: ${m.rows.length} rows`);
+      assert(m.rows.length === 10, `600: ${m.rows.length} rows`);
     });
     await withPage({ width: 601, hash: "#languages" }, async (page) => {
       const m = await metrics(page);
@@ -407,7 +408,7 @@ export async function run(scope) {
         const m = await metrics(page);
         assert(await page.evaluate(() => Boolean(document.getElementById("darkModeElement"))), "dark: dark-mode style missing");
         assertNoOverflow(m, "dark 360");
-        assert(m.rows.length === 9, `dark: ${m.rows.length} rows`);
+        assert(m.rows.length === 10, `dark: ${m.rows.length} rows`);
         for (const row of m.rows) assert(row.h >= 56, `dark: row ${row.id} is ${row.h}px high`);
         await screenshotCheckpoint(page, "options-mobile-dark", { scenario: name });
       });
