@@ -95,16 +95,61 @@ describe("background imageOcr", () => {
     expect(result).toEqual({ ok: true, lines: [{ text: "Hi" }], width: 10, height: 10 });
   });
 
-  it("createImageOcrBridge maps offscreen exceptions to ocr_failed", async () => {
+  it("createImageOcrBridge retries while the offscreen listener is not ready yet", async () => {
+    const sendToOffscreen = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Receiving end does not exist"))
+      .mockResolvedValueOnce({ ok: true, lines: [], width: 1, height: 1 });
+    const sleep = vi.fn(async () => {});
     const handler = createImageOcrBridge({
       ensureOffscreen: async () => true,
-      sendToOffscreen: async () => {
-        throw new Error("boom");
-      },
+      sendToOffscreen,
+      sleep,
+    });
+    expect(await handler({ action: "imageOcrRecognize", base64: "QUJD" })).toEqual({
+      ok: true,
+      lines: [],
+      width: 1,
+      height: 1,
+    });
+    expect(sendToOffscreen).toHaveBeenCalledTimes(2);
+    expect(sleep).toHaveBeenCalledTimes(1);
+  });
+
+  it("createImageOcrBridge returns the offscreen response as-is (no retry on OCR errors)", async () => {
+    const sendToOffscreen = vi.fn(async () => ({ ok: false, error: "ocr_failed", message: "wasm" }));
+    const sleep = vi.fn(async () => {});
+    const handler = createImageOcrBridge({
+      ensureOffscreen: async () => true,
+      sendToOffscreen,
+      sleep,
+    });
+    expect(await handler({ action: "imageOcrRecognize", base64: "QUJD" })).toEqual({
+      ok: false,
+      error: "ocr_failed",
+      message: "wasm",
+    });
+    expect(sendToOffscreen).toHaveBeenCalledTimes(1);
+    expect(sleep).not.toHaveBeenCalled();
+  });
+
+  it("createImageOcrBridge maps persistent offscreen exceptions to ocr_failed after bounded retries", async () => {
+    const sendToOffscreen = vi.fn(async () => {
+      throw new Error("boom");
+    });
+    const sleep = vi.fn(async () => {});
+    const handler = createImageOcrBridge({
+      ensureOffscreen: async () => true,
+      sendToOffscreen,
+      sleep,
+      maxAttempts: 3,
     });
     expect(await handler({ action: "imageOcrRecognize", base64: "QUJD" })).toEqual({
       ok: false,
       error: IMAGE_OCR_ERRORS.ocr_failed,
+      message: "boom",
     });
+    expect(sendToOffscreen).toHaveBeenCalledTimes(3);
+    expect(sleep).toHaveBeenCalledTimes(2);
   });
 });

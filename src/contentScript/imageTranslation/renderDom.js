@@ -17,6 +17,8 @@ export const TRANSLATED_IMAGE_CLASS = "dualtran-img-translated";
  */
 export function createTranslatedImageClone(doc, img, url) {
   const clone = img.cloneNode(false);
+  // A duplicate id breaks site CSS/JS that addresses the original image.
+  clone.removeAttribute("id");
   clone.removeAttribute("srcset");
   clone.removeAttribute("sizes");
   clone.removeAttribute("data-src");
@@ -30,6 +32,9 @@ export function createTranslatedImageClone(doc, img, url) {
   clone.setAttribute("data-dualtran-image-translation", "1");
   clone.setAttribute("translate", "no");
   clone.setAttribute("src", url);
+  // Back-reference so hover/tools/clicks on the visible clone address the
+  // original image's translation state (state lives on the original).
+  clone.dualtranOriginalImage = img;
   return clone;
 }
 

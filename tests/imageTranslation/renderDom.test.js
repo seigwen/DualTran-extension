@@ -25,9 +25,11 @@ describe("renderDom image swap", () => {
     img.setAttribute("srcset", "a.png 1x, b.png 2x");
     img.setAttribute("sizes", "100vw");
     img.setAttribute("loading", "lazy");
+    img.setAttribute("id", "site-img-id");
     img.className = "site-img";
     const clone = createTranslatedImageClone(document, img, "blob:1");
     expect(clone.getAttribute("src")).toBe("blob:1");
+    expect(clone.hasAttribute("id")).toBe(false);
     expect(clone.hasAttribute("srcset")).toBe(false);
     expect(clone.hasAttribute("sizes")).toBe(false);
     expect(clone.hasAttribute("loading")).toBe(false);

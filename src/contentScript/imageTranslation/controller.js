@@ -128,8 +128,13 @@ export function createImageTranslationController(deps = {}) {
     return Boolean(getMangaSite(hostname));
   }
 
+  function resolveOriginalImage(img) {
+    if (!img || typeof img !== "object") return img;
+    return img.dualtranOriginalImage || img;
+  }
+
   function getState(img) {
-    const state = stateMap.get(img);
+    const state = stateMap.get(resolveOriginalImage(img));
     return state ? state.status : "original";
   }
 
@@ -267,7 +272,8 @@ export function createImageTranslationController(deps = {}) {
     return state;
   }
 
-  async function translateImage(img, { force = false } = {}) {
+  async function translateImage(rawImg, { force = false } = {}) {
+    const img = resolveOriginalImage(rawImg);
     if (!isEnabled() || !img || img.tagName !== "IMG") return;
     const existing = stateMap.get(img);
     if (existing && PENDING_STATUSES.has(existing.status)) return;
@@ -363,9 +369,11 @@ export function createImageTranslationController(deps = {}) {
         const ocr = await recognizeLocal({ base64: bytes.base64, mediaType: bytes.mediaType });
         if (isStale()) return;
         if (!ocr || ocr.ok !== true) {
-          throw createImageTranslationError(
+          const ocrError = createImageTranslationError(
             ocr && ocr.error === "ocr_unavailable" ? "ocr_unavailable" : "ocr_failed"
           );
+          if (ocr && ocr.message) ocrError.message = String(ocr.message).slice(0, 300);
+          throw ocrError;
         }
         const rawBlocks = ocrLinesToBlocks(ocr.lines, ocr.width, ocr.height);
         const filtered = filterLocalOcrBlocks(rawBlocks);
@@ -407,7 +415,8 @@ export function createImageTranslationController(deps = {}) {
     }
   }
 
-  function restoreImage(img) {
+  function restoreImage(rawImg) {
+    const img = resolveOriginalImage(rawImg);
     const state = stateMap.get(img);
     if (!state) return;
     state.aborted = true;
@@ -589,9 +598,10 @@ export function createImageTranslationController(deps = {}) {
     if (config.get("imageHoverTranslate") !== true) return false;
     const img = findHoveredImage(elements, options.hoverMinSize);
     if (!img) return false;
-    const state = stateMap.get(img);
-    if (state && state.status === "translated") restoreImage(img);
-    else translateImage(img);
+    const original = resolveOriginalImage(img);
+    const state = stateMap.get(original);
+    if (state && state.status === "translated") restoreImage(original);
+    else translateImage(original);
     return true;
   }
 

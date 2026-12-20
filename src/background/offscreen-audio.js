@@ -17,7 +17,13 @@ let ocrEnginePromise = null;
 function loadOcrEngine() {
   if (!ocrEnginePromise) {
     ocrEnginePromise = import(chrome.runtime.getURL("background/offscreen-ocr.js"))
-      .then((mod) => mod.createExtensionOcrEngine())
+      .then(() => {
+        const api = globalThis.__dualtranOffscreenOcr;
+        if (!api || typeof api.createExtensionOcrEngine !== "function") {
+          throw new Error("OCR bundle unavailable");
+        }
+        return api.createExtensionOcrEngine();
+      })
       .catch((error) => {
         ocrEnginePromise = null;
         throw error;
@@ -42,6 +48,10 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.action === "offscreenSetSpeed") {
     player.setSpeed(Number(msg.speed) || 1.0);
     sendResponse();
+  }
+  if (msg?.action === "offscreenPing") {
+    sendResponse({ ok: true, pong: true });
+    return true;
   }
   if (msg?.action === "imageOcrRecognizeOffscreen") {
     loadOcrEngine()

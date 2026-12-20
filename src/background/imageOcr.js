@@ -16,6 +16,9 @@ export const MAX_OCR_BASE64_CHARS = Math.ceil(
   (DEFAULT_IMAGE_TRANSLATION_OPTIONS.maxFetchBytes * 4) / 3
 ) + 1024;
 
+export const IMAGE_OCR_RETRY_DELAY_MS = 100;
+export const IMAGE_OCR_MAX_ATTEMPTS = 50;
+
 export const IMAGE_OCR_ERRORS = Object.freeze({
   invalid_request: "invalid_request",
   too_large: "too_large",
@@ -73,7 +76,13 @@ export async function ensureOcrOffscreenDocument({ offscreen, documentUrl }) {
  * @param {() => Promise<boolean>} deps.ensureOffscreen
  * @param {(message: object) => Promise<object>} deps.sendToOffscreen
  */
-export function createImageOcrBridge({ ensureOffscreen, sendToOffscreen }) {
+export function createImageOcrBridge({
+  ensureOffscreen,
+  sendToOffscreen,
+  retryDelayMs = IMAGE_OCR_RETRY_DELAY_MS,
+  maxAttempts = IMAGE_OCR_MAX_ATTEMPTS,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+}) {
   return async function handleImageOcrRecognize(request) {
     if (!request || request.action !== "imageOcrRecognize") return null;
     const base64 = typeof request.base64 === "string" ? request.base64 : "";
@@ -92,18 +101,29 @@ export function createImageOcrBridge({ ensureOffscreen, sendToOffscreen }) {
       ready = false;
     }
     if (!ready) return { ok: false, error: IMAGE_OCR_ERRORS.ocr_unavailable };
-    try {
-      const response = await sendToOffscreen({
-        action: "imageOcrRecognizeOffscreen",
-        base64,
-        mediaType,
-      });
-      if (!response || typeof response !== "object") {
-        return { ok: false, error: IMAGE_OCR_ERRORS.ocr_failed };
+    // The offscreen document is created asynchronously: right after
+    // createDocument resolves its script may not have registered its listener
+    // yet ("Receiving end does not exist"). Retry until the listener answers;
+    // once it answers (even with an OCR error) return its response as-is.
+    let lastThrown = null;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      try {
+        const response = await sendToOffscreen({
+          action: "imageOcrRecognizeOffscreen",
+          base64,
+          mediaType,
+        });
+        if (response && typeof response === "object") return response;
+        lastThrown = new Error("empty offscreen response");
+      } catch (error) {
+        lastThrown = error;
       }
-      return response;
-    } catch (_) {
-      return { ok: false, error: IMAGE_OCR_ERRORS.ocr_failed };
+      if (attempt < maxAttempts - 1) await sleep(retryDelayMs);
     }
+    return {
+      ok: false,
+      error: IMAGE_OCR_ERRORS.ocr_failed,
+      message: lastThrown ? String(lastThrown.message || lastThrown) : "",
+    };
   };
 }

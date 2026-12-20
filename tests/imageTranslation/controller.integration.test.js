@@ -481,6 +481,58 @@ describe("imageTranslation controller — manga entry + page mode", () => {
   });
 });
 
+describe("imageTranslation controller — quick button enable", () => {
+  it("enables the image tools layer on start and shows the button on pointerover", async () => {
+    const config = createConfig(baseConfig({ imageToolsEnabled: true, imageToolsDelayTime: 0 }));
+    const { deps } = createDeps(config);
+    const controller = createImageTranslationController(deps);
+    controller.start();
+    const img = makeImg();
+    document.body.appendChild(img);
+    img.dispatchEvent(new Event("pointerover", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(controller.getTools().isVisible()).toBe(true);
+    expect(controller.getTools().getVisibleImage()).toBe(img);
+    controller.destroy();
+  });
+});
+
+describe("imageTranslation controller — visible clone maps back to the original", () => {
+  it("treats the translated clone as the original image for state, restore and retranslate", async () => {
+    const config = createConfig(
+      baseConfig({ imageTranslationProvider: "ai", aiProvider: "openai", providerConfigs: { openai: { model: "gpt-4o" } } })
+    );
+    const { deps } = createDeps(config);
+    const controller = createImageTranslationController(deps);
+    controller.start();
+    const img = makeImg();
+    document.body.appendChild(img);
+    await controller.translateImage(img);
+    const clone = translatedClones()[0];
+    expect(clone.dualtranOriginalImage).toBe(img);
+    expect(controller.getState(clone)).toBe("translated");
+    // jsdom does not load blob URLs — emulate the loaded clone size.
+    Object.defineProperty(clone, "naturalWidth", { value: 400, configurable: true });
+    Object.defineProperty(clone, "naturalHeight", { value: 300, configurable: true });
+
+    // Hover handler over the clone resolves to the original translation state
+    // (second gesture restores rather than re-translating the blob URL).
+    expect(controller.handleHoverElements([document.body, clone])).toBe(true);
+    await flush();
+    expect(controller.getState(img)).toBe("original");
+    expect(translatedClones()).toHaveLength(0);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+
+    await controller.translateImage(img);
+    const clone2 = translatedClones()[0];
+    await controller.retranslateImage(clone2);
+    // 1st translate = request #1, cache-hit translate = none, retranslate = request #2.
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    expect(controller.getState(img)).toBe("translated");
+    controller.destroy();
+  });
+});
+
 describe("imageTranslation controller — runtime commands + hover shortcut", () => {
   it("toggles a single image via the context-menu command (second trigger restores)", async () => {
     const config = createConfig(

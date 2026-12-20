@@ -135,3 +135,14 @@ export function createExtensionOcrEngine() {
   const assetUrl = (path) => chrome.runtime.getURL(path);
   return createOcrEngine({ assetUrl });
 }
+
+// The offscreen bundle is a classic webpack entry (no ESM namespace at
+// runtime), so expose the engine factory on globalThis for the lazily
+// importing offscreen-audio.js bridge.
+if (typeof globalThis !== "undefined") {
+  globalThis.__dualtranOffscreenOcr = {
+    createOcrEngine,
+    createExtensionOcrEngine,
+    extractOcrLines,
+  };
+}
