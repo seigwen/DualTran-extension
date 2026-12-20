@@ -8,6 +8,7 @@
  */
 
 import { normalizeSiteHost } from "./options.js";
+import { normalizeSiteReferer } from "./refererRules.js";
 
 export const AUTO_ADAPT_RULE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 export const AUTO_ADAPT_RULE_ID_PREFIX = "image-auto-adapt:v1:";
@@ -139,6 +140,7 @@ export function normalizeAutoAdaptRule(raw) {
     kind: normalizeAutoAdaptKind(raw.kind),
     selectors: normalizeAutoAdaptSelectors(raw.selectors),
     reopenUrl: sanitizeReopenUrl(raw.reopenUrl),
+    referer: normalizeSiteReferer(raw.referer) || normalizeSiteReferer(raw.reopenUrl),
     createdAt,
     expiresAt,
   };
@@ -170,6 +172,7 @@ export function createAutoAdaptRule({
   kind = "manga",
   selectors,
   url = "",
+  referer = "",
   now = Date.now(),
   ttlMs = AUTO_ADAPT_RULE_TTL_MS,
 } = {}) {
@@ -182,6 +185,7 @@ export function createAutoAdaptRule({
     kind: normalizeAutoAdaptKind(kind),
     selectors: normalizeAutoAdaptSelectors(selectors),
     reopenUrl: sanitizeReopenUrl(url),
+    referer: normalizeSiteReferer(referer) || normalizeSiteReferer(url),
     createdAt,
     expiresAt: createdAt + (Number.isFinite(Number(ttlMs)) ? Number(ttlMs) : AUTO_ADAPT_RULE_TTL_MS),
   };

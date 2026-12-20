@@ -54,6 +54,10 @@ import {
   resolveTranslateSelectedMenuClickFromStorage,
 } from "../background/menuClickHelpers.js";
 import { createImageFetchHandler } from "../background/imageFetch.js";
+import {
+  createImageRefererRuleManager,
+  shouldClearImageRefererRulesForRemovedPermissions,
+} from "../background/imageRefererRules.js";
 import { createImageInpaintHandler } from "../background/imageInpaint.js";
 import { generateAiImage } from "../background/aiProxy.js";
 import {
@@ -65,6 +69,7 @@ import {
   ensureOcrOffscreenDocument,
 } from "../background/imageOcr.js";
 import { DEFAULT_IMAGE_TRANSLATION_OPTIONS } from "../core/imageTranslation/options.js";
+import { collectSiteReferers } from "../core/imageTranslation/sites.js";
 import {
   buildBasicMenuEffectPlan,
   createMenuEffectExecutor,
@@ -334,6 +339,18 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 // Image translation (plan 152 P1): background image fetch (optional host
 // permission) and the local OCR bridge to the offscreen document. Both
 // handlers return null for unrelated messages; validation lives in the helpers.
+//
+// DUAA-44: image CDNs with hot-link protection (pixiv's i.pximg.net) need a
+// site Referer. Chrome drops a manual Referer header on fetch(), so the fetch
+// handler installs a session-scoped DNR modifyHeaders rule (service-worker
+// requests only) before fetching; the rules are cleared/pruned below.
+const imageRefererRules = createImageRefererRuleManager({
+  // The manifest declares declarativeNetRequest; degraded hosts/tests that omit
+  // it simply pass undefined and the manager turns every call into a no-op.
+  dnr: chrome.declarativeNetRequest,
+  warn: (message, error) => console.warn("[DualTran] image referer rule", message, error),
+});
+
 const handleImageFetchRequest = createImageFetchHandler({
   fetchImpl: (...args) => fetch(...args),
   maxBytes: DEFAULT_IMAGE_TRANSLATION_OPTIONS.maxFetchBytes,
@@ -348,6 +365,7 @@ const handleImageFetchRequest = createImageFetchHandler({
         resolve(false);
       }
     }),
+  ensureRefererRule: (spec) => imageRefererRules.ensure(spec),
 });
 
 const handleImageOcrRecognizeRequest = createImageOcrBridge({
@@ -1095,6 +1113,13 @@ twpConfig.onReady(async () => {
   updateTranslateSelectedContextMenu();
   // Update image-translation context menus (only while enabled)
   updateImageTranslationContextMenus();
+  // Session rules survive service-worker restarts while the browser is open:
+  // drop them when image translation is off, or prune rules for deleted sites.
+  if (twpConfig.get("imageTranslationEnabled") !== true) {
+    imageRefererRules.clear();
+  } else {
+    imageRefererRules.prune(collectSiteReferers(twpConfig.get("imageAutoAdaptRules")));
+  }
 
   // Listen for context menu config changes
   twpConfig.onChanged((name, newvalue) => {
@@ -1105,6 +1130,11 @@ twpConfig.onReady(async () => {
     // Register / remove the image-translation menus with the master switch
     if (name === "imageTranslationEnabled") {
       updateImageTranslationContextMenus();
+      if (newvalue !== true) imageRefererRules.clear();
+    }
+    // A deleted / expired auto-adapt rule must drop its Referer session rule.
+    if (name === "imageAutoAdaptRules") {
+      imageRefererRules.prune(collectSiteReferers(newvalue));
     }
   });
 
@@ -1269,6 +1299,9 @@ twpConfig.onReady(async () => {
         shouldDisableAutoTranslateForRemovedPermissions(permissions)
       )
     )
+    if (shouldClearImageRefererRulesForRemovedPermissions(permissions)) {
+      imageRefererRules.clear();
+    }
   });
   executeAutoTranslatePermissionBootstrap({
     containsPermissions: chrome.permissions.contains,

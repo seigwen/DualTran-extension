@@ -180,6 +180,11 @@ export function createImageTranslationController(deps = {}) {
     return resolveSiteRules(hostname, config.get("imageAutoAdaptRules"), now());
   }
 
+  function getSiteReferer() {
+    const rules = getSiteRule();
+    return rules && typeof rules.referer === "string" ? rules.referer : "";
+  }
+
   function isMangaSite() {
     return Boolean(getSiteRule());
   }
@@ -284,7 +289,8 @@ export function createImageTranslationController(deps = {}) {
     }
     let background;
     try {
-      background = await fetchImage({ url: srcUrl });
+      const referer = getSiteReferer();
+      background = await fetchImage(referer ? { url: srcUrl, referer } : { url: srcUrl });
     } catch (_) {
       background = { ok: false, error: "fetch_failed" };
     }

@@ -10,6 +10,10 @@
  */
 
 import { DEFAULT_IMAGE_TRANSLATION_OPTIONS } from "../core/imageTranslation/options.js";
+import {
+  normalizeRefererHost,
+  normalizeSiteReferer,
+} from "../core/imageTranslation/refererRules.js";
 
 export const IMAGE_FETCH_ERRORS = Object.freeze({
   invalid_url: "invalid_url",
@@ -67,6 +71,10 @@ export function validateImageContentType(contentType) {
  * @param {number} [params.maxBytes]
  * @param {() => Promise<boolean>} [params.hasHostPermission] — when provided and
  *   it resolves false, returns `permission_denied` without fetching.
+ * @param {string} [params.referer] — optional site Referer (e.g. pixiv.net)
+ *   installed as a DNR session rule before fetching hot-link-protected images.
+ * @param {(spec: {host: string, referer: string}) => Promise<unknown>} [params.ensureRefererRule]
+ *   — best-effort rule installer (never blocks the fetch when it throws).
  * @returns {Promise<{ok: true, base64: string, mediaType: string, bytes: number} | {ok: false, error: string, status?: number}>}
  */
 export async function fetchImageBase64({
@@ -74,6 +82,8 @@ export async function fetchImageBase64({
   fetchImpl,
   maxBytes = DEFAULT_IMAGE_TRANSLATION_OPTIONS.maxFetchBytes,
   hasHostPermission,
+  referer = "",
+  ensureRefererRule,
 }) {
   if (!isFetchableImageUrl(url)) {
     return { ok: false, error: IMAGE_FETCH_ERRORS.invalid_url };
@@ -86,6 +96,22 @@ export async function fetchImageBase64({
       granted = false;
     }
     if (!granted) return { ok: false, error: IMAGE_FETCH_ERRORS.permission_denied };
+  }
+  const normalizedReferer = normalizeSiteReferer(referer);
+  if (normalizedReferer && typeof ensureRefererRule === "function") {
+    let host = "";
+    try {
+      host = normalizeRefererHost(new URL(url).hostname);
+    } catch (_) {
+      host = "";
+    }
+    if (host) {
+      try {
+        await ensureRefererRule({ host, referer: normalizedReferer });
+      } catch (_) {
+        /* referer rule setup is best-effort; let the fetch report its own status */
+      }
+    }
   }
   let response;
   try {
@@ -142,10 +168,12 @@ export function createImageFetchHandler(options = {}) {
     fetchImpl,
     maxBytes = DEFAULT_IMAGE_TRANSLATION_OPTIONS.maxFetchBytes,
     hasHostPermission,
+    ensureRefererRule,
   } = options;
   return async function handleImageFetch(request) {
     if (!request || request.action !== "imageFetch") return null;
     const url = typeof request.url === "string" ? request.url : "";
-    return fetchImageBase64({ url, fetchImpl, maxBytes, hasHostPermission });
+    const referer = typeof request.referer === "string" ? request.referer : "";
+    return fetchImageBase64({ url, fetchImpl, maxBytes, hasHostPermission, referer, ensureRefererRule });
   };
 }
