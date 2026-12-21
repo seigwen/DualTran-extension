@@ -615,3 +615,41 @@ describe("imageTranslation controller — runtime commands + hover shortcut", ()
     controller.destroy();
   });
 });
+
+describe("imageTranslation controller — per-site image referer", () => {
+  it("passes the pixiv site referer to the background image fetch", async () => {
+    const config = createConfig(
+      baseConfig({ imageTranslationProvider: "ai", aiProvider: "openai", providerConfigs: { openai: { model: "gpt-4o" } } })
+    );
+    const { deps } = createDeps(config, { hostname: "www.pixiv.net" });
+    const controller = createImageTranslationController(deps);
+    controller.start();
+    const src = "https://i.pximg.net/img-original/img/2024/01/01/00/00/00/153483227_p0_master1200.jpg";
+    const img = makeImg({ src });
+    document.body.appendChild(img);
+
+    await controller.translateImage(img);
+    expect(controller.getState(img)).toBe("translated");
+    expect(deps.fetchImage).toHaveBeenCalledWith({
+      url: src,
+      referer: "https://www.pixiv.net/",
+    });
+    controller.destroy();
+  });
+
+  it("does not send a referer on sites whose rule has none", async () => {
+    const config = createConfig(
+      baseConfig({ imageTranslationProvider: "ai", aiProvider: "openai", providerConfigs: { openai: { model: "gpt-4o" } } })
+    );
+    const { deps } = createDeps(config, { hostname: "example.com" });
+    const controller = createImageTranslationController(deps);
+    controller.start();
+    const img = makeImg({ src: "https://example.com/a.png" });
+    document.body.appendChild(img);
+
+    await controller.translateImage(img);
+    expect(controller.getState(img)).toBe("translated");
+    expect(deps.fetchImage).toHaveBeenCalledWith({ url: "https://example.com/a.png" });
+    controller.destroy();
+  });
+});

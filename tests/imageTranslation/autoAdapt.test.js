@@ -115,6 +115,7 @@ describe("autoAdapt rule storage helpers", () => {
     expect(rule.kind).toBe("manga");
     expect(rule.selectors).toEqual({ images: "main img", refresh: "a.next" });
     expect(rule.reopenUrl).toBe("https://reader.example.com/manga/1/chapter-2");
+    expect(rule.referer).toBe("https://reader.example.com/");
     expect(rule.createdAt).toBe(now);
     expect(rule.expiresAt).toBe(now + AUTO_ADAPT_RULE_TTL_MS);
     expect(AUTO_ADAPT_RULE_TTL_MS).toBe(90 * 24 * 60 * 60 * 1000);
@@ -177,6 +178,27 @@ describe("autoAdapt rule storage helpers", () => {
 
     const appended = upsertAutoAdaptRule([first], createAutoAdaptRule({ host: "other.example.com", now }));
     expect(appended).toHaveLength(2);
+  });
+
+  it("normalizes the site referer on saved rules and falls back to the reopen URL origin", () => {
+    const explicit = createAutoAdaptRule({
+      host: "reader.example.com",
+      url: "https://reader.example.com/manga/1/chapter-2",
+      referer: "https://www.reader.example.com/some/path?q=1",
+      now,
+    });
+    expect(explicit.referer).toBe("https://www.reader.example.com/");
+
+    const normalized = normalizeAutoAdaptRules([
+      {
+        host: "legacy.example.com",
+        kind: "manga",
+        createdAt: now,
+        reopenUrl: "https://legacy.example.com/chapter/1",
+        referer: "javascript:alert(1)",
+      },
+    ]);
+    expect(normalized[0].referer).toBe("https://legacy.example.com/");
   });
 
   it("removes rules by host or id", () => {

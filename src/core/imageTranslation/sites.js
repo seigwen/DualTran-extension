@@ -7,7 +7,8 @@
  * shortcut. Pure, host-free (lint:core-boundary).
  */
 
-import { findAutoAdaptRule } from "./autoAdapt.js";
+import { findAutoAdaptRule, normalizeAutoAdaptRules } from "./autoAdapt.js";
+import { normalizeSiteReferer } from "./refererRules.js";
 
 export const MANGA_SITE_TYPES = Object.freeze(["manga", "manhwa", "manhua", "comic", "webtoon"]);
 export const MANGA_SITE_REGIONS = Object.freeze(["jp", "kr", "cn", "en", "global"]);
@@ -44,6 +45,8 @@ export const MANGA_SITES = Object.freeze([
     kind: "manga",
     imageSelectors: "img, canvas[data-dualtran-canvas]",
     refreshSelectors: "a[rel='next'], a[href*='/artworks/']",
+    // i.pximg.net rejects hot-link requests without a pixiv.net Referer.
+    referer: "https://www.pixiv.net/",
   },
   { id: "mangaplus", name: "MANGA Plus", hosts: ["mangaplus.shueisha.co.jp"], type: "manga", region: "jp" },
   { id: "shonenjumpplus", name: "Shonen Jump+", hosts: ["shonenjumpplus.com"], type: "manga", region: "jp" },
@@ -153,6 +156,7 @@ export function getMangaSiteRules(hostname) {
     imageSelectors: site.imageSelectors || "",
     refreshSelectors: site.refreshSelectors || "",
     backgroundSelectors: site.backgroundSelectors || "",
+    referer: normalizeSiteReferer(site.referer) || "",
   };
 }
 
@@ -173,6 +177,25 @@ export function resolveSiteRules(hostname, autoAdaptRules, now = Date.now()) {
     imageSelectors: rule.selectors.images || "",
     refreshSelectors: rule.selectors.refresh || "",
     backgroundSelectors: rule.selectors.background || "",
+    referer: normalizeSiteReferer(rule.referer) || "",
     expiresAt: rule.expiresAt,
   };
+}
+
+/**
+ * Referer values that still have an active site rule: every built-in rule that
+ * declares one plus every saved auto-adapt rule. Background pruning uses this
+ * to drop session rules whose site rule was deleted.
+ */
+export function collectSiteReferers(autoAdaptRules) {
+  const referers = new Set();
+  for (const site of MANGA_SITES) {
+    const referer = normalizeSiteReferer(site.referer);
+    if (referer) referers.add(referer);
+  }
+  for (const rule of normalizeAutoAdaptRules(autoAdaptRules)) {
+    const referer = normalizeSiteReferer(rule.referer);
+    if (referer) referers.add(referer);
+  }
+  return Array.from(referers);
 }
