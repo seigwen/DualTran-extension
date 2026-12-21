@@ -15,6 +15,7 @@
 
 const patchedPrototypes = new WeakSet();
 const enhancedSelects = new WeakMap();
+const selectSyncs = new WeakMap();
 
 function isEligibleSelect(select, excludedIds) {
   if (!select || select.tagName !== "SELECT") return false;
@@ -54,8 +55,10 @@ function ensureValueHook(win) {
     },
     set(next) {
       descriptor.set.call(this, next);
-      const sync = enhancedSelects.get(this);
-      if (sync) sync();
+      const radioSync = enhancedSelects.get(this);
+      if (radioSync) radioSync();
+      const selectSync = selectSyncs.get(this);
+      if (selectSync) selectSync();
     },
   });
 }
@@ -183,3 +186,54 @@ export function enhanceSelectsToRadio(root = document, { exclude = [] } = {}) {
 }
 
 export default enhanceSelectsToRadio;
+
+/**
+ * Register a sync callback for a plain select whose value is mirrored by
+ * another control (DUAA-64 checkbox adapters). The value hook installed by
+ * `enhanceSelectsToRadio` invokes it whenever code assigns `select.value = ...`.
+ */
+export function registerSelectSync(select, sync) {
+  selectSyncs.set(select, sync);
+}
+
+/**
+ * Enhance checkbox-backed yes/no settings (DUAA-64). Each `input.dt-checkbox`
+ * carrying `data-dt-checkbox-for="<selectId>"` mirrors the hidden `<select>` of
+ * that id; the select keeps the "yes" / "no" string values so existing
+ * `el.onchange` / `el.value` code and storage consumers stay unchanged.
+ *
+ * @param {Document|Element} root - subtree to scan
+ * @returns {number} number of checkboxes enhanced
+ */
+export function enhanceSelectsToCheckbox(root = document) {
+  if (!root || typeof root.querySelectorAll !== "function") return 0;
+  const doc = root.nodeType === 9 ? root : root.ownerDocument;
+  if (!doc) return 0;
+  const win = doc.defaultView || (typeof window !== "undefined" ? window : null);
+  if (win) ensureValueHook(win);
+  let count = 0;
+
+  for (const checkbox of root.querySelectorAll("input.dt-checkbox[data-dt-checkbox-for]")) {
+    const selectId = checkbox.dataset ? checkbox.dataset.dtCheckboxFor : "";
+    if (!selectId) continue;
+    const select = doc.getElementById(selectId);
+    if (!select || select.tagName !== "SELECT" || selectSyncs.has(select)) continue;
+    const EventCtor = (win && win.Event) || Event;
+    const sync = () => {
+      const want = select.value === "yes";
+      if (checkbox.checked !== want) checkbox.checked = want;
+    };
+    selectSyncs.set(select, sync);
+    checkbox.addEventListener("change", (event) => {
+      // Keep the parent-level event surface identical to the old <select>:
+      // the native change event fired on the checkbox must not reach ancestors
+      // as a second change event.
+      if (event && typeof event.stopPropagation === "function") event.stopPropagation();
+      select.value = checkbox.checked ? "yes" : "no";
+      select.dispatchEvent(new EventCtor("change", { bubbles: true }));
+    });
+    sync();
+    count += 1;
+  }
+  return count;
+}

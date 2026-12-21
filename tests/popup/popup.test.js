@@ -709,6 +709,20 @@ describe("popup", () => {
     expect(document.getElementById("darkModeElement")).toBeNull();
   });
 
+  it("styles the popup color cards for dark mode (DUAA-64)", async () => {
+    configValues.darkMode = "yes";
+
+    await loadModule();
+
+    const css = document.getElementById("darkModeElement")?.textContent ?? "";
+    expect(css).toMatch(
+      /#translationColorSettings \.dt-color-setting\s*\{[^}]*background-color:\s*#202324\s*!important;/
+    );
+    expect(css).toMatch(
+      /#translationColorSettings \.dt-color-setting\s*\{[^}]*border-color:\s*#666666\s*!important;/
+    );
+  });
+
   // ── translation color settings (DUAA-29) ─────────────────────────────
 
   it("initializes both translation color pickers from config", async () => {

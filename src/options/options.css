@@ -772,3 +772,88 @@ label.dt-radio-option:has(input.dt-radio:disabled) { opacity: 0.55; cursor: not-
   word-break: break-word;
   vertical-align: top;
 }
+
+/* ===== DUAA-64: options「其他」tab 是/否 checkbox ===== */
+#others .dt-check-list,
+#others .desktopOnly {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#others .dt-check-list {
+  margin: 16px 0;
+}
+#others .dt-check-option {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  line-height: 1.5;
+  cursor: pointer;
+}
+#others input[type="checkbox"].dt-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0; /* (22.5 - 16) / 2：与 15px 文字首行中心对齐 */
+  padding: 0;
+  border: 1.5px solid #8a8a8a;
+  border-radius: 3px;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+#others input[type="checkbox"].dt-checkbox:checked {
+  border-color: #3b82f6;
+  background-color: #3b82f6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M6.2 11.2 3 8l1.4-1.4 1.8 1.8 5.4-5.4L13 4.4z'/%3E%3C/svg%3E");
+}
+#others label.dt-check-option:hover input[type="checkbox"].dt-checkbox:not(:disabled) {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+#others input[type="checkbox"].dt-checkbox:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+#others input[type="checkbox"].dt-checkbox:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+#others label.dt-check-option:has(input.dt-checkbox:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#others .dt-checkbox-label {
+  display: block;
+}
+
+@media (max-width: 992px) {
+  #others label.dt-check-option {
+    min-height: 44px;
+    padding: 10px 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 600px) {
+  #others .dt-check-list,
+  #others .desktopOnly {
+    gap: 0;
+  }
+  #others .dt-check-option {
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  #others input[type="checkbox"].dt-checkbox {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px; /* (24 - 18) / 2 */
+    background-size: 13px 13px;
+  }
+}

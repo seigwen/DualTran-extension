@@ -924,46 +924,59 @@
             When I touch three fingers on the screen
           </option>
         </select> -->
-        <p><b data-i18n="optionFloatingConfig">Show the floating button</b></p>
-        <select id="showFloatingBtn" class="w3-select w3-margin">
-          <option value="yes" data-i18n="msgYes">Yes</option>
-          <option value="no" data-i18n="msgNo">No</option>
-        </select>
-        <div class="desktopOnly">
-          <br />
-          <p>
-            <b data-i18n="lblButtonInTheAddressBar">Show button in the address bar</b>
-          </p>
-          <select id="showButtonInTheAddressBar" class="w3-select w3-margin">
+        <div class="dt-check-list">
+          <label class="dt-check-option" for="showFloatingBtn-check">
+            <input type="checkbox" class="dt-checkbox" id="showFloatingBtn-check"
+              data-dt-checkbox-for="showFloatingBtn">
+            <span class="dt-checkbox-label" data-i18n="optionFloatingConfig">Show the floating button</span>
+          </label>
+          <select id="showFloatingBtn" class="w3-select dt-select-hidden" data-keep-select>
             <option value="yes" data-i18n="msgYes">Yes</option>
             <option value="no" data-i18n="msgNo">No</option>
           </select>
-          <br />
-          <p>
-            <b data-i18n="lblShowContextMenu">Show the option to translate the page in the context menu</b>
-          </p>
-          <select id="showTranslatePageContextMenu" class="w3-select w3-margin">
-            <option value="yes" data-i18n="msgYes">Yes</option>
-            <option value="no" data-i18n="msgNo">No</option>
-          </select>
-          <br />
-          <p>
-            <b data-i18n="lblShowTranslateSelectedContextMenu">Show the option to translate the selected text in the
-              context menu</b>
-          </p>
-          <select id="showTranslateSelectedContextMenu" class="w3-select w3-margin">
-            <option value="yes" data-i18n="msgYes">Yes</option>
-            <option value="no" data-i18n="msgNo">No</option>
-          </select>
-          <br />
-          <p>
-            <b data-i18n="translateClickingOnce">Translate the page by clicking once on the button in the
-              address bar. (To see the popup, right-click)</b>
-          </p>
-          <select id="translateClickingOnce" class="w3-select w3-margin">
-            <option value="no" data-i18n="msgNo">No</option>
-            <option value="yes" data-i18n="msgYes">Yes</option>
-          </select>
+
+          <div class="desktopOnly">
+            <label class="dt-check-option" for="showButtonInTheAddressBar-check">
+              <input type="checkbox" class="dt-checkbox" id="showButtonInTheAddressBar-check"
+                data-dt-checkbox-for="showButtonInTheAddressBar">
+              <span class="dt-checkbox-label" data-i18n="lblButtonInTheAddressBar">Show button in the address bar</span>
+            </label>
+            <select id="showButtonInTheAddressBar" class="w3-select dt-select-hidden" data-keep-select>
+              <option value="yes" data-i18n="msgYes">Yes</option>
+              <option value="no" data-i18n="msgNo">No</option>
+            </select>
+
+            <label class="dt-check-option" for="showTranslatePageContextMenu-check">
+              <input type="checkbox" class="dt-checkbox" id="showTranslatePageContextMenu-check"
+                data-dt-checkbox-for="showTranslatePageContextMenu">
+              <span class="dt-checkbox-label" data-i18n="lblShowContextMenu">Show the option to translate the page in the context menu</span>
+            </label>
+            <select id="showTranslatePageContextMenu" class="w3-select dt-select-hidden" data-keep-select>
+              <option value="yes" data-i18n="msgYes">Yes</option>
+              <option value="no" data-i18n="msgNo">No</option>
+            </select>
+
+            <label class="dt-check-option" for="showTranslateSelectedContextMenu-check">
+              <input type="checkbox" class="dt-checkbox" id="showTranslateSelectedContextMenu-check"
+                data-dt-checkbox-for="showTranslateSelectedContextMenu">
+              <span class="dt-checkbox-label" data-i18n="lblShowTranslateSelectedContextMenu">Show the option to translate the selected text in the context menu</span>
+            </label>
+            <select id="showTranslateSelectedContextMenu" class="w3-select dt-select-hidden" data-keep-select>
+              <option value="yes" data-i18n="msgYes">Yes</option>
+              <option value="no" data-i18n="msgNo">No</option>
+            </select>
+
+            <label class="dt-check-option" for="translateClickingOnce-check">
+              <input type="checkbox" class="dt-checkbox" id="translateClickingOnce-check"
+                data-dt-checkbox-for="translateClickingOnce">
+              <span class="dt-checkbox-label" data-i18n="translateClickingOnce">Translate the page by clicking once on the button in the
+                address bar. (To see the popup, right-click)</span>
+            </label>
+            <select id="translateClickingOnce" class="w3-select dt-select-hidden" data-keep-select>
+              <option value="no" data-i18n="msgNo">No</option>
+              <option value="yes" data-i18n="msgYes">Yes</option>
+            </select>
+          </div>
         </div>
       </div>
 

@@ -806,11 +806,19 @@ export async function waitForOptionsSelectReady(page, selectId) {
       return false;
     }
 
+    const checkbox = document.querySelector(
+      'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+    );
+
     if (select.classList.contains("dt-select-hidden")) {
-      const group = select.nextElementSibling;
-      if (!group || !group.classList.contains("dt-radio-group")) return false;
-      const checked = group.querySelector('input[type="radio"]:checked');
-      if (!checked || checked.value !== select.value) return false;
+      if (checkbox) {
+        if (checkbox.checked !== (select.value === "yes")) return false;
+      } else {
+        const group = select.nextElementSibling;
+        if (!group || !group.classList.contains("dt-radio-group")) return false;
+        const checked = group.querySelector('input[type="radio"]:checked');
+        if (!checked || checked.value !== select.value) return false;
+      }
     }
 
     const storedValue = await new Promise((resolve) => {
@@ -819,8 +827,12 @@ export async function waitForOptionsSelectReady(page, selectId) {
 
     if (storedValue !== null && select.value !== storedValue) return false;
     if (select.classList.contains("dt-select-hidden")) {
-      const checked = select.nextElementSibling.querySelector('input[type="radio"]:checked');
-      if (storedValue !== null && (!checked || checked.value !== storedValue)) return false;
+      if (checkbox) {
+        if (storedValue !== null && checkbox.checked !== (storedValue === "yes")) return false;
+      } else {
+        const checked = select.nextElementSibling.querySelector('input[type="radio"]:checked');
+        if (storedValue !== null && (!checked || checked.value !== storedValue)) return false;
+      }
     }
     return true;
   }, selectId, { timeout: 10000 });
@@ -841,6 +853,12 @@ export async function waitForOptionsControlReady(page, id, { timeout = 5000 } = 
     const el = document.getElementById(controlId);
     if (!el) return false;
     if (el.classList && el.classList.contains("dt-select-hidden")) {
+      const checkbox = document.querySelector(
+        'input.dt-checkbox[data-dt-checkbox-for="' + controlId + '"]'
+      );
+      if (checkbox) {
+        return Boolean(checkbox.id && document.querySelector('label[for="' + checkbox.id + '"]'));
+      }
       const group = el.nextElementSibling;
       return Boolean(
         group &&
@@ -920,11 +938,83 @@ async function chooseOptionsRadioOption(page, selectId, value) {
 }
 
 /**
+ * Internal: set a checkbox-backed select (DUAA-64). Clicking the label exercises
+ * the real checkbox change path when visible; sections in other tabs are hidden,
+ * so the checkbox activation is triggered directly there. Setting the value
+ * explicitly still invokes the bound select change handler (same semantics as
+ * chooseOptionsRadioOption for an already-selected radio).
+ *
+ * @param {import("playwright").Page} page
+ * @param {string} selectId
+ * @param {string} nextValue
+ */
+async function chooseOptionsCheckbox(page, selectId, nextValue) {
+  if (nextValue !== "yes" && nextValue !== "no") {
+    throw new Error(`Checkbox-backed select only supports yes/no: ${selectId} <- ${nextValue}`);
+  }
+  const wantChecked = nextValue === "yes";
+  const state = await page.evaluate(
+    ({ id, want }) => {
+      const checkbox = document.querySelector(
+        'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+      );
+      if (!checkbox) return { exists: false };
+      const label = checkbox.id
+        ? document.querySelector('label[for="' + checkbox.id + '"]')
+        : null;
+      let visible = false;
+      if (label) {
+        const style = getComputedStyle(label);
+        const rect = label.getBoundingClientRect();
+        visible =
+          style.display !== "none" &&
+          style.visibility !== "hidden" &&
+          rect.width > 0 &&
+          rect.height > 0;
+      }
+      return {
+        exists: true,
+        checkboxId: checkbox.id,
+        visible,
+        already: checkbox.checked === want,
+      };
+    },
+    { id: selectId, want: wantChecked }
+  );
+  if (!state.exists) {
+    throw new Error(`Checkbox for select not found: ${selectId}`);
+  }
+  if (state.already) {
+    await page.evaluate(
+      ({ id, expected }) => {
+        const select = document.getElementById(id);
+        select.value = expected;
+        if (typeof select.onchange === "function") select.onchange({ target: select });
+        else select.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+      { id: selectId, expected: nextValue }
+    );
+    return;
+  }
+  if (state.visible) {
+    await page.locator(`label[for="${state.checkboxId}"]`).click();
+  } else {
+    await page.evaluate((id) => {
+      const checkbox = document.querySelector(
+        'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+      );
+      checkbox.click();
+    }, selectId);
+  }
+}
+
+/**
  * Set an options-page select value and wait for persistence. Enhanced selects
- * (DUAA-52) are driven by clicking the matching radio option (the select stays
+ * (DUAA-52) are driven by clicking the matching radio option; checkbox-backed
+ * selects (DUAA-64) are driven through the matching checkbox (the select stays
  * hidden in the DOM).
  *
- * @param {import("playwright").Page} page - Playwright page
+ * @param {import("playwright").Page} page
  * @param {string} selectId - select element id
  * @param {string} nextValue - target value
  * @returns {Promise<void>}
@@ -952,16 +1042,25 @@ export async function setOptionsSelectValueAndWait(page, selectId, nextValue) {
     await page.waitForTimeout(100);
   }
 
-  const enhanced = await page.evaluate((id) => {
+  const mode = await page.evaluate((id) => {
     const select = document.getElementById(id);
-    return Boolean(
-      select instanceof HTMLSelectElement &&
-        select.classList.contains("dt-select-hidden") &&
-        document.getElementById(`${id}`)?.hasAttribute("data-dt-radio-enhanced")
+    if (!(select instanceof HTMLSelectElement)) return "missing";
+    const checkbox = document.querySelector(
+      'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
     );
+    if (checkbox) return "checkbox";
+    if (
+      select.classList.contains("dt-select-hidden") &&
+      select.hasAttribute("data-dt-radio-enhanced")
+    ) {
+      return "radio";
+    }
+    return "select";
   }, selectId);
 
-  if (enhanced) {
+  if (mode === "checkbox") {
+    await chooseOptionsCheckbox(page, selectId, nextValue);
+  } else if (mode === "radio") {
     await chooseOptionsRadioOption(page, selectId, nextValue);
   } else {
     await page.evaluate(({ id, expected }) => {
@@ -982,6 +1081,19 @@ export async function setOptionsSelectValueAndWait(page, selectId, nextValue) {
     const select = document.getElementById(id);
     return select instanceof HTMLSelectElement && select.value === expected;
   }, { id: selectId, expected: nextValue }, { timeout: 10000 });
+
+  if (mode === "checkbox") {
+    await page.waitForFunction(
+      ({ id, expected }) => {
+        const checkbox = document.querySelector(
+          'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+        );
+        return checkbox instanceof HTMLInputElement && checkbox.checked === (expected === "yes");
+      },
+      { id: selectId, expected: nextValue },
+      { timeout: 10000 }
+    );
+  }
 }
 
 /**
