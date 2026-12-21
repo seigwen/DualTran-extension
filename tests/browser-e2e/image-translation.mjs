@@ -403,6 +403,12 @@ export async function run(scope) {
       glossary: document.getElementById("imageGlossary").value,
       customPrompt: document.getElementById("imageCustomPrompt").value,
       exportNote: Boolean(document.getElementById("imageExportEntryNote")),
+      settingsCards: document.querySelectorAll("#mangaImage .dt-settings-card").length,
+      groupHeadings: document.querySelectorAll("#mangaImage h4.dt-sub-group-title").length,
+      headingsOutsideCards: [...document.querySelectorAll("#mangaImage h4.dt-sub-group-title")].filter(
+        (h) => !h.closest(".dt-settings-card")
+      ).length,
+      radioGroups: document.querySelectorAll("#mangaImage .dt-radio-group[role='radiogroup']").length,
     }));
     assert(initial.enabled === false, "options: master switch default must be off");
     assert(initial.mangaEntry === true, "options: manga entry default must be on");
@@ -426,6 +432,10 @@ export async function run(scope) {
     assert(initial.glossary === "", "options: glossary editor default must be empty");
     assert(initial.customPrompt === "", "options: custom prompt editor default must be empty");
     assert(initial.exportNote === true, "options: export entry note missing");
+    assert(initial.settingsCards === 6, `options: expected 6 settings cards in mangaImage, got ${initial.settingsCards}`);
+    assert(initial.groupHeadings === 6, `options: expected 6 group headings, got ${initial.groupHeadings}`);
+    assert(initial.headingsOutsideCards === 0, `options: ${initial.headingsOutsideCards} manga group heading(s) outside cards`);
+    assert(initial.radioGroups === 1, `options: expected 1 radio group in mangaImage, got ${initial.radioGroups}`);
 
     // Persist: toggle master switch, provider, delay and add a blocked site.
     await page.evaluate(() => {

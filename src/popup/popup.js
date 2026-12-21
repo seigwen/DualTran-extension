@@ -3,6 +3,7 @@
 import twpLang from "../lib/languages.js"
 import twpConfig from "../lib/config.js"
 import "../lib/i18n.js"
+import { enhanceSelectsToRadio } from "../lib/radioGroup.js";
 import "toolcool-color-picker";
 
 var $ = document.querySelector.bind(document);
@@ -77,6 +78,9 @@ twpConfig.onReady(function () {
     }
   }
   populateTargetLanguageSelect();
+  // Static 2–3 option selects become radio groups (DUAA-52); the original
+  // selects stay hidden so select.value / change listeners keep working.
+  enhanceSelectsToRadio(document);
 
   // Dropdown selection change event
   selectTargetLanguage.addEventListener("change", () => {
@@ -295,6 +299,41 @@ twpConfig.onReady(function () {
         updateInterface();
       });
 
+      // Feature toggles (DUAA-52): enabling a feature stores the boolean and
+      // opens the matching options section; disabling only stores the value.
+      $("#cbVideoSubtitleEnabled").addEventListener("change", (e) => {
+        const enabled = e.target.checked === true;
+        twpConfig.set("videoSubtitleEnabled", enabled);
+        if (enabled) {
+          chrome.tabs.create({
+            url: chrome.runtime.getURL("/options/options.html#videoSubtitles"),
+          });
+          window.close();
+        }
+        updateInterface();
+      });
+      $("#cbImageTranslationEnabled").addEventListener("change", (e) => {
+        const enabled = e.target.checked === true;
+        twpConfig.set("imageTranslationEnabled", enabled);
+        if (enabled) {
+          // User gesture: request the optional host permission synchronously,
+          // matching the options page master switch.
+          try {
+            chrome.permissions.request(
+              { origins: ["https://*/*", "http://*/*"] },
+              () => {
+                void chrome.runtime.lastError;
+              }
+            );
+          } catch (_error) {}
+          chrome.tabs.create({
+            url: chrome.runtime.getURL("/options/options.html#mangaImage"),
+          });
+          window.close();
+        }
+        updateInterface();
+      });
+
       // Translation color pickers (shared config keys with the options page)
       const googleTranslatedColorPicker = $("#translatedColorEyeDropper");
       const aiTranslatedColorPicker = $("#aiTranslatedColorEyeDropper");
@@ -434,6 +473,26 @@ twpConfig.onReady(function () {
   }
 
   /**
+   * toolcool-color-picker's inner button is a fixed 3rem x 1.5rem. Stretch it
+   * to fill each color column (same shadow-style technique as options.js).
+   */
+  function syncPopupColorPickerSizes() {
+    for (const picker of document.querySelectorAll("#translationColorSettings toolcool-color-picker")) {
+      if (!picker.shadowRoot || picker.shadowRoot.querySelector("style[data-dt-popup]")) continue;
+      const style = document.createElement("style");
+      style.setAttribute("data-dt-popup", "1");
+      style.textContent = ".button{width:100%;height:28px;padding:2px;box-sizing:border-box}";
+      picker.shadowRoot.appendChild(style);
+    }
+  }
+  syncPopupColorPickerSizes();
+  if (window.customElements && window.customElements.whenDefined) {
+    window.customElements.whenDefined("toolcool-color-picker")
+      .then(syncPopupColorPickerSizes)
+      .catch(() => {});
+  }
+
+  /**
    * Update interface styles
    */
   function updateInterface() {
@@ -470,6 +529,10 @@ twpConfig.onReady(function () {
 
     // Set "Line break mode" select value
     $("#lineBreakMode").value = twpConfig.get("lineBreakMode") || "smart";
+
+    // Feature toggles (booleans, same keys as the options page)
+    $("#cbVideoSubtitleEnabled").checked = twpConfig.get("videoSubtitleEnabled") === true;
+    $("#cbImageTranslationEnabled").checked = twpConfig.get("imageTranslationEnabled") === true;
 
     // Set translation color picker values
     syncTranslatedColorPickers();
@@ -632,6 +695,21 @@ twpConfig.onReady(function () {
                 background-color: #2b2b2b !important;
                 color: rgb(231, 230, 228) !important;
                 border: 1px solid #6b6b6b !important;
+            }
+
+            #translationColorSettings toolcool-color-picker {
+                --tool-cool-color-picker-btn-bg: #2b2b2b;
+                --tool-cool-color-picker-btn-border-color: #6b6b6b;
+                --tool-cool-color-picker-btn-border-color-inner: #8a8a8a;
+            }
+
+            input[type="radio"].dt-radio {
+                background-color: #2b2b2b !important;
+                border-color: #7a7a7a !important;
+            }
+            input[type="radio"].dt-radio:checked { border-color: #3b82f6 !important; }
+            label.dt-radio-option:hover input[type="radio"].dt-radio:not(:disabled) {
+                border-color: #3b82f6 !important;
             }
             `;
       document.head.appendChild(el);

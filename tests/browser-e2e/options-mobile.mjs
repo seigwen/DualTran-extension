@@ -82,6 +82,7 @@ async function metrics(page) {
       }));
     const smallControls = controls.filter((control) => control.w < 44 || control.h < 44);
     const checkboxLabels = [...document.querySelectorAll("#translations label")].filter(isVisible).map(rect);
+    const radioOptions = [...document.querySelectorAll(".dt-radio-option")].filter(isVisible).map(rect);
     const addOverlaps = [];
     for (const row of document.querySelectorAll(".dt-add-row")) {
       const label = row.querySelector(".w3-display-left");
@@ -118,6 +119,8 @@ async function metrics(page) {
         .filter((id) => document.getElementById(id) && isVisible(document.getElementById(id))),
       smallControls,
       checkboxLabels,
+      radioOptions,
+      radioGroupCount: [...document.querySelectorAll(".dt-radio-group[role='radiogroup']")].filter(isVisible).length,
       addOverlaps,
       picker: rect(picker),
       pickerButton: rect(picker?.shadowRoot?.querySelector(".button")),
@@ -149,11 +152,19 @@ function assertNoOverflow(m, label) {
 
 function assertTouchTargets(m, label, { allowCheckboxes = false } = {}) {
   const bad = m.smallControls.filter(
-    (control) => !(allowCheckboxes && control.tag === "INPUT" && control.type === "checkbox")
+    (control) =>
+      !(
+        allowCheckboxes &&
+        control.tag === "INPUT" &&
+        (control.type === "checkbox" || control.type === "radio")
+      )
   );
   assert(bad.length === 0, `${label}: controls below 44px ${JSON.stringify(bad)}`);
   for (const labelRect of m.checkboxLabels) {
     assert(labelRect.h >= 44, `${label}: checkbox label is ${labelRect.h}px high`);
+  }
+  for (const radioRect of m.radioOptions) {
+    assert(radioRect.h >= 44, `${label}: radio option is ${radioRect.h}px high`);
   }
 }
 
@@ -240,6 +251,12 @@ export async function run(scope) {
         assertNoOverflow(m, `360 ${id}`);
         assertTouchTargets(m, `360 ${id}`, { allowCheckboxes: true });
         assertNoAddOverlap(m, `360 ${id}`);
+        if (id === "videoSubtitles") {
+          assert(m.radioGroupCount === 4, `360 videoSubtitles: radio groups ${m.radioGroupCount} != 4`);
+        }
+        if (id === "translations") {
+          assert(m.radioGroupCount === 9, `360 translations: visible radio groups ${m.radioGroupCount} != 9`);
+        }
         assert(m.visibleSections.length === 1 && m.visibleSections[0] === id, `360 ${id}: visible sections ${m.visibleSections}`);
         assert(m.homeDisplay === "none", `360 ${id}: home list still visible`);
         assert(m.backDisplay === "flex", `360 ${id}: back button not visible`);

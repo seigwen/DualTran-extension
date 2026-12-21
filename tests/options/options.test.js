@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 // Reasoning resolution is a pure core function (no host dependency): the
 // conformance payload's R4 cases are run through the production implementation.
 import { resolveReasoningDepth } from "../../src/core/providers/reasoningDepth.js";
+import { enhanceSelectsToRadio } from "../../src/lib/radioGroup.js";
 // The built-in registry list is what separates "built-in" from "models.dev" in the
 // conformance payload's provider sources.
 import { BUILT_IN_PROVIDERS } from "../../src/core/providers/registry.js";
@@ -3059,5 +3060,154 @@ describe("image / manga translation options (plan 152 P2)", () => {
     expect(document.getElementById("imageCacheClearStatus").textContent).toBe(
       "Image translation cache cleared"
     );
+  });
+});
+
+describe("DUAA-52 popup/options layout structure", () => {
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+  function parseHtml(relativePath) {
+    const html = fs.readFileSync(path.join(repoRoot, relativePath), "utf8");
+    return new DOMParser().parseFromString(html, "text/html");
+  }
+
+  it("wraps all 8 video subtitle groups in settings cards and leaves no group heading outside", () => {
+    const doc = parseHtml("src/options/options.html");
+    const section = doc.getElementById("videoSubtitles");
+    expect(section.querySelectorAll(":scope > .dt-settings-card")).toHaveLength(8);
+    const headings = [...section.querySelectorAll("h4.dt-sub-group-title")];
+    expect(headings).toHaveLength(8);
+    expect(headings.every((heading) => heading.closest(".dt-settings-card") !== null)).toBe(true);
+    // The page-level master switch/description stay outside the cards.
+    expect(section.querySelector("#videoSubtitleEnabled").closest(".dt-settings-card")).toBeNull();
+    expect(section.querySelector(":scope > .dt-settings-card #videoSubtitleEnabled")).toBeNull();
+  });
+
+  it("wraps all 6 manga/image groups in settings cards and leaves no group heading outside", () => {
+    const doc = parseHtml("src/options/options.html");
+    const section = doc.getElementById("mangaImage");
+    expect(section.querySelectorAll(":scope > .dt-settings-card")).toHaveLength(6);
+    const headings = [...section.querySelectorAll("h4.dt-sub-group-title")];
+    expect(headings).toHaveLength(6);
+    expect(headings.every((heading) => heading.closest(".dt-settings-card") !== null)).toBe(true);
+    // #mangaImage starts with the "Entry points" heading, so the master switch
+    // lives in the first card (spec 158 §4.1 M1) while the page title/description
+    // above the first heading stay outside.
+    const firstCard = section.querySelector(":scope > .dt-settings-card");
+    expect(firstCard.querySelector("#imageTranslationEnabled")).not.toBeNull();
+    expect(section.querySelector(":scope > p").closest(".dt-settings-card")).toBeNull();
+  });
+
+  it("keeps all 14 group headings carded and the 3 subtitle style blocks as lightweight subcards", () => {
+    const doc = parseHtml("src/options/options.html");
+    const headings = [...doc.querySelectorAll("h4.dt-sub-group-title")];
+    expect(headings).toHaveLength(14);
+    expect(headings.every((heading) => heading.closest(".dt-settings-card") !== null)).toBe(true);
+    expect(doc.querySelectorAll(".dt-settings-subcard")).toHaveLength(3);
+    const cards = doc.querySelectorAll("#videoSubtitles .dt-settings-card");
+    // Card inside the "Subtitle style" heading (index 5) holds the 3 subcards + preview.
+    const styleCard = headings[5].closest(".dt-settings-card");
+    expect(styleCard.querySelectorAll(".dt-settings-subcard")).toHaveLength(3);
+    expect(styleCard.querySelector("#videoSubtitleStylePreview")).not.toBeNull();
+    expect(cards).toHaveLength(8);
+    // Existing ids are preserved after the wrapping.
+    for (const id of [
+      "videoSubtitleEnabled",
+      "videoSubtitleService",
+      "videoSubtitleDisplayMode",
+      "videoSubtitleStylePreview",
+      "videoSubtitleSupportedSitesTable",
+      "videoSubtitleSiteOverridesList",
+      "imageTranslationEnabled",
+      "imageTranslationProvider",
+      "imageGlossary",
+      "imageTouchGestureRow",
+      "imageCacheClear",
+      "imageExportEntryNote",
+      "imageSupportedSitesTable",
+      "imageAutoAdaptedSitesList",
+    ]) {
+      expect(doc.getElementById(id)).not.toBeNull();
+    }
+  });
+
+  it("adds both popup feature toggles between the color settings and the hover options", () => {
+    const doc = parseHtml("src/popup/popup.html");
+    const toggles = doc.getElementById("dtFeatureToggles");
+    expect(toggles).not.toBeNull();
+    const videoInput = doc.getElementById("cbVideoSubtitleEnabled");
+    const imageInput = doc.getElementById("cbImageTranslationEnabled");
+    expect(videoInput).not.toBeNull();
+    expect(imageInput).not.toBeNull();
+    expect(toggles.contains(videoInput)).toBe(true);
+    expect(toggles.contains(imageInput)).toBe(true);
+    expect(doc.querySelector('label[for="cbVideoSubtitleEnabled"]').getAttribute("data-i18n")).toBe(
+      "videoSubtitleEnabled"
+    );
+    expect(doc.querySelector('label[for="cbImageTranslationEnabled"]').getAttribute("data-i18n")).toBe(
+      "imageTranslationEnabled"
+    );
+    // Order: colors → feature toggles → hover options.
+    const colors = doc.getElementById("translationColorSettings");
+    const hover = doc.getElementById("containerShowOriginalWhenHovering");
+    expect(colors.compareDocumentPosition(toggles) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(toggles.compareDocumentPosition(hover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("converts exactly the 24 static options selects into radio groups", () => {
+    const doc = parseHtml("src/options/options.html");
+    const targetIds = [
+      "whereToDisplayTranslatedText",
+      "lineBreakMode",
+      "translateDynamicallyCreatedContent",
+      "showTranslateSelectedButton",
+      "showOriginalTextWhenHovering",
+      "blockBtnGroupDisplay",
+      "blockBtnGroupAlwaysStyle",
+      "blockBtnGroupShowOnHover",
+      "blockBtnGroupShowOnClick",
+      "autoTranslateWhenClickingALink",
+      "translateTag_pre",
+      "videoSubtitleService",
+      "videoSubtitleDisplayMode",
+      "videoSubtitleTranslationPosition",
+      "videoSubtitleTranslationPositionStyle",
+      "imageTranslationProvider",
+      "enableAiTranslationCache",
+      "darkMode",
+      "popupBlueWhenSiteIsTranslated",
+      "showFloatingBtn",
+      "showButtonInTheAddressBar",
+      "showTranslatePageContextMenu",
+      "showTranslateSelectedContextMenu",
+      "translateClickingOnce",
+    ];
+    const enhancedCount = enhanceSelectsToRadio(doc);
+    expect(enhancedCount).toBe(24);
+    expect(doc.querySelectorAll(".dt-radio-group[role='radiogroup']")).toHaveLength(24);
+    for (const id of targetIds) {
+      const select = doc.getElementById(id);
+      expect(select, id).not.toBeNull();
+      expect(select.classList.contains("dt-select-hidden"), id).toBe(true);
+      expect(select.hasAttribute("data-dt-radio-enhanced"), id).toBe(true);
+      const group = select.nextElementSibling;
+      expect(group?.classList.contains("dt-radio-group"), id).toBe(true);
+      const radios = group.querySelectorAll('input[type="radio"]');
+      expect(radios.length, id).toBe(select.options.length);
+      expect([...radios].every((radio) => radio.name === id)).toBe(true);
+    }
+    // Dynamic selects (languages, provider, model, reasoning) stay as selects.
+    for (const id of [
+      "selectTargetLanguage",
+      "selectTargetLanguageForText",
+      "favoriteLanguage1",
+      "aiProvider",
+      "genericModel",
+      "genericReasoningDepth",
+    ]) {
+      const select = doc.getElementById(id);
+      expect(select.classList.contains("dt-select-hidden"), id).toBe(false);
+      expect(select.nextElementSibling?.classList.contains("dt-radio-group") ?? false, id).toBe(false);
+    }
   });
 });

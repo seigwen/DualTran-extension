@@ -787,12 +787,12 @@ export function dumpDiagnosticLogs(aiConsoleLogs, swConsoleLogs, dialogLogs) {
 }
 
 /**
- * 等待选项页中的下拉框完成初始化。
- * 只有当页面脚本已经通过 twpConfig.onReady 绑定事件，并且下拉框值与 storage 中的当前值一致时，
- * 后续的 selectOption 才不会与页面初始化流程竞争。
+ * Wait until the options page has initialised a select (or its DUAA-52 radio
+ * group): the change handler is bound, the value matches storage, and the
+ * enhanced radio state agrees with the select value.
  *
- * @param {import("playwright").Page} page - Playwright 页面对象
- * @param {string} selectId - 下拉框元素 id
+ * @param {import("playwright").Page} page - Playwright page
+ * @param {string} selectId - select element id
  * @returns {Promise<void>}
  */
 export async function waitForOptionsSelectReady(page, selectId) {
@@ -806,22 +806,127 @@ export async function waitForOptionsSelectReady(page, selectId) {
       return false;
     }
 
+    if (select.classList.contains("dt-select-hidden")) {
+      const group = select.nextElementSibling;
+      if (!group || !group.classList.contains("dt-radio-group")) return false;
+      const checked = group.querySelector('input[type="radio"]:checked');
+      if (!checked || checked.value !== select.value) return false;
+    }
+
     const storedValue = await new Promise((resolve) => {
       chrome.storage.local.get(id, (items) => resolve(items?.[id] ?? null));
     });
 
-    return storedValue === null || select.value === storedValue;
+    if (storedValue !== null && select.value !== storedValue) return false;
+    if (select.classList.contains("dt-select-hidden")) {
+      const checked = select.nextElementSibling.querySelector('input[type="radio"]:checked');
+      if (storedValue !== null && (!checked || checked.value !== storedValue)) return false;
+    }
+    return true;
   }, selectId, { timeout: 10000 });
 }
 
 /**
- * 修改选项页下拉框，并直接调用页面已经绑定好的 onchange 处理器。
- * 这条路径与现有 options 单测一致，能够避开扩展页里 Playwright 对 select/change
- * 事件触发偶发不稳定的问题。
+ * Wait until an options-page control exists and any DUAA-52 radio group next
+ * to it has been rendered. Unlike waitForSelector("#id"), this works for the
+ * hidden original selects as well as for visible controls.
  *
- * @param {import("playwright").Page} page - Playwright 页面对象
- * @param {string} selectId - 下拉框元素 id
- * @param {string} nextValue - 目标值
+ * @param {import("playwright").Page} page
+ * @param {string} id
+ * @param {{ timeout?: number }} [options]
+ */
+export async function waitForOptionsControlReady(page, id, { timeout = 5000 } = {}) {
+  await page.waitForSelector(`#${id}`, { state: "attached", timeout });
+  await page.waitForFunction((controlId) => {
+    const el = document.getElementById(controlId);
+    if (!el) return false;
+    if (el.classList && el.classList.contains("dt-select-hidden")) {
+      const group = el.nextElementSibling;
+      return Boolean(
+        group &&
+          group.classList.contains("dt-radio-group") &&
+          group.querySelector('input[type="radio"]')
+      );
+    }
+    return true;
+  }, id, { timeout });
+}
+
+/**
+ * Click a DUAA-52 radio option label (real pointer click).
+ *
+ * @param {import("playwright").Page} page
+ * @param {string} selectId
+ * @param {string} value
+ * @param {{ timeout?: number }} [options]
+ */
+export async function clickRadioOption(page, selectId, value, { timeout = 10000 } = {}) {
+  const label = page.locator(`label[for="${selectId}-${value}"]`);
+  await label.waitFor({ state: "visible", timeout });
+  await label.click();
+}
+
+/**
+ * Internal: choose an enhanced radio option, using a real pointer click when
+ * the label is visible and the same radio change path in DOM when the section
+ * is hidden (e.g. a control in another options tab).
+ */
+async function chooseOptionsRadioOption(page, selectId, value) {
+  const selector = `label[for="${selectId}-${value}"]`;
+  const state = await page.evaluate(
+    ({ labelSelector, radioId }) => {
+      const label = document.querySelector(labelSelector);
+      const radio = document.getElementById(radioId);
+      if (!radio) return { exists: false };
+      let visible = false;
+      if (label) {
+        const style = getComputedStyle(label);
+        const rect = label.getBoundingClientRect();
+        visible =
+          style.display !== "none" &&
+          style.visibility !== "hidden" &&
+          rect.width > 0 &&
+          rect.height > 0;
+      }
+      return { exists: true, visible, checked: radio.checked === true };
+    },
+    { labelSelector: selector, radioId: `${selectId}-${value}` }
+  );
+  if (!state.exists) {
+    throw new Error(`Radio option not found: ${selectId}-${value}`);
+  }
+  if (state.checked) {
+    // Clicking an already-checked radio does not emit change. Preserve the old
+    // helper's semantics: invoke the bound select change handler explicitly.
+    await page.evaluate(
+      ({ id, expected }) => {
+        const select = document.getElementById(id);
+        select.value = expected;
+        if (typeof select.onchange === "function") select.onchange({ target: select });
+        else select.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+      { id: selectId, expected: value }
+    );
+    return;
+  }
+  if (state.visible) {
+    await page.locator(selector).click();
+  } else {
+    await page.evaluate((radioId) => {
+      const radio = document.getElementById(radioId);
+      radio.click();
+    }, `${selectId}-${value}`);
+  }
+}
+
+/**
+ * Set an options-page select value and wait for persistence. Enhanced selects
+ * (DUAA-52) are driven by clicking the matching radio option (the select stays
+ * hidden in the DOM).
+ *
+ * @param {import("playwright").Page} page - Playwright page
+ * @param {string} selectId - select element id
+ * @param {string} nextValue - target value
  * @returns {Promise<void>}
  */
 export async function setOptionsSelectValueAndWait(page, selectId, nextValue) {
@@ -847,18 +952,31 @@ export async function setOptionsSelectValueAndWait(page, selectId, nextValue) {
     await page.waitForTimeout(100);
   }
 
-  await page.evaluate(({ id, expected }) => {
+  const enhanced = await page.evaluate((id) => {
     const select = document.getElementById(id);
-    if (!(select instanceof HTMLSelectElement)) {
-      throw new Error(`Select element not found: ${id}`);
-    }
-    select.value = expected;
-    if (typeof select.onchange === "function") {
-      select.onchange({ target: select });
-    } else {
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-  }, { id: selectId, expected: nextValue });
+    return Boolean(
+      select instanceof HTMLSelectElement &&
+        select.classList.contains("dt-select-hidden") &&
+        document.getElementById(`${id}`)?.hasAttribute("data-dt-radio-enhanced")
+    );
+  }, selectId);
+
+  if (enhanced) {
+    await chooseOptionsRadioOption(page, selectId, nextValue);
+  } else {
+    await page.evaluate(({ id, expected }) => {
+      const select = document.getElementById(id);
+      if (!(select instanceof HTMLSelectElement)) {
+        throw new Error(`Select element not found: ${id}`);
+      }
+      select.value = expected;
+      if (typeof select.onchange === "function") {
+        select.onchange({ target: select });
+      } else {
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }, { id: selectId, expected: nextValue });
+  }
 
   await page.waitForFunction(({ id, expected }) => {
     const select = document.getElementById(id);

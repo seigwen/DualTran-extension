@@ -71,6 +71,22 @@ function enableDarkMode() {
             button:hover {
                 background-color: #333333 !important;
             }
+
+            /* DUAA-52: custom-drawn radios (independent of native dark controls) */
+            input[type="radio"].dt-radio {
+                background-color: #2b2b2b !important;
+                border-color: #7a7a7a !important;
+            }
+            input[type="radio"].dt-radio:checked { border-color: #3b82f6 !important; }
+            label.dt-radio-option:hover input[type="radio"].dt-radio:not(:disabled) {
+                border-color: #3b82f6 !important;
+            }
+
+            /* DUAA-52: section cards / subcards (border only, no background reliance) */
+            .dt-settings-card { border-color: #4a4a4a !important; }
+            .dt-settings-subcard,
+            .dt-settings-card .w3-card,
+            .dt-settings-card .w3-card-4 { border-color: #3a3a3a !important; }
             `;
     document.head.appendChild(el);
   }

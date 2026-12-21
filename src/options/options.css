@@ -632,3 +632,143 @@ select {
   min-height: 44px;
   cursor: pointer;
 }
+
+/* ===== DUAA-52: radio group (options desktop density) ===== */
+.dt-select-hidden { display: none !important; }
+
+.dt-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 20px;
+  row-gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.dt-radio-option {
+  display: inline-grid;
+  grid-template-columns: 16px auto;
+  column-gap: 8px;
+  align-items: start;
+  line-height: 1.5;
+  cursor: pointer;
+}
+label.dt-radio-option input.dt-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0; /* (22.5 - 16) / 2 */
+  padding: 0;
+  border: 1.5px solid #8a8a8a;
+  border-radius: 50%;
+  background-color: #fff;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  flex: 0 0 auto;
+}
+label.dt-radio-option input.dt-radio::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #3b82f6;
+  transform: translate(-50%, -50%) scale(0);
+}
+label.dt-radio-option input.dt-radio:checked { border-color: #3b82f6; }
+label.dt-radio-option input.dt-radio:checked::after { transform: translate(-50%, -50%) scale(1); }
+label.dt-radio-option:hover input.dt-radio:not(:disabled) {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+label.dt-radio-option input.dt-radio:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+label.dt-radio-option input.dt-radio:disabled { opacity: 0.45; cursor: not-allowed; }
+label.dt-radio-option:has(input.dt-radio:disabled) { opacity: 0.55; cursor: not-allowed; }
+.dt-radio-label { display: block; }
+
+@media (max-width: 992px) {
+  label.dt-radio-option,
+  #translations label.dt-radio-option {
+    display: inline-grid;
+    align-items: start;
+    min-height: 44px;
+    padding: 10px 0;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 600px) {
+  .dt-radio-group { column-gap: 16px; row-gap: 0; }
+  .dt-radio-option { grid-template-columns: 18px auto; column-gap: 8px; }
+  label.dt-radio-option input.dt-radio { width: 18px; height: 18px; margin-top: 3px; }
+  label.dt-radio-option input.dt-radio::after { width: 8px; height: 8px; }
+}
+
+/* ===== DUAA-52: settings section cards ===== */
+.dt-settings-card {
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  background-color: transparent;
+}
+.dt-settings-card > h4.dt-sub-group-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.dt-settings-card > h4.dt-sub-group-title + p { margin-top: 0; }
+.dt-settings-card > :last-child { margin-bottom: 0 !important; }
+.dt-settings-card .w3-margin {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.dt-settings-subcard {
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.dt-settings-subcard > :first-child { margin-top: 0; }
+.dt-settings-subcard > :last-child { margin-bottom: 0 !important; }
+
+.dt-settings-card .w3-card,
+.dt-settings-card .w3-card-4 {
+  box-shadow: none !important;
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .dt-settings-card {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+  }
+  .dt-settings-card > h4.dt-sub-group-title {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+  .dt-settings-subcard { padding: 10px 12px; }
+}
+
+/* DUAA-52: keep the supported-sites table inside the narrower card padding on
+   phones (same fixed layout as the video subtitle sites table). */
+#imageSupportedSitesTable {
+  width: 100%;
+  table-layout: fixed;
+}
+#imageSupportedSitesTable th,
+#imageSupportedSitesTable td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: top;
+}

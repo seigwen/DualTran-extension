@@ -563,6 +563,13 @@ export async function run(scope) {
         serviceOptions: Array.from(document.getElementById("videoSubtitleService").options).map((o) => o.value),
         displayMode: document.getElementById("videoSubtitleDisplayMode").value,
         previewBg: document.getElementById("videoSubtitleStylePreview").style.getPropertyValue("--dt-sub-bg"),
+        settingsCards: document.querySelectorAll("#videoSubtitles .dt-settings-card").length,
+        groupHeadings: document.querySelectorAll("#videoSubtitles h4.dt-sub-group-title").length,
+        headingsOutsideCards: [...document.querySelectorAll("#videoSubtitles h4.dt-sub-group-title")].filter(
+          (h) => !h.closest(".dt-settings-card")
+        ).length,
+        subtitleSubcards: document.querySelectorAll("#videoSubtitles .dt-settings-subcard").length,
+        radioGroups: document.querySelectorAll("#videoSubtitles .dt-radio-group[role='radiogroup']").length,
       };
     });
     assert(optionsInitial.navLabel === "Video subtitles", `nav label expected "Video subtitles", got ${optionsInitial.navLabel}`);
@@ -572,6 +579,11 @@ export async function run(scope) {
     assert(optionsInitial.service === "google", `service value expected google, got ${optionsInitial.service}`);
     assert(optionsInitial.displayMode === "dual", `display mode expected dual, got ${optionsInitial.displayMode}`);
     assert(optionsInitial.previewBg === "rgba(16, 32, 48, 0.5)", `preview --dt-sub-bg mismatch: ${optionsInitial.previewBg}`);
+    assert(optionsInitial.settingsCards === 8, `options: expected 8 settings cards, got ${optionsInitial.settingsCards}`);
+    assert(optionsInitial.groupHeadings === 8, `options: expected 8 group headings, got ${optionsInitial.groupHeadings}`);
+    assert(optionsInitial.headingsOutsideCards === 0, `options: ${optionsInitial.headingsOutsideCards} group heading(s) outside cards`);
+    assert(optionsInitial.subtitleSubcards === 3, `options: expected 3 subtitle style subcards, got ${optionsInitial.subtitleSubcards}`);
+    assert(optionsInitial.radioGroups === 4, `options: expected 4 radio groups in videoSubtitles, got ${optionsInitial.radioGroups}`);
     console.log("[video-subtitle] 6a. options section renders with persisted values + preview ✓");
 
     await page.evaluate(() => {

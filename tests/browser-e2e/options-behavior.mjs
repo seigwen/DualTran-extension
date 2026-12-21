@@ -24,6 +24,7 @@ import {
   readStorage,
   waitForHostState,
   waitForOptionsSelectReady,
+  waitForOptionsControlReady,
   setOptionsSelectValueAndWait,
 } from "./setup.mjs";
 
@@ -513,7 +514,7 @@ async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
     await page.goto(`chrome-extension://${extensionId}/options/options.html#translations`, {
       waitUntil: "load",
     });
-    await page.waitForSelector("#lineBreakMode", { timeout: 5000 });
+    await waitForOptionsControlReady(page, "lineBreakMode", { timeout: 5000 });
     await waitForOptionsSelectReady(page, "lineBreakMode");
 
     const initial = await page.evaluate(() => {
@@ -596,7 +597,7 @@ async function ojLineBreakModeSelect(page, extensionId, serviceWorker) {
 
     // 刷新 → 回填
     await page.reload({ waitUntil: "load" });
-    await page.waitForSelector("#lineBreakMode", { timeout: 5000 });
+    await waitForOptionsControlReady(page, "lineBreakMode", { timeout: 5000 });
     // 显式同步谓词等待初始化回填（waitForOptionsSelectReady 的异步谓词存在
     // 竞态：页面 onReady 尚未回填 value 时可能提前满足）。
     await page.waitForFunction(

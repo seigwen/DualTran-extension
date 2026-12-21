@@ -17,6 +17,7 @@ import {
   waitForPageTranslatorReady,
   sendMessageToTab,
   waitForOptionsSelectReady,
+  waitForOptionsControlReady,
   setOptionsSelectValueAndWait,
   runWithIsolatedExtensionContext,
   readStorage,
@@ -355,7 +356,11 @@ async function s4TranslationBehaviorPersistence(page, extensionId, serviceWorker
     // 被 HTML 注释的控件归 S4_STORAGE_ONLY_CONTROLS）
     const selector = cfg.type === "number" ? `input#${cfg.id}` : `select#${cfg.id}`;
     try {
-      await page.waitForSelector(selector, { timeout: 5000 });
+      if (cfg.type === "select") {
+        await waitForOptionsControlReady(page, cfg.id, { timeout: 5000 });
+      } else {
+        await page.waitForSelector(selector, { timeout: 5000 });
+      }
     } catch {
       throw new Error(`[S4] #${cfg.id} 元素未出现（S4_CONTROLS 必须只包含 DOM 中真实存在的控件）`);
     }
@@ -427,7 +432,11 @@ async function s4TranslationBehaviorPersistence(page, extensionId, serviceWorker
     // 刷新页面
     await page.reload({ waitUntil: "load" });
     try {
-      await page.waitForSelector(selector, { timeout: 5000 });
+      if (cfg.type === "select") {
+        await waitForOptionsControlReady(page, cfg.id, { timeout: 5000 });
+      } else {
+        await page.waitForSelector(selector, { timeout: 5000 });
+      }
     } catch {
       throw new Error(`[S4] 刷新后 #${cfg.id} 未出现（持久化验证无法进行）`);
     }
@@ -488,7 +497,11 @@ async function s4TranslationBehaviorPersistence(page, extensionId, serviceWorker
       // 重新加载页面以应用恢复后的值
       await page.reload({ waitUntil: "load" }).catch(() => {});
       try {
-        await page.waitForSelector(selector, { timeout: 5000 }).catch(() => {});
+        if (cfg.type === "select") {
+          await waitForOptionsControlReady(page, cfg.id, { timeout: 5000 }).catch(() => {});
+        } else {
+          await page.waitForSelector(selector, { timeout: 5000 }).catch(() => {});
+        }
       } catch {}
       if (cfg.type === "select") {
         try { await waitForOptionsSelectReady(page, cfg.id).catch(() => {}); } catch {}
