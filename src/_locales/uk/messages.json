@@ -1617,6 +1617,10 @@
     },
     "description": "Floating entry button status while page images are being translated"
   },
+  "imageEntryNoImages": {
+    "message": "На цій сторінці не знайдено зображень манги",
+    "description": "Toast shown when the manga entry button finds no translatable images on the page"
+  },
   "imageToolsTranslate": {
     "message": "Перекласти зображення",
     "description": "Image quick button: translate this image"

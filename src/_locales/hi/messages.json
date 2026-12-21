@@ -1617,6 +1617,10 @@
     },
     "description": "Floating entry button status while page images are being translated"
   },
+  "imageEntryNoImages": {
+    "message": "इस पेज पर कोई मंगा चित्र नहीं मिले",
+    "description": "Toast shown when the manga entry button finds no translatable images on the page"
+  },
   "imageToolsTranslate": {
     "message": "इमेज का अनुवाद करें",
     "description": "Image quick button: translate this image"

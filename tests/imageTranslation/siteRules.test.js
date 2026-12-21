@@ -17,6 +17,10 @@ describe("imageTranslation built-in site rules (P2)", () => {
     expect(pixiv.refreshSelectors.length).toBeGreaterThan(0);
     expect(typeof mangadex.imageSelectors).toBe("string");
     expect(mangadex.imageSelectors.length).toBeGreaterThan(0);
+    // MangaDex serves chapter pages as blob: URLs inside the current reader
+    // (DUAA-45): the selector must cover that DOM, not just uploads URLs.
+    expect(mangadex.imageSelectors).toContain(".md--reader-chapter img");
+    expect(mangadex.imageSelectors).toContain(".md--reader-pages img");
 
     const rules = getMangaSiteRules("www.pixiv.net");
     expect(rules).toMatchObject({

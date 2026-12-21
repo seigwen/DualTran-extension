@@ -937,7 +937,24 @@ export function createImageTranslationController(deps = {}) {
     return out;
   }
 
+  function matchesPageSelector(element, selector) {
+    if (!element || !selector || typeof element.matches !== "function") return false;
+    try {
+      return element.matches(selector);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function matchesPageTargetSelectors(element) {
+    return (
+      matchesPageSelector(element, currentImageSelectors()) ||
+      matchesPageSelector(element, currentBackgroundSelectors())
+    );
+  }
+
   function isPageCandidate(img) {
+    if (!matchesPageTargetSelectors(img)) return false;
     const kind = getTargetKind(img);
     if (!kind) return false;
     if (img.classList && img.classList.contains("dualtran-img-translated")) return false;
@@ -967,7 +984,7 @@ export function createImageTranslationController(deps = {}) {
       if (!url || /\.gif(\?|#|$)/i.test(url) || url.startsWith("data:image/gif")) return false;
     }
     const state = stateMap.get(img);
-    if (state && state.status === "translated") return false;
+    if (state && (state.status === "translated" || PENDING_STATUSES.has(state.status))) return false;
     return true;
   }
 
@@ -1127,6 +1144,24 @@ export function createImageTranslationController(deps = {}) {
     pageState = PAGE_STATES.translating;
     const candidates = collectPageImageCandidates();
     for (const img of candidates) enqueuePageImage(img);
+    if (pageTotal === 0) {
+      // Images may already be translated through the quick button / hover
+      // path: page mode then adopts that state instead of reporting empty.
+      if (countTranslatedImages() > 0) {
+        pageState = PAGE_STATES.translated;
+        updateEntryButtonState();
+        startPageObserver();
+        return;
+      }
+      // Nothing matched the site rule (wrong page / reader not ready): keep
+      // the entry button in its original state and tell the user instead of
+      // claiming a translation happened with zero images (DUAA-45).
+      pageState = PAGE_STATES.original;
+      stopPageObserver();
+      updateEntryButtonState();
+      showToast(t("imageEntryNoImages"));
+      return;
+    }
     updateEntryButtonState();
     startPageObserver();
     pumpPageQueue();

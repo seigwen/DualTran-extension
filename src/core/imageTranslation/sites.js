@@ -77,7 +77,8 @@ export const MANGA_SITES = Object.freeze([
     type: "manga",
     region: "global",
     kind: "manga",
-    imageSelectors: "img[src*='uploads.mangadex.org'], .reader img, canvas[data-dualtran-canvas]",
+    imageSelectors:
+      ".md--reader-chapter img, .md--reader-pages img, img[src*='uploads.mangadex.org'], .reader img, canvas[data-dualtran-canvas]",
     refreshSelectors: "a[rel='next'], select[aria-label*='chapter'], .chapter-list a",
   },
   { id: "mangafire", name: "MangaFire", hosts: ["mangafire.to"], type: "manga", region: "en" },
