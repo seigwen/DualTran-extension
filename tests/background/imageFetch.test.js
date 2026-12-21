@@ -130,4 +130,78 @@ describe("background imageFetch", () => {
     expect(result.ok).toBe(true);
     expect(result.base64).toBe("AQID");
   });
+
+  it("installs the site referer rule before fetching the image (pixiv i.pximg.net)", async () => {
+    const order = [];
+    const ensureRefererRule = vi.fn(async (spec) => {
+      order.push(["ensure", spec]);
+      return { ok: true, changed: true };
+    });
+    const fetchImpl = vi.fn(async () => {
+      order.push(["fetch"]);
+      return makeResponse({ bytes: [65, 66, 67] });
+    });
+    const handler = createImageFetchHandler({
+      fetchImpl,
+      maxBytes: 1024,
+      hasHostPermission: async () => true,
+      ensureRefererRule,
+    });
+    const result = await handler({
+      action: "imageFetch",
+      url: "https://i.pximg.net/img-original/img/2024/01/01/00/00/00/153483227_p0_master1200.jpg",
+      referer: "https://www.pixiv.net/artworks/153483227",
+    });
+    expect(result.ok).toBe(true);
+    expect(ensureRefererRule).toHaveBeenCalledWith({
+      host: "i.pximg.net",
+      referer: "https://www.pixiv.net/",
+    });
+    expect(order.map(([name]) => name)).toEqual(["ensure", "fetch"]);
+  });
+
+  it("ignores an invalid referer, keeps best-effort behavior when rule setup throws", async () => {
+    const ensureRefererRule = vi.fn(async () => {
+      throw new Error("dnr failed");
+    });
+    const fetchImpl = vi.fn(async () => makeResponse());
+    const handler = createImageFetchHandler({
+      fetchImpl,
+      maxBytes: 1024,
+      hasHostPermission: async () => true,
+      ensureRefererRule,
+    });
+
+    const invalid = await handler({
+      action: "imageFetch",
+      url: "https://example.com/a.png",
+      referer: "javascript:alert(1)",
+    });
+    expect(invalid.ok).toBe(true);
+    expect(ensureRefererRule).not.toHaveBeenCalled();
+
+    const tolerated = await handler({
+      action: "imageFetch",
+      url: "https://i.pximg.net/a.jpg",
+      referer: "https://www.pixiv.net/",
+    });
+    expect(tolerated.ok).toBe(true);
+    expect(ensureRefererRule).toHaveBeenCalledTimes(1);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not install a referer rule when the host permission is missing", async () => {
+    const ensureRefererRule = vi.fn(async () => ({ ok: true, changed: true }));
+    const fetchImpl = vi.fn(async () => makeResponse());
+    const result = await fetchImageBase64({
+      url: "https://i.pximg.net/a.jpg",
+      fetchImpl,
+      hasHostPermission: async () => false,
+      referer: "https://www.pixiv.net/",
+      ensureRefererRule,
+    });
+    expect(result).toEqual({ ok: false, error: IMAGE_FETCH_ERRORS.permission_denied });
+    expect(ensureRefererRule).not.toHaveBeenCalled();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
 });

@@ -185,6 +185,11 @@ export function createImageTranslationController(deps = {}) {
     return resolveSiteRules(hostname, config.get("imageAutoAdaptRules"), now());
   }
 
+  function getSiteReferer() {
+    const rules = getSiteRule();
+    return rules && typeof rules.referer === "string" ? rules.referer : "";
+  }
+
   function isMangaSite() {
     return Boolean(getSiteRule());
   }
@@ -289,7 +294,8 @@ export function createImageTranslationController(deps = {}) {
     }
     let background;
     try {
-      background = await fetchImage({ url: srcUrl });
+      const referer = getSiteReferer();
+      background = await fetchImage(referer ? { url: srcUrl, referer } : { url: srcUrl });
     } catch (_) {
       background = { ok: false, error: "fetch_failed" };
     }
@@ -965,7 +971,24 @@ export function createImageTranslationController(deps = {}) {
     manualRestoreMarks = new WeakMap();
   }
 
+  function matchesPageSelector(element, selector) {
+    if (!element || !selector || typeof element.matches !== "function") return false;
+    try {
+      return element.matches(selector);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function matchesPageTargetSelectors(element) {
+    return (
+      matchesPageSelector(element, currentImageSelectors()) ||
+      matchesPageSelector(element, currentBackgroundSelectors())
+    );
+  }
+
   function isPageCandidate(img) {
+    if (!matchesPageTargetSelectors(img)) return false;
     const kind = getTargetKind(img);
     if (!kind) return false;
     if (img.classList && img.classList.contains("dualtran-img-translated")) return false;
@@ -1157,6 +1180,24 @@ export function createImageTranslationController(deps = {}) {
     pageState = PAGE_STATES.translating;
     const candidates = collectPageImageCandidates();
     for (const img of candidates) enqueuePageImage(img);
+    if (pageTotal === 0) {
+      // Images may already be translated through the quick button / hover
+      // path: page mode then adopts that state instead of reporting empty.
+      if (countTranslatedImages() > 0) {
+        pageState = PAGE_STATES.translated;
+        updateEntryButtonState();
+        startPageObserver();
+        return;
+      }
+      // Nothing matched the site rule (wrong page / reader not ready): keep
+      // the entry button in its original state and tell the user instead of
+      // claiming a translation happened with zero images (DUAA-45).
+      pageState = PAGE_STATES.original;
+      stopPageObserver();
+      updateEntryButtonState();
+      showToast(t("imageEntryNoImages"));
+      return;
+    }
     updateEntryButtonState();
     startPageObserver();
     pumpPageQueue();

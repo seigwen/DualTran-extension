@@ -199,7 +199,12 @@ export function buildImageTranslationDeps() {
     hostname: location.hostname,
     pageUrl: location.href,
     t: getMessage,
-    fetchImage: (payload) => sendRuntimeMessage({ action: "imageFetch", url: payload.url }),
+    fetchImage: (payload) =>
+      sendRuntimeMessage(
+        payload && payload.referer
+          ? { action: "imageFetch", url: payload.url, referer: payload.referer }
+          : { action: "imageFetch", url: payload.url }
+      ),
     recognizeLocal: (payload) =>
       sendRuntimeMessage({
         action: "imageOcrRecognize",

@@ -1617,6 +1617,10 @@
     },
     "description": "Floating entry button status while page images are being translated"
   },
+  "imageEntryNoImages": {
+    "message": "Na této stránce nebyly nalezeny žádné obrázky mangy",
+    "description": "Toast shown when the manga entry button finds no translatable images on the page"
+  },
   "imageToolsTranslate": {
     "message": "Přeložit obrázek",
     "description": "Image quick button: translate this image"

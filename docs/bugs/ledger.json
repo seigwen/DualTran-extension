@@ -166,6 +166,24 @@
       "guarded": true,
       "fixedIn": "unreleased",
       "createdAt": "2026-12-20"
+    },
+    {
+      "id": "BUG-012",
+      "title": "pixiv image translation failed with 403 because background fetches had no Referer",
+      "channel": "extension",
+      "detectedBy": "probe",
+      "symptom": "pixiv 公开漫画（artworks/153483227）点漫画入口后首屏图片全部报错「Unable to read this image / 无法读取这张图片」，0 克隆、0 视觉请求；i.pximg.net 背景抓图全部 403（16 次）",
+      "rootCause": "i.pximg.net 要求 Referer: https://www.pixiv.net/；background/imageFetch.js 直接 fetch(url,{credentials:\"include\"}) 不带 Referer，Chrome 也不允许在扩展 SW 的 fetch headers 中手写 Referer；内置 pixiv 站点规则只有 imageSelectors/refreshSelectors，没有站点级 Referer 与 DNR modifyHeaders 会话规则",
+      "regressionTests": [
+        "tests/imageTranslation/refererRules.test.js",
+        "tests/background/imageRefererRules.test.js",
+        "tests/background/imageFetch.test.js",
+        "tests/imageTranslation/controller.integration.test.js",
+        "tests/imageTranslation/siteRules.test.js"
+      ],
+      "guarded": true,
+      "fixedIn": "unreleased",
+      "createdAt": "2026-12-20"
     }
   ]
 }

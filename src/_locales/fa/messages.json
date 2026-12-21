@@ -1617,6 +1617,10 @@
     },
     "description": "Floating entry button status while page images are being translated"
   },
+  "imageEntryNoImages": {
+    "message": "هیچ تصویری از مانگا در این صفحه یافت نشد",
+    "description": "Toast shown when the manga entry button finds no translatable images on the page"
+  },
   "imageToolsTranslate": {
     "message": "ترجمه‌ی تصویر",
     "description": "Image quick button: translate this image"
