@@ -734,6 +734,81 @@ export async function run(scope) {
     );
     console.log("[image-translation] 4a. page mode show-original stays + re-translate / retranslate ✓");
 
+    // DUAA-50: lazy-loaded image — the element exists with a tiny placeholder
+    // source, then swaps src to a large image. At the mutation moment
+    // naturalWidth is 0, so the observer must re-check the element once its
+    // load event fires and auto-translate it without another DOM mutation.
+    await page.evaluate(() => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = 1;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 1, 1);
+      const lazy = document.createElement("img");
+      lazy.id = "lazy-image";
+      lazy.width = 480;
+      lazy.height = 320;
+      lazy.alt = "lazy loaded page";
+      lazy.style.display = "block";
+      lazy.src = canvas.toDataURL("image/png");
+      document.body.appendChild(lazy);
+    });
+    await waitForPageState(
+      page,
+      () => {
+        const lazy = document.getElementById("lazy-image");
+        return Boolean(lazy && lazy.complete && lazy.naturalWidth === 1);
+      },
+      "lazy image placeholder loaded"
+    );
+    const lazySwapInfo = await page.evaluate(async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 480;
+      canvas.height = 320;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(0, 0, 480, 320);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "48px sans-serif";
+      ctx.fillText("Lazy page", 24, 180);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      const nextUrl = URL.createObjectURL(blob);
+      const lazy = document.getElementById("lazy-image");
+      lazy.src = nextUrl;
+      return {
+        naturalWidthAtMutation: lazy.naturalWidth,
+        clones: document.querySelectorAll("img.dualtran-img-translated").length,
+      };
+    });
+    console.log("[image-translation] 4b. lazy src swapped", JSON.stringify(lazySwapInfo));
+    assert(
+      lazySwapInfo.naturalWidthAtMutation < 300,
+      `lazy: expected a sub-threshold naturalWidth at the src mutation, got ${lazySwapInfo.naturalWidthAtMutation}`
+    );
+    await waitForPageState(
+      page,
+      () => {
+        const lazy = document.getElementById("lazy-image");
+        const clones = Array.from(document.querySelectorAll("img.dualtran-img-translated"));
+        return Boolean(
+          lazy &&
+            lazy.style.display === "none" &&
+            clones.length === 3 &&
+            clones.every((clone) => clone.naturalWidth === 480 && clone.naturalHeight === 320)
+        );
+      },
+      "observer auto-translates lazy image after its src change loads",
+      null,
+      30000
+    );
+    requests = visionRequests(await readMockRequestLog());
+    assert(
+      requests.length === 4,
+      `page mode: lazy src resume must translate the new page, got ${requests.length} vision request(s)`
+    );
+    console.log("[image-translation] 4b. lazy src change auto-resumes ✓");
+
     await clickEntryButton(page);
     await waitForPageState(
       page,

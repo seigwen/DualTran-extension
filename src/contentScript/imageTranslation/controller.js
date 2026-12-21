@@ -83,6 +83,7 @@ export const IMAGE_ERROR_KEYS = Object.freeze({
 });
 
 const PENDING_STATUSES = new Set(["queued", "reading", "recognizing", "translating"]);
+const SOURCE_ATTRIBUTE_NAMES = new Set(["src", "srcset", "data-src"]);
 
 export function createImageTranslationError(code) {
   const error = new Error(code);
@@ -156,11 +157,13 @@ export function createImageTranslationController(deps = {}) {
   let active = false;
   let pageState = PAGE_STATES.original;
   let pageQueue = [];
+  let pageScheduled = new WeakMap();
   let pageActive = 0;
   let pageDone = 0;
   let pageTotal = 0;
   let pageErrors = 0;
   let pageObserver = null;
+  let pageLoadHandler = null;
   // Elements the user restored to the original in page mode (DUAA-46). Keyed by
   // original element → { srcKey }. The page observer must ignore mutations on
   // these elements until the user explicitly translates them again or their
@@ -987,6 +990,23 @@ export function createImageTranslationController(deps = {}) {
     );
   }
 
+  // Lazy loaders and manga readers swap the source of an existing element
+  // (src / srcset / data-src). Any translation state from the previous source
+  // is stale: restore the clone and drop the state so the new source can be
+  // enqueued once it finishes loading (DUAA-50).
+  function resetStalePageTarget(element) {
+    if (!element || element.nodeType !== 1) return;
+    if (!matchesPageTargetSelectors(element)) return;
+    const state = stateMap.get(element);
+    if (!state || !state.srcUrl) return;
+    const currentSource = getTargetSourceKey(element);
+    if (!currentSource || currentSource === state.srcUrl) return;
+    restoreImage(element, { manual: false });
+    stateMap.delete(element);
+    tracked.delete(element);
+    pageScheduled.delete(element);
+  }
+
   function isPageCandidate(img) {
     if (!matchesPageTargetSelectors(img)) return false;
     const kind = getTargetKind(img);
@@ -1038,7 +1058,8 @@ export function createImageTranslationController(deps = {}) {
   }
 
   function enqueuePageImage(img) {
-    if (!img || pageQueue.includes(img)) return;
+    if (!img || pageQueue.includes(img) || pageScheduled.has(img)) return;
+    pageScheduled.set(img, {});
     pageQueue.push(img);
     pageTotal += 1;
     if (pageState === PAGE_STATES.translated) pageState = PAGE_STATES.translating;
@@ -1056,6 +1077,7 @@ export function createImageTranslationController(deps = {}) {
     if (pageState === PAGE_STATES.original) return;
     while (pageActive < options.concurrency && pageQueue.length > 0) {
       const img = pageQueue.shift();
+      const token = pageScheduled.get(img);
       pageActive += 1;
       Promise.resolve()
         .then(() => translateImage(img))
@@ -1063,6 +1085,7 @@ export function createImageTranslationController(deps = {}) {
         .then(() => {
           pageActive -= 1;
           pageDone += 1;
+          if (pageScheduled.get(img) === token) pageScheduled.delete(img);
           const state = stateMap.get(img);
           if (state && state.status === "error") pageErrors += 1;
           if (pageState === PAGE_STATES.translating) {
@@ -1129,7 +1152,11 @@ export function createImageTranslationController(deps = {}) {
       for (const mutation of mutations || []) {
         if (mutation.type === "attributes") {
           const target = mutation.target;
-          if (target && isPageCandidate(target) && !pageQueue.includes(target)) {
+          if (!target || target.nodeType !== 1) continue;
+          if (SOURCE_ATTRIBUTE_NAMES.has(mutation.attributeName)) {
+            resetStalePageTarget(target);
+          }
+          if (isPageCandidate(target) && !pageQueue.includes(target)) {
             enqueuePageImage(target);
             added = true;
           }
@@ -1156,9 +1183,42 @@ export function createImageTranslationController(deps = {}) {
         CANVAS_RECORD_ATTRIBUTE,
       ],
     });
+    // Lazy-loaded images are rejected while naturalWidth is still 0. Once the
+    // new source decodes and fires load, re-check it so scrolling / page flips
+    // continue translating automatically (DUAA-50). `load` does not bubble, so
+    // listen during the capture phase on document.
+    if (!pageLoadHandler) {
+      pageLoadHandler = (event) => {
+        if (!active || !isEnabled() || pageState === PAGE_STATES.original) return;
+        const target = event && event.target;
+        if (!target || target.nodeType !== 1 || target.tagName !== "IMG") return;
+        if (pageQueue.includes(target)) return;
+        resetStalePageTarget(target);
+        if (!isPageCandidate(target)) return;
+        enqueuePageImage(target);
+        pumpPageQueue();
+      };
+      try {
+        if (typeof document.addEventListener === "function") {
+          document.addEventListener("load", pageLoadHandler, true);
+        }
+      } catch (_) {
+        pageLoadHandler = null;
+      }
+    }
   }
 
   function stopPageObserver() {
+    if (pageLoadHandler) {
+      try {
+        if (typeof document.removeEventListener === "function") {
+          document.removeEventListener("load", pageLoadHandler, true);
+        }
+      } catch (_) {
+        /* ignore */
+      }
+      pageLoadHandler = null;
+    }
     if (!pageObserver) return;
     try {
       pageObserver.disconnect();
@@ -1173,6 +1233,7 @@ export function createImageTranslationController(deps = {}) {
     if (pageState === PAGE_STATES.translating) return;
     clearAllManualRestores();
     pageQueue = [];
+    pageScheduled = new WeakMap();
     pageActive = 0;
     pageDone = 0;
     pageTotal = 0;
@@ -1207,6 +1268,7 @@ export function createImageTranslationController(deps = {}) {
     stopPageObserver();
     clearAllManualRestores();
     pageQueue = [];
+    pageScheduled = new WeakMap();
     pageActive = 0;
     pageDone = 0;
     pageTotal = 0;
