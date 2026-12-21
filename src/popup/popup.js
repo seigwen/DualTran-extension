@@ -703,6 +703,12 @@ twpConfig.onReady(function () {
                 --tool-cool-color-picker-btn-border-color-inner: #8a8a8a;
             }
 
+            /* DUAA-64: popup color cards in dark mode (border stays visible on its own) */
+            #translationColorSettings .dt-color-setting {
+                background-color: #202324 !important;
+                border-color: #666666 !important;
+            }
+
             input[type="radio"].dt-radio {
                 background-color: #2b2b2b !important;
                 border-color: #7a7a7a !important;

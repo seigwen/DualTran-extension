@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 // Reasoning resolution is a pure core function (no host dependency): the
 // conformance payload's R4 cases are run through the production implementation.
 import { resolveReasoningDepth } from "../../src/core/providers/reasoningDepth.js";
-import { enhanceSelectsToRadio } from "../../src/lib/radioGroup.js";
+import { enhanceSelectsToCheckbox, enhanceSelectsToRadio } from "../../src/lib/radioGroup.js";
 // The built-in registry list is what separates "built-in" from "models.dev" in the
 // conformance payload's provider sources.
 import { BUILT_IN_PROVIDERS } from "../../src/core/providers/registry.js";
@@ -555,11 +555,31 @@ function createOptionsDom() {
     <button id="backupToFile"></button>
     <button id="restoreFromFile"></button>
     <button id="resetToDefault"></button>
-    <select id="showFloatingBtn"><option value="yes">yes</option><option value="no">no</option></select>
-    <select id="showTranslatePageContextMenu"><option value="yes">yes</option><option value="no">no</option></select>
-    <select id="showTranslateSelectedContextMenu"><option value="yes">yes</option><option value="no">no</option></select>
-    <select id="showButtonInTheAddressBar"><option value="yes">yes</option><option value="no">no</option></select>
-    <select id="translateClickingOnce"><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="showFloatingBtn-check">
+      <input type="checkbox" class="dt-checkbox" id="showFloatingBtn-check" data-dt-checkbox-for="showFloatingBtn" />
+      <span class="dt-checkbox-label" data-i18n="optionFloatingConfig">Show the floating button</span>
+    </label>
+    <select id="showFloatingBtn" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="showTranslatePageContextMenu-check">
+      <input type="checkbox" class="dt-checkbox" id="showTranslatePageContextMenu-check" data-dt-checkbox-for="showTranslatePageContextMenu" />
+      <span class="dt-checkbox-label" data-i18n="lblShowContextMenu">Show the option to translate the page in the context menu</span>
+    </label>
+    <select id="showTranslatePageContextMenu" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="showTranslateSelectedContextMenu-check">
+      <input type="checkbox" class="dt-checkbox" id="showTranslateSelectedContextMenu-check" data-dt-checkbox-for="showTranslateSelectedContextMenu" />
+      <span class="dt-checkbox-label" data-i18n="lblShowTranslateSelectedContextMenu">Show the option to translate the selected text in the context menu</span>
+    </label>
+    <select id="showTranslateSelectedContextMenu" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="showButtonInTheAddressBar-check">
+      <input type="checkbox" class="dt-checkbox" id="showButtonInTheAddressBar-check" data-dt-checkbox-for="showButtonInTheAddressBar" />
+      <span class="dt-checkbox-label" data-i18n="lblButtonInTheAddressBar">Show button in the address bar</span>
+    </label>
+    <select id="showButtonInTheAddressBar" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="translateClickingOnce-check">
+      <input type="checkbox" class="dt-checkbox" id="translateClickingOnce-check" data-dt-checkbox-for="translateClickingOnce" />
+      <span class="dt-checkbox-label" data-i18n="translateClickingOnce">Translate the page by clicking once on the button in the address bar. (To see the popup, right-click)</span>
+    </label>
+    <select id="translateClickingOnce" class="w3-select dt-select-hidden" data-keep-select><option value="no">no</option><option value="yes">yes</option></select>
     <button id="btnCalculateStorage"></button>
     <span id="storageUsed"></span>
 
@@ -1491,6 +1511,66 @@ describe("options/options", () => {
       }
     });
   }
+
+  // ── DUAA-64: #others yes/no checkboxes backed by hidden selects ──
+  const OTHERS_CHECKBOX_IDS = [
+    ["showFloatingBtn", "optionFloatingConfig"],
+    ["showButtonInTheAddressBar", "lblButtonInTheAddressBar"],
+    ["showTranslatePageContextMenu", "lblShowContextMenu"],
+    ["showTranslateSelectedContextMenu", "lblShowTranslateSelectedContextMenu"],
+    ["translateClickingOnce", "translateClickingOnce"],
+  ];
+
+  it("backfills the five #others checkboxes from config and keeps hidden selects in sync", async () => {
+    await loadOptionsModule({
+      showFloatingBtn: "yes",
+      showButtonInTheAddressBar: "no",
+      showTranslatePageContextMenu: "no",
+      showTranslateSelectedContextMenu: "no",
+      translateClickingOnce: "yes",
+    });
+
+    const expected = {
+      showFloatingBtn: true,
+      showButtonInTheAddressBar: false,
+      showTranslatePageContextMenu: false,
+      showTranslateSelectedContextMenu: false,
+      translateClickingOnce: true,
+    };
+    for (const [id, key] of OTHERS_CHECKBOX_IDS) {
+      const checkbox = document.getElementById(`${id}-check`);
+      const select = document.getElementById(id);
+      expect(checkbox, id).not.toBeNull();
+      expect(checkbox.checked, id).toBe(expected[id]);
+      expect(select.value, id).toBe(expected[id] ? "yes" : "no");
+      expect(
+        document.querySelector(`label[for="${id}-check"] span.dt-checkbox-label`)?.getAttribute("data-i18n"),
+        id
+      ).toBe(key);
+      expect(select.hasAttribute("data-dt-radio-enhanced"), id).toBe(false);
+      expect(document.querySelectorAll(`input[type="radio"][name="${id}"]`).length, id).toBe(0);
+    }
+  });
+
+  it("persists yes/no when a #others checkbox is toggled through the hidden select", async () => {
+    await loadOptionsModule({
+      showFloatingBtn: "yes",
+      translateClickingOnce: "no",
+    });
+    state.configMock.set.mockClear();
+
+    const floatCheckbox = document.getElementById("showFloatingBtn-check");
+    floatCheckbox.checked = false;
+    floatCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(state.configMock.set).toHaveBeenCalledWith("showFloatingBtn", "no");
+    expect(document.getElementById("showFloatingBtn").value).toBe("no");
+
+    const onceCheckbox = document.getElementById("translateClickingOnce-check");
+    onceCheckbox.checked = true;
+    onceCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(state.configMock.set).toHaveBeenCalledWith("translateClickingOnce", "yes");
+    expect(document.getElementById("translateClickingOnce").value).toBe("yes");
+  });
 
   // ── 推理深度控件（plan 32）──────────────────────────────────────────────
   // 控件形态：下拉框；选项由「当前 provider + 当前 model」的 models.dev 声明
@@ -3154,7 +3234,7 @@ describe("DUAA-52 popup/options layout structure", () => {
     expect(toggles.compareDocumentPosition(hover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("converts exactly the 24 static options selects into radio groups", () => {
+  it("converts exactly the 19 static options selects into radio groups", () => {
     const doc = parseHtml("src/options/options.html");
     const targetIds = [
       "whereToDisplayTranslatedText",
@@ -3176,15 +3256,10 @@ describe("DUAA-52 popup/options layout structure", () => {
       "enableAiTranslationCache",
       "darkMode",
       "popupBlueWhenSiteIsTranslated",
-      "showFloatingBtn",
-      "showButtonInTheAddressBar",
-      "showTranslatePageContextMenu",
-      "showTranslateSelectedContextMenu",
-      "translateClickingOnce",
     ];
     const enhancedCount = enhanceSelectsToRadio(doc);
-    expect(enhancedCount).toBe(24);
-    expect(doc.querySelectorAll(".dt-radio-group[role='radiogroup']")).toHaveLength(24);
+    expect(enhancedCount).toBe(19);
+    expect(doc.querySelectorAll(".dt-radio-group[role='radiogroup']")).toHaveLength(19);
     for (const id of targetIds) {
       const select = doc.getElementById(id);
       expect(select, id).not.toBeNull();
@@ -3195,6 +3270,20 @@ describe("DUAA-52 popup/options layout structure", () => {
       const radios = group.querySelectorAll('input[type="radio"]');
       expect(radios.length, id).toBe(select.options.length);
       expect([...radios].every((radio) => radio.name === id)).toBe(true);
+    }
+    // The five #others yes/no settings are checkbox-backed instead of radio groups.
+    for (const id of [
+      "showFloatingBtn",
+      "showButtonInTheAddressBar",
+      "showTranslatePageContextMenu",
+      "showTranslateSelectedContextMenu",
+      "translateClickingOnce",
+    ]) {
+      const select = doc.getElementById(id);
+      expect(select, id).not.toBeNull();
+      expect(select.classList.contains("dt-select-hidden"), id).toBe(true);
+      expect(select.hasAttribute("data-dt-radio-enhanced"), id).toBe(false);
+      expect(select.nextElementSibling?.classList.contains("dt-radio-group") ?? false, id).toBe(false);
     }
     // Dynamic selects (languages, provider, model, reasoning) stay as selects.
     for (const id of [
@@ -3209,5 +3298,84 @@ describe("DUAA-52 popup/options layout structure", () => {
       expect(select.classList.contains("dt-select-hidden"), id).toBe(false);
       expect(select.nextElementSibling?.classList.contains("dt-radio-group") ?? false, id).toBe(false);
     }
+  });
+
+  it("renders the five #others yes/no settings as checkboxes backed by hidden selects (DUAA-64)", () => {
+    const doc = parseHtml("src/options/options.html");
+    const section = doc.getElementById("others");
+    const expected = [
+      ["showFloatingBtn", "optionFloatingConfig"],
+      ["showButtonInTheAddressBar", "lblButtonInTheAddressBar"],
+      ["showTranslatePageContextMenu", "lblShowContextMenu"],
+      ["showTranslateSelectedContextMenu", "lblShowTranslateSelectedContextMenu"],
+      ["translateClickingOnce", "translateClickingOnce"],
+    ];
+    expect(section.querySelectorAll(".dt-radio-group")).toHaveLength(0);
+    expect(section.querySelectorAll("label.dt-check-option")).toHaveLength(5);
+    expect(section.querySelectorAll("input.dt-checkbox[data-dt-checkbox-for]")).toHaveLength(5);
+    expect(section.querySelectorAll("span.dt-checkbox-label[data-i18n]")).toHaveLength(5);
+    for (const [id, key] of expected) {
+      const checkbox = section.querySelector(`#${id}-check`);
+      const select = section.querySelector(`#${id}`);
+      expect(checkbox, id).not.toBeNull();
+      expect(checkbox?.getAttribute("type"), id).toBe("checkbox");
+      expect(checkbox?.getAttribute("data-dt-checkbox-for"), id).toBe(id);
+      const label = section.querySelector(`label[for="${id}-check"]`);
+      expect(label?.classList.contains("dt-check-option"), id).toBe(true);
+      expect(label?.hasAttribute("data-i18n"), id).toBe(false);
+      expect(label?.contains(checkbox), id).toBe(true);
+      const text = label?.querySelector("span.dt-checkbox-label");
+      expect(text?.getAttribute("data-i18n"), id).toBe(key);
+      expect(select?.classList.contains("dt-select-hidden"), id).toBe(true);
+      expect(select?.hasAttribute("data-keep-select"), id).toBe(true);
+      expect([...select.options].map((o) => o.value), id).toEqual(
+        id === "translateClickingOnce" ? ["no", "yes"] : ["yes", "no"]
+      );
+    }
+    const desktopOnly = section.querySelector(".desktopOnly");
+    expect(desktopOnly).not.toBeNull();
+    expect(desktopOnly.querySelectorAll("label.dt-check-option")).toHaveLength(4);
+    expect(section.querySelector(":scope > .dt-check-list > label.dt-check-option")).not.toBeNull();
+    expect(section.querySelector(":scope > .dt-check-list > .desktopOnly")).not.toBeNull();
+
+    // Default rendering: 4 checked + 1 unchecked; radio enhancement skips them.
+    expect(enhanceSelectsToRadio(doc)).toBe(19);
+    expect(enhanceSelectsToCheckbox(doc)).toBe(5);
+    expect(expected.map(([id]) => doc.getElementById(`${id}-check`).checked)).toEqual([
+      true,
+      true,
+      true,
+      true,
+      false,
+    ]);
+
+    const css = fs.readFileSync(path.join(repoRoot, "src/options/options.css"), "utf8");
+    expect(css).toContain("#others .dt-check-option");
+    expect(css).toContain("grid-template-columns: 16px minmax(0, 1fr);");
+    expect(css).toContain('#others input[type="checkbox"].dt-checkbox:checked');
+    expect(css).toContain("#others .dt-checkbox-label");
+    expect(css).toMatch(/@media \(max-width: 600px\)\s*\{[\s\S]*#others input\[type="checkbox"\]\.dt-checkbox\s*\{[^}]*width:\s*18px;/);
+  });
+
+  it("styles the two popup color columns as aligned cards (DUAA-64)", () => {
+    const doc = parseHtml("src/popup/popup.html");
+    const settings = doc.getElementById("translationColorSettings");
+    const cards = [...settings.querySelectorAll(":scope > .dt-color-setting")];
+    expect(cards).toHaveLength(2);
+    expect(cards[0].querySelector('b[data-i18n="lblTranslatedStyle"]')).not.toBeNull();
+    expect(cards[1].querySelector('b[data-i18n="lblAiTranslatedStyle"]')).not.toBeNull();
+
+    const css = fs.readFileSync(path.join(repoRoot, "src/popup/popup.css"), "utf8");
+    expect(css).toMatch(
+      /#translationColorSettings\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(0,\s*1fr\);[^}]*column-gap:\s*8px;[^}]*margin-top:\s*12px;/s
+    );
+    expect(css).toMatch(
+      /#translationColorSettings \.dt-color-setting\s*\{[^}]*display:\s*grid;[^}]*grid-template-rows:\s*subgrid;[^}]*grid-row:\s*span 3;[^}]*row-gap:\s*8px;[^}]*padding:\s*8px;[^}]*border:\s*1px solid #dcdcdc;[^}]*border-radius:\s*8px;[^}]*background-color:\s*#fafafa;/s
+    );
+    expect(css).toMatch(/#translationColorSettings \.dt-color-row\s*\{[^}]*display:\s*contents;/s);
+    expect(css).toMatch(
+      /#translationColorSettings \.dt-color-setting > b\s*\{[^}]*font-weight:\s*600;[^}]*line-height:\s*1\.35;[^}]*margin:\s*0;[^}]*text-wrap:\s*balance;/s
+    );
+    expect(css).not.toContain("min-height: 2.7em");
   });
 });

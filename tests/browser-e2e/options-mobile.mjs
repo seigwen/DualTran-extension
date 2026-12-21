@@ -82,6 +82,7 @@ async function metrics(page) {
       }));
     const smallControls = controls.filter((control) => control.w < 44 || control.h < 44);
     const checkboxLabels = [...document.querySelectorAll("#translations label")].filter(isVisible).map(rect);
+    const othersCheckOptions = [...document.querySelectorAll("#others label.dt-check-option")].filter(isVisible).map(rect);
     const radioOptions = [...document.querySelectorAll(".dt-radio-option")].filter(isVisible).map(rect);
     const addOverlaps = [];
     for (const row of document.querySelectorAll(".dt-add-row")) {
@@ -119,6 +120,7 @@ async function metrics(page) {
         .filter((id) => document.getElementById(id) && isVisible(document.getElementById(id))),
       smallControls,
       checkboxLabels,
+      othersCheckOptions,
       radioOptions,
       radioGroupCount: [...document.querySelectorAll(".dt-radio-group[role='radiogroup']")].filter(isVisible).length,
       addOverlaps,
@@ -162,6 +164,9 @@ function assertTouchTargets(m, label, { allowCheckboxes = false } = {}) {
   assert(bad.length === 0, `${label}: controls below 44px ${JSON.stringify(bad)}`);
   for (const labelRect of m.checkboxLabels) {
     assert(labelRect.h >= 44, `${label}: checkbox label is ${labelRect.h}px high`);
+  }
+  for (const checkRect of m.othersCheckOptions) {
+    assert(checkRect.h >= 44, `${label}: #others checkbox option is ${checkRect.h}px high`);
   }
   for (const radioRect of m.radioOptions) {
     assert(radioRect.h >= 44, `${label}: radio option is ${radioRect.h}px high`);
@@ -256,6 +261,13 @@ export async function run(scope) {
         }
         if (id === "translations") {
           assert(m.radioGroupCount === 9, `360 translations: visible radio groups ${m.radioGroupCount} != 9`);
+        }
+        if (id === "others") {
+          assert(m.radioGroupCount === 0, `360 others: visible radio groups ${m.radioGroupCount} != 0`);
+          assert(
+            m.othersCheckOptions.length === 1,
+            `360 others: expected 1 visible checkbox option, got ${m.othersCheckOptions.length}`
+          );
         }
         assert(m.visibleSections.length === 1 && m.visibleSections[0] === id, `360 ${id}: visible sections ${m.visibleSections}`);
         assert(m.homeDisplay === "none", `360 ${id}: home list still visible`);

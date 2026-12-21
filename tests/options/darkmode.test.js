@@ -56,6 +56,20 @@ describe("options/darkmode", () => {
     expect(css).toContain('input[type="checkbox"].w3-check');
   });
 
+  it("styles the #others checkboxes for dark mode (DUAA-64)", async () => {
+    const { enableDarkMode } = await loadDarkModeModule();
+
+    enableDarkMode();
+
+    const css = document.querySelector("#darkModeElement")?.textContent ?? "";
+    expect(css).toContain('#others input[type="checkbox"].dt-checkbox');
+    expect(css).toContain("background-color: #2b2b2b !important");
+    expect(css).toContain("border-color: #7a7a7a !important");
+    expect(css).toMatch(
+      /#others input\[type="checkbox"\]\.dt-checkbox:checked\s*\{[^}]*background-color:\s*#3b82f6\s*!important;/
+    );
+  });
+
   it("disableDarkMode sets sessionStorage to no", async () => {
     const { disableDarkMode } = await loadDarkModeModule();
 

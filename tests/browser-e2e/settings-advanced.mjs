@@ -766,6 +766,37 @@ async function h6OthersTabSwitches(page, extensionId, serviceWorker, collector) 
     }
     console.log(`    #${cfg.id} 选项数: ${optionCount}`);
 
+    // DUAA-64: these five settings are checkbox-backed; no radio group may exist.
+    const controlShape = await page.evaluate((id) => {
+      const checkbox = document.getElementById(`${id}-check`);
+      const label = checkbox ? document.querySelector(`label[for="${checkbox.id}"]`) : null;
+      const select = document.getElementById(id);
+      return {
+        isCheckbox: checkbox instanceof HTMLInputElement && checkbox.type === "checkbox",
+        hasLabel: Boolean(label && label.classList.contains("dt-check-option")),
+        radioGroupsInOthers: document.querySelectorAll("#others .dt-radio-group").length,
+        radioEnhanced:
+          select instanceof HTMLSelectElement
+            ? select.hasAttribute("data-dt-radio-enhanced")
+            : true,
+        matchesSelect:
+          checkbox instanceof HTMLInputElement && select instanceof HTMLSelectElement
+            ? checkbox.checked === (select.value === "yes")
+            : false,
+      };
+    }, cfg.id);
+    if (!controlShape.isCheckbox || !controlShape.hasLabel) {
+      throw new Error(`[H6] #${cfg.id} 应为 checkbox 控件: ${JSON.stringify(controlShape)}`);
+    }
+    if (controlShape.radioGroupsInOthers !== 0 || controlShape.radioEnhanced) {
+      throw new Error(`[H6] #${cfg.id} 不应生成 radio group: ${JSON.stringify(controlShape)}`);
+    }
+    if (!controlShape.matchesSelect) {
+      throw new Error(
+        `[H6] #${cfg.id} checkbox 初始状态与隐藏 select 不一致: ${JSON.stringify(controlShape)}`
+      );
+    }
+
     // 等待下拉框初始化完成
     try {
       await waitForOptionsSelectReady(page, cfg.id);
@@ -789,6 +820,16 @@ async function h6OthersTabSwitches(page, extensionId, serviceWorker, collector) 
       await waitForPageStorageValue(page, storageKey, cfg.testValue, 8000);
     } catch {
       console.warn(`    ⚠ waitForPageStorageValue(#${cfg.id}) 超时，继续（持久化断言仍会验证）`);
+    }
+    const checkboxAfterSwitch = await page.evaluate(
+      ({ id, expected }) => {
+        const checkbox = document.getElementById(`${id}-check`);
+        return checkbox instanceof HTMLInputElement && checkbox.checked === (expected === "yes");
+      },
+      { id: cfg.id, expected: cfg.testValue }
+    );
+    if (!checkboxAfterSwitch) {
+      throw new Error(`[H6] #${cfg.id} 切换后 checkbox 未反映 "${cfg.testValue}"`);
     }
 
     // 刷新页面
@@ -825,13 +866,33 @@ async function h6OthersTabSwitches(page, extensionId, serviceWorker, collector) 
     }
     console.log(`    #${cfg.id} UI 持久化验证通过: "${persistedUiValue}" ✓`);
 
+    const checkboxAfterReload = await page.evaluate(
+      ({ id, expected }) => {
+        const checkbox = document.getElementById(`${id}-check`);
+        const select = document.getElementById(id);
+        return {
+          checked: checkbox instanceof HTMLInputElement ? checkbox.checked : null,
+          matches: checkbox instanceof HTMLInputElement && checkbox.checked === (expected === "yes"),
+          selectValue: select instanceof HTMLSelectElement ? select.value : null,
+        };
+      },
+      { id: cfg.id, expected: cfg.testValue }
+    );
+    if (!checkboxAfterReload.matches) {
+      throw new Error(
+        `[H6] #${cfg.id} 刷新后 checkbox 回填失败: 期望 "${
+          cfg.testValue === "yes" ? "checked" : "unchecked"
+        }"，实际 ${JSON.stringify(checkboxAfterReload)}`
+      );
+    }
+    console.log(`    #${cfg.id} checkbox 回填验证通过 ✓`);
+
     // 验证 storage 持久化
     const persistedStorageValue = await readStorage(serviceWorker, storageKey);
     if (persistedStorageValue !== cfg.testValue) {
-      console.warn(`    ⚠ #${cfg.id} storage 持久化不一致: 期望 "${cfg.testValue}"，实际 "${persistedStorageValue}"`);
-    } else {
-      console.log(`    #${cfg.id} storage 持久化验证通过: "${persistedStorageValue}" ✓`);
+      throw new Error(`[H6] #${cfg.id} storage 持久化不一致: 期望 "${cfg.testValue}"，实际 "${persistedStorageValue}"`);
     }
+    console.log(`    #${cfg.id} storage 持久化验证通过: "${persistedStorageValue}" ✓`);
 
     // 恢复初始值
     if (initialStorageValue !== null && initialStorageValue !== undefined) {
@@ -867,11 +928,27 @@ async function h7ColdStartPersistence(scope) {
     await freshPage.waitForTimeout(1000);
     await waitForOptionsControlReady(freshPage, "showFloatingBtn");
 
-    const showFloatingBtnVal = await freshPage.evaluate(() => {
-      return document.getElementById("showFloatingBtn")?.value;
+    const coldStartState = await freshPage.evaluate(() => {
+      const select = document.getElementById("showFloatingBtn");
+      const checkbox = document.getElementById("showFloatingBtn-check");
+      return {
+        value: select?.value,
+        checked: checkbox instanceof HTMLInputElement ? checkbox.checked : null,
+        radioGroups: document.querySelectorAll("#others .dt-radio-group").length,
+      };
     });
-    if (showFloatingBtnVal === undefined) throw new Error("H7: showFloatingBtn not found in cold start");
-    console.log(`  H7: ✓ Cold-start showFloatingBtn value: ${showFloatingBtnVal}`);
+    if (coldStartState.value === undefined) {
+      throw new Error("H7: showFloatingBtn not found in cold start");
+    }
+    if (coldStartState.radioGroups !== 0) {
+      throw new Error(`H7: #others must not render radio groups (got ${coldStartState.radioGroups})`);
+    }
+    if (coldStartState.checked !== (coldStartState.value === "yes")) {
+      throw new Error(`H7: checkbox state disagrees with hidden select: ${JSON.stringify(coldStartState)}`);
+    }
+    console.log(
+      `  H7: ✓ Cold-start showFloatingBtn value: ${coldStartState.value} (checkbox=${coldStartState.checked})`
+    );
   }, scope.collector);
   console.log("[H7] 通过 ✓\n");
 }
