@@ -38,6 +38,7 @@ import {
   sendMessageToTab,
   dumpDiagnosticLogs,
   waitForOptionsSelectReady,
+  waitForOptionsControlReady,
   setOptionsSelectValueAndWait,
   waitForPageStorageValue,
   assertNoDuplicateTranslations,
@@ -770,7 +771,7 @@ async function verifyOptionsPagePersistence(page, extensionId, serviceWorker) {
     }, { key: selectId, value: initialValue });
 
     await page.goto(`chrome-extension://${extensionId}/options/options.html#translations`, { waitUntil: "load" });
-    await page.waitForSelector(selector);
+    await waitForOptionsControlReady(page, selectId);
     await waitForOptionsSelectReady(page, selectId);
 
     await page.waitForFunction(({ id, expected }) => {
@@ -820,7 +821,7 @@ async function verifyOptionsPagePersistence(page, extensionId, serviceWorker) {
 
       // 刷新页面
       await page.reload({ waitUntil: "load" });
-      await page.waitForSelector(selector);
+      await waitForOptionsControlReady(page, selectId);
       await waitForOptionsSelectReady(page, selectId);
 
       // 直接从当前 options 页验证 storage 与 UI 是否一致，避免把 worker 生命周期噪声误判为持久化失败。
@@ -828,7 +829,7 @@ async function verifyOptionsPagePersistence(page, extensionId, serviceWorker) {
         const items = await chrome.storage.local.get(key);
         return items?.[key] ?? null;
       }, selectId);
-      const persistedUiValue = await page.locator(selector).inputValue();
+      const persistedUiValue = await page.evaluate((id) => document.getElementById(id)?.value ?? null, selectId);
       if (persistedStorageValue !== nextValue) {
         throw new Error(`${selectId} did not persist after reload. Expected ${nextValue}, got storage=${persistedStorageValue}, ui=${persistedUiValue}`);
       }
@@ -847,7 +848,7 @@ async function verifyOptionsPagePersistence(page, extensionId, serviceWorker) {
       // 重新加载页面以应用恢复后的值
       if (!page.isClosed()) {
         await page.reload({ waitUntil: "load" }).catch(() => {});
-        await page.waitForSelector(selector).catch(() => {});
+        await waitForOptionsControlReady(page, selectId).catch(() => {});
         await waitForOptionsSelectReady(page, selectId).catch(() => {});
       }
     }
@@ -875,7 +876,7 @@ async function verifyDarkModeToggle(page, extensionId) {
 
   try {
     await page.goto(`chrome-extension://${extensionId}/options/options.html#style`, { waitUntil: "load" });
-    await page.waitForSelector("select#darkMode");
+    await waitForOptionsControlReady(page, "darkMode");
     await waitForOptionsSelectReady(page, "darkMode");
 
     /**

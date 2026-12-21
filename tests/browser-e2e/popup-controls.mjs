@@ -7,7 +7,7 @@
  *   - 1 个链接：更多选项 (#cbMoreOptions)
  *   - 2 个颜色设置：谷歌译文颜色 / AI 译文颜色（选择器 + 设为原文同色按钮）
  *
- * 共有 9 个测试步骤 (P1–P9；P3 现仅含 P3.1)。
+ * 共有 10 个测试步骤 (P1–P10；P3 现仅含 P3.1)。
  *
  * @module popup-controls
  */
@@ -18,6 +18,8 @@ import {
   readStorage,
   writeStorage,
   assertSelectOptionsComplete,
+  clickRadioOption,
+  waitForPageStorageValue,
 } from "./setup.mjs";
 
 // ─── 模块元数据 ─────────────────────────────────────────────────
@@ -749,6 +751,207 @@ async function p8LanguageRowLabelsNameTheLanguage(page, extensionId, serviceWork
 }
 
 // ═════════════════════════════════════════════════════════════════
+// P10: DUAA-52 feature toggles (video subtitles / image translation)
+// ═════════════════════════════════════════════════════════════════
+
+/**
+ * [P10] Verify the two popup feature toggles:
+ *   - checkbox state is backfilled from boolean config;
+ *   - enabling stores true and opens a new tab on the matching options hash
+ *     (popup closes);
+ *   - enabling image translation requests the optional host permission;
+ *   - disabling only stores false (no navigation, no close).
+ */
+async function p10FeatureToggles(page, extensionId, serviceWorker, context) {
+  console.log("[P10] popup 功能开关（视频字幕 / 漫画图片翻译）测试...");
+  const popupUrl = `chrome-extension://${extensionId}/popup/popup.html`;
+  const initialVideo = await readStorage(serviceWorker, "videoSubtitleEnabled");
+  const initialImage = await readStorage(serviceWorker, "imageTranslationEnabled");
+  const openedPages = [];
+
+  async function openFreshPopup() {
+    const popup = await context.newPage();
+    openedPages.push(popup);
+    await popup.goto(popupUrl, { waitUntil: "load" });
+    await waitForPopupReady(popup);
+    return popup;
+  }
+
+  async function waitForStoredValue(key, expected, timeoutMs = 8000) {
+    const deadline = Date.now() + timeoutMs;
+    for (;;) {
+      const value = await readStorage(serviceWorker, key);
+      if (value === expected) return;
+      if (Date.now() > deadline) {
+        throw new Error(`[P10] storage.${key} 期望 ${JSON.stringify(expected)}，实际 ${JSON.stringify(value)}`);
+      }
+      await page.waitForTimeout(100);
+    }
+  }
+
+  async function stubPermissionsRequest(popup) {
+    const installed = await popup.evaluate(() => {
+      if (!chrome.permissions || typeof chrome.permissions.request !== "function") return false;
+      const stub = (options, callback) => {
+        window.__dtPermRequests = window.__dtPermRequests || [];
+        window.__dtPermRequests.push(options);
+        try {
+          localStorage.setItem("__dtE2ePermRequest", JSON.stringify(options));
+        } catch (_error) {}
+        if (typeof callback === "function") callback(true);
+      };
+      try {
+        chrome.permissions.request = stub;
+        if (chrome.permissions.request !== stub) {
+          Object.defineProperty(chrome.permissions, "request", { value: stub, configurable: true });
+        }
+      } catch (_error) {
+        return false;
+      }
+      return chrome.permissions.request === stub;
+    });
+    if (!installed) {
+      throw new Error("[P10] 无法 stub chrome.permissions.request（避免原生权限气泡阻塞 E2E）");
+    }
+  }
+
+  try {
+    // ── 1. Video subtitles: enable → storage true + new tab #videoSubtitles ──
+    await writeStorage(serviceWorker, "videoSubtitleEnabled", false);
+    await writeStorage(serviceWorker, "imageTranslationEnabled", false);
+    const popupVideo = await openFreshPopup();
+    const videoInitial = await popupVideo.evaluate(() => ({
+      video: document.getElementById("cbVideoSubtitleEnabled")?.checked,
+      image: document.getElementById("cbImageTranslationEnabled")?.checked,
+    }));
+    if (videoInitial.video !== false || videoInitial.image !== false) {
+      throw new Error(`[P10] 开关初始回填应为未勾选，实际 ${JSON.stringify(videoInitial)}`);
+    }
+
+    const videoNewPagePromise = context.waitForEvent("page", { timeout: 10000 });
+    await popupVideo.click('label[for="cbVideoSubtitleEnabled"]');
+    const videoTab = await videoNewPagePromise;
+    openedPages.push(videoTab);
+    await videoTab.waitForLoadState("domcontentloaded").catch(() => {});
+    const videoTabUrl = videoTab.url();
+    if (!videoTabUrl.endsWith(`/options/options.html#videoSubtitles`)) {
+      throw new Error(`[P10] 视频字幕开关应打开 options.html#videoSubtitles，实际 ${videoTabUrl}`);
+    }
+    await waitForStoredValue("videoSubtitleEnabled", true);
+    console.log(`  [P10] 视频字幕启用 → storage=true + 打开 ${videoTabUrl} ✓`);
+
+    // ── 2. Video subtitles: disable → storage false, no tab, popup stays open ──
+    const popupVideoOff = await openFreshPopup();
+    const videoBackfilled = await popupVideoOff.evaluate(
+      () => document.getElementById("cbVideoSubtitleEnabled")?.checked
+    );
+    if (videoBackfilled !== true) {
+      throw new Error(`[P10] 视频字幕已启用时 checkbox 应回填 true，实际 ${videoBackfilled}`);
+    }
+    const pagesBeforeDisable = context.pages().length;
+    let unexpectedPage = false;
+    const onPageDuringDisable = () => { unexpectedPage = true; };
+    context.on("page", onPageDuringDisable);
+    await popupVideoOff.click('label[for="cbVideoSubtitleEnabled"]');
+    await waitForStoredValue("videoSubtitleEnabled", false);
+    await page.waitForTimeout(600);
+    context.off("page", onPageDuringDisable);
+    if (unexpectedPage || context.pages().length !== pagesBeforeDisable) {
+      throw new Error("[P10] 取消视频字幕后不应打开新 tab");
+    }
+    const videoPopupStillOpen = await popupVideoOff.evaluate(
+      () => document.getElementById("cbVideoSubtitleEnabled")?.checked === false
+    );
+    if (!videoPopupStillOpen) {
+      throw new Error("[P10] 取消勾选后 popup 应保持打开且 checkbox 为未勾选");
+    }
+    console.log("  [P10] 视频字幕取消 → storage=false、无跳转、popup 保持 ✓");
+
+    // ── 3. Image translation: enable → storage true + permission + #mangaImage ──
+    const popupImage = await openFreshPopup();
+    await popupImage.evaluate(() => localStorage.removeItem("__dtE2ePermRequest"));
+    await stubPermissionsRequest(popupImage);
+    const imageNewPagePromise = context.waitForEvent("page", { timeout: 10000 });
+    await popupImage.click('label[for="cbImageTranslationEnabled"]');
+    const imageTab = await imageNewPagePromise;
+    openedPages.push(imageTab);
+    await imageTab.waitForLoadState("domcontentloaded").catch(() => {});
+    const imageTabUrl = imageTab.url();
+    if (!imageTabUrl.endsWith(`/options/options.html#mangaImage`)) {
+      throw new Error(`[P10] 图片翻译开关应打开 options.html#mangaImage，实际 ${imageTabUrl}`);
+    }
+    await waitForStoredValue("imageTranslationEnabled", true);
+    const recordedPerm = await imageTab.evaluate(() => localStorage.getItem("__dtE2ePermRequest"));
+    let parsedPerm = null;
+    try {
+      parsedPerm = recordedPerm ? JSON.parse(recordedPerm) : null;
+    } catch (_error) {}
+    if (
+      !parsedPerm ||
+      JSON.stringify(parsedPerm.origins) !== JSON.stringify(["https://*/*", "http://*/*"])
+    ) {
+      throw new Error(`[P10] 启用图片翻译应在用户手势内请求 host 权限，实际 ${recordedPerm}`);
+    }
+    await imageTab.evaluate(() => localStorage.removeItem("__dtE2ePermRequest"));
+    console.log(`  [P10] 图片翻译启用 → storage=true + host 权限请求 + 打开 ${imageTabUrl} ✓`);
+
+    // ── 4. Image translation: disable → storage false, no tab, popup stays open ──
+    const popupImageOff = await openFreshPopup();
+    await stubPermissionsRequest(popupImageOff);
+    const imageBackfilled = await popupImageOff.evaluate(
+      () => document.getElementById("cbImageTranslationEnabled")?.checked
+    );
+    if (imageBackfilled !== true) {
+      throw new Error(`[P10] 图片翻译已启用时 checkbox 应回填 true，实际 ${imageBackfilled}`);
+    }
+    const pagesBeforeImageDisable = context.pages().length;
+    let unexpectedImagePage = false;
+    const onImagePageDuringDisable = () => { unexpectedImagePage = true; };
+    context.on("page", onImagePageDuringDisable);
+    await popupImageOff.click('label[for="cbImageTranslationEnabled"]');
+    await waitForStoredValue("imageTranslationEnabled", false);
+    await page.waitForTimeout(600);
+    context.off("page", onImagePageDuringDisable);
+    if (unexpectedImagePage || context.pages().length !== pagesBeforeImageDisable) {
+      throw new Error("[P10] 取消图片翻译后不应打开新 tab");
+    }
+    const imagePermCalls = await popupImageOff.evaluate(() => window.__dtPermRequests || []);
+    const imagePermStorage = await popupImageOff.evaluate(() =>
+      localStorage.getItem("__dtE2ePermRequest")
+    );
+    if (imagePermCalls.length !== 0 || imagePermStorage !== null) {
+      throw new Error(
+        `[P10] 取消图片翻译不应请求权限，实际 calls=${JSON.stringify(imagePermCalls)} storage=${imagePermStorage}`
+      );
+    }
+    const imagePopupStillOpen = await popupImageOff.evaluate(
+      () => document.getElementById("cbImageTranslationEnabled")?.checked === false
+    );
+    if (!imagePopupStillOpen) {
+      throw new Error("[P10] 取消勾选后 popup 应保持打开且 checkbox 为未勾选");
+    }
+    console.log("  [P10] 图片翻译取消 → storage=false、无跳转、无权限请求、popup 保持 ✓");
+  } finally {
+    // Restore original storage values and close any tabs opened by this step.
+    for (const opened of openedPages) {
+      if (opened && !opened.isClosed()) await opened.close().catch(() => {});
+    }
+    if (initialVideo === null || initialVideo === undefined) {
+      await writeStorage(serviceWorker, "videoSubtitleEnabled", false);
+    } else {
+      await writeStorage(serviceWorker, "videoSubtitleEnabled", initialVideo);
+    }
+    if (initialImage === null || initialImage === undefined) {
+      await writeStorage(serviceWorker, "imageTranslationEnabled", false);
+    } else {
+      await writeStorage(serviceWorker, "imageTranslationEnabled", initialImage);
+    }
+  }
+
+  console.log("[P10] 通过 ✓\n");
+}
+
+// ═════════════════════════════════════════════════════════════════
 // 主入口
 // ═════════════════════════════════════════════════════════════════
 
@@ -788,6 +991,55 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
     throw new Error("[P7] #whereToDisplayTranslatedText select 不存在于弹出页");
   }
   console.log("  [P7] #whereToDisplayTranslatedText 存在 ✓");
+
+  // DUAA-52: both popup selects are enhanced to radio groups; the original
+  // selects remain in the DOM but hidden (display:none).
+  const radioStructure = await page.evaluate(() => {
+    const display = document.getElementById("whereToDisplayTranslatedText");
+    const lineBreak = document.getElementById("lineBreakMode");
+    const groups = [...document.querySelectorAll(".dt-radio-group[role='radiogroup']")];
+    return {
+      groupCount: groups.length,
+      displayHidden: display.classList.contains("dt-select-hidden"),
+      lineBreakHidden: lineBreak.classList.contains("dt-select-hidden"),
+      displayGroupVisible: display.nextElementSibling
+        ? getComputedStyle(display.nextElementSibling).display !== "none"
+        : false,
+      displayRadios: [...document.querySelectorAll('input[name="whereToDisplayTranslatedText"]')].map((r) => ({
+        id: r.id,
+        value: r.value,
+        label: document.querySelector(`label[for="${r.id}"]`)?.textContent?.trim() || "",
+      })),
+      lineBreakRadios: [...document.querySelectorAll('input[name="lineBreakMode"]')].map((r) => r.id),
+    };
+  });
+  if (radioStructure.groupCount !== 2) {
+    throw new Error(`[P7] popup 应有 2 个 role=radiogroup 的 radio 组，实际 ${radioStructure.groupCount}`);
+  }
+  if (!radioStructure.displayHidden || !radioStructure.lineBreakHidden) {
+    throw new Error(
+      `[P7] 原 select 应隐藏：where=${radioStructure.displayHidden} lineBreak=${radioStructure.lineBreakHidden}`
+    );
+  }
+  if (!radioStructure.displayGroupVisible) {
+    throw new Error("[P7] #whereToDisplayTranslatedText 的 radio 组不可见");
+  }
+  if (
+    JSON.stringify(radioStructure.displayRadios.map((r) => r.id)) !==
+    JSON.stringify(["whereToDisplayTranslatedText-newLine", "whereToDisplayTranslatedText-replaceOriginal"])
+  ) {
+    throw new Error(`[P7] display radio ids 不符: ${JSON.stringify(radioStructure.displayRadios)}`);
+  }
+  if (radioStructure.displayRadios.some((r) => !r.label)) {
+    throw new Error(`[P7] radio 选项缺少文案: ${JSON.stringify(radioStructure.displayRadios)}`);
+  }
+  if (
+    JSON.stringify(radioStructure.lineBreakRadios) !==
+    JSON.stringify(["lineBreakMode-smart", "lineBreakMode-always"])
+  ) {
+    throw new Error(`[P7] lineBreak radio ids 不符: ${JSON.stringify(radioStructure.lineBreakRadios)}`);
+  }
+  console.log("  [P7] radio 组结构 / 原 select 隐藏 ✓");
 
   // 设置项文案：label 与 newLine 选项文本（英文源文案）
   const displayModeCopy = await page.evaluate(() => ({
@@ -862,7 +1114,7 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   const initialValue = lineBreakState.displayMode;
   console.log(`  [P7] 初始值: ${initialValue}`);
 
-  await page.selectOption("#whereToDisplayTranslatedText", "replaceOriginal");
+  await clickRadioOption(page, "whereToDisplayTranslatedText", "replaceOriginal");
   await page.waitForTimeout(500);
 
   // 验证 storage 已更新
@@ -913,7 +1165,7 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   console.log("  [P7] 重开后换行方式容器仍隐藏 ✓");
 
   // 5b. 切回 newLine → 容器显示；换行方式选 always（非默认值）→ 持久化 + 重开回填
-  await page.selectOption("#whereToDisplayTranslatedText", "newLine");
+  await clickRadioOption(page, "whereToDisplayTranslatedText", "newLine");
   await page.waitForTimeout(500);
   const visibleAfterNewLine = await page.evaluate(() => {
     const container = document.getElementById("lineBreakModeContainer");
@@ -924,7 +1176,7 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
   }
   console.log("  [P7] newLine → 换行方式容器显示 ✓");
 
-  await page.selectOption("#lineBreakMode", "always");
+  await clickRadioOption(page, "lineBreakMode", "always");
   await page.waitForTimeout(500);
   const savedLineBreak = await readStorage(serviceWorker, "lineBreakMode");
   if (savedLineBreak !== "always") {
@@ -964,10 +1216,10 @@ async function p7DisplayModeSelect(page, extensionId, serviceWorker) {
       await chrome.storage.local.remove("lineBreakMode");
     });
   } else {
-    await page.selectOption("#lineBreakMode", initialLineBreakMode);
+    await clickRadioOption(page, "lineBreakMode", initialLineBreakMode);
     await page.waitForTimeout(300);
   }
-  await page.selectOption("#whereToDisplayTranslatedText", initialValue || "newLine");
+  await clickRadioOption(page, "whereToDisplayTranslatedText", initialValue || "newLine");
   await page.waitForTimeout(300);
 
   console.log("[P7] 通过 ✓\n");
@@ -1201,6 +1453,10 @@ export async function run(scope) {
     await runStep("P9", () =>
       p9TranslationColorSettings(page, extensionId, serviceWorker)
     );
+
+    await runStep("P10", () =>
+      p10FeatureToggles(page, extensionId, serviceWorker, context)
+    );
   } finally {
     // 关闭真实页面上下文标签页（避免泄漏到后续场景）
     if (popupContextState.pageContext && !popupContextState.pageContext.isClosed()) {
@@ -1210,7 +1466,7 @@ export async function run(scope) {
 
   // ── 汇总结果 ──
   console.log(`\n=== 场景 "${name}" 执行完毕 ===`);
-  console.log(`总步骤数: 9, 失败: ${stepErrors.length}`);
+  console.log(`总步骤数: 10, 失败: ${stepErrors.length}`);
 
   if (stepErrors.length > 0) {
     for (const { step, error } of stepErrors) {

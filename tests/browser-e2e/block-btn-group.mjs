@@ -28,6 +28,7 @@ import {
   waitForPageTranslatorReady,
   forEachDisplayMode,
   writeStorage,
+  clickRadioOption,
 } from "./setup.mjs";
 
 export const name = "block-btn-group";
@@ -514,14 +515,14 @@ async function sceneOptionsVisibility(scope) {
   );
 
   // 页内切换 triggered → always：可见性立即翻转
-  await page.selectOption("#blockBtnGroupDisplay", "always");
+  await clickRadioOption(page, "blockBtnGroupDisplay", "always");
   await page.waitForTimeout(150);
   v = await snap();
   assert(v.always.display !== "none", "[S5] always: the always-style group must become visible");
   assert(v.trigger.display === "none", "[S5] always: the trigger group must become hidden");
 
   // 切回 triggered：双向
-  await page.selectOption("#blockBtnGroupDisplay", "triggered");
+  await clickRadioOption(page, "blockBtnGroupDisplay", "triggered");
   await page.waitForTimeout(150);
   v = await snap();
   assert(v.always.display === "none", "[S5] back to triggered: the always-style group must hide again");

@@ -13,6 +13,7 @@
 
 import {
   waitForOptionsSelectReady,
+  waitForOptionsControlReady,
   setOptionsSelectValueAndWait,
   readStorage,
   writeStorage,
@@ -792,7 +793,7 @@ async function h6OthersTabSwitches(page, extensionId, serviceWorker, collector) 
 
     // 刷新页面
     await page.reload({ waitUntil: "load" });
-    await page.waitForSelector(`#${cfg.id}`, { timeout: 5000 });
+    await waitForOptionsControlReady(page, cfg.id, { timeout: 5000 });
 
     // 等待下拉框重新初始化
     try {
@@ -864,7 +865,7 @@ async function h7ColdStartPersistence(scope) {
   await runWithIsolatedExtensionContext(async ({ page: freshPage, extensionId: freshExtId }) => {
     await freshPage.goto(`chrome-extension://${freshExtId}/options/options.html#others`, { waitUntil: "load" });
     await freshPage.waitForTimeout(1000);
-    await freshPage.waitForSelector("#showFloatingBtn");
+    await waitForOptionsControlReady(freshPage, "showFloatingBtn");
 
     const showFloatingBtnVal = await freshPage.evaluate(() => {
       return document.getElementById("showFloatingBtn")?.value;

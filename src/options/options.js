@@ -462,6 +462,7 @@ import {
   removeAutoAdaptRule,
 } from "../core/imageTranslation/autoAdapt.js";
 import 'toolcool-color-picker'; // Import third-party color picker component (custom element)
+import { enhanceSelectsToRadio } from "../lib/radioGroup.js";
 
 // Execute main initialization logic after config is loaded
 twpConfig.onReady(function () {
@@ -473,6 +474,22 @@ twpConfig.onReady(function () {
 
   const phoneQuery = window.matchMedia("(max-width: 600px)");
   const tabletQuery = window.matchMedia("(max-width: 992px)");
+
+  // Static 2–3 option selects become radio groups (DUAA-52). Run before the
+  // language/provider selects are populated and before values are backfilled;
+  // the original selects stay hidden so onchange / value code paths keep working.
+  enhanceSelectsToRadio(document, {
+    exclude: [
+      "selectTargetLanguage",
+      "selectTargetLanguageForText",
+      "favoriteLanguage1",
+      "favoriteLanguage2",
+      "favoriteLanguage3",
+      "aiProvider",
+      "genericModel",
+      "genericReasoningDepth",
+    ],
+  });
   const SECTION_IDS = [
     "languages",
     "sites",

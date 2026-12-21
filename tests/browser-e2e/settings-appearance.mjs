@@ -15,6 +15,7 @@
 
 import {
   waitForOptionsSelectReady,
+  waitForOptionsControlReady,
   setOptionsSelectValueAndWait,
   readStorage,
   writeStorage,
@@ -55,7 +56,7 @@ async function a1DarkModeToggle(page, extensionId) {
 
   // 导航到样式标签页
   await page.goto(`chrome-extension://${extensionId}/options/options.html#style`, { waitUntil: "load" });
-  await page.waitForSelector("#darkMode");
+  await waitForOptionsControlReady(page, "darkMode");
 
   // 设置 darkMode = "yes"（setOptionsSelectValueAndWait 已原子化：onchange 未绑定时重试）
   await setOptionsSelectValueAndWait(page, "darkMode", "yes");
@@ -125,7 +126,7 @@ async function a2DarkModeCrossPage(page, extensionId, serviceWorker) {
 
   // 1. 在选项页设置 darkMode = "yes"
   await page.goto(`chrome-extension://${extensionId}/options/options.html#style`, { waitUntil: "load" });
-  await page.waitForSelector("#darkMode");
+  await waitForOptionsControlReady(page, "darkMode");
   await waitForOptionsSelectReady(page, "darkMode");
 
   // 记录初始 storage 值，用于恢复
@@ -449,7 +450,7 @@ async function a6ColdStartPersistence(scope) {
   await runWithIsolatedExtensionContext(async ({ page: freshPage, extensionId: freshExtId }) => {
     await freshPage.goto(`chrome-extension://${freshExtId}/options/options.html#style`, { waitUntil: "load" });
     await freshPage.waitForTimeout(1000);
-    await freshPage.waitForSelector("#darkMode");
+    await waitForOptionsControlReady(freshPage, "darkMode");
 
     // 验证暗黑模式值从 storage 加载
     const darkModeVal = await freshPage.evaluate(() => {

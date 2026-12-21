@@ -38,6 +38,8 @@ const {
     translatedColor: "#1d4ed8",
     aiTranslatedColor: "#7c3aed",
     darkMode: "no",
+    videoSubtitleEnabled: false,
+    imageTranslationEnabled: false,
   };
   const configChangeCallbacks = [];
   const setMock = vi.fn((key, value) => {
@@ -208,6 +210,16 @@ describe("popup", () => {
       <button id="resetTranslatedColor"></button>
       <div id="aiTranslatedColorEyeDropper"></div>
       <button id="resetAiTranslatedColor"></button>
+      <div id="dtFeatureToggles" class="dt-feature-toggles">
+        <div>
+          <input type="checkbox" id="cbVideoSubtitleEnabled"/>
+          <label for="cbVideoSubtitleEnabled">Enable video subtitles</label>
+        </div>
+        <div>
+          <input type="checkbox" id="cbImageTranslationEnabled"/>
+          <label for="cbImageTranslationEnabled">Enable manga / image translation</label>
+        </div>
+      </div>
     `;
   }
 
@@ -250,6 +262,8 @@ describe("popup", () => {
     configValues.translatedColor = "#1d4ed8";
     configValues.aiTranslatedColor = "#7c3aed";
     configValues.darkMode = "no";
+    configValues.videoSubtitleEnabled = false;
+    configValues.imageTranslationEnabled = false;
 
     pageState = {
       tabId: 11,
@@ -286,6 +300,7 @@ describe("popup", () => {
       },
       tabs: {
         query: vi.fn((_queryInfo, callback) => callback([{ id: pageState.tabId, url: pageState.url }])),
+        create: vi.fn(),
         sendMessage: vi.fn((tabId, message, optionsOrCallback, maybeCallback) => {
           const callback = typeof optionsOrCallback === "function" ? optionsOrCallback : maybeCallback;
 
@@ -303,7 +318,9 @@ describe("popup", () => {
           }
           callback?.();
         }),
-        create: vi.fn(),
+      },
+      permissions: {
+        request: vi.fn((_options, callback) => callback?.(true)),
       },
     };
   });
@@ -760,5 +777,123 @@ describe("popup", () => {
 
     expect(setMock).not.toHaveBeenCalledWith("translatedColor", expect.anything());
     expect(setMock).not.toHaveBeenCalledWith("aiTranslatedColor", expect.anything());
+  });
+
+  // ── popup feature toggles (DUAA-52) ──────────────────────────────────
+
+  it("initializes the video subtitle and image translation toggles from boolean config", async () => {
+    configValues.videoSubtitleEnabled = true;
+    configValues.imageTranslationEnabled = false;
+
+    await loadModule();
+
+    expect(document.getElementById("cbVideoSubtitleEnabled").checked).toBe(true);
+    expect(document.getElementById("cbImageTranslationEnabled").checked).toBe(false);
+  });
+
+  it("enables video subtitles, stores the boolean, opens the options section, and closes the popup", async () => {
+    await loadModule();
+
+    setCheckedAndDispatch("#cbVideoSubtitleEnabled", true);
+
+    expect(setMock).toHaveBeenCalledWith("videoSubtitleEnabled", true);
+    expect(chrome.tabs.create).toHaveBeenCalledWith({
+      url: "chrome-extension://test/options/options.html#videoSubtitles",
+    });
+    expect(window.close).toHaveBeenCalled();
+  });
+
+  it("disables video subtitles without navigating or closing the popup", async () => {
+    configValues.videoSubtitleEnabled = true;
+    await loadModule();
+
+    setCheckedAndDispatch("#cbVideoSubtitleEnabled", false);
+
+    expect(setMock).toHaveBeenCalledWith("videoSubtitleEnabled", false);
+    expect(chrome.tabs.create).not.toHaveBeenCalled();
+    expect(window.close).not.toHaveBeenCalled();
+  });
+
+  it("enables image translation, requests host permission, opens the options section, and closes the popup", async () => {
+    await loadModule();
+
+    setCheckedAndDispatch("#cbImageTranslationEnabled", true);
+
+    expect(setMock).toHaveBeenCalledWith("imageTranslationEnabled", true);
+    expect(chrome.permissions.request).toHaveBeenCalledWith(
+      { origins: ["https://*/*", "http://*/*"] },
+      expect.any(Function)
+    );
+    expect(chrome.tabs.create).toHaveBeenCalledWith({
+      url: "chrome-extension://test/options/options.html#mangaImage",
+    });
+    expect(window.close).toHaveBeenCalled();
+  });
+
+  it("disables image translation without requesting permission or navigating", async () => {
+    configValues.imageTranslationEnabled = true;
+    await loadModule();
+
+    setCheckedAndDispatch("#cbImageTranslationEnabled", false);
+
+    expect(setMock).toHaveBeenCalledWith("imageTranslationEnabled", false);
+    expect(chrome.permissions.request).not.toHaveBeenCalled();
+    expect(chrome.tabs.create).not.toHaveBeenCalled();
+    expect(window.close).not.toHaveBeenCalled();
+  });
+
+  // ── radio groups replace short selects (DUAA-52) ─────────────────────
+
+  it("converts the two short popup selects into radio groups and keeps the selects hidden", async () => {
+    await loadModule();
+
+    const groups = document.querySelectorAll(".dt-radio-group[role='radiogroup']");
+    expect(groups).toHaveLength(2);
+
+    const displaySelect = document.getElementById("whereToDisplayTranslatedText");
+    const lineBreakSelect = document.getElementById("lineBreakMode");
+    expect(displaySelect.classList.contains("dt-select-hidden")).toBe(true);
+    expect(lineBreakSelect.classList.contains("dt-select-hidden")).toBe(true);
+
+    const displayRadios = [...document.querySelectorAll('input[name="whereToDisplayTranslatedText"]')];
+    expect(displayRadios.map((r) => ({ id: r.id, value: r.value }))).toEqual([
+      { id: "whereToDisplayTranslatedText-newLine", value: "newLine" },
+      { id: "whereToDisplayTranslatedText-replaceOriginal", value: "replaceOriginal" },
+    ]);
+    // config had replaceOriginal → that radio is checked after backfill.
+    expect(document.getElementById("whereToDisplayTranslatedText-replaceOriginal").checked).toBe(true);
+
+    const lineRadios = [...document.querySelectorAll('input[name="lineBreakMode"]')];
+    expect(lineRadios).toHaveLength(2);
+    expect(document.querySelectorAll("#lineBreakModeContainer .dt-radio-group")).toHaveLength(1);
+  });
+
+  it("persists and syncs the display mode when a radio option is chosen", async () => {
+    await loadModule();
+
+    const radio = document.getElementById("whereToDisplayTranslatedText-newLine");
+    radio.checked = true;
+    radio.dispatchEvent(new Event("change", { bubbles: true }));
+
+    expect(setMock).toHaveBeenCalledWith("whereToDisplayTranslatedText", "newLine");
+    expect(document.getElementById("lineBreakModeContainer").style.display).toBe("block");
+    expect(document.getElementById("whereToDisplayTranslatedText").value).toBe("newLine");
+  });
+
+  it("keeps radio checked state in sync when the interface backfills select values", async () => {
+    configValues.whereToDisplayTranslatedText = "newLine";
+    await loadModule();
+
+    expect(document.getElementById("whereToDisplayTranslatedText-newLine").checked).toBe(true);
+    expect(document.getElementById("whereToDisplayTranslatedText-replaceOriginal").checked).toBe(false);
+
+    // A later tab-language poll calls updateInterface again; values stay glued
+    // to the config when config changes externally.
+    configValues.whereToDisplayTranslatedText = "replaceOriginal";
+    vi.advanceTimersByTime(1500);
+    await flushMicrotasks();
+
+    expect(document.getElementById("whereToDisplayTranslatedText-replaceOriginal").checked).toBe(true);
+    expect(document.getElementById("whereToDisplayTranslatedText-newLine").checked).toBe(false);
   });
 });
