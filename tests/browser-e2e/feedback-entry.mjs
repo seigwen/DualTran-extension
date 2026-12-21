@@ -57,6 +57,42 @@ async function findReleasedPort() {
 }
 
 /**
+ * 等待内容脚本完成标签语言检测。
+ *
+ * 内容脚本的 detectTabLanguage 在载入后延迟 120ms 才发起并异步回包；连接
+ * 拒绝的 AI 错误图标可能在此前就出现。此时点 ⚠ 会把 sourceLang="und"
+ * 传给反馈上报器，预填 URL 缺 "Language pair" 行（CI 两次 attempt 均在
+ * ~210ms 内出图标即复现）。用 getOriginalTabLanguage 显式等检测落地。
+ *
+ * @param {import("playwright").Worker} serviceWorker
+ * @param {string} tabUrl
+ * @returns {Promise<string>} 检测到的语言代码（超时/失败返回 ""）
+ */
+async function waitForDetectedTabLanguage(serviceWorker, tabUrl) {
+  return await serviceWorker.evaluate(async (targetUrl) => {
+    const tabs = await chrome.tabs.query({});
+    const tab = tabs.find((item) => item.url === targetUrl);
+    if (!tab?.id) return "";
+    return await new Promise((resolve) => {
+      let settled = false;
+      const finish = (value) => {
+        if (settled) return;
+        settled = true;
+        resolve(value || "");
+      };
+      setTimeout(() => finish(""), 5000);
+      chrome.tabs.sendMessage(tab.id, { action: "getOriginalTabLanguage" }, (response) => {
+        if (chrome.runtime.lastError) {
+          finish("");
+          return;
+        }
+        finish(response);
+      });
+    });
+  }, tabUrl);
+}
+
+/**
  * 从新标签的最终 URL 提取「我们点出去的预填 URL」。
  *
  * 两种形态都算通过：
@@ -340,6 +376,8 @@ async function f5ErrorIconDirectPath(page, serviceWorker, extensionId, testPageU
     await page.goto(testPageUrl, { waitUntil: "domcontentloaded" });
     await waitForContentScriptInjected(serviceWorker, page.url());
     await waitForPageTranslatorReady(serviceWorker, page.url());
+    // 等语言检测落地再触发错误，否则 sourceLang="und" → 缺 Language pair 行
+    await waitForDetectedTabLanguage(serviceWorker, page.url());
 
     // 3. 点击页面级 AI 按钮（触发 AI 翻译 → 连接拒绝 → 错误图标）
     await page.waitForFunction(() => {
