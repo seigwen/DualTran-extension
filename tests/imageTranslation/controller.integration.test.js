@@ -854,3 +854,392 @@ describe("imageTranslation controller — per-site image referer", () => {
     controller.destroy();
   });
 });
+
+describe("imageTranslation controller — page mode lazy src resume (DUAA-50)", () => {
+  const controllersForCleanup = [];
+
+  afterEach(() => {
+    while (controllersForCleanup.length) {
+      controllersForCleanup.pop().destroy();
+    }
+  });
+
+  function setupLazyPage(depOverrides = {}, configOverrides = {}, hostname = "www.pixiv.net") {
+    const config = createConfig(
+      baseConfig({
+        imageTranslationProvider: "ai",
+        aiProvider: "openai",
+        providerConfigs: { openai: { model: "gpt-4o" } },
+        ...configOverrides,
+      })
+    );
+    const { deps } = createDeps(config, depOverrides);
+    const controller = createImageTranslationController({ ...deps, hostname });
+    controllersForCleanup.push(controller);
+    controller.start();
+    return { config, deps, controller };
+  }
+
+  async function settle(ms = 30) {
+    await new Promise((resolve) => setTimeout(resolve, ms));
+    await flush(40);
+  }
+
+  // Mirrors a lazy-loaded image: naturalWidth/naturalHeight stay 0 until the
+  // browser finishes decoding the new source and dispatches the load event.
+  function makeLazyImg({ src = "", w = 0, h = 0, currentSrc = "" } = {}) {
+    const img = document.createElement("img");
+    if (src) img.setAttribute("src", src);
+    const dims = { w, h };
+    let resolvedSrc = currentSrc;
+    Object.defineProperty(img, "naturalWidth", { get: () => dims.w, configurable: true });
+    Object.defineProperty(img, "naturalHeight", { get: () => dims.h, configurable: true });
+    Object.defineProperty(img, "currentSrc", { get: () => resolvedSrc, configurable: true });
+    img.setDims = (width, height) => {
+      dims.w = width;
+      dims.h = height;
+    };
+    img.setCurrentSrc = (value) => {
+      resolvedSrc = value;
+    };
+    img.finishLoad = (width = 480, height = 320) => {
+      img.setDims(width, height);
+      img.dispatchEvent(new Event("load"));
+    };
+    return img;
+  }
+
+  it("auto-translates an existing image whose src changes while it is still unloaded", async () => {
+    const { deps, controller } = setupLazyPage();
+    const first = makeImg({ src: "https://example.com/1.png" });
+    const lazy = makeLazyImg({ src: "https://example.com/placeholder.png" });
+    document.body.append(first, lazy);
+
+    controller.translatePageImages();
+    await settle();
+    expect(controller.getState(first)).toBe("translated");
+    expect(controller.getState(lazy)).toBe("original");
+    expect(translatedClones()).toHaveLength(1);
+    expect(controller.getPageStats()).toEqual({ done: 1, total: 1, errors: 0 });
+
+    lazy.setAttribute("src", "https://example.com/2.png");
+    await settle();
+    expect(controller.getState(lazy)).toBe("original");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+    expect(controller.getPageStats()).toEqual({ done: 1, total: 1, errors: 0 });
+
+    lazy.finishLoad(320, 480);
+    await settle();
+    expect(controller.getState(lazy)).toBe("translated");
+    expect(translatedClones()).toHaveLength(2);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    expect(deps.fetchImage).toHaveBeenLastCalledWith({
+      url: "https://example.com/2.png",
+      referer: "https://www.pixiv.net/",
+    });
+    expect(controller.getPageState()).toBe("translated");
+    expect(controller.getPageStats()).toEqual({ done: 2, total: 2, errors: 0 });
+  });
+
+  it("auto-translates a newly appended image after its load completes", async () => {
+    const { deps, controller } = setupLazyPage();
+    const first = makeImg({ src: "https://example.com/1.png" });
+    document.body.append(first);
+    controller.translatePageImages();
+    await settle();
+    expect(controller.getState(first)).toBe("translated");
+
+    const appended = makeLazyImg({ src: "https://example.com/appended.png" });
+    document.body.appendChild(appended);
+    await settle();
+    expect(controller.getState(appended)).toBe("original");
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+
+    appended.finishLoad(600, 800);
+    await settle();
+    expect(controller.getState(appended)).toBe("translated");
+    expect(translatedClones()).toHaveLength(2);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    expect(controller.getPageStats()).toEqual({ done: 2, total: 2, errors: 0 });
+  });
+
+  it.each([
+    {
+      attr: "srcset",
+      apply(img) {
+        img.setCurrentSrc("https://example.com/srcset-next.png");
+        img.setAttribute("srcset", "https://example.com/srcset-next.png 1x");
+      },
+      expectedUrl: "https://example.com/srcset-next.png",
+    },
+    {
+      attr: "data-src",
+      apply(img) {
+        img.setAttribute("data-src", "https://example.com/data-src-next.png");
+        img.setAttribute("src", "https://example.com/data-src-next.png");
+      },
+      expectedUrl: "https://example.com/data-src-next.png",
+    },
+  ])("auto-translates after a $attr mutation that only completes on load", async ({ apply, expectedUrl }) => {
+    const { deps, controller } = setupLazyPage();
+    const first = makeImg({ src: "https://example.com/1.png" });
+    const lazy = makeLazyImg({ src: "https://example.com/placeholder.png" });
+    document.body.append(first, lazy);
+    controller.translatePageImages();
+    await settle();
+    expect(controller.getState(first)).toBe("translated");
+
+    apply(lazy);
+    await settle();
+    expect(controller.getState(lazy)).toBe("original");
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+
+    lazy.finishLoad(480, 320);
+    await settle();
+    expect(controller.getState(lazy)).toBe("translated");
+    expect(translatedClones()).toHaveLength(2);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    expect(deps.fetchImage).toHaveBeenLastCalledWith({
+      url: expectedUrl,
+      referer: "https://www.pixiv.net/",
+    });
+  });
+
+  it("resumes an image that finishes loading during the initial translating phase", async () => {
+    let resolveFirst;
+    const { deps, controller } = setupLazyPage({
+      translateVision: vi.fn(
+        () =>
+          new Promise((resolve) => {
+            if (!resolveFirst) {
+              resolveFirst = () =>
+                resolve({ blocks: [{ box: [0, 0, 500, 500], original: "Hi", translation: "嗨" }] });
+              return;
+            }
+            resolve({ blocks: [{ box: [0, 0, 500, 500], original: "Hi", translation: "嗨" }] });
+          })
+      ),
+    });
+    const first = makeLazyImg({ src: "https://example.com/first.png", w: 480, h: 320 });
+    const slow = makeLazyImg({ src: "https://example.com/slow-placeholder.png" });
+    document.body.append(first, slow);
+
+    controller.translatePageImages();
+    await flush(20);
+    expect(controller.getPageState()).toBe("translating");
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+
+    slow.setAttribute("src", "https://example.com/slow.png");
+    await flush(10);
+    slow.finishLoad(480, 320);
+    await flush(20);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    expect(controller.getPageState()).toBe("translating");
+
+    resolveFirst();
+    await settle();
+    expect(controller.getState(first)).toBe("translated");
+    expect(controller.getState(slow)).toBe("translated");
+    expect(controller.getPageState()).toBe("translated");
+    expect(controller.getPageStats()).toEqual({ done: 2, total: 2, errors: 0 });
+  });
+
+  it("never enqueues images that stay below the candidate size after load", async () => {
+    const { deps, controller } = setupLazyPage();
+    const first = makeImg({ src: "https://example.com/1.png" });
+    document.body.append(first);
+    controller.translatePageImages();
+    await settle();
+
+    const small = makeLazyImg({ src: "https://example.com/small-placeholder.png" });
+    document.body.appendChild(small);
+    small.setAttribute("src", "https://example.com/small.png");
+    await settle();
+    small.finishLoad(100, 100);
+    await settle();
+    expect(controller.getState(small)).toBe("original");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+    expect(controller.getPageStats()).toEqual({ done: 1, total: 1, errors: 0 });
+  });
+
+  it("auto-translates a lazy blob chapter page inside the MangaDex reader selector", async () => {
+    const { deps, controller } = setupLazyPage(
+      { readLocalImage: vi.fn(async () => ({ ok: true, base64: "QUJD", mediaType: "image/png" })) },
+      {},
+      "mangadex.org"
+    );
+    const reader = document.createElement("div");
+    reader.className = "md--reader-chapter";
+    const pages = document.createElement("div");
+    pages.className = "md--reader-pages";
+    const page1 = document.createElement("div");
+    page1.className = "md--page";
+    const page1Img = makeImg({ src: "blob:https://mangadex.org/page-1", w: 480, h: 320 });
+    page1.appendChild(page1Img);
+    const page2 = document.createElement("div");
+    page2.className = "md--page";
+    const page2Img = makeLazyImg({ src: "", w: 0, h: 0 });
+    page2Img.style.display = "none";
+    page2.appendChild(page2Img);
+    pages.append(page1, page2);
+    reader.appendChild(pages);
+    document.body.appendChild(reader);
+
+    controller.translatePageImages();
+    await settle();
+    expect(controller.getState(page1Img)).toBe("translated");
+
+    // ArrowRight flip: the hidden page swaps in a new blob URL and fires load.
+    page2Img.setAttribute("src", "blob:https://mangadex.org/page-2");
+    await settle();
+    expect(controller.getState(page2Img)).toBe("original");
+    page2Img.style.display = "block";
+    page2Img.finishLoad(480, 320);
+    await settle();
+    expect(controller.getState(page2Img)).toBe("translated");
+    expect(translatedClones()).toHaveLength(2);
+    expect(deps.readLocalImage).toHaveBeenCalledWith({ url: "blob:https://mangadex.org/page-2" });
+    expect(deps.fetchImage).not.toHaveBeenCalled();
+    expect(controller.getPageStats()).toEqual({ done: 2, total: 2, errors: 0 });
+  });
+
+  it("ignores lazy images outside the site selector and hidden off-page images", async () => {
+    const { deps, controller } = setupLazyPage({}, {}, "mangadex.org");
+    const reader = document.createElement("div");
+    reader.className = "md--reader-chapter";
+    const pages = document.createElement("div");
+    pages.className = "md--reader-pages";
+    const page = document.createElement("div");
+    page.className = "md--page";
+    const pageImg = makeImg({ src: "https://uploads.mangadex.org/data/page-1.png" });
+    page.appendChild(pageImg);
+    pages.appendChild(page);
+    reader.appendChild(pages);
+    document.body.appendChild(reader);
+
+    controller.translatePageImages();
+    await settle();
+    expect(controller.getState(pageImg)).toBe("translated");
+    expect(controller.getPageStats()).toEqual({ done: 1, total: 1, errors: 0 });
+
+    const outside = makeLazyImg({ src: "https://cdn.example.com/outside-placeholder.png" });
+    outside.style.display = "none";
+    document.body.appendChild(outside);
+    outside.setAttribute("src", "https://cdn.example.com/outside.png");
+    await settle();
+    outside.finishLoad(480, 320);
+    await settle();
+    expect(controller.getState(outside)).toBe("original");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+
+    outside.setAttribute("style", "display: block");
+    await settle();
+    expect(controller.getState(outside)).toBe("original");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+    expect(controller.getPageStats()).toEqual({ done: 1, total: 1, errors: 0 });
+  });
+
+  it("keeps a manually restored image original across style/load events until its src changes", async () => {
+    const { deps, controller } = setupLazyPage();
+    const img = makeLazyImg({ src: "https://example.com/restored.png", w: 480, h: 320 });
+    document.body.appendChild(img);
+    controller.translatePageImages();
+    await settle();
+    expect(controller.getState(img)).toBe("translated");
+
+    controller.restoreImage(img);
+    await settle();
+    expect(controller.getState(img)).toBe("original");
+    expect(translatedClones()).toHaveLength(0);
+
+    img.setAttribute("style", "display: block");
+    img.dispatchEvent(new Event("load"));
+    await settle(300);
+    expect(controller.getState(img)).toBe("original");
+    expect(translatedClones()).toHaveLength(0);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+
+    img.setDims(0, 0);
+    img.setAttribute("src", "https://example.com/restored-next.png");
+    await settle();
+    expect(controller.getState(img)).toBe("original");
+    img.finishLoad(480, 320);
+    await settle();
+    expect(controller.getState(img)).toBe("translated");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+  });
+
+  it("replaces a stale translation when a translated image source changes and reloads", async () => {
+    const { deps, controller } = setupLazyPage();
+    const img = makeLazyImg({ src: "https://example.com/a.png", w: 480, h: 320 });
+    document.body.appendChild(img);
+    controller.translatePageImages();
+    await settle();
+    expect(controller.getState(img)).toBe("translated");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+
+    img.setDims(0, 0);
+    img.setAttribute("src", "https://example.com/b.png");
+    await settle();
+    expect(controller.getState(img)).toBe("original");
+    expect(translatedClones()).toHaveLength(0);
+
+    img.finishLoad(480, 320);
+    await settle();
+    expect(controller.getState(img)).toBe("translated");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    expect(deps.fetchImage).toHaveBeenLastCalledWith({
+      url: "https://example.com/b.png",
+      referer: "https://www.pixiv.net/",
+    });
+    expect(controller.getPageState()).toBe("translated");
+    expect(controller.getPageStats()).toEqual({ done: 2, total: 2, errors: 0 });
+  });
+
+  it("does not duplicate an enqueue when load fires again while translation is pending", async () => {
+    const resolvers = [];
+    const { deps, controller } = setupLazyPage({
+      translateVision: vi.fn(
+        () =>
+          new Promise((resolve) => {
+            resolvers.push(() =>
+              resolve({ blocks: [{ box: [0, 0, 500, 500], original: "Hi", translation: "嗨" }] })
+            );
+          })
+      ),
+    });
+    const anchor = makeImg({ src: "https://example.com/anchor.png" });
+    const img = makeLazyImg({ src: "", w: 0, h: 0 });
+    document.body.append(anchor, img);
+    controller.translatePageImages();
+    await flush(20);
+    resolvers.shift()();
+    await settle();
+    expect(controller.getPageState()).toBe("translated");
+
+    img.setAttribute("src", "https://example.com/pending.png");
+    await settle();
+    img.finishLoad(480, 320);
+    await settle();
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    const statsWhilePending = controller.getPageStats();
+    expect(statsWhilePending).toEqual({ done: 1, total: 2, errors: 0 });
+
+    img.finishLoad(480, 320);
+    await settle();
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    expect(controller.getPageStats()).toEqual(statsWhilePending);
+
+    resolvers.shift()();
+    await settle();
+    expect(controller.getState(img)).toBe("translated");
+    expect(controller.getPageStats()).toEqual({ done: 2, total: 2, errors: 0 });
+  });
+});

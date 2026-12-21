@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "bugs": [
     {
       "id": "BUG-001",
@@ -184,6 +184,21 @@
       "guarded": true,
       "fixedIn": "unreleased",
       "createdAt": "2026-12-20"
+    },
+    {
+      "id": "BUG-013",
+      "title": "Lazy-loaded or page-flipped images never auto-translated in page mode because naturalWidth was 0 during the src mutation",
+      "channel": "extension",
+      "detectedBy": "probe",
+      "symptom": "pixiv 漫画入口翻译首屏 3 张后，滚动阅读器懒加载 p4–p9（页面大图 5→11 张）时译文克隆仍为 3 张、新页不自动入队；MangaDex 章节页 ArrowRight 翻页后新页也不自动翻译（旧路径仅靠 style 变更偶然触发，DUAA-45 后失效）",
+      "rootCause": "pageObserver 的 attributes(src/srcset/data-src) 分支在 mutation 回调里同步调用 isPageCandidate；懒加载新图此刻 naturalWidth=0，被 mangaMinSize=300 过滤且没有任何 load 监听或延迟重查，之后也不再检查；此外已翻译元素换 src 时 state.status=translated 会永久挡住新图，且 load 与 mutation 同批触发时 pageQueue 已 shift 会重复 enqueue",
+      "regressionTests": [
+        "tests/imageTranslation/controller.integration.test.js",
+        "tests/browser-e2e/image-translation.mjs"
+      ],
+      "guarded": true,
+      "fixedIn": "unreleased",
+      "createdAt": "2026-12-21"
     }
   ]
 }
