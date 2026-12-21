@@ -153,6 +153,21 @@
       "createdAt": "2026-12-17"
     },
     {
+      "id": "BUG-011",
+      "title": "Show original in page mode was immediately re-translated by the page observer",
+      "channel": "extension",
+      "detectedBy": "probe",
+      "symptom": "MangaDex 页面模式（translatePage）下悬停译图点工具条「Show original」后，克隆数在 ≤200ms 内 3→2→3 恢复为已译（命中缓存、无新视觉请求）",
+      "rootCause": "restoreTranslatedImage 把原图 style.display 从 none 还原为 \"\"，pageObserver 的 attributes(style) 分支把状态已回 original 的元素当成新的页面候选重新 enqueuePageImage → translateImage；同一 observer 在渲染写入 display:none 时（状态仍为 translating）也会重复入队，pageTotal 虚增",
+      "regressionTests": [
+        "tests/imageTranslation/controller.integration.test.js",
+        "tests/browser-e2e/image-translation.mjs"
+      ],
+      "guarded": true,
+      "fixedIn": "unreleased",
+      "createdAt": "2026-12-20"
+    },
+    {
       "id": "BUG-012",
       "title": "pixiv image translation failed with 403 because background fetches had no Referer",
       "channel": "extension",

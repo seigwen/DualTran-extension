@@ -533,6 +533,207 @@ describe("imageTranslation controller — visible clone maps back to the origina
   });
 });
 
+describe("imageTranslation controller — page mode manual restore (DUAA-46)", () => {
+  const controllersForCleanup = [];
+
+  afterEach(() => {
+    while (controllersForCleanup.length) {
+      controllersForCleanup.pop().destroy();
+    }
+  });
+
+  function setupPage(depOverrides = {}, configOverrides = {}) {
+    const config = createConfig(
+      baseConfig({
+        imageTranslationProvider: "ai",
+        aiProvider: "openai",
+        providerConfigs: { openai: { model: "gpt-4o" } },
+        imageToolsEnabled: true,
+        imageToolsDelayTime: 0,
+        ...configOverrides,
+      })
+    );
+    const { deps } = createDeps(config, depOverrides);
+    const controller = createImageTranslationController({ ...deps, hostname: "www.pixiv.net" });
+    controllersForCleanup.push(controller);
+    controller.start();
+    return { config, deps, controller };
+  }
+
+  async function settle(ms = 30) {
+    await new Promise((resolve) => setTimeout(resolve, ms));
+    await flush(40);
+  }
+
+  function toolsButton(action) {
+    const host = document.getElementById("dualtran-image-tools-host");
+    return host && host.shadowRoot
+      ? host.shadowRoot.querySelector(`[data-action="${action}"]`)
+      : null;
+  }
+
+  async function openToolsOn(element) {
+    Object.defineProperty(element, "naturalWidth", { value: 400, configurable: true });
+    Object.defineProperty(element, "naturalHeight", { value: 300, configurable: true });
+    element.dispatchEvent(new Event("pointerover", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+
+  it("keeps a manually restored image original in page mode and re-translates on demand", async () => {
+    const { deps, controller } = setupPage();
+    const img = makeImg({ src: "https://example.com/p1.png" });
+    document.body.appendChild(img);
+
+    controller.translatePageImages();
+    await flush(40);
+    expect(controller.getPageState()).toBe("translated");
+    expect(controller.getState(img)).toBe("translated");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+    expect(controller.getPageStats()).toEqual({ done: 1, total: 1, errors: 0 });
+
+    // Hover the translated clone → "Show original" in the quick tools bar.
+    await openToolsOn(translatedClones()[0]);
+    const showOriginal = toolsButton("show-original");
+    expect(showOriginal).not.toBeNull();
+    showOriginal.click();
+    await settle(60);
+
+    expect(controller.getState(img)).toBe("original");
+    expect(img.style.display).toBe("");
+    expect(translatedClones()).toHaveLength(0);
+
+    // The restore's own `style.display` write must not look like a new page
+    // candidate to the page observer — the image stays original.
+    await settle(1000);
+    expect(controller.getState(img)).toBe("original");
+    expect(translatedClones()).toHaveLength(0);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+    expect(deps.renderImage).toHaveBeenCalledTimes(1);
+    expect(controller.getPageState()).toBe("translated");
+    expect(controller.getPageStats()).toEqual({ done: 1, total: 1, errors: 0 });
+
+    // The quick tools bar now offers "Translate image" again → cache hit.
+    await openToolsOn(img);
+    const translateButton = toolsButton("translate");
+    expect(translateButton).not.toBeNull();
+    translateButton.click();
+    await settle();
+    expect(controller.getState(img)).toBe("translated");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+    expect(deps.renderImage).toHaveBeenCalledTimes(2);
+
+    // "Translate again" still forces a fresh request.
+    await openToolsOn(translatedClones()[0]);
+    const retranslateButton = toolsButton("retranslate");
+    expect(retranslateButton).not.toBeNull();
+    retranslateButton.click();
+    await settle();
+    expect(controller.getState(img)).toBe("translated");
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    controller.destroy();
+  });
+
+  it("keeps a context-menu restored image original and toggles back on the next command", async () => {
+    const { deps, controller } = setupPage();
+    const img = makeImg({ src: "https://example.com/ctx.png" });
+    document.body.appendChild(img);
+    controller.translatePageImages();
+    await flush(40);
+    expect(controller.getState(img)).toBe("translated");
+
+    controller.handleRuntimeCommand({
+      action: "dualtranImageCommand",
+      cmd: "translate",
+      srcUrl: "https://example.com/ctx.png",
+    });
+    await settle(60);
+    expect(controller.getState(img)).toBe("original");
+    expect(translatedClones()).toHaveLength(0);
+    await settle(300);
+    expect(controller.getState(img)).toBe("original");
+    expect(translatedClones()).toHaveLength(0);
+
+    controller.handleRuntimeCommand({
+      action: "dualtranImageCommand",
+      cmd: "translate",
+      srcUrl: "https://example.com/ctx.png",
+    });
+    await settle();
+    expect(controller.getState(img)).toBe("translated");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(1);
+    controller.destroy();
+  });
+
+  it("re-translates a manually restored image after the page entry is toggled off and on", async () => {
+    const { deps, controller } = setupPage();
+    const img1 = makeImg({ src: "https://example.com/e1.png" });
+    const img2 = makeImg({ src: "https://example.com/e2.png" });
+    document.body.append(img1, img2);
+    controller.translatePageImages();
+    await flush(60);
+    expect(translatedClones()).toHaveLength(2);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+
+    controller.handleRuntimeCommand({
+      action: "dualtranImageCommand",
+      cmd: "translate",
+      srcUrl: "https://example.com/e1.png",
+    });
+    await settle(60);
+    expect(controller.getState(img1)).toBe("original");
+    expect(controller.getState(img2)).toBe("translated");
+    expect(translatedClones()).toHaveLength(1);
+    await settle(200);
+    expect(translatedClones()).toHaveLength(1);
+
+    const button = document
+      .getElementById("dualtran-image-entry-host")
+      .shadowRoot.getElementById("dualtran-image-entry-btn");
+    button.click();
+    await settle();
+    expect(controller.getPageState()).toBe("original");
+    expect(controller.getState(img1)).toBe("original");
+    expect(controller.getState(img2)).toBe("original");
+    expect(translatedClones()).toHaveLength(0);
+
+    button.click();
+    await settle(60);
+    expect(controller.getPageState()).toBe("translated");
+    expect(controller.getState(img1)).toBe("translated");
+    expect(controller.getState(img2)).toBe("translated");
+    expect(translatedClones()).toHaveLength(2);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    controller.destroy();
+  });
+
+  it("auto-translates a manually restored element again when its source changes", async () => {
+    const { deps, controller } = setupPage();
+    const img = makeImg({ src: "https://example.com/src1.png" });
+    document.body.appendChild(img);
+    controller.translatePageImages();
+    await flush(40);
+    controller.handleRuntimeCommand({
+      action: "dualtranImageCommand",
+      cmd: "translate",
+      srcUrl: "https://example.com/src1.png",
+    });
+    await settle(60);
+    expect(controller.getState(img)).toBe("original");
+    await settle(200);
+    expect(controller.getState(img)).toBe("original");
+
+    img.setAttribute("src", "https://example.com/src2.png");
+    await settle(60);
+    expect(controller.getState(img)).toBe("translated");
+    expect(translatedClones()).toHaveLength(1);
+    expect(deps.translateVision).toHaveBeenCalledTimes(2);
+    controller.destroy();
+  });
+});
+
 describe("imageTranslation controller — runtime commands + hover shortcut", () => {
   it("toggles a single image via the context-menu command (second trigger restores)", async () => {
     const config = createConfig(
