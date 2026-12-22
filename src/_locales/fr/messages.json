@@ -304,7 +304,7 @@
     "message": "Ajouter"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Améliorer par IA uniquement les traductions qui comptent plus de",
+    "message": "N'appliquer la traduction par IA qu'aux textes dépassant ce nombre de mots",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

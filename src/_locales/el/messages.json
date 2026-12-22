@@ -304,7 +304,7 @@
     "message": "Προσθήκη"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Βελτίωση μεταφράσεων με ΤΝ μόνο για κείμενα με περισσότερες από",
+    "message": "Εφαρμογή μετάφρασης AI μόνο σε κείμενο με αριθμό λέξεων μεγαλύτερο από αυτήν την τιμή",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

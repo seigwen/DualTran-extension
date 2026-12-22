@@ -304,7 +304,7 @@
     "message": "يضيف"
   },
   "lblAiImproveForLongerThan": {
-    "message": "تحسين الترجمات بالذكاء الاصطناعي فقط للنصوص التي تحتوي على أكثر من",
+    "message": "تطبيق ترجمة الذكاء الاصطناعي فقط على النصوص التي تتجاوز هذا العدد من الكلمات",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

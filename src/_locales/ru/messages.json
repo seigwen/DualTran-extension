@@ -304,7 +304,7 @@
     "message": "Добавить"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Улучшать с помощью ИИ только те переводы, где слов больше чем",
+    "message": "Применять ИИ-перевод только к тексту, содержащему больше слов, чем указано здесь",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

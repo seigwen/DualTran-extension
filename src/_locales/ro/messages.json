@@ -304,7 +304,7 @@
     "message": "Adaugă"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Îmbunătățiți cu IA doar traducerile care au mai mult de",
+    "message": "Aplică traducerea AI doar textelor cu mai multe cuvinte decât această valoare",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

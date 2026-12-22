@@ -304,7 +304,7 @@
     "message": "Thêm"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Chỉ cải thiện bằng AI các bản dịch có số từ lớn hơn",
+    "message": "Chỉ áp dụng dịch AI cho văn bản có số từ nhiều hơn giá trị này",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

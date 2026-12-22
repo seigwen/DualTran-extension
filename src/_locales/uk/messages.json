@@ -304,7 +304,7 @@
     "message": "Додати"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Покращувати переклади ШІ лише для текстів, де більше слів, ніж",
+    "message": "Застосовувати переклад AI лише до тексту, у якому кількість слів більша за це значення",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

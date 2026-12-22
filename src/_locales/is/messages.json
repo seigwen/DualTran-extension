@@ -304,7 +304,7 @@
     "message": "Bæta við"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Bæta aðeins þýðingar með AI ef orðin eru fleiri en",
+    "message": "Nota aðeins AI-þýðingu á texta með fleiri orðum en þetta",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

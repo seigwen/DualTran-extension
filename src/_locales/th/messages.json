@@ -304,7 +304,7 @@
     "message": "เพิ่ม"
   },
   "lblAiImproveForLongerThan": {
-    "message": "ปรับปรุงคำแปลด้วย AI เฉพาะเมื่อมีจำนวนคำมากกว่า",
+    "message": "ใช้การแปลด้วย AI เฉพาะข้อความที่มีคำมากกว่าค่านี้",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

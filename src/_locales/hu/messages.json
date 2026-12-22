@@ -304,7 +304,7 @@
     "message": "Hozzáad"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Csak azokat a fordításokat javítsa MI-vel, amelyekben több szó van, mint",
+    "message": "AI-fordítás csak ennél több szót tartalmazó szövegekre",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

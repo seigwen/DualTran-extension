@@ -304,7 +304,7 @@
     "message": "Legge til"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Forbedre oversettelser med KI kun når antall ord er flere enn",
+    "message": "Bruk kun AI-oversettelse på tekst med flere ord enn dette",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

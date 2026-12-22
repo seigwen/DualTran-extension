@@ -304,7 +304,7 @@
     "message": "افزودن"
   },
   "lblAiImproveForLongerThan": {
-    "message": "بهبود ترجمه‌ها با هوش مصنوعی فقط برای متونی که بیش از این تعداد واژه دارند",
+    "message": "ترجمه‌ی هوش مصنوعی فقط برای متنی به‌کار می‌رود که تعداد کلماتش بیش از این باشد",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

@@ -304,7 +304,7 @@
     "message": "Lisää"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Paranna käännöksiä tekoälyllä vain, jos sanoja on enemmän kuin",
+    "message": "Käytä tekoälykäännöstä vain teksteihin, joissa on enemmän sanoja kuin tämä",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {
