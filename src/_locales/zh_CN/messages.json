@@ -893,7 +893,7 @@
     "message": "切换翻译服务"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "点击以通过 AI 改进翻译"
+    "message": "点击以使用 AI 翻译"
   },
   "translateClickingOnce": {
     "message": "鼠标左击地址栏中按钮，一键翻译页面。(右击可看到弹出窗口)"

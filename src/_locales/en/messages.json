@@ -909,7 +909,7 @@
     "message": "Switch between translation services"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "click to improve the translation by AI"
+    "message": "Click to translate with AI"
   },
   "translateClickingOnce": {
     "message": "Translate the page by clicking once on the button in the address bar. (To see the popup, right-click)"

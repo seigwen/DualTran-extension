@@ -344,3 +344,21 @@ describe("placeholder integrity (full enumeration, spec 47 P3-a)", () => {
     ]); // en is positional — a locale that kept only a stray literal mapping is flagged
   });
 });
+
+describe("AI button tooltip uses AI translation wording (DUAA-72 follow-up)", () => {
+  // The AI button tooltip key still carried the legacy "improve the translation
+  // by AI" wording after the options AI threshold label was reworded. Pin the
+  // user-facing copy for zh_CN / zh_TW / en so the legacy term cannot return.
+  const en = readMessages("en");
+  const zhCn = readMessages("zh_CN");
+  const zhTw = readMessages("zh_TW");
+
+  it("en tooltip says AI translation, not an AI improvement", () => {
+    expect(en.tooltipImproveTranslationByAI.message).toBe("Click to translate with AI");
+  });
+
+  it("zh_CN / zh_TW tooltips use the AI 翻译 wording", () => {
+    expect(zhCn.tooltipImproveTranslationByAI.message).toBe("点击以使用 AI 翻译");
+    expect(zhTw.tooltipImproveTranslationByAI.message).toBe("點擊以使用 AI 翻譯");
+  });
+});

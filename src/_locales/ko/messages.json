@@ -905,7 +905,7 @@
     "message": "번역 서비스 간 전환"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "AI로 번역을 개선하려면 클릭하세요"
+    "message": "클릭하여 AI로 번역"
   },
   "translateClickingOnce": {
     "message": "주소 표시줄의 버튼을 한 번 클릭하여 페이지를 번역 (팝업을 보려면, 마우스 오른쪽 버튼을 클릭)"

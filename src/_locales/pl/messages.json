@@ -905,7 +905,7 @@
     "message": "Przełącz usługę tłumaczenia"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "kliknij, aby ulepszyć tłumaczenie za pomocą AI"
+    "message": "Kliknij, aby przetłumaczyć za pomocą AI"
   },
   "translateClickingOnce": {
     "message": "Przetłumacz stronę, klikając przycisk na pasku adresu. (Aby wyświetlić wyskakujące okienko, kliknij prawym przyciskiem myszy)"

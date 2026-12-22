@@ -905,7 +905,7 @@
     "message": "Cambiar entre servicios de traducción"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "haz clic para mejorar la traducción con IA"
+    "message": "Haz clic para traducir con AI"
   },
   "translateClickingOnce": {
     "message": "Traducir la página pulsando una vez en el botón de la barra de direcciones. (Para ver la ventana emergente, haga clic derecho)"

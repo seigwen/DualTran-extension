@@ -905,7 +905,7 @@
     "message": "Fordító szolgáltatások közötti váltás"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "kattintson a fordítás AI-val való javításához"
+    "message": "Kattintson az AI-alapú fordításhoz"
   },
   "translateClickingOnce": {
     "message": "Oldal fordítása az eszköztáron levő ikonra kattintva. (felugró ablak megjelenítéséhez nyomjon jobb klikket)"

@@ -893,7 +893,7 @@
     "message": "在翻譯伺服器之間切換"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "點擊以透過 AI 改善翻譯"
+    "message": "點擊以使用 AI 翻譯"
   },
   "translateClickingOnce": {
     "message": "點一下網址列中的按鈕來翻譯網頁。（要顯示彈出視窗則點擊右鍵）"

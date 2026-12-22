@@ -905,7 +905,7 @@
     "message": "Skift mellem oversættelsestjenester"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "klik for at forbedre oversættelsen med AI"
+    "message": "Klik for at oversætte med AI"
   },
   "translateClickingOnce": {
     "message": "Oversæt siden ved at klikke en gang på knappen i adresselinjen. (For at se popup, højreklik)"
