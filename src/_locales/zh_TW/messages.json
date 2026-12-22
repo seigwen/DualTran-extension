@@ -298,7 +298,7 @@
     "message": "新增"
   },
   "lblAiImproveForLongerThan": {
-    "message": "僅針對字數超過此值的文字使用 AI 自動優化",
+    "message": "僅對字數超過此值的文字應用 AI 翻譯",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

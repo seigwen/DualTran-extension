@@ -304,7 +304,7 @@
     "message": "जोड़ना"
   },
   "lblAiImproveForLongerThan": {
-    "message": "केवल उन अनुवादों को AI से सुधारें जिनमें शब्दों की संख्या इससे अधिक हो",
+    "message": "इतने शब्दों से अधिक वाले टेक्स्ट पर ही AI अनुवाद लागू करें",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

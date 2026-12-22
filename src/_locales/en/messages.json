@@ -304,8 +304,8 @@
     "message": "Add"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Only improve translations by AI that have words more than",
-    "description": "Label for the minimum number of words required to trigger AI improvement"
+    "message": "Only apply AI translation to text with more words than this",
+    "description": "Label for the minimum number of words required to trigger AI translation"
   },
   "lblAiProvider": {
     "message": "AI provider"

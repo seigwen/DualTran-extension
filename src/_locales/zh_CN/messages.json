@@ -298,8 +298,8 @@
     "message": "添加"
   },
   "lblAiImproveForLongerThan": {
-    "message": "仅对单词数超过此值的文本使用 AI 自动改进",
-    "description": "仅对单词数超过此值的文本使用 AI 自动改进"
+    "message": "仅对单词数超过此值的文本应用 AI 翻译",
+    "description": "仅对单词数超过此值的文本应用 AI 翻译"
   },
   "lblAiProvider": {
     "message": "AI 提供商"

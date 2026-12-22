@@ -304,7 +304,7 @@
     "message": "Додати"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Побољшавај преводе помоћу ВИ само за текстове са више од",
+    "message": "Примени AI превођење само на текст са више речи од ове вредности",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

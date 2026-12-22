@@ -304,7 +304,7 @@
     "message": "追加"
   },
   "lblAiImproveForLongerThan": {
-    "message": "単語数が次を超える場合のみ、AIで翻訳を改良する",
+    "message": "この語数を超えるテキストにのみAI翻訳を適用",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

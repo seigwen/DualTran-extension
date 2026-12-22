@@ -304,7 +304,7 @@
     "message": "Voeg by"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Verbeter vertalings met KI slegs as dit meer woorde het as",
+    "message": "Pas KI-vertaling slegs toe op teks met meer woorde as hierdie",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

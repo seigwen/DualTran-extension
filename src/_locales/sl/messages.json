@@ -304,7 +304,7 @@
     "message": "Dodaj"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Izboljšaj prevode z UI samo za besedila z več kot",
+    "message": "AI-prevod uporabi samo za besedila z več besedami kot ta vrednost",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

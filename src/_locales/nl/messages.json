@@ -304,7 +304,7 @@
     "message": "Toevoegen"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Alleen vertalingen met AI verbeteren als ze meer woorden hebben dan",
+    "message": "Pas AI-vertaling alleen toe op tekst met meer woorden dan dit",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

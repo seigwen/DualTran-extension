@@ -304,7 +304,7 @@
     "message": "قوش"
   },
   "lblAiImproveForLongerThan": {
-    "message": "سۆزلەر سانى ... دىن ئەشەك چوڭ بولغاندا AI ئارقىلىق ياخشىلاش",
+    "message": "AI تەرجىمىسى پەقەت بۇ ساندىن كۆپ سۆزى بار تېكىستكىلا قوللىنىلىدۇ",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

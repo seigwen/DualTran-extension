@@ -304,7 +304,7 @@
     "message": "추가"
   },
   "lblAiImproveForLongerThan": {
-    "message": "단어 수가 다음보다 많은 경우에만 AI로 번역을 개선",
+    "message": "이 단어 수보다 많은 텍스트에만 AI 번역 적용",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

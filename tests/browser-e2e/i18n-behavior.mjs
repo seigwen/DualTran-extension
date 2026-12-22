@@ -65,6 +65,7 @@ const EXPECTED_TEXTS = {
     displayModeLabel: "译文显示方式",
     bilingualOption: "双语对照",
     colorResetLabel: "设为原文同色",
+    aiThresholdLabel: "仅对单词数超过此值的文本应用 AI 翻译",
   },
   "en": {
     lblSettings: "Settings",
@@ -72,6 +73,7 @@ const EXPECTED_TEXTS = {
     displayModeLabel: "Translation display mode",
     bilingualOption: "Bilingual view",
     colorResetLabel: "Match original text color",
+    aiThresholdLabel: "Only apply AI translation to text with more words than this",
   },
 };
 
@@ -113,6 +115,23 @@ async function readColorResetCopy(page) {
     google: (document.getElementById("resetTranslatedColor")?.textContent ?? "").trim(),
     ai: (document.getElementById("resetAiTranslatedColor")?.textContent ?? "").trim(),
   }));
+}
+
+/** 读取 AI 阈值设置项（lblAiImproveForLongerThan）的 label 文案。 */
+async function readAiThresholdCopy(page) {
+  return page.evaluate(() => ({
+    label: (document.querySelector('[data-i18n="lblAiImproveForLongerThan"]')?.textContent ?? "").trim(),
+  }));
+}
+
+/** 断言 AI 阈值 label 文案（用户指定中文 + 英文源文案）。 */
+function assertAiThresholdCopy(actual, expected, stepPrefix) {
+  if (actual.label !== expected.aiThresholdLabel) {
+    throw new Error(
+      `${stepPrefix} lblAiImproveForLongerThan 应为 "${expected.aiThresholdLabel}"，实际为 "${actual.label}"`
+    );
+  }
+  console.log(`  ${stepPrefix} AI 阈值文案 = "${actual.label}" ✓`);
 }
 
 /** 断言「设为原文同色」按钮文案（用户指定中文 + 英文源文案）。 */
@@ -279,6 +298,7 @@ async function i1ChineseLocale(scope) {
     // 设置项文案：译文显示方式 / 双语对照（用户指定中文）
     assertDisplayModeCopy(await readDisplayModeCopy(page), EXPECTED_TEXTS["zh-CN"], "[I1]");
     assertColorResetCopy(await readColorResetCopy(page), EXPECTED_TEXTS["zh-CN"], "[I1]");
+    assertAiThresholdCopy(await readAiThresholdCopy(page), EXPECTED_TEXTS["zh-CN"], "[I1]");
     // P2: supported-sites table + site auto-enable overrides copy
     assertP2SiteCopy(await readP2SiteCopy(page), ZH_CN_MESSAGES, "[I1]");
 
@@ -345,6 +365,7 @@ async function i2EnglishLocale(scope) {
     // 设置项文案（英文源）：Translation display mode / Bilingual view
     assertDisplayModeCopy(await readDisplayModeCopy(page), EXPECTED_TEXTS.en, "[I2]");
     assertColorResetCopy(await readColorResetCopy(page), EXPECTED_TEXTS.en, "[I2]");
+    assertAiThresholdCopy(await readAiThresholdCopy(page), EXPECTED_TEXTS.en, "[I2]");
     // P2: supported-sites table + site auto-enable overrides copy
     assertP2SiteCopy(await readP2SiteCopy(page), EN_MESSAGES, "[I2]");
 

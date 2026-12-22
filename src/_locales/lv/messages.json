@@ -304,7 +304,7 @@
     "message": "Pievienot"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Uzlabot tulkojumus ar MI tikai tekstiem, kuros ir vairāk nekā",
+    "message": "Piemērot AI tulkojumu tikai tekstiem ar vairāk vārdiem par šo skaitu",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

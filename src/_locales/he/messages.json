@@ -304,7 +304,7 @@
     "message": "לְהוֹסִיף"
   },
   "lblAiImproveForLongerThan": {
-    "message": "שיפור תרגומים בעזרת בינה מלאכותית רק עבור טקסטים עם יותר מ־",
+    "message": "החל תרגום AI רק על טקסט עם מספר מילים גדול מזה",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {

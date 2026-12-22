@@ -304,7 +304,7 @@
     "message": "Ekle"
   },
   "lblAiImproveForLongerThan": {
-    "message": "Yalnızca kelime sayısı şundan fazla olan çevirileri Yapay Zeka ile iyileştir",
+    "message": "AI çevirisini yalnızca bu sayıdan fazla sözcüğe sahip metinlere uygula",
     "description": "Label for the minimum number of words required to trigger AI improvement"
   },
   "lblAiProvider": {
