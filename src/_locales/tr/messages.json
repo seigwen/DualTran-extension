@@ -905,7 +905,7 @@
     "message": "Çeviri hizmetleri arasında geçiş yapın"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "çeviriyi AI ile iyileştirmek için tıklayın"
+    "message": "AI ile çevirmek için tıklayın"
   },
   "translateClickingOnce": {
     "message": "Sayfayı çevirmek için adres çubuğundaki düğmeye bir kez tıklayın. (Açılır pencereyi görmek için sağ tıklayın)"

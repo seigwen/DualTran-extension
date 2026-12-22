@@ -905,7 +905,7 @@
     "message": "สลับระหว่างบริการแปลภาษา"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "คลิกเพื่อปรับปรุงคำแปลด้วย AI"
+    "message": "คลิกเพื่อแปลด้วย AI"
   },
   "translateClickingOnce": {
     "message": "แปลหน้าโดยคลิกหนึ่งครั้งที่ปุ่มในแถบที่อยู่ (หากต้องการดูป๊อปอัป ให้คลิกขวา)"

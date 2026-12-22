@@ -905,7 +905,7 @@
     "message": "Vaihda käännöspalveluiden välillä"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "paranna käännöstä tekoälyllä napsauttamalla"
+    "message": "Käännä tekoälyllä napsauttamalla"
   },
   "translateClickingOnce": {
     "message": "Käännä sivu napsauttamalla kerran osoitepalkin painiketta. (Näet ponnahdusikkunan napsauttamalla hiiren kakkospainikkeella)"

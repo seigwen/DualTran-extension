@@ -905,7 +905,7 @@
     "message": "翻訳サービスを切り替える"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "AI で翻訳を改善するにはクリックしてください"
+    "message": "クリックしてAIで翻訳"
   },
   "translateClickingOnce": {
     "message": "アドレスバーのボタンで即座にページを翻訳（ポップアップを表示するには右クリック）"

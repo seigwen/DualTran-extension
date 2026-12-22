@@ -905,7 +905,7 @@
     "message": "Prebaci između prevoditeljskih servisa"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "kliknite za poboljšanje prijevoda uz AI"
+    "message": "Kliknite za AI prevođenje"
   },
   "translateClickingOnce": {
     "message": "Prevedite stranicu tako da jednom kliknete na gumb u adresnoj traci. (Da biste vidjeli skočni prozor, kliknite desnom tipkom miša)"

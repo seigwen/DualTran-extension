@@ -905,7 +905,7 @@
     "message": "Canvia de servei de traducció"
   },
   "tooltipImproveTranslationByAI": {
-    "message": "fes clic per millorar la traducció amb IA"
+    "message": "Fes clic per traduir amb AI"
   },
   "translateClickingOnce": {
     "message": "Tradueix la pàgina fent clic al botó de la barra d'adreces (per veure la finestra emergent, feu clic amb el botó dret)"
