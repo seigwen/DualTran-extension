@@ -26,6 +26,9 @@ import {
   waitForOptionsSelectReady,
   waitForOptionsControlReady,
   setOptionsSelectValueAndWait,
+  clickOptionsCheckbox,
+  waitForPageStorageValue,
+  waitForCheckboxOptionReady,
 } from "./setup.mjs";
 
 /** 场景名称 */
@@ -214,25 +217,70 @@ async function obShowOriginalOnHover(page, serviceWorker, testPageUrl, extension
   await page.goto(`chrome-extension://${extensionId}/options/options.html#translations`, {
     waitUntil: "load",
   });
+  await waitForCheckboxOptionReady(page, "showOriginalTextWhenHovering");
   const noteCheck = await page.evaluate(() => {
     const select = document.getElementById("showOriginalTextWhenHovering");
     if (!select) return { ok: false, reason: "select 缺失" };
-    const note = select.parentElement.querySelector(
+    const checkbox = document.querySelector(
+      'input.dt-checkbox[data-dt-checkbox-for="showOriginalTextWhenHovering"]'
+    );
+    if (!checkbox) return { ok: false, reason: "checkbox 缺失" };
+    const label = checkbox.id ? document.querySelector(`label[for="${checkbox.id}"]`) : null;
+    const note = checkbox.closest(".desktopOnly")?.querySelector(
       '[data-i18n="lblShowOriginalTextWhenHoveringNote"]'
     );
     if (!note) return { ok: false, reason: "备注元素缺失" };
+    const structureOk =
+      checkbox instanceof HTMLInputElement &&
+      checkbox.type === "checkbox" &&
+      label?.classList.contains("dt-check-option") === true &&
+      label?.querySelector('span.dt-checkbox-label[data-i18n="lblShowOriginalTextWhenHovering"]') !==
+        null &&
+      select instanceof HTMLSelectElement &&
+      select.classList.contains("dt-select-hidden") &&
+      select.hasAttribute("data-keep-select") &&
+      !select.hasAttribute("data-dt-radio-enhanced") &&
+      document.querySelectorAll('input[type="radio"][name="showOriginalTextWhenHovering"]').length ===
+        0 &&
+      checkbox.checked === (select.value === "yes");
     return {
       ok:
+        structureOk &&
         (note.textContent || "").trim().length > 0 &&
         (note.textContent || "").includes("Translation display mode"),
-      reason: "备注文本为空或未引用新的设置项名称",
+      reason: "checkbox/备注结构格失败",
       text: (note.textContent || "").trim(),
+      detail: {
+        tag: checkbox.tagName,
+        type: checkbox.type,
+        labelClass: label?.className ?? null,
+        span: Boolean(
+          label?.querySelector('span.dt-checkbox-label[data-i18n="lblShowOriginalTextWhenHovering"]')
+        ),
+        selectHidden: select.classList.contains("dt-select-hidden"),
+        keep: select.hasAttribute("data-keep-select"),
+        radioEnhanced: select.hasAttribute("data-dt-radio-enhanced"),
+        radios: document.querySelectorAll('input[type="radio"][name="showOriginalTextWhenHovering"]')
+          .length,
+        checked: checkbox.checked,
+        value: select.value,
+        structureOk,
+      },
     };
   });
   if (!noteCheck.ok) {
-    throw new Error(`[O-B] 备注结构格失败: ${noteCheck.reason}`);
+    throw new Error(`[O-B] 备注结构格失败: ${noteCheck.reason} ${JSON.stringify(noteCheck.detail)}`);
   }
-  console.log(`  [O-B/B3] 备注存在且非空 ✓`);
+  const hoveringBefore = await page.evaluate(
+    () => document.getElementById("showOriginalTextWhenHovering")?.value
+  );
+  const hoveringFlipped = await clickOptionsCheckbox(page, "showOriginalTextWhenHovering");
+  await waitForPageStorageValue(page, "showOriginalTextWhenHovering", hoveringFlipped);
+  await clickOptionsCheckbox(page, "showOriginalTextWhenHovering");
+  await waitForPageStorageValue(page, "showOriginalTextWhenHovering", hoveringBefore);
+  console.log(
+    `  [O-B/B3] checkbox 结构 + 备注存在且非空，label 点击翻转 ${hoveringBefore} ↔ ${hoveringFlipped} ✓`
+  );
 
   console.log("[O-B] 通过 ✓\n");
 

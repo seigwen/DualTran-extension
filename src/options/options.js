@@ -490,8 +490,8 @@ twpConfig.onReady(function () {
       "genericReasoningDepth",
     ],
   });
-  // DUAA-64: the five #others yes/no settings are checkbox-backed; wire them
-  // before the init code below backfills the hidden select values.
+  // DUAA-64 / DUAA-69: yes/no settings are checkbox-backed; wire them before
+  // the init code below backfills the hidden select values.
   enhanceSelectsToCheckbox(document);
   const SECTION_IDS = [
     "languages",

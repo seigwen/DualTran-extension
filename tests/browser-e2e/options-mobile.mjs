@@ -82,7 +82,7 @@ async function metrics(page) {
       }));
     const smallControls = controls.filter((control) => control.w < 44 || control.h < 44);
     const checkboxLabels = [...document.querySelectorAll("#translations label")].filter(isVisible).map(rect);
-    const othersCheckOptions = [...document.querySelectorAll("#others label.dt-check-option")].filter(isVisible).map(rect);
+    const checkOptions = [...document.querySelectorAll("label.dt-check-option")].filter(isVisible).map(rect);
     const radioOptions = [...document.querySelectorAll(".dt-radio-option")].filter(isVisible).map(rect);
     const addOverlaps = [];
     for (const row of document.querySelectorAll(".dt-add-row")) {
@@ -120,7 +120,7 @@ async function metrics(page) {
         .filter((id) => document.getElementById(id) && isVisible(document.getElementById(id))),
       smallControls,
       checkboxLabels,
-      othersCheckOptions,
+      checkOptions,
       radioOptions,
       radioGroupCount: [...document.querySelectorAll(".dt-radio-group[role='radiogroup']")].filter(isVisible).length,
       addOverlaps,
@@ -165,8 +165,8 @@ function assertTouchTargets(m, label, { allowCheckboxes = false } = {}) {
   for (const labelRect of m.checkboxLabels) {
     assert(labelRect.h >= 44, `${label}: checkbox label is ${labelRect.h}px high`);
   }
-  for (const checkRect of m.othersCheckOptions) {
-    assert(checkRect.h >= 44, `${label}: #others checkbox option is ${checkRect.h}px high`);
+  for (const checkRect of m.checkOptions) {
+    assert(checkRect.h >= 44, `${label}: checkbox option is ${checkRect.h}px high`);
   }
   for (const radioRect of m.radioOptions) {
     assert(radioRect.h >= 44, `${label}: radio option is ${radioRect.h}px high`);
@@ -260,13 +260,20 @@ export async function run(scope) {
           assert(m.radioGroupCount === 4, `360 videoSubtitles: radio groups ${m.radioGroupCount} != 4`);
         }
         if (id === "translations") {
-          assert(m.radioGroupCount === 9, `360 translations: visible radio groups ${m.radioGroupCount} != 9`);
+          assert(m.radioGroupCount === 3, `360 translations: visible radio groups ${m.radioGroupCount} != 3`);
+          assert(m.checkOptions.length === 6, `360 translations: visible checkbox options ${m.checkOptions.length} != 6`);
+        }
+        if (id === "ai") {
+          assert(m.checkOptions.length === 1, `360 ai: visible checkbox options ${m.checkOptions.length} != 1`);
+        }
+        if (id === "style") {
+          assert(m.checkOptions.length === 0, `360 style: visible checkbox options ${m.checkOptions.length} != 0 (desktopOnly hidden)`);
         }
         if (id === "others") {
           assert(m.radioGroupCount === 0, `360 others: visible radio groups ${m.radioGroupCount} != 0`);
           assert(
-            m.othersCheckOptions.length === 1,
-            `360 others: expected 1 visible checkbox option, got ${m.othersCheckOptions.length}`
+            m.checkOptions.length === 1,
+            `360 others: expected 1 visible checkbox option, got ${m.checkOptions.length}`
           );
         }
         assert(m.visibleSections.length === 1 && m.visibleSections[0] === id, `360 ${id}: visible sections ${m.visibleSections}`);

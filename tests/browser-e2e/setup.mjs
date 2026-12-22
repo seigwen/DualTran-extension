@@ -871,6 +871,55 @@ export async function waitForOptionsControlReady(page, id, { timeout = 5000 } = 
 }
 
 /**
+ * Wait until a checkbox-backed select (DUAA-69) is fully initialised: the
+ * options change handler is bound, the checkbox + its label exist, and the
+ * checkbox mirrors both the hidden select and the persisted storage value.
+ *
+ * @param {import("playwright").Page} page
+ * @param {string} selectId
+ * @param {{ timeout?: number }} [options]
+ */
+export async function waitForCheckboxOptionReady(page, selectId, { timeout = 10000 } = {}) {
+  await page.waitForFunction(
+    (id) => {
+      const select = document.getElementById(id);
+      if (!(select instanceof HTMLSelectElement)) return false;
+      if (typeof select.onchange !== "function") return false;
+      const checkbox = document.querySelector(
+        'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+      );
+      if (!(checkbox instanceof HTMLInputElement)) return false;
+      if (!checkbox.id || !document.querySelector('label[for="' + checkbox.id + '"]')) return false;
+      return checkbox.checked === (select.value === "yes");
+    },
+    selectId,
+    { timeout }
+  );
+  const storedValue = await page.evaluate(async (id) => {
+    const items = await chrome.storage.local.get(id);
+    return items?.[id] ?? null;
+  }, selectId);
+  if (storedValue !== null) {
+    await page.waitForFunction(
+      ({ id, expected }) => {
+        const select = document.getElementById(id);
+        const checkbox = document.querySelector(
+          'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+        );
+        return (
+          select instanceof HTMLSelectElement &&
+          checkbox instanceof HTMLInputElement &&
+          select.value === expected &&
+          checkbox.checked === (expected === "yes")
+        );
+      },
+      { id: selectId, expected: storedValue },
+      { timeout }
+    );
+  }
+}
+
+/**
  * Click a DUAA-52 radio option label (real pointer click).
  *
  * @param {import("playwright").Page} page
@@ -1006,6 +1055,51 @@ async function chooseOptionsCheckbox(page, selectId, nextValue) {
       checkbox.click();
     }, selectId);
   }
+}
+
+/**
+ * Click the visible checkbox label for a checkbox-backed select (DUAA-69) and
+ * wait for the hidden select value to flip. Exercises the real pointer path
+ * (label -> checkbox change -> hidden select change -> storage handler).
+ *
+ * @param {import("playwright").Page} page
+ * @param {string} selectId
+ * @param {{ timeout?: number }} [options]
+ * @returns {Promise<"yes"|"no">} the select value after the click
+ */
+export async function clickOptionsCheckbox(page, selectId, { timeout = 10000 } = {}) {
+  const info = await page.evaluate((id) => {
+    const select = document.getElementById(id);
+    const checkbox = document.querySelector(
+      'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+    );
+    return {
+      selectValue: select instanceof HTMLSelectElement ? select.value : null,
+      checkboxId: checkbox?.id ?? null,
+    };
+  }, selectId);
+  if (!info.checkboxId) {
+    throw new Error(`Checkbox for select not found: ${selectId}`);
+  }
+  await page.locator(`label[for="${info.checkboxId}"]`).click({ timeout });
+  const expected = info.selectValue === "yes" ? "no" : "yes";
+  await page.waitForFunction(
+    ({ id, expected }) => {
+      const select = document.getElementById(id);
+      const checkbox = document.querySelector(
+        'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+      );
+      return (
+        select instanceof HTMLSelectElement &&
+        select.value === expected &&
+        checkbox instanceof HTMLInputElement &&
+        checkbox.checked === (expected === "yes")
+      );
+    },
+    { id: selectId, expected },
+    { timeout }
+  );
+  return expected;
 }
 
 /**

@@ -504,22 +504,51 @@ function createOptionsDom() {
 
     <input id="translateLongerThan" />
     <input id="aiImproveForLongerThan" />
+    <label class="dt-check-option" for="enableAiTranslationCache-check">
+      <input type="checkbox" class="dt-checkbox" id="enableAiTranslationCache-check" data-dt-checkbox-for="enableAiTranslationCache" />
+      <span class="dt-checkbox-label" data-i18n="lblEnableAiTranslationCache">Enable AI translation cache</span>
+    </label>
+    <select id="enableAiTranslationCache" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
     <select id="pageTranslatorService"><option value="google">google</option><option value="microsoft">microsoft</option></select>
     <input id="ttsSpeed" />
     <span id="displayTtsSpeed"></span>
-    <select id="showOriginalTextWhenHovering"><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="showOriginalTextWhenHovering-check">
+      <input type="checkbox" class="dt-checkbox" id="showOriginalTextWhenHovering-check" data-dt-checkbox-for="showOriginalTextWhenHovering" />
+      <span class="dt-checkbox-label" data-i18n="lblShowOriginalTextWhenHovering">Show original text when hovering</span>
+    </label>
+    <select id="showOriginalTextWhenHovering" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
     <select id="blockBtnGroupDisplay"><option value="triggered">triggered</option><option value="always">always</option></select>
     <div id="blockBtnGroupAlwaysOptions">
       <select id="blockBtnGroupAlwaysStyle"><option value="badge">badge</option><option value="buttons">buttons</option></select>
     </div>
     <div id="blockBtnGroupTriggerOptions">
-      <select id="blockBtnGroupShowOnHover"><option value="yes">yes</option><option value="no">no</option></select>
-      <select id="blockBtnGroupShowOnClick"><option value="yes">yes</option><option value="no">no</option></select>
+      <label class="dt-check-option" for="blockBtnGroupShowOnHover-check">
+        <input type="checkbox" class="dt-checkbox" id="blockBtnGroupShowOnHover-check" data-dt-checkbox-for="blockBtnGroupShowOnHover" />
+        <span class="dt-checkbox-label" data-i18n="lblBlockBtnGroupShowOnHover">Show the paragraph button group when hovering over a paragraph</span>
+      </label>
+      <select id="blockBtnGroupShowOnHover" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
+      <label class="dt-check-option" for="blockBtnGroupShowOnClick-check">
+        <input type="checkbox" class="dt-checkbox" id="blockBtnGroupShowOnClick-check" data-dt-checkbox-for="blockBtnGroupShowOnClick" />
+        <span class="dt-checkbox-label" data-i18n="lblBlockBtnGroupShowOnClick">Show the paragraph button group when clicking a paragraph</span>
+      </label>
+      <select id="blockBtnGroupShowOnClick" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
     </div>
-    <select id="translateTag_pre"><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="translateTag_pre-check">
+      <input type="checkbox" class="dt-checkbox" id="translateTag_pre-check" data-dt-checkbox-for="translateTag_pre" />
+      <span class="dt-checkbox-label" data-i18n="lblTranslateTag_pre">Enable translation for the tag &lt;PRE&gt;</span>
+    </label>
+    <select id="translateTag_pre" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
     <select id="dontSortResults"><option value="yes">yes</option><option value="no">no</option></select>
-    <select id="translateDynamicallyCreatedContent"><option value="yes">yes</option><option value="no">no</option></select>
-    <select id="autoTranslateWhenClickingALink"><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="translateDynamicallyCreatedContent-check">
+      <input type="checkbox" class="dt-checkbox" id="translateDynamicallyCreatedContent-check" data-dt-checkbox-for="translateDynamicallyCreatedContent" />
+      <span class="dt-checkbox-label" data-i18n="lblTranslateDynamicallyCreatedContent">Translate dynamically created content</span>
+    </label>
+    <select id="translateDynamicallyCreatedContent" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="autoTranslateWhenClickingALink-check">
+      <input type="checkbox" class="dt-checkbox" id="autoTranslateWhenClickingALink-check" data-dt-checkbox-for="autoTranslateWhenClickingALink" />
+      <span class="dt-checkbox-label" data-i18n="lblAutoTranslateWhenClickingALink">Automatically translate when clicking on a link</span>
+    </label>
+    <select id="autoTranslateWhenClickingALink" class="w3-select dt-select-hidden" data-keep-select><option value="no">no</option><option value="yes">yes</option></select>
     <select id="whereToDisplayTranslatedText"><option value="newLine">newLine</option><option value="replaceOriginal">replaceOriginal</option></select>
     <div id="lineBreakModeContainer"><select id="lineBreakMode"><option value="always">always</option><option value="smart">smart</option></select></div>
     <select id="enableDeepL"><option value="yes">yes</option><option value="no">no</option></select>
@@ -530,7 +559,11 @@ function createOptionsDom() {
       <input id="advancedOptionOne" />
       <input id="advancedOptionTwo" />
     </div>
-    <select id="showTranslateSelectedButton"><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="showTranslateSelectedButton-check">
+      <input type="checkbox" class="dt-checkbox" id="showTranslateSelectedButton-check" data-dt-checkbox-for="showTranslateSelectedButton" />
+      <span class="dt-checkbox-label" data-i18n="lblShowTranslateSelectedButton">Show the button to translate the selected text</span>
+    </label>
+    <select id="showTranslateSelectedButton" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
     <input id="dontShowIfPageLangIsTargetLang" type="checkbox" />
     <input id="dontShowIfPageLangIsUnknown" type="checkbox" />
     <input id="dontShowIfSelectedTextIsTargetLang" type="checkbox" />
@@ -541,7 +574,11 @@ function createOptionsDom() {
     <button id="resetTranslatedColor"></button>
     <div id="aiTranslatedColorEyeDropper"></div>
     <button id="resetAiTranslatedColor"></button>
-    <select id="popupBlueWhenSiteIsTranslated"><option value="yes">yes</option><option value="no">no</option></select>
+    <label class="dt-check-option" for="popupBlueWhenSiteIsTranslated-check">
+      <input type="checkbox" class="dt-checkbox" id="popupBlueWhenSiteIsTranslated-check" data-dt-checkbox-for="popupBlueWhenSiteIsTranslated" />
+      <span class="dt-checkbox-label" data-i18n="popupBlueWhenSiteIsTranslated">Make the pop-up icon blue when the site is translated</span>
+    </label>
+    <select id="popupBlueWhenSiteIsTranslated" class="w3-select dt-select-hidden" data-keep-select><option value="yes">yes</option><option value="no">no</option></select>
 
     <span data-i18n="lblTranslateSelectedWhenPressTwice">Press [Ctrl]</span>
     <span data-i18n="lblTranslateTextOverMouseWhenPressTwice">Hover [Ctrl]</span>
@@ -798,6 +835,7 @@ function installBrowserGlobals({
     },
     permissions: {
       request: vi.fn((_options, callback) => callback(true)),
+      remove: vi.fn((_options, callback) => callback?.(true)),
       contains: vi.fn((_options, callback) => callback(false)),
     },
     tabs: {
@@ -989,6 +1027,8 @@ describe("options/options", () => {
     expect(document.querySelector("#blockBtnGroupAlwaysStyle").value).toBe("buttons");
     expect(document.querySelector("#blockBtnGroupShowOnHover").value).toBe("no");
     expect(document.querySelector("#blockBtnGroupShowOnClick").value).toBe("yes");
+    expect(document.querySelector("#blockBtnGroupShowOnHover-check").checked).toBe(false);
+    expect(document.querySelector("#blockBtnGroupShowOnClick-check").checked).toBe(true);
     // always mode → the trigger group is hidden entirely (revision: no longer greyed out)
     expect(document.querySelector("#blockBtnGroupTriggerOptions").style.display).toBe("none");
     expect(document.querySelector("#blockBtnGroupAlwaysOptions").style.display).toBe("block");
@@ -1570,6 +1610,115 @@ describe("options/options", () => {
     onceCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
     expect(state.configMock.set).toHaveBeenCalledWith("translateClickingOnce", "yes");
     expect(document.getElementById("translateClickingOnce").value).toBe("yes");
+  });
+
+  // ── DUAA-69: nine remaining yes/no settings are checkbox-backed ──
+  const DUAA69_CHECKBOXES = [
+    ["translateDynamicallyCreatedContent", "lblTranslateDynamicallyCreatedContent"],
+    ["showTranslateSelectedButton", "lblShowTranslateSelectedButton"],
+    ["showOriginalTextWhenHovering", "lblShowOriginalTextWhenHovering"],
+    ["blockBtnGroupShowOnHover", "lblBlockBtnGroupShowOnHover"],
+    ["blockBtnGroupShowOnClick", "lblBlockBtnGroupShowOnClick"],
+    ["autoTranslateWhenClickingALink", "lblAutoTranslateWhenClickingALink"],
+    ["translateTag_pre", "lblTranslateTag_pre"],
+    ["enableAiTranslationCache", "lblEnableAiTranslationCache"],
+    ["popupBlueWhenSiteIsTranslated", "popupBlueWhenSiteIsTranslated"],
+  ];
+
+  it("backfills the nine DUAA-69 checkboxes from config and keeps hidden selects in sync", async () => {
+    const overrides = {
+      translateDynamicallyCreatedContent: "no",
+      showTranslateSelectedButton: "yes",
+      showOriginalTextWhenHovering: "yes",
+      blockBtnGroupShowOnHover: "no",
+      blockBtnGroupShowOnClick: "yes",
+      autoTranslateWhenClickingALink: "yes",
+      translateTag_pre: "no",
+      enableAiTranslationCache: "no",
+      popupBlueWhenSiteIsTranslated: "yes",
+    };
+    await loadOptionsModule(overrides);
+
+    for (const [id, key] of DUAA69_CHECKBOXES) {
+      const checkbox = document.getElementById(`${id}-check`);
+      const select = document.getElementById(id);
+      const expected = overrides[id];
+      expect(checkbox, id).not.toBeNull();
+      expect(checkbox.checked, id).toBe(expected === "yes");
+      expect(select.value, id).toBe(expected);
+      expect(
+        document.querySelector(`label[for="${id}-check"] span.dt-checkbox-label`)?.getAttribute("data-i18n"),
+        id
+      ).toBe(key);
+      expect(select.classList.contains("dt-select-hidden"), id).toBe(true);
+      expect(select.hasAttribute("data-keep-select"), id).toBe(true);
+      expect(select.hasAttribute("data-dt-radio-enhanced"), id).toBe(false);
+      expect(document.querySelectorAll(`input[type="radio"][name="${id}"]`).length, id).toBe(0);
+    }
+  });
+
+  it("keeps the block button group and AI cache default fallbacks for the new checkboxes", async () => {
+    await loadOptionsModule({
+      blockBtnGroupShowOnHover: undefined,
+      blockBtnGroupShowOnClick: undefined,
+      enableAiTranslationCache: undefined,
+    });
+
+    expect(document.getElementById("blockBtnGroupShowOnHover").value).toBe("yes");
+    expect(document.getElementById("blockBtnGroupShowOnHover-check").checked).toBe(true);
+    expect(document.getElementById("blockBtnGroupShowOnClick").value).toBe("no");
+    expect(document.getElementById("blockBtnGroupShowOnClick-check").checked).toBe(false);
+    expect(document.getElementById("enableAiTranslationCache").value).toBe("yes");
+    expect(document.getElementById("enableAiTranslationCache-check").checked).toBe(true);
+  });
+
+  it("toggles the new checkbox-backed settings through the hidden select and keeps special handlers", async () => {
+    await loadOptionsModule({
+      translateDynamicallyCreatedContent: "yes",
+      showTranslateSelectedButton: "no",
+      autoTranslateWhenClickingALink: "no",
+    });
+    state.configMock.set.mockClear();
+
+    const dyn = document.getElementById("translateDynamicallyCreatedContent-check");
+    dyn.checked = false;
+    dyn.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(document.getElementById("translateDynamicallyCreatedContent").value).toBe("no");
+    expect(state.configMock.set).toHaveBeenCalledWith("translateDynamicallyCreatedContent", "no");
+
+    const advanced = [...document.querySelectorAll("#translateSelectedAdvancedOptions input")];
+    expect(advanced.length).toBeGreaterThan(0);
+    expect(advanced.every((input) => input.hasAttribute("disabled"))).toBe(true);
+    const selectedButton = document.getElementById("showTranslateSelectedButton-check");
+    selectedButton.checked = true;
+    selectedButton.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(state.configMock.set).toHaveBeenCalledWith("showTranslateSelectedButton", "yes");
+    expect(advanced.every((input) => !input.hasAttribute("disabled"))).toBe(true);
+    selectedButton.checked = false;
+    selectedButton.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(advanced.every((input) => input.hasAttribute("disabled"))).toBe(true);
+
+    const auto = document.getElementById("autoTranslateWhenClickingALink-check");
+    auto.checked = true;
+    auto.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(chrome.permissions.request).toHaveBeenCalledWith(
+      { permissions: ["webNavigation"] },
+      expect.any(Function)
+    );
+    expect(state.configMock.set).toHaveBeenCalledWith("autoTranslateWhenClickingALink", "yes");
+    expect(document.getElementById("autoTranslateWhenClickingALink").value).toBe("yes");
+
+    auto.checked = false;
+    auto.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(chrome.permissions.remove).toHaveBeenCalledWith({ permissions: ["webNavigation"] });
+    expect(document.getElementById("autoTranslateWhenClickingALink").value).toBe("no");
+
+    chrome.permissions.request.mockImplementationOnce((_options, callback) => callback(false));
+    auto.checked = true;
+    auto.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(state.configMock.set).toHaveBeenCalledWith("autoTranslateWhenClickingALink", "no");
+    expect(document.getElementById("autoTranslateWhenClickingALink").value).toBe("no");
+    expect(auto.checked).toBe(false);
   });
 
   // ── 推理深度控件（plan 32）──────────────────────────────────────────────
@@ -3234,32 +3383,23 @@ describe("DUAA-52 popup/options layout structure", () => {
     expect(toggles.compareDocumentPosition(hover) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("converts exactly the 19 static options selects into radio groups", () => {
+  it("converts exactly the 10 static options selects into radio groups", () => {
     const doc = parseHtml("src/options/options.html");
     const targetIds = [
       "whereToDisplayTranslatedText",
       "lineBreakMode",
-      "translateDynamicallyCreatedContent",
-      "showTranslateSelectedButton",
-      "showOriginalTextWhenHovering",
       "blockBtnGroupDisplay",
       "blockBtnGroupAlwaysStyle",
-      "blockBtnGroupShowOnHover",
-      "blockBtnGroupShowOnClick",
-      "autoTranslateWhenClickingALink",
-      "translateTag_pre",
       "videoSubtitleService",
       "videoSubtitleDisplayMode",
       "videoSubtitleTranslationPosition",
       "videoSubtitleTranslationPositionStyle",
       "imageTranslationProvider",
-      "enableAiTranslationCache",
       "darkMode",
-      "popupBlueWhenSiteIsTranslated",
     ];
     const enhancedCount = enhanceSelectsToRadio(doc);
-    expect(enhancedCount).toBe(19);
-    expect(doc.querySelectorAll(".dt-radio-group[role='radiogroup']")).toHaveLength(19);
+    expect(enhancedCount).toBe(10);
+    expect(doc.querySelectorAll(".dt-radio-group[role='radiogroup']")).toHaveLength(10);
     for (const id of targetIds) {
       const select = doc.getElementById(id);
       expect(select, id).not.toBeNull();
@@ -3271,13 +3411,22 @@ describe("DUAA-52 popup/options layout structure", () => {
       expect(radios.length, id).toBe(select.options.length);
       expect([...radios].every((radio) => radio.name === id)).toBe(true);
     }
-    // The five #others yes/no settings are checkbox-backed instead of radio groups.
+    // The fourteen yes/no settings (#others + DUAA-69) are checkbox-backed instead of radio groups.
     for (const id of [
       "showFloatingBtn",
       "showButtonInTheAddressBar",
       "showTranslatePageContextMenu",
       "showTranslateSelectedContextMenu",
       "translateClickingOnce",
+      "translateDynamicallyCreatedContent",
+      "showTranslateSelectedButton",
+      "showOriginalTextWhenHovering",
+      "blockBtnGroupShowOnHover",
+      "blockBtnGroupShowOnClick",
+      "autoTranslateWhenClickingALink",
+      "translateTag_pre",
+      "enableAiTranslationCache",
+      "popupBlueWhenSiteIsTranslated",
     ]) {
       const select = doc.getElementById(id);
       expect(select, id).not.toBeNull();
@@ -3339,8 +3488,8 @@ describe("DUAA-52 popup/options layout structure", () => {
     expect(section.querySelector(":scope > .dt-check-list > .desktopOnly")).not.toBeNull();
 
     // Default rendering: 4 checked + 1 unchecked; radio enhancement skips them.
-    expect(enhanceSelectsToRadio(doc)).toBe(19);
-    expect(enhanceSelectsToCheckbox(doc)).toBe(5);
+    expect(enhanceSelectsToRadio(section)).toBe(0);
+    expect(enhanceSelectsToCheckbox(section)).toBe(5);
     expect(expected.map(([id]) => doc.getElementById(`${id}-check`).checked)).toEqual([
       true,
       true,
@@ -3350,11 +3499,72 @@ describe("DUAA-52 popup/options layout structure", () => {
     ]);
 
     const css = fs.readFileSync(path.join(repoRoot, "src/options/options.css"), "utf8");
-    expect(css).toContain("#others .dt-check-option");
+    expect(css).toContain(".dt-check-option");
     expect(css).toContain("grid-template-columns: 16px minmax(0, 1fr);");
-    expect(css).toContain('#others input[type="checkbox"].dt-checkbox:checked');
-    expect(css).toContain("#others .dt-checkbox-label");
-    expect(css).toMatch(/@media \(max-width: 600px\)\s*\{[\s\S]*#others input\[type="checkbox"\]\.dt-checkbox\s*\{[^}]*width:\s*18px;/);
+    expect(css).toContain('input[type="checkbox"].dt-checkbox:checked');
+    expect(css).toContain(".dt-checkbox-label");
+    expect(css).toMatch(/@media \(max-width: 600px\)\s*\{[\s\S]*input\[type="checkbox"\]\.dt-checkbox\s*\{[^}]*width:\s*18px;/);
+    // DUAA-69: selectors are generalized (no #others hard-coding).
+    expect(css).not.toContain("#others .dt-check-option");
+    expect(css).not.toContain('#others input[type="checkbox"].dt-checkbox');
+  });
+
+  it("renders the nine remaining yes/no options settings as checkboxes backed by hidden selects (DUAA-69)", () => {
+    const doc = parseHtml("src/options/options.html");
+    const expected = [
+      ["translateDynamicallyCreatedContent", "lblTranslateDynamicallyCreatedContent", ["no", "yes"], "translations"],
+      ["showTranslateSelectedButton", "lblShowTranslateSelectedButton", ["yes", "no"], "translations"],
+      ["showOriginalTextWhenHovering", "lblShowOriginalTextWhenHovering", ["yes", "no"], "translations"],
+      ["blockBtnGroupShowOnHover", "lblBlockBtnGroupShowOnHover", ["yes", "no"], "translations"],
+      ["blockBtnGroupShowOnClick", "lblBlockBtnGroupShowOnClick", ["yes", "no"], "translations"],
+      ["autoTranslateWhenClickingALink", "lblAutoTranslateWhenClickingALink", ["no", "yes"], "translations"],
+      ["translateTag_pre", "lblTranslateTag_pre", ["yes", "no"], "translations"],
+      ["enableAiTranslationCache", "lblEnableAiTranslationCache", ["yes", "no"], "ai"],
+      ["popupBlueWhenSiteIsTranslated", "popupBlueWhenSiteIsTranslated", ["yes", "no"], "style"],
+    ];
+    for (const [id, key, optionValues, sectionId] of expected) {
+      const checkbox = doc.getElementById(`${id}-check`);
+      expect(checkbox, id).not.toBeNull();
+      expect(checkbox?.getAttribute("type"), id).toBe("checkbox");
+      expect(checkbox?.classList.contains("dt-checkbox"), id).toBe(true);
+      expect(checkbox?.getAttribute("data-dt-checkbox-for"), id).toBe(id);
+      const label = doc.querySelector(`label[for="${id}-check"]`);
+      expect(label?.classList.contains("dt-check-option"), id).toBe(true);
+      expect(label?.hasAttribute("data-i18n"), id).toBe(false);
+      expect(label?.contains(checkbox), id).toBe(true);
+      const text = label?.querySelector("span.dt-checkbox-label");
+      expect(text?.getAttribute("data-i18n"), id).toBe(key);
+      const select = doc.getElementById(id);
+      expect(select?.classList.contains("dt-select-hidden"), id).toBe(true);
+      expect(select?.hasAttribute("data-keep-select"), id).toBe(true);
+      expect([...select.options].map((option) => option.value), id).toEqual(optionValues);
+      expect(select?.hasAttribute("data-dt-radio-enhanced"), id).toBe(false);
+      expect(select?.closest(`#${sectionId}`), id).not.toBeNull();
+      // The old <p><b data-i18n=...> heading is replaced by the checkbox label.
+      expect(doc.querySelector(`#${sectionId} p > b[data-i18n="${key}"]`), id).toBeNull();
+    }
+
+    const sectionCounts = {
+      translations: doc.getElementById("translations").querySelectorAll("input.dt-checkbox[data-dt-checkbox-for]").length,
+      ai: doc.getElementById("ai").querySelectorAll("input.dt-checkbox[data-dt-checkbox-for]").length,
+      style: doc.getElementById("style").querySelectorAll("input.dt-checkbox[data-dt-checkbox-for]").length,
+    };
+    expect(sectionCounts).toEqual({ translations: 7, ai: 1, style: 1 });
+
+    expect(enhanceSelectsToRadio(doc)).toBe(10);
+    expect(doc.querySelectorAll(".dt-radio-group[role='radiogroup']")).toHaveLength(10);
+    expect(enhanceSelectsToCheckbox(doc)).toBe(14);
+    expect(doc.querySelectorAll("label.dt-check-option")).toHaveLength(14);
+    for (const [id] of expected) {
+      const select = doc.getElementById(id);
+      const checkbox = doc.getElementById(`${id}-check`);
+      expect(checkbox.checked, id).toBe(select.value === "yes");
+    }
+
+    const css = fs.readFileSync(path.join(repoRoot, "src/options/options.css"), "utf8");
+    expect(css).toMatch(/\.dt-check-list\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;[^}]*gap:\s*12px;/s);
+    expect(css).toMatch(/\.dt-check-option\s*\{[^}]*grid-template-columns:\s*16px minmax\(0, 1fr\);/s);
+    expect(css).not.toMatch(/#others[^{]*\.dt-check-option/);
   });
 
   it("styles the two popup color columns as aligned cards (DUAA-64)", () => {

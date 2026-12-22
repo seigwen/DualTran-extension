@@ -56,18 +56,24 @@ describe("options/darkmode", () => {
     expect(css).toContain('input[type="checkbox"].w3-check');
   });
 
-  it("styles the #others checkboxes for dark mode (DUAA-64)", async () => {
+  it("styles the custom checkboxes for dark mode (DUAA-64 / DUAA-69)", async () => {
     const { enableDarkMode } = await loadDarkModeModule();
 
     enableDarkMode();
 
     const css = document.querySelector("#darkModeElement")?.textContent ?? "";
-    expect(css).toContain('#others input[type="checkbox"].dt-checkbox');
+    expect(css).toContain('input[type="checkbox"].dt-checkbox');
     expect(css).toContain("background-color: #2b2b2b !important");
     expect(css).toContain("border-color: #7a7a7a !important");
     expect(css).toMatch(
-      /#others input\[type="checkbox"\]\.dt-checkbox:checked\s*\{[^}]*background-color:\s*#3b82f6\s*!important;/
+      /input\[type="checkbox"\]\.dt-checkbox:checked\s*\{[^}]*background-color:\s*#3b82f6\s*!important;/
     );
+    expect(css).toMatch(
+      /label\.dt-check-option:hover input\[type="checkbox"\]\.dt-checkbox:not\(:disabled\)\s*\{[^}]*border-color:\s*#3b82f6\s*!important;/
+    );
+    // DUAA-69: selectors are generalized (no #others hard-coding).
+    expect(css).not.toContain('#others input[type="checkbox"].dt-checkbox');
+    expect(css).not.toContain("#others label.dt-check-option");
   });
 
   it("disableDarkMode sets sessionStorage to no", async () => {

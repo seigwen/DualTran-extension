@@ -88,16 +88,16 @@ function enableDarkMode() {
             .dt-settings-card .w3-card,
             .dt-settings-card .w3-card-4 { border-color: #3a3a3a !important; }
 
-            /* DUAA-64: dark mode for the #others custom checkboxes */
-            #others input[type="checkbox"].dt-checkbox {
+            /* DUAA-64 / DUAA-69: dark mode for the custom checkboxes */
+            input[type="checkbox"].dt-checkbox {
                 background-color: #2b2b2b !important;
                 border-color: #7a7a7a !important;
             }
-            #others input[type="checkbox"].dt-checkbox:checked {
+            input[type="checkbox"].dt-checkbox:checked {
                 background-color: #3b82f6 !important;
                 border-color: #3b82f6 !important;
             }
-            #others label.dt-check-option:hover input[type="checkbox"].dt-checkbox:not(:disabled) {
+            label.dt-check-option:hover input[type="checkbox"].dt-checkbox:not(:disabled) {
                 border-color: #3b82f6 !important;
             }
             `;
