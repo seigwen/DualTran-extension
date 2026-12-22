@@ -29,6 +29,9 @@ import {
   forEachDisplayMode,
   writeStorage,
   clickRadioOption,
+  clickOptionsCheckbox,
+  waitForPageStorageValue,
+  waitForCheckboxOptionReady,
 } from "./setup.mjs";
 
 export const name = "block-btn-group";
@@ -103,7 +106,13 @@ async function openTranslatedPage(page, serviceWorker, testPageUrl) {
       ?.click();
   });
   await page.waitForFunction(
-    () => document.querySelectorAll("translated, [data-dualtran-block]").length >= 1,
+    () => {
+      const blocks = Array.from(document.querySelectorAll("[data-dualtran-block]"));
+      return blocks.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && (el.textContent || "").trim().length > 0;
+      });
+    },
     null,
     { timeout: 30_000 }
   );
@@ -475,6 +484,67 @@ async function sceneOptionsVisibility(scope) {
     null,
     { timeout: 5_000 }
   );
+
+  // DUAA-69: the two trigger-mode settings are checkbox-backed hidden selects.
+  await waitForCheckboxOptionReady(page, "blockBtnGroupShowOnHover");
+  await waitForCheckboxOptionReady(page, "blockBtnGroupShowOnClick");
+  const triggerShape = await page.evaluate(() => {
+    const probe = (id) => {
+      const select = document.getElementById(id);
+      const checkbox = document.querySelector(
+        'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+      );
+      const label = checkbox?.id ? document.querySelector(`label[for="${checkbox.id}"]`) : null;
+      return {
+        checkbox: checkbox instanceof HTMLInputElement && checkbox.type === "checkbox",
+        label: Boolean(label && label.classList.contains("dt-check-option")),
+        checked: checkbox instanceof HTMLInputElement ? checkbox.checked : null,
+        selectValue: select instanceof HTMLSelectElement ? select.value : null,
+        selectHidden: getComputedStyle(select).display === "none",
+        keepSelect: select?.hasAttribute("data-keep-select") === true,
+        radioEnhanced: select?.hasAttribute("data-dt-radio-enhanced") === true,
+        radioInputs: document.querySelectorAll(`input[type="radio"][name="${id}"]`).length,
+      };
+    };
+    return {
+      hover: probe("blockBtnGroupShowOnHover"),
+      click: probe("blockBtnGroupShowOnClick"),
+      radioGroups: document.querySelectorAll("#blockBtnGroupTriggerOptions .dt-radio-group").length,
+    };
+  });
+  for (const [id, info, expected] of [
+    ["blockBtnGroupShowOnHover", triggerShape.hover, false],
+    ["blockBtnGroupShowOnClick", triggerShape.click, false],
+  ]) {
+    if (
+      !info.checkbox ||
+      !info.label ||
+      info.checked !== expected ||
+      info.selectValue !== "no" ||
+      !info.selectHidden ||
+      !info.keepSelect ||
+      info.radioEnhanced ||
+      info.radioInputs !== 0
+    ) {
+      throw new Error(`[S5] #${id} 应为 checkbox 控件: ${JSON.stringify(info)}`);
+    }
+  }
+  if (triggerShape.radioGroups !== 0) {
+    throw new Error(`[S5] #blockBtnGroupTriggerOptions should have no radio groups: ${triggerShape.radioGroups}`);
+  }
+
+  // Real label click flips the checkbox-backed select and storage (twice).
+  const hoverFlipped = await clickOptionsCheckbox(page, "blockBtnGroupShowOnHover");
+  if (hoverFlipped !== "yes") {
+    throw new Error(`[S5] showOnHover checkbox click should flip no -> yes, got ${hoverFlipped}`);
+  }
+  await waitForPageStorageValue(page, "blockBtnGroupShowOnHover", "yes");
+  const hoverRestored = await clickOptionsCheckbox(page, "blockBtnGroupShowOnHover");
+  if (hoverRestored !== "no") {
+    throw new Error(`[S5] showOnHover checkbox click should flip yes -> no, got ${hoverRestored}`);
+  }
+  await waitForPageStorageValue(page, "blockBtnGroupShowOnHover", "no");
+  console.log("  [S5] trigger-mode checkbox structure + label click flip ✓");
 
   const snap = () =>
     page.evaluate(() => {

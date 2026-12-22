@@ -24,6 +24,9 @@ import {
   writeStorage,
   readStorageMulti,
   assertSelectOptionsComplete,
+  clickOptionsCheckbox,
+  waitForPageStorageValue,
+  waitForCheckboxOptionReady,
 } from "./setup.mjs";
 
 // ─── 模块元数据 ─────────────────────────────────────────────────
@@ -305,8 +308,8 @@ const S4_CONTROLS = [
     verifyUiAfterReload: true,
   },
   { id: "aiImproveForLongerThan", type: "number", testValue: 10, tab: "ai" },
-  { id: "translateDynamicallyCreatedContent", type: "select", testValue: "yes", tab: "translations" },
-  { id: "showTranslateSelectedButton", type: "select", testValue: "no", tab: "translations" },
+  { id: "translateDynamicallyCreatedContent", type: "select", control: "checkbox", testValue: "yes", tab: "translations" },
+  { id: "showTranslateSelectedButton", type: "select", control: "checkbox", testValue: "no", tab: "translations" },
 ];
 
 /**
@@ -392,6 +395,56 @@ async function s4TranslationBehaviorPersistence(page, extensionId, serviceWorker
     const storageKey = cfg.storageKey || cfg.id;
     const initialStorageValue = await readStorage(serviceWorker, storageKey);
 
+    // DUAA-69: checkbox-backed yes/no settings must render as real checkboxes
+    // backed by the hidden select; verify structure and a real label click flip.
+    if (cfg.control === "checkbox") {
+      await waitForCheckboxOptionReady(page, cfg.id);
+      const shape = await page.evaluate((id) => {
+        const select = document.getElementById(id);
+        const checkbox = document.querySelector(
+          'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+        );
+        const label = checkbox?.id ? document.querySelector(`label[for="${checkbox.id}"]`) : null;
+        return {
+          hasCheckbox: checkbox instanceof HTMLInputElement && checkbox.type === "checkbox",
+          hasLabel: Boolean(label && label.classList.contains("dt-check-option")),
+          labelHasI18n: Boolean(label?.hasAttribute("data-i18n")),
+          spanI18n:
+            label?.querySelector("span.dt-checkbox-label[data-i18n]")?.getAttribute("data-i18n") || "",
+          hiddenSelect: select?.classList.contains("dt-select-hidden") === true,
+          keepSelect: select?.hasAttribute("data-keep-select") === true,
+          radioEnhanced: select?.hasAttribute("data-dt-radio-enhanced") === true,
+          radioInputs: document.querySelectorAll(`input[type="radio"][name="${id}"]`).length,
+          checkedMirrorsSelect:
+            checkbox instanceof HTMLInputElement && select instanceof HTMLSelectElement
+              ? checkbox.checked === (select.value === "yes")
+              : false,
+        };
+      }, cfg.id);
+      if (
+        !shape.hasCheckbox ||
+        !shape.hasLabel ||
+        shape.labelHasI18n ||
+        !shape.spanI18n ||
+        !shape.hiddenSelect ||
+        !shape.keepSelect ||
+        shape.radioEnhanced ||
+        shape.radioInputs !== 0 ||
+        !shape.checkedMirrorsSelect
+      ) {
+        throw new Error(`[S4] #${cfg.id} should be a checkbox control: ${JSON.stringify(shape)}`);
+      }
+      const beforeToggle = await page.evaluate((id) => document.getElementById(id)?.value, cfg.id);
+      const flipped = await clickOptionsCheckbox(page, cfg.id);
+      if (flipped === beforeToggle) {
+        throw new Error(`[S4] #${cfg.id} checkbox click did not flip select value (${beforeToggle})`);
+      }
+      await waitForPageStorageValue(page, storageKey, flipped);
+      await clickOptionsCheckbox(page, cfg.id);
+      await waitForPageStorageValue(page, storageKey, beforeToggle);
+      console.log(`    [S4] #${cfg.id} checkbox structure + label click flip (${beforeToggle} ↔ ${flipped}) ✓`);
+    }
+
     // 修改控件值
     if (cfg.type === "select") {
       await setOptionsSelectValueAndWait(page, cfg.id, String(cfg.testValue));
@@ -460,6 +513,28 @@ async function s4TranslationBehaviorPersistence(page, extensionId, serviceWorker
       throw new Error(`[S4] #${cfg.id} storage 持久化失败: 期望 "${expectedStorageValue}"，storage="${persistedStorageValue}"，ui="${uiVal}"`);
     }
     console.log(`    [S4] #${cfg.id} storage 持久化验证通过: ${persistedStorageValue} ✓`);
+
+    // DUAA-69: after reload the checkbox must mirror the persisted select value.
+    if (cfg.control === "checkbox") {
+      await waitForCheckboxOptionReady(page, cfg.id);
+      await page.waitForFunction(
+        ({ id, expected }) => {
+          const select = document.getElementById(id);
+          const checkbox = document.querySelector(
+            'input.dt-checkbox[data-dt-checkbox-for="' + id + '"]'
+          );
+          return (
+            select instanceof HTMLSelectElement &&
+            select.value === expected &&
+            checkbox instanceof HTMLInputElement &&
+            checkbox.checked === (expected === "yes")
+          );
+        },
+        { id: cfg.id, expected: String(cfg.testValue) },
+        { timeout: 10000 }
+      );
+      console.log(`    [S4] #${cfg.id} checkbox 回填验证通过: ${cfg.testValue} ✓`);
+    }
 
     // 可选：刷新后 UI 回填断言（重开页面后下拉框应显示持久化值）
     if (cfg.verifyUiAfterReload && cfg.type === "select") {

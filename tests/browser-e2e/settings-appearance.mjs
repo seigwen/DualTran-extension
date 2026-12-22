@@ -21,6 +21,9 @@ import {
   writeStorage,
   readStorageMulti,
   runWithIsolatedExtensionContext,
+  clickOptionsCheckbox,
+  waitForPageStorageValue,
+  waitForCheckboxOptionReady,
 } from "./setup.mjs";
 
 // ─── 模块元数据 ─────────────────────────────────────────────────
@@ -547,8 +550,8 @@ export async function run(scope) {
   // T1: 颜色选择器 + popupBlue select 交互测试
   // ═════════════════════════════════════════════════════════════════
 
-  // 确保在 options 页面
-  await page.goto(`chrome-extension://${extensionId}/options/options.html#translations`);
+  // 确保在 options 页面（#style：popupBlue checkbox 需可见才能做真实指针点击）
+  await page.goto(`chrome-extension://${extensionId}/options/options.html#style`);
   await page.waitForTimeout(500);
 
   // ── T1.1: translatedColor 颜色选择器交互 ──
@@ -587,10 +590,58 @@ export async function run(scope) {
   }
   await writeStorage(serviceWorker, "aiTranslatedColor", initialAiColor || "#7c3aed");
 
-  // ── T1.3: popupBlueWhenSiteIsTranslated select 交互 ──
-  console.log("  [T1.3] popupBlueWhenSiteIsTranslated select 交互");
+  // ── T1.3: popupBlueWhenSiteIsTranslated checkbox 交互（DUAA-69）──
+  console.log("  [T1.3] popupBlueWhenSiteIsTranslated checkbox 交互");
   const initialPopupBlue = await readStorage(serviceWorker, "popupBlueWhenSiteIsTranslated");
-  await waitForOptionsSelectReady(page, "popupBlueWhenSiteIsTranslated");
+  await waitForCheckboxOptionReady(page, "popupBlueWhenSiteIsTranslated");
+  const t13Shape = await page.evaluate(() => {
+    const select = document.getElementById("popupBlueWhenSiteIsTranslated");
+    const checkbox = document.querySelector(
+      'input.dt-checkbox[data-dt-checkbox-for="popupBlueWhenSiteIsTranslated"]'
+    );
+    const label = checkbox?.id ? document.querySelector(`label[for="${checkbox.id}"]`) : null;
+    return {
+      checkbox: checkbox instanceof HTMLInputElement && checkbox.type === "checkbox",
+      label: Boolean(label && label.classList.contains("dt-check-option")),
+      i18nKey:
+        label?.querySelector("span.dt-checkbox-label[data-i18n]")?.getAttribute("data-i18n") || "",
+      hiddenSelect: select?.classList.contains("dt-select-hidden") === true,
+      keepSelect: select?.hasAttribute("data-keep-select") === true,
+      radioEnhanced: select?.hasAttribute("data-dt-radio-enhanced") === true,
+      radioInputs: document.querySelectorAll(
+        'input[type="radio"][name="popupBlueWhenSiteIsTranslated"]'
+      ).length,
+      checkedMirrorsSelect:
+        checkbox instanceof HTMLInputElement && select instanceof HTMLSelectElement
+          ? checkbox.checked === (select.value === "yes")
+          : false,
+    };
+  });
+  if (
+    !t13Shape.checkbox ||
+    !t13Shape.label ||
+    t13Shape.i18nKey !== "popupBlueWhenSiteIsTranslated" ||
+    !t13Shape.hiddenSelect ||
+    !t13Shape.keepSelect ||
+    t13Shape.radioEnhanced ||
+    t13Shape.radioInputs !== 0 ||
+    !t13Shape.checkedMirrorsSelect
+  ) {
+    collector.record("T1.3", `popupBlueWhenSiteIsTranslated 应为 checkbox 控件: ${JSON.stringify(t13Shape)}`);
+  } else {
+    console.log("    popupBlueWhenSiteIsTranslated checkbox 结构正确 ✓");
+  }
+
+  // Real pointer click on the label flips hidden select + storage, twice.
+  const t13Before = await page.evaluate(
+    () => document.getElementById("popupBlueWhenSiteIsTranslated")?.value
+  );
+  const t13Flipped = await clickOptionsCheckbox(page, "popupBlueWhenSiteIsTranslated");
+  await waitForPageStorageValue(page, "popupBlueWhenSiteIsTranslated", t13Flipped);
+  await clickOptionsCheckbox(page, "popupBlueWhenSiteIsTranslated");
+  await waitForPageStorageValue(page, "popupBlueWhenSiteIsTranslated", t13Before);
+  console.log(`    popupBlueWhenSiteIsTranslated label click flip: ${t13Before} ↔ ${t13Flipped} ✓`);
+
   await setOptionsSelectValueAndWait(page, "popupBlueWhenSiteIsTranslated", "yes");
   const t13AfterPopupBlue = await readStorage(serviceWorker, "popupBlueWhenSiteIsTranslated");
   console.log(`    popupBlueWhenSiteIsTranslated: ${initialPopupBlue} → ${t13AfterPopupBlue}`);
