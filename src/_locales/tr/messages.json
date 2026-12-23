@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Basit"
   },
+  "msgLanguageNotDetected": {
+    "message": "Bu sayfanın dili algılanamadı"
+  },
   "msgLanguages": {
     "message": "Diller"
   },

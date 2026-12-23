@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Einfalt"
   },
+  "msgLanguageNotDetected": {
+    "message": "Gat ekki greint tungumál þessarar síðu"
+  },
   "msgLanguages": {
     "message": "Tungumál"
   },

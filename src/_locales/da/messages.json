@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Simpel"
   },
+  "msgLanguageNotDetected": {
+    "message": "Kunne ikke registrere denne sides sprog"
+  },
   "msgLanguages": {
     "message": "Sprog"
   },

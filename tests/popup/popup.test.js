@@ -162,7 +162,9 @@ vi.mock("../../src/lib/languages.js", () => ({
       const known = { en: "en", fr: "fr", de: "de", es: "es", zh: "zh-CN", ja: "ja", "en-US": "en" };
       return known[lang] || undefined;
     },
-    codeToLanguage: (lang) => ({ en: "English", fr: "French", de: "German", es: "Spanish" }[lang] || lang),
+    // Mirrors the real languages.js: codeToLanguage("und") answers with the
+    // localized msgUnknownLanguage string (en: "Unknown").
+    codeToLanguage: (lang) => ({ en: "English", fr: "French", de: "German", es: "Spanish", und: "Unknown" }[lang] || lang),
     codeToLanguageNameInEnglish: (lang) => ({ en: "English", fr: "French", de: "German", es: "Spanish" }[lang] || lang),
     getLanguageList: () => ({ en: "English", fr: "French", de: "German", es: "Spanish", zh: "Chinese", ja: "Japanese" }),
   },
@@ -199,6 +201,7 @@ describe("popup", () => {
       <input type="checkbox" id="cbShowOriginalWhenHovering"/>
       <input type="checkbox" id="cbShowTranslatedWhenHoveringThisSite"/>
       <input type="checkbox" id="cbShowTranslatedWhenHoveringThisLang"/>
+      <label id="lblShowTranslatedWhenHoveringThisLang"></label>
       <button id="cbMoreOptions"></button>
       <div id="cbReportProblem">Report a problem</div>
       <div id="containerShowOriginalWhenHovering"></div>
@@ -289,6 +292,12 @@ describe("popup", () => {
           }
           if (key === "btnAlwaysTranslateThisLanguageWithAi") {
             return `Always translate this language with AI - ${substitutions?.[0] ?? ""}`;
+          }
+          if (key === "lblShowTranslatedWhenHoveringThisLang") {
+            return `Show translation when hovering over websites in ${substitutions?.[0] ?? ""}`;
+          }
+          if (key === "msgLanguageNotDetected") {
+            return "Couldn't detect this page's language";
           }
           return "";
         }),
@@ -691,6 +700,82 @@ describe("popup", () => {
 
     expect(document.getElementById("lblAlwaysTranslateThisLanguage").textContent).toContain("German");
     expect(document.getElementById("lblAlwaysTranslateThisLanguageWithAi").textContent).toContain("German");
+  });
+
+  // ── DUAA-76: friendly "language not detected" copy replaces Unknown ──
+
+  const LANGUAGE_ROW_LABEL_IDS = [
+    "lblAlwaysTranslateThisLanguage",
+    "lblAlwaysTranslateThisLanguageWithAi",
+    "lblShowTranslatedWhenHoveringThisLang",
+  ];
+  const LANGUAGE_NOT_DETECTED = "Couldn't detect this page's language";
+
+  function expectNotDetectedLanguageRows() {
+    for (const id of LANGUAGE_ROW_LABEL_IDS) {
+      const text = document.getElementById(id).textContent;
+      expect(text).toContain(LANGUAGE_NOT_DETECTED);
+      expect(text).not.toContain("Unknown");
+      expect(text.trim().endsWith("-")).toBe(false);
+    }
+  }
+
+  it("shows the friendly not-detected copy on all language rows when there is no content script (no page context)", async () => {
+    pageState.originalTabLanguage = undefined;
+
+    await loadModule();
+
+    expectNotDetectedLanguageRows();
+    expect(document.getElementById("cbAlwaysTranslateThisLanguage").disabled).toBe(true);
+    expect(document.getElementById("cbAlwaysTranslateThisLanguageAI").disabled).toBe(true);
+    expect(document.getElementById("cbNeverTranslateThisLanguage").disabled).toBe(true);
+    expect(document.getElementById("cbShowTranslatedWhenHoveringThisLang").disabled).toBe(true);
+  });
+
+  it("shows the friendly not-detected copy when the content script reports und", async () => {
+    pageState.originalTabLanguage = "und";
+
+    await loadModule();
+
+    expectNotDetectedLanguageRows();
+  });
+
+  it("keeps showing the detected language name on all language rows when a language is detected", async () => {
+    pageState.originalTabLanguage = "en";
+
+    await loadModule();
+
+    for (const id of LANGUAGE_ROW_LABEL_IDS) {
+      const text = document.getElementById(id).textContent;
+      expect(text).toContain("English");
+      expect(text).not.toContain(LANGUAGE_NOT_DETECTED);
+    }
+  });
+
+  it("updates the hover-language row when polling detects a change from a language to und (SPA)", async () => {
+    pageState.originalTabLanguage = "en";
+    await loadModule();
+
+    expect(document.getElementById("lblShowTranslatedWhenHoveringThisLang").textContent).toContain("English");
+
+    pageState.originalTabLanguage = "und";
+    vi.advanceTimersByTime(1500);
+    await flushMicrotasks();
+
+    expectNotDetectedLanguageRows();
+  });
+
+  it("updates the hover-language row when polling loses the content script (language becomes und)", async () => {
+    pageState.originalTabLanguage = "en";
+    await loadModule();
+
+    expect(document.getElementById("lblShowTranslatedWhenHoveringThisLang").textContent).toContain("English");
+
+    pageState.originalTabLanguage = undefined;
+    vi.advanceTimersByTime(1500);
+    await flushMicrotasks();
+
+    expectNotDetectedLanguageRows();
   });
 
   it("adds dark mode styles when dark mode is enabled", async () => {

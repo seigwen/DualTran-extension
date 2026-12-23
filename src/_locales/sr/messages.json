@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Једноставно"
   },
+  "msgLanguageNotDetected": {
+    "message": "Језик ове странице није препознат"
+  },
   "msgLanguages": {
     "message": "Језици"
   },

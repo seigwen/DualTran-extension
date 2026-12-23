@@ -7,7 +7,7 @@
  *   - 1 个链接：更多选项 (#cbMoreOptions)
  *   - 2 个颜色设置：谷歌译文颜色 / AI 译文颜色（选择器 + 设为原文同色按钮）
  *
- * 共有 10 个测试步骤 (P1–P10；P3 现仅含 P3.1)。
+ * 共有 11 个测试步骤 (P1–P11；P3 现仅含 P3.1)。
  *
  * @module popup-controls
  */
@@ -1385,6 +1385,88 @@ async function p9TranslationColorSettings(page, extensionId, serviceWorker) {
   console.log("[P9] 通过 ✓\n");
 }
 
+// ═════════════════════════════════════════════════════════════════
+// P11: und state — language rows show the localized not-detected copy (DUAA-76)
+// ═════════════════════════════════════════════════════════════════
+
+/**
+ * [P11] 在无页面上下文（originalTabLanguage = "und"）打开 popup，断言 3 个带
+ * 语言后缀的配置项都显示当前 locale 的「未能识别此页语言」文案，而不是技术词
+ * Unknown / 未知；语言相关复选框保持禁用。
+ *
+ * 断言口径与 locale 无关：期望文案通过页面内
+ * chrome.i18n.getMessage("msgLanguageNotDetected") 读取。
+ *
+ * @param {import("playwright").Page} page - 页面对象
+ * @param {string} extensionId - 扩展 ID
+ * @returns {Promise<void>}
+ */
+async function p11LanguageNotDetectedCopy(page, extensionId) {
+  console.log("[P11] und 语言行文案测试 (DUAA-76)...");
+
+  await openPopup(page, extensionId);
+  // 让弹出页自身成为活动标签页（前序步骤留下的真实页面标签页仍在），
+  // 这样 tabs.query({active:true}) 取到的是无内容脚本的扩展页 →
+  // originalTabLanguage = "und"（无页面上下文）。
+  await page.bringToFront();
+  await page.reload({ waitUntil: "load" });
+  await waitForPopupReady(page);
+
+  const state = await page.evaluate(() => {
+    const read = (id) => document.getElementById(id)?.textContent ?? null;
+    const disabled = (id) => document.getElementById(id)?.disabled ?? null;
+    return {
+      google: read("lblAlwaysTranslateThisLanguage"),
+      ai: read("lblAlwaysTranslateThisLanguageWithAi"),
+      hover: read("lblShowTranslatedWhenHoveringThisLang"),
+      notDetected: chrome.i18n.getMessage("msgLanguageNotDetected"),
+      unknown: chrome.i18n.getMessage("msgUnknownLanguage"),
+      disabled: {
+        alwaysGoogle: disabled("cbAlwaysTranslateThisLanguage"),
+        alwaysAi: disabled("cbAlwaysTranslateThisLanguageAI"),
+        never: disabled("cbNeverTranslateThisLanguage"),
+        hover: disabled("cbShowTranslatedWhenHoveringThisLang"),
+      },
+    };
+  });
+
+  if (!state.notDetected) {
+    throw new Error("[P11] 当前 locale 缺少 msgLanguageNotDetected i18n 键");
+  }
+
+  const rows = [
+    ["lblAlwaysTranslateThisLanguage", state.google],
+    ["lblAlwaysTranslateThisLanguageWithAi", state.ai],
+    ["lblShowTranslatedWhenHoveringThisLang", state.hover],
+  ];
+  for (const [label, text] of rows) {
+    if (!text || text.trim() === "") {
+      throw new Error(`[P11] #${label} 为空`);
+    }
+    if (/-\s*$/.test(text.trim())) {
+      throw new Error(`[P11] #${label} 以横杠结尾（缺少后缀）: ${JSON.stringify(text)}`);
+    }
+    if (!text.includes(state.notDetected)) {
+      throw new Error(
+        `[P11] #${label} 未包含 msgLanguageNotDetected 文案: ${JSON.stringify(text)}，期望包含 ${JSON.stringify(state.notDetected)}`
+      );
+    }
+    if (state.unknown && text.includes(state.unknown)) {
+      throw new Error(`[P11] #${label} 仍包含 Unknown 文案: ${JSON.stringify(text)}`);
+    }
+    console.log(`  [P11] #${label} = ${JSON.stringify(text)} ✓`);
+  }
+
+  for (const [key, isDisabled] of Object.entries(state.disabled)) {
+    if (isDisabled !== true) {
+      throw new Error(`[P11] und 时语言相关复选框应保持禁用，${key} disabled=${isDisabled}`);
+    }
+  }
+  console.log("  [P11] und 时 4 个语言相关复选框均保持禁用 ✓");
+
+  console.log("[P11] 通过 ✓\n");
+}
+
 export async function run(scope) {
   const { page, extensionId, serviceWorker, context, testPageUrl, collector } = scope;
 
@@ -1457,6 +1539,10 @@ export async function run(scope) {
     await runStep("P10", () =>
       p10FeatureToggles(page, extensionId, serviceWorker, context)
     );
+
+    await runStep("P11", () =>
+      p11LanguageNotDetectedCopy(page, extensionId)
+    );
   } finally {
     // 关闭真实页面上下文标签页（避免泄漏到后续场景）
     if (popupContextState.pageContext && !popupContextState.pageContext.isClosed()) {
@@ -1466,7 +1552,7 @@ export async function run(scope) {
 
   // ── 汇总结果 ──
   console.log(`\n=== 场景 "${name}" 执行完毕 ===`);
-  console.log(`总步骤数: 10, 失败: ${stepErrors.length}`);
+  console.log(`总步骤数: 11, 失败: ${stepErrors.length}`);
 
   if (stepErrors.length > 0) {
     for (const { step, error } of stepErrors) {

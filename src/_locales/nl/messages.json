@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Eenvoudig"
   },
+  "msgLanguageNotDetected": {
+    "message": "De taal van deze pagina kon niet worden vastgesteld"
+  },
   "msgLanguages": {
     "message": "Talen"
   },

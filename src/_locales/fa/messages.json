@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "ساده"
   },
+  "msgLanguageNotDetected": {
+    "message": "زبان این صفحه تشخیص داده نشد"
+  },
   "msgLanguages": {
     "message": "زبان ها"
   },

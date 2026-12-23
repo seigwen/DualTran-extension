@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Απλό"
   },
+  "msgLanguageNotDetected": {
+    "message": "Δεν ήταν δυνατή η ανίχνευση της γλώσσας αυτής της σελίδας"
+  },
   "msgLanguages": {
     "message": "Γλώσσες"
   },

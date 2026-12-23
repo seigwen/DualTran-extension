@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Đơn giản"
   },
+  "msgLanguageNotDetected": {
+    "message": "Không thể phát hiện ngôn ngữ của trang này"
+  },
   "msgLanguages": {
     "message": "Ngôn ngữ"
   },

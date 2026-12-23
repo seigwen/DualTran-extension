@@ -714,6 +714,10 @@
   "msgInterfaceSimple": {
     "message": "Simple"
   },
+  "msgLanguageNotDetected": {
+    "message": "Couldn't detect this page's language",
+    "description": "Status suffix shown in the popup's language-dependent settings rows when the current page language could not be detected"
+  },
   "msgLanguages": {
     "message": "Languages"
   },

@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "シンプル"
   },
+  "msgLanguageNotDetected": {
+    "message": "このページの言語を検出できませんでした"
+  },
   "msgLanguages": {
     "message": "言語"
   },
