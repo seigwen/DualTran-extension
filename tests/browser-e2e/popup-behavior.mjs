@@ -264,6 +264,13 @@ async function pdHoverLangTranslation(page, serviceWorker, testPageUrl) {
   // 触发
   await page.goto(testPageUrl, { waitUntil: "domcontentloaded" });
   await waitForPageReady(serviceWorker, page.url());
+  // 语言门控要等内容脚本异步检测完页面语言后才武装：
+  // showTranslated 在 pageTranslator.onGetOriginalTabLanguage 回调里设置
+  // showTranslatedTextWhenHoveringThisLang。检测未完成就 hover 会让
+  // mousemove 发生在 listener 挂载之前（CI 慢/快时序下稳定复现的竞态），
+  // 这里先等检测结果返回再 hover。
+  await sendMessageToTab(serviceWorker, page.url(), { action: "getOriginalTabLanguage" });
+  // hover 到页面正文段落（test-page.html 的段落 id 为 paragraph-1）
   const baselineHosts = await countClosedShadowHosts(page);
   await page.hover("p#paragraph-1", { timeout: 5000 });
 
