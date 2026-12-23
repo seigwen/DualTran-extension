@@ -700,6 +700,9 @@
   "msgInterfaceSimple": {
     "message": "簡潔"
   },
+  "msgLanguageNotDetected": {
+    "message": "無法辨識此頁語言"
+  },
   "msgLanguages": {
     "message": "語言"
   },

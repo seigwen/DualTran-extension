@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Enkel"
   },
+  "msgLanguageNotDetected": {
+    "message": "Kunde inte identifiera sidans språk"
+  },
   "msgLanguages": {
     "message": "språk"
   },

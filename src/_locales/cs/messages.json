@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Jednoduché"
   },
+  "msgLanguageNotDetected": {
+    "message": "Jazyk této stránky se nepodařilo rozpoznat"
+  },
   "msgLanguages": {
     "message": "Jazyky"
   },

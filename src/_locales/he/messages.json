@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "פשוט"
   },
+  "msgLanguageNotDetected": {
+    "message": "לא ניתן לזהות את שפת הדף"
+  },
   "msgLanguages": {
     "message": "שפות"
   },

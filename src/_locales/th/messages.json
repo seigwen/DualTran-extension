@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "เรียบง่าย"
   },
+  "msgLanguageNotDetected": {
+    "message": "ตรวจจับภาษาของหน้านี้ไม่ได้"
+  },
   "msgLanguages": {
     "message": "ภาษา"
   },

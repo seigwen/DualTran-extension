@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Simplu"
   },
+  "msgLanguageNotDetected": {
+    "message": "Nu s-a putut detecta limba acestei pagini"
+  },
   "msgLanguages": {
     "message": "Limbi"
   },

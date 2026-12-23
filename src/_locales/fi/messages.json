@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Yksinkertainen"
   },
+  "msgLanguageNotDetected": {
+    "message": "Sivun kieltä ei tunnistettu"
+  },
   "msgLanguages": {
     "message": "Kielet"
   },

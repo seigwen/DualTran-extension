@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Preprosto"
   },
+  "msgLanguageNotDetected": {
+    "message": "Jezika te strani ni bilo mogoče zaznati"
+  },
   "msgLanguages": {
     "message": "Jeziki"
   },

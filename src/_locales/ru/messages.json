@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Простой"
   },
+  "msgLanguageNotDetected": {
+    "message": "Не удалось определить язык этой страницы"
+  },
   "msgLanguages": {
     "message": "Языки"
   },

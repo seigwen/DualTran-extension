@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Vienkāršs"
   },
+  "msgLanguageNotDetected": {
+    "message": "Nevarēja noteikt šīs lapas valodu"
+  },
   "msgLanguages": {
     "message": "Valodas"
   },

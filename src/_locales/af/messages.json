@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "Eenvoudig"
   },
+  "msgLanguageNotDetected": {
+    "message": "Kon nie hierdie bladsy se taal opspoor nie"
+  },
   "msgLanguages": {
     "message": "Tale"
   },

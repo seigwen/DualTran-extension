@@ -710,6 +710,9 @@
   "msgInterfaceSimple": {
     "message": "सरल"
   },
+  "msgLanguageNotDetected": {
+    "message": "इस पेज की भाषा पहचान नहीं जानी जा सकी"
+  },
   "msgLanguages": {
     "message": "बोली"
   },

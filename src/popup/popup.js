@@ -132,26 +132,18 @@ twpConfig.onReady(function () {
         },
         (tabLanguage) => {
           checkedLastError();
-          if (
-            !tabLanguage ||
-            (tabLanguage = twpLang.fixTLanguageCode(tabLanguage))
-          ) {
-            originalTabLanguage = tabLanguage || "und";
+          const normalizedLanguage = normalizeOriginalTabLanguage(tabLanguage);
+          if (normalizedLanguage) {
+            originalTabLanguage = normalizedLanguage;
             const lbl = document.getElementById("lblOriginalLanguage");
             if (lbl) lbl.textContent = twpLang.codeToLanguage(originalTabLanguage);
-            // Update "hover over this language" label with actual language name.
-            // The i18n template uses $LANGUAGE_NAME$ placeholder ($1), but
-            // data-i18n processing doesn't pass substitution args, so we set it
-            // explicitly here after the language is detected.
-            const langName = twpLang.codeToLanguage(originalTabLanguage);
-            if (langName) {
-              const hoverLangLbl = document.getElementById("lblShowTranslatedWhenHoveringThisLang");
-              if (hoverLangLbl) {
-                const msg = chrome.i18n.getMessage("lblShowTranslatedWhenHoveringThisLang", [langName]);
-                if (msg) hoverLangLbl.textContent = msg;
-              }
-            }
-            updateAlwaysTranslateLanguageRowLabels(originalTabLanguage);
+            // Update the language-dependent rows (always-translate rows and
+            // the hover row) with the detected language name, or the
+            // friendly "not detected" copy when the page language is unknown.
+            // The i18n templates use a $LANGUAGE_NAME$ placeholder ($1), but
+            // data-i18n processing doesn't pass substitution args, so the
+            // textContent is set explicitly here after detection.
+            updateLanguageRowLabels(originalTabLanguage);
             updateInterface()
             // Locale-independent readiness signal for the E2E harness. The label text cannot be
             // used: the UI ships 38 locales, so a test that greps for an English word passes on
@@ -423,31 +415,64 @@ twpConfig.onReady(function () {
   );
 
   /**
-   * Update the two always-translate language-row labels with the detected
-   * language name (issue #149). Both rows reach the name through the
-   * $LANGUAGE_NAME$ placeholder ($1); data-i18n processing cannot pass
-   * substitution args, so the textContent is written explicitly here — the
-   * same pattern as the hover row (lblShowTranslatedWhenHoveringThisLang).
+   * Normalize the language code reported by the content script.
+   * A missing response (no content script on this page) and an explicit
+   * "und" code both mean the page language could not be detected; the
+   * latter was previously dropped by fixTLanguageCode, which left the
+   * language rows stale. Unsupported codes keep the previous behavior
+   * (ignored so the last known language stays on screen).
+   *
+   * @param {string|undefined} tabLanguage - raw language code from the tab
+   * @returns {string|undefined} normalized language code, or undefined to skip
+   */
+  function normalizeOriginalTabLanguage(tabLanguage) {
+    if (!tabLanguage || tabLanguage === "und") return "und";
+    return twpLang.fixTLanguageCode(tabLanguage);
+  }
+
+  /**
+   * Resolve the suffix shown after the dash in the language-dependent rows.
+   * When the page language could not be detected ("und") or the code has no
+   * language name, use the friendly localized status sentence instead of
+   * the technical "Unknown" label (DUAA-76).
+   *
+   * @param {string} langCode - detected page language code (e.g. "en", "und")
+   * @returns {string} language name or the localized not-detected sentence
+   */
+  function getLanguageRowSuffix(langCode) {
+    if (!langCode || langCode === "und") {
+      return chrome.i18n.getMessage("msgLanguageNotDetected");
+    }
+    return twpLang.codeToLanguage(langCode) || chrome.i18n.getMessage("msgLanguageNotDetected");
+  }
+
+  /**
+   * Update the language-dependent row labels (the two always-translate rows
+   * and the hover row) with the detected language name (issue #149) or the
+   * friendly not-detected copy (DUAA-76). All three rows reach the suffix
+   * through the $LANGUAGE_NAME$ placeholder ($1); data-i18n processing
+   * cannot pass substitution args, so the textContent is written explicitly
+   * here — the same pattern for all three rows.
    *
    * Called on initial language detection AND on every 1500ms polling refresh
    * so an SPA that swaps the page language inside the same tab keeps these
-   * rows truthful.
+   * rows truthful (including the hover row).
    *
    * @param {string} langCode - detected page language code (e.g. "en", "und")
    */
-  function updateAlwaysTranslateLanguageRowLabels(langCode) {
-    const langName = twpLang.codeToLanguage(langCode);
-    // "und" resolves to a localized "Unknown language" label; an empty string
-    // means the code is unresolvable — both still render (the row must never
-    // go blank); the i18n fallback keeps the static template in that case.
+  function updateLanguageRowLabels(langCode) {
+    const suffix = getLanguageRowSuffix(langCode);
+    // An empty string means the i18n lookup failed — never blank the row.
+    if (!suffix) return;
     const rows = [
       ["lblAlwaysTranslateThisLanguage", "btnAlwaysTranslateThisLanguage"],
       ["lblAlwaysTranslateThisLanguageWithAi", "btnAlwaysTranslateThisLanguageWithAi"],
+      ["lblShowTranslatedWhenHoveringThisLang", "lblShowTranslatedWhenHoveringThisLang"],
     ];
     for (const [labelId, key] of rows) {
       const el = document.getElementById(labelId);
       if (!el) continue;
-      const msg = chrome.i18n.getMessage(key, [langName || ""]);
+      const msg = chrome.i18n.getMessage(key, [suffix]);
       if (msg) el.textContent = msg;
     }
   }
@@ -605,17 +630,16 @@ twpConfig.onReady(function () {
       },
       (tabLanguage) => {
         checkedLastError();
-        if (
-          !tabLanguage ||
-          (tabLanguage = twpLang.fixTLanguageCode(tabLanguage))
-        ) {
+        const normalizedLanguage = normalizeOriginalTabLanguage(tabLanguage);
+        if (normalizedLanguage) {
           console.log("tabLanguage:", tabLanguage)
-          originalTabLanguage = tabLanguage || "und";
+          originalTabLanguage = normalizedLanguage;
           const lbl = document.getElementById("lblOriginalLanguage");
           if (lbl) lbl.textContent = twpLang.codeToLanguage(originalTabLanguage);
-          // Issue #149: keep the two always-translate language rows truthful
-          // when an SPA swaps the page language inside the same tab.
-          updateAlwaysTranslateLanguageRowLabels(originalTabLanguage);
+          // Issue #149 / DUAA-76: keep the language-dependent rows (including
+          // the hover row) truthful when an SPA swaps the page language inside
+          // the same tab.
+          updateLanguageRowLabels(originalTabLanguage);
           updateInterface()
         }
       }
