@@ -9,6 +9,7 @@ import {
   setEngineSpanVisible,
   showTranslatedElement,
 } from "./translatedLayout.js";
+import { ensureReplaceModeAiSpan } from "./replaceOriginalSpan.js";
 
 // State semantics, not engine identity: success green / failure red describe
 // the OUTCOME and are shared by both engines' state faces. Engine identity
@@ -212,9 +213,9 @@ export function ensureLiveAiTextTarget(btnAi) {
     const el = btnAi._el;
     live = el && el.querySelector ? el.querySelector(".dualtran-aitranslatedtext-replacemode") : null;
     if (!live && el && el.appendChild && typeof document !== "undefined") {
-      live = document.createElement("span");
-      live.classList.add("dualtran-aitranslatedtext-replacemode");
-      el.appendChild(live);
+      // Plan 179 (F2): place the healed span at the source text position so
+      // trailing icons keep their side (e.g. "Next<svg/>" stays label + icon).
+      live = ensureReplaceModeAiSpan(el, st.nodesToClear);
     }
   } catch (_) { live = null; }
   if (live) st.translatedTextNode = live;

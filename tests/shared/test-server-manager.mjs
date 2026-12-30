@@ -63,6 +63,7 @@ async function loadDefaultPages() {
     "scroll-shell.html",
     "translation-layout.html",
     "bilingual-linebreak.html",
+    "pagination-atomic-anchors.html",
   ];
 
   const pages = new Map();

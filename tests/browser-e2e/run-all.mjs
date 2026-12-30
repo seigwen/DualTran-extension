@@ -84,6 +84,7 @@ const SCENARIO_MODULE_PATHS = [
   "./empty-translation-defense.mjs",
   "./scroll-shell.mjs",
   "./translation-layout.mjs",
+  "./pagination-atomic-anchors.mjs",
   "./bilingual-linebreak.mjs",
   "./video-subtitle.mjs",
   "./image-translation.mjs",

@@ -16,7 +16,9 @@ import {
   SMART_LINE_MIN_TEXT_COUNT,
   SMART_LINE_MIN_WORD_COUNT,
   INLINE_DISPLAY_VALUES,
+  ATOMIC_INLINE_DISPLAY_VALUES,
   isBlockBoundaryDisplay,
+  isAtomicInlineDisplay,
   isFlexDisplay,
   isSmartLineInline,
   resolveLineBreakLayout,
@@ -72,6 +74,21 @@ describe("isBlockBoundaryDisplay (Immersive Translate paragraph boundary rule)",
     expect(isBlockBoundaryDisplay(null)).toBe(false);
     expect(isBlockBoundaryDisplay(undefined)).toBe(false);
     expect(isBlockBoundaryDisplay(42)).toBe(false);
+  });
+});
+
+describe("isAtomicInlineDisplay", () => {
+  it("accepts the atomic inline-level boxes only", () => {
+    for (const display of ["inline-block", "inline-flex", "inline-grid", "inline-table"]) {
+      expect(isAtomicInlineDisplay(display)).toBe(true);
+      expect(ATOMIC_INLINE_DISPLAY_VALUES).toContain(display);
+    }
+  });
+
+  it("rejects flowing inline, block-level and non-string values", () => {
+    for (const display of ["inline", "block", "flex", "grid", "contents", "none", "", null, undefined, 42]) {
+      expect(isAtomicInlineDisplay(display)).toBe(false);
+    }
   });
 });
 
