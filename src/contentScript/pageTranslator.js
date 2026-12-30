@@ -75,7 +75,13 @@ import { ENGINE_COLORS } from "../lib/engineColors.js";
 import { showToast } from "./toast.js";
 import { releaseAncestorHeightLimits } from "./heightLimit.js";
 import { relocateTranslatedElementForLayout } from "./translationLayout.js";
-import { isBlockBoundaryDisplay, resolveLineBreakLayout, DEFAULT_LINE_BREAK_MODE } from "../lib/lineBreakLayout.js";
+import {
+  isBlockBoundaryDisplay,
+  isAtomicInlineDisplay,
+  resolveLineBreakLayout,
+  DEFAULT_LINE_BREAK_MODE,
+} from "../lib/lineBreakLayout.js";
+import { ensureReplaceModeAiSpan } from "./replaceOriginalSpan.js";
 import {
   prepareTranslatedLayout,
   getOrCreateEngineSpans,
@@ -3637,6 +3643,59 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
       }
     }
 
+    /**
+     * Plan 179 (F1): a piece made ONLY of sibling atomic-inline anchors —
+     * each anchor's own text is one of the piece's text nodes, all anchors
+     * share one parent (GitHub pagination: Previous / 1..4 / Next) — is split
+     * into one piece per anchor. AI translates one string per piece, so a
+     * merged piece cleared every link's text and wrote the whole string into
+     * the last anchor. Every guard is strict: inline formatting inside a
+     * sentence, plain inline anchors, or anchors surrounded by text keep the
+     * legacy single piece (zero behavior change otherwise).
+     *
+     * @param {Object} piece - piece from the source scan
+     * @returns {Array<Object>|null} split pieces, or null to keep the original
+     */
+    function splitPieceByAtomicAnchors(piece) {
+      const nodes = piece?.nodes || [];
+      if (nodes.length < 2) return null;
+      const anchors = [];
+      for (const node of nodes) {
+        if (!node || node.nodeType !== 3) return null;
+        const parent = node.parentElement;
+        if (!parent || parent.nodeName.toLowerCase() !== "a") return null;
+        if (!isAtomicInlineDisplay(getDisplayValue(parent))) return null;
+        if ((parent.textContent || "").trim() !== (node.textContent || "").trim()) {
+          return null;
+        }
+        if (anchors.includes(parent)) return null;
+        anchors.push(parent);
+      }
+      const container = anchors[0].parentNode;
+      if (!container) return null;
+      for (const anchor of anchors) {
+        if (anchor.parentNode !== container) return null;
+      }
+      return nodes.map((node, index) => ({
+        ...piece,
+        parentElement: anchors[index],
+        topElement: anchors[index],
+        bottomElement: anchors[index],
+        nodes: [node],
+        nodesToBeInTranslatedNode: [node],
+      }));
+    }
+
+    if (twpConfig.get("whereToDisplayTranslatedText") === "replaceOriginal") {
+      const splitPieces = [];
+      for (const piece of tmpPiecesToTranslate) {
+        const parts = splitPieceByAtomicAnchors(piece);
+        if (parts) splitPieces.push(...parts);
+        else splitPieces.push(piece);
+      }
+      return splitPieces;
+    }
+
     return tmpPiecesToTranslate;
   }
 
@@ -3999,12 +4058,10 @@ Promise.all([twpConfig.onReady(), getTabHostName()]).then(function (_) {
           const anchor = nodes[nodes.length - 1]?.parentNode;
           if (!anchor || !anchor.isConnected || anchor.nodeType !== 1) continue;
           if (getBlockState(anchor)) continue;
-          let aiSpan = anchor.querySelector(":scope > .dualtran-aitranslatedtext-replacemode");
-          if (!aiSpan) {
-            aiSpan = document.createElement("span");
-            aiSpan.classList.add("dualtran-aitranslatedtext-replacemode");
-            anchor.appendChild(aiSpan);
-          }
+          // Plan 179 (F2): place the AI span at the source text position (not
+          // appendChild) so a trailing icon keeps its side: "Next<svg/>" must
+          // become "<span>…</span><svg/>", not "<svg/><span>…</span>".
+          const aiSpan = ensureReplaceModeAiSpan(anchor, nodes);
           candidates.push({
             anchor,
             sourceString,

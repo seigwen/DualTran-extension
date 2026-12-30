@@ -57,6 +57,29 @@ export function isBlockBoundaryDisplay(display) {
 }
 
 /**
+ * Atomic inline-level display values: the element is laid out as an
+ * indivisible inline box (a standalone item, e.g. a GitHub pagination link),
+ * not as flowing sentence text.
+ */
+export const ATOMIC_INLINE_DISPLAY_VALUES = Object.freeze([
+  "inline-block",
+  "inline-flex",
+  "inline-grid",
+  "inline-table",
+]);
+
+/**
+ * @param {*} display - computed display value
+ * @returns {boolean}
+ */
+export function isAtomicInlineDisplay(display) {
+  return (
+    typeof display === "string" &&
+    ATOMIC_INLINE_DISPLAY_VALUES.includes(display)
+  );
+}
+
+/**
  * @param {*} display - computed display value
  * @returns {boolean}
  */
