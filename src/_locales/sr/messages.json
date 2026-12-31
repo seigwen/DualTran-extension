@@ -679,9 +679,6 @@
     "message": "Унесите назив домаћина сајта",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Грешка при преузимању документа"
-  },
   "msgErrorLoadingModels": {
     "message": "Грешка при учитавању модела",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Копирано"
-  },
-  "msgFileLargerThan": {
-    "message": "Ова услуга не подржава датотеке веће од $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Хоткеис"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Отворите у Иандек преводу"
-  },
-  "msgOpenTranslated": {
-    "message": "Отвори преведени PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "ПДФ у ХТМЛ"
   },
   "msgPleaseWait": {
     "message": "Сачекајте..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Недавно"
   },
-  "msgSelectServiceConversion": {
-    "message": "Изаберите услугу за ову конверзију"
-  },
   "msgSelectTargetLanguage": {
     "message": "Преведите веб странице на овај циљни језик"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Стиле"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Да бисте превели овај документ $DOC_TYPE$ потребно је да га конвертујете у ХТМЛ",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Преведите изабрани текст"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft преводилац"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Прикажи оригинални текст"
@@ -1109,15 +1076,15 @@
     "description": "Button: restore default style for a style panel"
   },
   "videoSubtitleFontSerif": {
-    "message": "Serif",
+    "message": "Са серифама",
     "description": "Font family option: serif"
   },
   "videoSubtitleFontSansSerif": {
-    "message": "Sans-serif",
+    "message": "Без серифа",
     "description": "Font family option: sans-serif"
   },
   "videoSubtitleFontMonospace": {
-    "message": "Monospace",
+    "message": "Фиксна ширина",
     "description": "Font family option: monospace"
   },
   "videoSubtitlePreview": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Превођење докумената"
+  },
+  "documentPageSubtitle": {
+    "message": "Преводите PDF, ePub, HTML, TXT, JSON, DOCX, Markdown и титлове локално. Ваше датотеке никада не напуштају овај прегледач."
+  },
+  "documentModeSingle": {
+    "message": "Једна датотека"
+  },
+  "documentModeBatch": {
+    "message": "Групна обрада"
+  },
+  "documentDropTitle": {
+    "message": "Пустите документ овде или кликните да бисте изабрали датотеку"
+  },
+  "documentChooseFile": {
+    "message": "Изаберите датотеку"
+  },
+  "documentSupportedFormats": {
+    "message": "Подржава PDF, ePub, DOCX, Markdown, HTML, TXT, JSON и титлове у форматима SRT/VTT/ASS/LRC (макс. 50 МБ)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Датотеке се рашчлањују у вашем прегледачу; само издвојени текст се шаље услузи за превођење коју изаберете."
+  },
+  "documentHistoryTitle": {
+    "message": "Недавни преводи"
+  },
+  "documentHistoryOpen": {
+    "message": "Отвори"
+  },
+  "documentHistoryDelete": {
+    "message": "Обриши"
+  },
+  "documentHistoryClear": {
+    "message": "Обриши историјат"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Оригинална датотека више није у локалном кешу. Изаберите је поново."
+  },
+  "documentBatchDropTitle": {
+    "message": "Пустите више докумената овде или кликните да бисте изабрали датотеке"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Изаберите датотеке"
+  },
+  "documentBatchLimits": {
+    "message": "Највише 20 датотека, по 50 МБ свака, укупно 200 МБ"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Ред чекања"
+  },
+  "documentBatchColumnFile": {
+    "message": "Датотека"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Статус"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Напредак"
+  },
+  "documentBatchColumnActions": {
+    "message": "Радње"
+  },
+  "documentBatchStartAll": {
+    "message": "Преведи све"
+  },
+  "documentBatchCancelAll": {
+    "message": "Откажи све"
+  },
+  "documentBatchResumeAll": {
+    "message": "Настави све"
+  },
+  "documentBatchClear": {
+    "message": "Очисти листу"
+  },
+  "documentBatchExportZip": {
+    "message": "Извези све (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "У чекању"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Анализирање"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Превођење"
+  },
+  "documentBatchStatusDone": {
+    "message": "Готово"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Делимично неуспешно"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Неуспешно"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Отказано"
+  },
+  "documentBatchActionView": {
+    "message": "Преглед"
+  },
+  "documentBatchActionExport": {
+    "message": "Извези"
+  },
+  "documentBatchActionRetry": {
+    "message": "Покушај поново"
+  },
+  "documentBatchActionRemove": {
+    "message": "Уклони"
+  },
+  "documentBatchTooMany": {
+    "message": "У ред чекања можете ставити највише 20 датотека одједном."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Укупна величина реда чекања прелази 200 MB."
+  },
+  "documentBatchZipTitle": {
+    "message": "Извези ред чекања као ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Извези завршене датотеке у изабраном режиму превођења. Неуспешне ставке се прескачу."
+  },
+  "documentService": {
+    "message": "Сервис за превођење"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Преводилац (бесплатно)"
+  },
+  "documentServiceAi": {
+    "message": "AI (ваш добављач)"
+  },
+  "documentProviderMissing": {
+    "message": "Ниједан AI добављач није подешен. Подесите га у подешавањима."
+  },
+  "documentConfigureAi": {
+    "message": "Подеси AI провајдера"
+  },
+  "documentAiOnlyHint": {
+    "message": "Глосар, прилагођени упит и контекст важе само за AI услугу."
+  },
+  "documentDisplayMode": {
+    "message": "Приказ"
+  },
+  "documentDisplayBilingual": {
+    "message": "Двојезично"
+  },
+  "documentDisplayTranslation": {
+    "message": "Само превод"
+  },
+  "documentTxtBlankLines": {
+    "message": "Третирај 2+ прелома реда као раздвајач пасуса"
+  },
+  "documentJsonScope": {
+    "message": "Преведи"
+  },
+  "documentJsonScopeAll": {
+    "message": "Кључеви и вредности"
+  },
+  "documentJsonScopeKey": {
+    "message": "Само кључеви"
+  },
+  "documentJsonScopeValue": {
+    "message": "Само вредности"
+  },
+  "documentSubtitleOrder": {
+    "message": "Редослед"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Прво оригинал"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Прво превод"
+  },
+  "documentSubtitleTrack": {
+    "message": "Стаза"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Једнострука стаза"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Двострука стаза"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Задржи временске ознаке"
+  },
+  "documentSubtitleStart": {
+    "message": "Почетак"
+  },
+  "documentSubtitleEnd": {
+    "message": "Крај"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Аутоматски преузми преведени титл"
+  },
+  "documentPdfMode": {
+    "message": "PDF режим"
+  },
+  "documentPdfModeReflow": {
+    "message": "Читање са преливањем"
+  },
+  "documentPdfModeInplace": {
+    "message": "Двојезично на месту (бета)"
+  },
+  "documentPdfPageRange": {
+    "message": "Странице (нпр. 1,3-5 или 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Оставите празно за све странице."
+  },
+  "documentPdfStyle": {
+    "message": "Стил на месту"
+  },
+  "documentPdfStyleTone": {
+    "message": "Тон за читање"
+  },
+  "documentPdfToneOff": {
+    "message": "Искључено"
+  },
+  "documentPdfToneDark": {
+    "message": "Тамно"
+  },
+  "documentPdfToneGreen": {
+    "message": "Зелено"
+  },
+  "documentPdfToneSepia": {
+    "message": "Сепија"
+  },
+  "documentPdfToneAuto": {
+    "message": "Ауто"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Ограничење преливања"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Збијени размаци"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Увлачење првог реда"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Размак редова (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Померање текста (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Величина фонта (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Умањи"
+  },
+  "documentPdfZoomIn": {
+    "message": "Увећај"
+  },
+  "documentTabsPreview": {
+    "message": "Преглед"
+  },
+  "documentTabsSegments": {
+    "message": "Сегменти"
+  },
+  "documentTabsEpub": {
+    "message": "Читање поглавља"
+  },
+  "documentSegmentsPrev": {
+    "message": "Претходно"
+  },
+  "documentSegmentsNext": {
+    "message": "Следеће"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Превод"
+  },
+  "documentOriginal": {
+    "message": "Оригинал"
+  },
+  "documentTranslated": {
+    "message": "Превод"
+  },
+  "documentExport": {
+    "message": "Извоз"
+  },
+  "documentExportDialogTitle": {
+    "message": "Извоз"
+  },
+  "documentExportMode": {
+    "message": "Режим превођења"
+  },
+  "documentExportModeBilingual": {
+    "message": "Двојезично"
+  },
+  "documentExportModeTranslation": {
+    "message": "Само превод"
+  },
+  "documentExportKind": {
+    "message": "Формат"
+  },
+  "documentExportKindOriginal": {
+    "message": "Оригинални формат"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML приказ за читање"
+  },
+  "documentExportKindPrint": {
+    "message": "Штампа / Сачувај као PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "Сликовни PDF (странице на месту)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Обичан текст"
+  },
+  "documentExportConfirm": {
+    "message": "Извоз"
+  },
+  "documentExportCancel": {
+    "message": "Откажи"
+  },
+  "documentExportDone": {
+    "message": "Извоз је завршен"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Прозор за штампање је блокиран. Дозволите искачуће прозоре и покушајте поново."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Пронађен сачувани превод"
+  },
+  "documentCacheResume": {
+    "message": "Настави превођење"
+  },
+  "documentCacheRetranslate": {
+    "message": "Преведи поново"
+  },
+  "documentCacheClear": {
+    "message": "Очисти кеш"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Локални кеш је пун; превођење се наставља без чувања напретка."
+  },
+  "documentSameLanguage": {
+    "message": "Чини се да је овај документ већ на циљном језику."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Ипак преведи"
+  },
+  "documentPdfScanned": {
+    "message": "Овај PDF изгледа као скениран и нема слој текста."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Локални OCR (енглески/латиница, бесплатно)"
+  },
+  "documentPdfVision": {
+    "message": "AI визија (тренутни AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Локални OCR подржава само енглески језик и латинично писмо. За друге језике користите AI визију."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Локални OCR није доступан у овом прегледачу. Користите Chrome/Edge или AI визију."
+  },
+  "documentPdfEncrypted": {
+    "message": "Овај PDF је шифрован. Уклоните лозинку и покушајте поново."
+  },
+  "documentPdfCorrupt": {
+    "message": "Овај PDF се не може прочитати."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Неисправан опсег страница."
+  },
+  "documentErrorUnsupported": {
+    "message": "Неподржан формат датотеке."
+  },
+  "documentErrorTooLarge": {
+    "message": "Датотека је превелика (макс. 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Неисправна JSON датотека."
+  },
+  "documentErrorDocx": {
+    "message": "Неисправна DOCX датотека."
+  },
+  "documentErrorEpub": {
+    "message": "Неисправна ePub датотека."
+  },
+  "documentErrorProvider": {
+    "message": "Прво подесите AI провајдера."
+  },
+  "documentNoText": {
+    "message": "У овом документу нема текста за превођење."
+  },
+  "documentStatusReady": {
+    "message": "Спремно"
+  },
+  "documentStatusTranslating": {
+    "message": "Превођење у току…"
+  },
+  "documentStatusDone": {
+    "message": "Превођење је завршено"
+  },
+  "documentStatusPartial": {
+    "message": "Превођење је завршено са грешкама"
+  },
+  "documentStatusCancelled": {
+    "message": "Превођење је отказано"
+  },
+  "documentStatusError": {
+    "message": "Грешка"
+  },
+  "documentEpubChapters": {
+    "message": "Поглавља"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Преведи поглавље"
+  },
+  "documentEpubPrev": {
+    "message": "Претходно поглавље"
+  },
+  "documentEpubNext": {
+    "message": "Следеће поглавље"
+  },
+  "documentStart": {
+    "message": "Преводи"
+  },
+  "documentCancel": {
+    "message": "Откажи"
+  },
+  "documentRetryFailed": {
+    "message": "Поново преведи неуспеле пасусе"
+  },
+  "documentNewFile": {
+    "message": "Отвори нову датотеку"
+  },
+  "documentConfirmOk": {
+    "message": "У реду"
+  },
+  "documentConfirmCancel": {
+    "message": "Откажи"
+  },
+  "documentPromptSave": {
+    "message": "Сачувај"
+  },
+  "documentPromptSaved": {
+    "message": "Сачувано"
+  },
+  "documentOptionsTitle": {
+    "message": "Превођење докумената"
+  },
+  "documentOptionsDesc": {
+    "message": "Преводите PDF, ePub, DOCX, Markdown, HTML, TXT, JSON и датотеке титлова у локалном радном простору. Датотеке никада не напуштају ваш прегледач; шаље се само издвојени текст услузи за превођење коју изаберете."
+  },
+  "documentOptionsOpen": {
+    "message": "Отвори превођење докумената"
+  },
+  "documentOptionsSupported": {
+    "message": "Подржани формати: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (до 50 MB по датотеци)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Приватност: рашчлањивање и извоз се обављају локално у овом додатку. Само издвојени пасуси текста се шаљу Google-у или AI добављачу који сте подесили."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Подразумевано"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Локални кеш задатака"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Чувај напредак превођења документа локално (настави након затварања)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Чува до 5 задатака / 200 MB током 14 дана у овом прегледачу како би затворени документ могао да настави тамо где је стао. Ништа се не отпрема."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Очисти кеш докумената"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Кеш докумената је очишћен"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI речник и упит"
+  },
+  "documentGlossary": {
+    "message": "Речник"
+  },
+  "documentGlossaryDesc": {
+    "message": "Један унос по реду: извор = превод. Односи се само на AI превођење докумената (до 200 уноса)."
+  },
+  "documentCustomPrompt": {
+    "message": "Додатна упутства"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Додатна упутства која се додају сваком AI захтеву за превођење документа (до 1000 знакова)."
+  },
+  "documentContextToggle": {
+    "message": "Користи околне пасусе као контекст"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Локална историја"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Недавни називи докумената чувају се локално (до 20 уноса током 30 дана) да бисте могли поново да отворите кеширани задатак."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Обриши историју докумената"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Историја докумената обрисана"
+  },
+  "documentPopupTranslate": {
+    "message": "Преведи овај PDF помоћу DualTran-а"
+  },
+  "documentPopupHint": {
+    "message": "PDF се отвара у локалном радном простору за документе. Датотеке се никада не отпремају."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Није могуће прочитати овај PDF. Преузмите га и превуците га у преводиоца докумената."
+  },
+  "documentPopupOpenApp": {
+    "message": "Отвори преводиоца докумената"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Ова страница садржи уграђени PDF. Превести га помоћу DualTran-а?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Превођење докумената"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Затвори"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Није могуће прочитати PDF уграђен у страницу. Преузмите га и превуците га овде."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Преведи овај PDF помоћу DualTran-а"
+  },
+  "navDocumentTranslation": {
+    "message": "Превођење докумената"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Титлови"
+  },
+  "documentFormatFile": {
+    "message": "Документ"
+  },
+  "documentGlossaryStatus": {
+    "message": "Примењено термина из глосара: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "Преведено $TRANSLATED$ од $TOTAL$ пасуса $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ пасуса",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Завршено $DONE$/$TOTAL$ · успешно $SUCCESS$ · неуспешно $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Паковање $INDEX$ од $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "Извежено $EXPORTED$ датотека, прескочено $SKIPPED$",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Страница $PAGE$ од $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ задатака у кешу ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ уноса у историји",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Извоз није успео: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Извоз странице $PAGE$ од $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Препознавање странице $PAGE$ од $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR није успео: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Послати $PAGES$ страница у $PROVIDER$ / $MODEL$? Ово може бити наплаћено.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Читање и превођење странице $PAGE$ од $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI вид није успео: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Нешто је пошло наопако: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

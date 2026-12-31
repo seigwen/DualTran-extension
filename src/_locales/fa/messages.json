@@ -679,9 +679,6 @@
     "message": "نام میزبان سایت را وارد کنید",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "خطا در بارگیری سند"
-  },
   "msgErrorLoadingModels": {
     "message": "خطا در بارگذاری مدل‌ها",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "کپی شد"
-  },
-  "msgFileLargerThan": {
-    "message": "این سرویس از فایل های بزرگتر از $FILE_SIZE$ پشتیبانی نمی کند",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "کلیدهای میانبر"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "باز کردن در مترجم یاندکس"
-  },
-  "msgOpenTranslated": {
-    "message": "باز کردن PDF ترجمه‌شده"
-  },
-  "msgPDFtoHTML": {
-    "message": "تبدیل پی‌دی‌اف به اچ‌تی‌ام‌ال"
   },
   "msgPleaseWait": {
     "message": "منتظر باشید"
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "اخیراً"
   },
-  "msgSelectServiceConversion": {
-    "message": "سرویسی را برای انجام این تبدیل انتخاب کنید"
-  },
   "msgSelectTargetLanguage": {
     "message": "وب سایت ها را به این زبان مقصد ترجمه کنید"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "سبک"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "برای ترجمه این سند $DOC_TYPE$ لازم است آن را به اچ•تی•ام•ال تبدیل کنید",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "ترجمه‌ی متن انتخاب شده"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "نمایش متن اصلی"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "ترجمه‌ی سند"
+  },
+  "documentPageSubtitle": {
+    "message": "ترجمه‌ی محلی PDF، ePub، HTML، TXT، JSON، DOCX، Markdown و زیرنویس‌ها. فایل‌های شما هرگز از این مرورگر خارج نمی‌شوند."
+  },
+  "documentModeSingle": {
+    "message": "تک فایل"
+  },
+  "documentModeBatch": {
+    "message": "دسته‌ای"
+  },
+  "documentDropTitle": {
+    "message": "سند را اینجا رها کنید، یا برای انتخاب فایل کلیک کنید"
+  },
+  "documentChooseFile": {
+    "message": "انتخاب فایل"
+  },
+  "documentSupportedFormats": {
+    "message": "پشتیبانی از PDF، ePub، DOCX، Markdown، HTML، TXT، JSON و زیرنویس‌های SRT/VTT/ASS/LRC (حداکثر ۵۰ مگابایت)"
+  },
+  "documentLocalPrivacy": {
+    "message": "فایل‌ها در مرورگر شما تجزیه می‌شوند؛ فقط متن استخراج‌شده به سرویس ترجمه‌ی انتخابی شما ارسال می‌شود."
+  },
+  "documentHistoryTitle": {
+    "message": "ترجمه‌های اخیر"
+  },
+  "documentHistoryOpen": {
+    "message": "باز کردن"
+  },
+  "documentHistoryDelete": {
+    "message": "حذف"
+  },
+  "documentHistoryClear": {
+    "message": "پاک کردن تاریخچه"
+  },
+  "documentHistoryFileMissing": {
+    "message": "فایل اصلی دیگر در حافظه‌ی نهان محلی موجود نیست. لطفاً دوباره آن را انتخاب کنید."
+  },
+  "documentBatchDropTitle": {
+    "message": "چندین سند را اینجا رها کنید، یا برای انتخاب فایل‌ها کلیک کنید"
+  },
+  "documentBatchChooseFiles": {
+    "message": "انتخاب فایل‌ها"
+  },
+  "documentBatchLimits": {
+    "message": "حداکثر ۲۰ فایل، هر یک تا ۵۰ مگابایت، مجموعاً ۲۰۰ مگابایت"
+  },
+  "documentBatchQueueTitle": {
+    "message": "صف"
+  },
+  "documentBatchColumnFile": {
+    "message": "فایل"
+  },
+  "documentBatchColumnStatus": {
+    "message": "وضعیت"
+  },
+  "documentBatchColumnProgress": {
+    "message": "پیشرفت"
+  },
+  "documentBatchColumnActions": {
+    "message": "عملیات"
+  },
+  "documentBatchStartAll": {
+    "message": "ترجمه‌ی همه"
+  },
+  "documentBatchCancelAll": {
+    "message": "لغو همه"
+  },
+  "documentBatchResumeAll": {
+    "message": "از سرگیری همه"
+  },
+  "documentBatchClear": {
+    "message": "پاک کردن فهرست"
+  },
+  "documentBatchExportZip": {
+    "message": "برون‌بری همه (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "در انتظار"
+  },
+  "documentBatchStatusParsing": {
+    "message": "در حال تجزیه"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "در حال ترجمه"
+  },
+  "documentBatchStatusDone": {
+    "message": "انجام شد"
+  },
+  "documentBatchStatusPartial": {
+    "message": "بخشی ناموفق"
+  },
+  "documentBatchStatusFailed": {
+    "message": "ناموفق"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "لغو شد"
+  },
+  "documentBatchActionView": {
+    "message": "مشاهده"
+  },
+  "documentBatchActionExport": {
+    "message": "برون‌بری"
+  },
+  "documentBatchActionRetry": {
+    "message": "تلاش دوباره"
+  },
+  "documentBatchActionRemove": {
+    "message": "حذف"
+  },
+  "documentBatchTooMany": {
+    "message": "می‌توانید حداکثر ۲۰ فایل را همزمان در صف قرار دهید."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "حجم کل صف از ۲۰۰ مگابایت فراتر رفته است."
+  },
+  "documentBatchZipTitle": {
+    "message": "برون‌بری صف به‌صورت ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "فایل‌های تکمیل‌شده را در حالت ترجمه‌ی انتخاب‌شده برون‌بری می‌کند. موارد ناموفق نادیده گرفته می‌شوند."
+  },
+  "documentService": {
+    "message": "سرویس ترجمه"
+  },
+  "documentServiceGoogle": {
+    "message": "مترجم Google (رایگان)"
+  },
+  "documentServiceAi": {
+    "message": "AI (سرویس‌دهنده‌ی شما)"
+  },
+  "documentProviderMissing": {
+    "message": "هیچ سرویس‌دهنده‌ی AI پیکربندی نشده است. در تنظیمات یکی را پیکربندی کنید."
+  },
+  "documentConfigureAi": {
+    "message": "پیکربندی سرویس‌دهنده‌ی AI"
+  },
+  "documentAiOnlyHint": {
+    "message": "واژه‌نامه، پرامپت سفارشی و زمینه فقط برای سرویس AI اعمال می‌شوند."
+  },
+  "documentDisplayMode": {
+    "message": "نمایش"
+  },
+  "documentDisplayBilingual": {
+    "message": "دوزبانه"
+  },
+  "documentDisplayTranslation": {
+    "message": "فقط ترجمه"
+  },
+  "documentTxtBlankLines": {
+    "message": "در نظر گرفتن دو یا چند شکست خط به‌عنوان جداکننده‌ی پاراگراف"
+  },
+  "documentJsonScope": {
+    "message": "ترجمه"
+  },
+  "documentJsonScopeAll": {
+    "message": "کلیدها و مقادیر"
+  },
+  "documentJsonScopeKey": {
+    "message": "فقط کلیدها"
+  },
+  "documentJsonScopeValue": {
+    "message": "فقط مقادیر"
+  },
+  "documentSubtitleOrder": {
+    "message": "ترتیب"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "ابتدا متن اصلی"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "ابتدا ترجمه"
+  },
+  "documentSubtitleTrack": {
+    "message": "تراک"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "تک تراک"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "دو تراک"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "حفظ مهرهای زمانی"
+  },
+  "documentSubtitleStart": {
+    "message": "شروع"
+  },
+  "documentSubtitleEnd": {
+    "message": "پایان"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "دانلود خودکار زیرنویس ترجمه‌شده"
+  },
+  "documentPdfMode": {
+    "message": "حالت PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "خواندن بازآرایی‌شده"
+  },
+  "documentPdfModeInplace": {
+    "message": "دوزبانه درجا (بتا)"
+  },
+  "documentPdfPageRange": {
+    "message": "صفحات (مثلاً 1,3-5 یا 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "برای همه‌ی صفحه‌ها خالی بگذارید."
+  },
+  "documentPdfStyle": {
+    "message": "سبک درجا"
+  },
+  "documentPdfStyleTone": {
+    "message": "لحن خواندن"
+  },
+  "documentPdfToneOff": {
+    "message": "خاموش"
+  },
+  "documentPdfToneDark": {
+    "message": "تیره"
+  },
+  "documentPdfToneGreen": {
+    "message": "سبز"
+  },
+  "documentPdfToneSepia": {
+    "message": "سپیا"
+  },
+  "documentPdfToneAuto": {
+    "message": "خودکار"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "محدودیت سرریز"
+  },
+  "documentPdfStyleCompact": {
+    "message": "فاصله‌گذاری فشرده"
+  },
+  "documentPdfStyleIndent": {
+    "message": "تورفتگی سطر اول"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "فاصله‌ی خطوط (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "جابه‌جایی متن (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "اندازه‌ی فونت (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "کوچک‌نمایی"
+  },
+  "documentPdfZoomIn": {
+    "message": "بزرگ‌نمایی"
+  },
+  "documentTabsPreview": {
+    "message": "پیش‌نمایش"
+  },
+  "documentTabsSegments": {
+    "message": "بخش‌ها"
+  },
+  "documentTabsEpub": {
+    "message": "خواندن فصل‌ها"
+  },
+  "documentSegmentsPrev": {
+    "message": "قبلی"
+  },
+  "documentSegmentsNext": {
+    "message": "بعدی"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "ترجمه"
+  },
+  "documentOriginal": {
+    "message": "اصلی"
+  },
+  "documentTranslated": {
+    "message": "ترجمه"
+  },
+  "documentExport": {
+    "message": "برون‌بری"
+  },
+  "documentExportDialogTitle": {
+    "message": "برون‌بری"
+  },
+  "documentExportMode": {
+    "message": "حالت ترجمه"
+  },
+  "documentExportModeBilingual": {
+    "message": "دوزبانه"
+  },
+  "documentExportModeTranslation": {
+    "message": "فقط ترجمه"
+  },
+  "documentExportKind": {
+    "message": "قالب"
+  },
+  "documentExportKindOriginal": {
+    "message": "قالب اصلی"
+  },
+  "documentExportKindHtml": {
+    "message": "نمای مطالعه‌ی HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "چاپ / ذخیره به‌صورت PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF تصویری (صفحات در جای خود)"
+  },
+  "documentExportKindPlainText": {
+    "message": "متن ساده"
+  },
+  "documentExportConfirm": {
+    "message": "برون‌بری"
+  },
+  "documentExportCancel": {
+    "message": "لغو"
+  },
+  "documentExportDone": {
+    "message": "برون‌بری کامل شد"
+  },
+  "documentExportPrintBlocked": {
+    "message": "پنجره‌ی چاپ مسدود شد. پاپ‌آپ‌ها را مجاز کنید و دوباره تلاش کنید."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "ترجمه‌ی ذخیره‌شده پیدا شد"
+  },
+  "documentCacheResume": {
+    "message": "ادامه‌ی ترجمه"
+  },
+  "documentCacheRetranslate": {
+    "message": "ترجمه‌ی مجدد"
+  },
+  "documentCacheClear": {
+    "message": "پاک کردن حافظه‌ی نهان"
+  },
+  "documentCacheSaveFailed": {
+    "message": "حافظه‌ی نهان محلی پر است؛ ترجمه بدون ذخیره‌ی پیشرفت ادامه می‌یابد."
+  },
+  "documentSameLanguage": {
+    "message": "به نظر می‌رسد این سند هم‌اکنون به زبان مقصد است."
+  },
+  "documentSameLanguageProceed": {
+    "message": "باز هم ترجمه کن"
+  },
+  "documentPdfScanned": {
+    "message": "به نظر می‌رسد این PDF اسکن‌شده است و لایه‌ی متنی ندارد."
+  },
+  "documentPdfOcrLocal": {
+    "message": "OCR محلی (انگلیسی/لاتین، رایگان)"
+  },
+  "documentPdfVision": {
+    "message": "بینایی AI (AI فعلی)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "OCR محلی فقط از خط انگلیسی و لاتین پشتیبانی می‌کند. برای زبان‌های دیگر از بینایی AI استفاده کنید."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "OCR محلی در این مرورگر در دسترس نیست. از Chrome/Edge یا بینایی AI استفاده کنید."
+  },
+  "documentPdfEncrypted": {
+    "message": "این PDF رمزگذاری شده است. لطفاً گذرواژه را حذف کنید و دوباره تلاش کنید."
+  },
+  "documentPdfCorrupt": {
+    "message": "این PDF قابل خواندن نبود."
+  },
+  "documentPdfInvalidRange": {
+    "message": "بازه‌ی صفحه نامعتبر است."
+  },
+  "documentErrorUnsupported": {
+    "message": "قالب فایل پشتیبانی نمی‌شود."
+  },
+  "documentErrorTooLarge": {
+    "message": "فایل بیش از حد بزرگ است (حداکثر ۵۰ مگابایت)."
+  },
+  "documentErrorJson": {
+    "message": "فایل JSON نامعتبر است."
+  },
+  "documentErrorDocx": {
+    "message": "فایل DOCX نامعتبر است."
+  },
+  "documentErrorEpub": {
+    "message": "فایل ePub نامعتبر است."
+  },
+  "documentErrorProvider": {
+    "message": "لطفاً ابتدا ارائه‌دهنده‌ی AI را پیکربندی کنید."
+  },
+  "documentNoText": {
+    "message": "هیچ متنی برای ترجمه در این سند یافت نشد."
+  },
+  "documentStatusReady": {
+    "message": "آماده"
+  },
+  "documentStatusTranslating": {
+    "message": "در حال ترجمه…"
+  },
+  "documentStatusDone": {
+    "message": "ترجمه کامل شد"
+  },
+  "documentStatusPartial": {
+    "message": "ترجمه با خطا به پایان رسید"
+  },
+  "documentStatusCancelled": {
+    "message": "ترجمه لغو شد"
+  },
+  "documentStatusError": {
+    "message": "خطا"
+  },
+  "documentEpubChapters": {
+    "message": "فصل‌ها"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "ترجمه فصل"
+  },
+  "documentEpubPrev": {
+    "message": "فصل قبلی"
+  },
+  "documentEpubNext": {
+    "message": "فصل بعدی"
+  },
+  "documentStart": {
+    "message": "ترجمه"
+  },
+  "documentCancel": {
+    "message": "لغو"
+  },
+  "documentRetryFailed": {
+    "message": "تلاش دوباره برای پاراگراف‌های ناموفق"
+  },
+  "documentNewFile": {
+    "message": "باز کردن فایل جدید"
+  },
+  "documentConfirmOk": {
+    "message": "تأیید"
+  },
+  "documentConfirmCancel": {
+    "message": "لغو"
+  },
+  "documentPromptSave": {
+    "message": "ذخیره"
+  },
+  "documentPromptSaved": {
+    "message": "ذخیره شد"
+  },
+  "documentOptionsTitle": {
+    "message": "ترجمه‌ی سند"
+  },
+  "documentOptionsDesc": {
+    "message": "ترجمه‌ی فایل‌های PDF، ePub، DOCX، Markdown، HTML، TXT، JSON و زیرنویس در یک فضای کاری محلی. فایل‌ها هیچ‌گاه از مرورگر شما خارج نمی‌شوند؛ فقط متن استخراج‌شده به سرویس ترجمه‌ای که انتخاب می‌کنید ارسال می‌شود."
+  },
+  "documentOptionsOpen": {
+    "message": "باز کردن ترجمه‌ی سند"
+  },
+  "documentOptionsSupported": {
+    "message": "قالب‌های پشتیبانی‌شده: PDF، ePub، DOCX، Markdown، HTML، TXT، JSON، SRT، VTT، ASS، LRC (حداکثر ۵۰ مگابایت برای هر فایل)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "حریم خصوصی: تجزیه و خروجی‌گرفتن به‌صورت محلی در همین افزونه انجام می‌شود. فقط پاراگراف‌های متنی استخراج‌شده به Google یا سرویس‌دهنده‌ی AI که پیکربندی کرده‌اید ارسال می‌شود."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "پیش‌فرض‌ها"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "حافظه‌ی نهان وظایف محلی"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "ذخیره‌ی پیشرفت ترجمه‌ی سند به‌صورت محلی (ادامه پس از بستن)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "تا ۵ وظیفه / ۲۰۰ مگابایت را به مدت ۱۴ روز در همین مرورگر نگه می‌دارد تا سند بسته‌شده بتواند از همان‌جایی که متوقف شده ادامه یابد. هیچ‌چیز آپلود نمی‌شود."
+  },
+  "documentOptionsCacheClear": {
+    "message": "پاک کردن حافظه‌ی نهان سند"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "حافظه‌ی نهان سند پاک شد"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "واژه‌نامه و پرامپتِ AI"
+  },
+  "documentGlossary": {
+    "message": "واژه‌نامه"
+  },
+  "documentGlossaryDesc": {
+    "message": "در هر خط یک مدخل: واژه‌ی اصلی = ترجمه. فقط روی ترجمه‌ی سند با AI اعمال می‌شود (حداکثر ۲۰۰ مدخل)."
+  },
+  "documentCustomPrompt": {
+    "message": "دستورالعمل‌های تکمیلی"
+  },
+  "documentCustomPromptDesc": {
+    "message": "دستورالعمل‌های اضافی که به هر درخواست ترجمه‌ی سند با AI افزوده می‌شوند (حداکثر ۱۰۰۰ کاراکتر)."
+  },
+  "documentContextToggle": {
+    "message": "استفاده از پاراگراف‌های اطراف به‌عنوان زمینه"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "تاریخچه‌ی محلی"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "نام سندهای اخیر به‌صورت محلی نگه‌داری می‌شود (حداکثر ۲۰ مدخل به مدت ۳۰ روز) تا بتوانید وظیفه‌ی موجود در حافظه‌ی نهان را دوباره باز کنید."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "پاک کردن تاریخچه‌ی سندها"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "تاریخچه‌ی اسناد پاک شد"
+  },
+  "documentPopupTranslate": {
+    "message": "ترجمه‌ی این PDF با DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF در میز کار محلی اسناد باز می‌شود. فایل‌ها هرگز بارگذاری نمی‌شوند."
+  },
+  "documentPopupFetchFailed": {
+    "message": "خواندن این PDF ممکن نشد. آن را دانلود کنید و در مترجم اسناد رها کنید."
+  },
+  "documentPopupOpenApp": {
+    "message": "باز کردن مترجم اسناد"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "این صفحه حاوی یک PDF تعبیه‌شده است. آن را با DualTran ترجمه کنیم؟"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "ترجمه‌ی اسناد"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "بستن"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "خواندن PDF تعبیه‌شده در صفحه ممکن نشد. آن را دانلود کنید و در اینجا رها کنید."
+  },
+  "documentPdfMenuTitle": {
+    "message": "ترجمه‌ی این PDF با DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "ترجمه‌ی اسناد"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "زیرنویس‌ها"
+  },
+  "documentFormatFile": {
+    "message": "سند"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ مدخل واژه‌نامه اعمال شد",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TRANSLATED$ از $TOTAL$ پاراگراف ترجمه شد $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ پاراگراف",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "تکمیل‌شده $DONE$/$TOTAL$ · موفق $SUCCESS$ · ناموفق $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "بسته‌بندی $INDEX$ از $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ فایل صادر شد، $SKIPPED$ فایل رد شد",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "صفحه‌ی $PAGE$ از $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ کار در حافظه‌ی نهان ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ مدخل تاریخچه",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "خروجی گرفتن ناموفق بود: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "در حال خروجی گرفتن صفحه‌ی $PAGE$ از $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "در حال تشخیص متن صفحه‌ی $PAGE$ از $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "تشخیص نویسه ناموفق بود: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "ارسال $PAGES$ صفحه به $PROVIDER$ / $MODEL$؟ این کار ممکن است هزینه داشته باشد.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "در حال خواندن و ترجمه‌ی صفحه‌ی $PAGE$ از $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "بینایی AI ناموفق بود: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "مشکلی پیش آمد: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

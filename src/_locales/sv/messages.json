@@ -679,9 +679,6 @@
     "message": "Ange webbplatsens värdnamn",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Fel vid hämtning av dokumentet"
-  },
   "msgErrorLoadingModels": {
     "message": "Fel vid inläsning av modeller",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Kopierat"
-  },
-  "msgFileLargerThan": {
-    "message": "Denna tjänst stöder inte filer större än $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Snabbtangenter"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Öppna i Yandex Translate"
-  },
-  "msgOpenTranslated": {
-    "message": "Öppna översatt PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF till HTML"
   },
   "msgPleaseWait": {
     "message": "Var god vänta..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Senaste"
   },
-  "msgSelectServiceConversion": {
-    "message": "Välj en tjänst att göra denna konvertering med"
-  },
   "msgSelectTargetLanguage": {
     "message": "Översätt webbplatser till detta målspråk"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Stil"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "För att översätta detta dokument $DOC_TYPE$ måste det konverteras till HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Översätt markerad text"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Visa originaltext"
@@ -1109,15 +1076,15 @@
     "description": "Button: restore default style for a style panel"
   },
   "videoSubtitleFontSerif": {
-    "message": "Serif",
+    "message": "Seriff",
     "description": "Font family option: serif"
   },
   "videoSubtitleFontSansSerif": {
-    "message": "Sans-serif",
+    "message": "Sans-seriff",
     "description": "Font family option: sans-serif"
   },
   "videoSubtitleFontMonospace": {
-    "message": "Monospace",
+    "message": "Fast bredd",
     "description": "Font family option: monospace"
   },
   "videoSubtitlePreview": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Dokumentöversättning"
+  },
+  "documentPageSubtitle": {
+    "message": "Översätt PDF, ePub, HTML, TXT, JSON, DOCX, Markdown och undertexter lokalt. Dina filer lämnar aldrig den här webbläsaren."
+  },
+  "documentModeSingle": {
+    "message": "Enskild fil"
+  },
+  "documentModeBatch": {
+    "message": "Satsvis"
+  },
+  "documentDropTitle": {
+    "message": "Dra ett dokument hit, eller klicka för att välja en fil"
+  },
+  "documentChooseFile": {
+    "message": "Välj fil"
+  },
+  "documentSupportedFormats": {
+    "message": "Stöder PDF, ePub, DOCX, Markdown, HTML, TXT, JSON och SRT/VTT/ASS/LRC-undertexter (max 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Filer analyseras i din webbläsare; endast extraherad text skickas till den översättningstjänst du väljer."
+  },
+  "documentHistoryTitle": {
+    "message": "Senaste översättningar"
+  },
+  "documentHistoryOpen": {
+    "message": "Öppna"
+  },
+  "documentHistoryDelete": {
+    "message": "Ta bort"
+  },
+  "documentHistoryClear": {
+    "message": "Rensa historik"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Originalfilen finns inte längre i den lokala cachen. Välj den igen."
+  },
+  "documentBatchDropTitle": {
+    "message": "Släpp flera dokument här eller klicka för att välja filer"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Välj filer"
+  },
+  "documentBatchLimits": {
+    "message": "Upp till 20 filer, 50 MB vardera, 200 MB totalt"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Kö"
+  },
+  "documentBatchColumnFile": {
+    "message": "Fil"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Status"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Förlopp"
+  },
+  "documentBatchColumnActions": {
+    "message": "Åtgärder"
+  },
+  "documentBatchStartAll": {
+    "message": "Översätt alla"
+  },
+  "documentBatchCancelAll": {
+    "message": "Avbryt alla"
+  },
+  "documentBatchResumeAll": {
+    "message": "Återuppta alla"
+  },
+  "documentBatchClear": {
+    "message": "Rensa lista"
+  },
+  "documentBatchExportZip": {
+    "message": "Exportera alla (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Väntar"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Analyserar"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Översätter"
+  },
+  "documentBatchStatusDone": {
+    "message": "Klar"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Delvis misslyckad"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Misslyckades"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Avbröts"
+  },
+  "documentBatchActionView": {
+    "message": "Visa"
+  },
+  "documentBatchActionExport": {
+    "message": "Exportera"
+  },
+  "documentBatchActionRetry": {
+    "message": "Försök igen"
+  },
+  "documentBatchActionRemove": {
+    "message": "Ta bort"
+  },
+  "documentBatchTooMany": {
+    "message": "Du kan köa upp till 20 filer åt gången."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Kön överstiger totalt 200 MB."
+  },
+  "documentBatchZipTitle": {
+    "message": "Exportera kön som ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Exporterar färdiga filer i det valda översättningsläget. Misslyckade objekt hoppas över."
+  },
+  "documentService": {
+    "message": "Översättningstjänst"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (gratis)"
+  },
+  "documentServiceAi": {
+    "message": "AI (din leverantör)"
+  },
+  "documentProviderMissing": {
+    "message": "Ingen AI-leverantör är konfigurerad. Konfigurera en i inställningarna."
+  },
+  "documentConfigureAi": {
+    "message": "Konfigurera AI-leverantör"
+  },
+  "documentAiOnlyHint": {
+    "message": "Ordlista, anpassad prompt och kontext gäller endast för AI-tjänsten."
+  },
+  "documentDisplayMode": {
+    "message": "Visning"
+  },
+  "documentDisplayBilingual": {
+    "message": "Tvåspråkig"
+  },
+  "documentDisplayTranslation": {
+    "message": "Endast översättning"
+  },
+  "documentTxtBlankLines": {
+    "message": "Behandla 2+ radbrytningar som styckesavgränsare"
+  },
+  "documentJsonScope": {
+    "message": "Översätt"
+  },
+  "documentJsonScopeAll": {
+    "message": "Nycklar och värden"
+  },
+  "documentJsonScopeKey": {
+    "message": "Endast nycklar"
+  },
+  "documentJsonScopeValue": {
+    "message": "Endast värden"
+  },
+  "documentSubtitleOrder": {
+    "message": "Ordning"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Originalet först"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Översättningen först"
+  },
+  "documentSubtitleTrack": {
+    "message": "Spår"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Enkelt spår"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Dubbelt spår"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Behåll tidsstämplar"
+  },
+  "documentSubtitleStart": {
+    "message": "Början"
+  },
+  "documentSubtitleEnd": {
+    "message": "Slut"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Ladda ner översatt undertext automatiskt"
+  },
+  "documentPdfMode": {
+    "message": "PDF-läge"
+  },
+  "documentPdfModeReflow": {
+    "message": "Läsning med omflöde"
+  },
+  "documentPdfModeInplace": {
+    "message": "Tvåspråkigt på plats (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Sidor (t.ex. 1,3-5 eller 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Lämna tomt för alla sidor."
+  },
+  "documentPdfStyle": {
+    "message": "Stil på plats"
+  },
+  "documentPdfStyleTone": {
+    "message": "Färgton"
+  },
+  "documentPdfToneOff": {
+    "message": "Av"
+  },
+  "documentPdfToneDark": {
+    "message": "Mörk"
+  },
+  "documentPdfToneGreen": {
+    "message": "Grön"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sepia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Auto"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Överflödesbegränsning"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Kompakt avstånd"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Indrag av första raden"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Radavstånd (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Förskjut text (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Textstorlek (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Zooma ut"
+  },
+  "documentPdfZoomIn": {
+    "message": "Zooma in"
+  },
+  "documentTabsPreview": {
+    "message": "Förhandsvisning"
+  },
+  "documentTabsSegments": {
+    "message": "Segment"
+  },
+  "documentTabsEpub": {
+    "message": "Läs kapitel"
+  },
+  "documentSegmentsPrev": {
+    "message": "Föregående"
+  },
+  "documentSegmentsNext": {
+    "message": "Nästa"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Översättning"
+  },
+  "documentOriginal": {
+    "message": "Original"
+  },
+  "documentTranslated": {
+    "message": "Översättning"
+  },
+  "documentExport": {
+    "message": "Exportera"
+  },
+  "documentExportDialogTitle": {
+    "message": "Exportera"
+  },
+  "documentExportMode": {
+    "message": "Översättningsläge"
+  },
+  "documentExportModeBilingual": {
+    "message": "Tvåspråkig"
+  },
+  "documentExportModeTranslation": {
+    "message": "Endast översättning"
+  },
+  "documentExportKind": {
+    "message": "Format"
+  },
+  "documentExportKindOriginal": {
+    "message": "Ursprungligt format"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML-läsvy"
+  },
+  "documentExportKindPrint": {
+    "message": "Skriv ut / Spara som PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "Bild-PDF (sidor på plats)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Oformaterad text"
+  },
+  "documentExportConfirm": {
+    "message": "Exportera"
+  },
+  "documentExportCancel": {
+    "message": "Avbryt"
+  },
+  "documentExportDone": {
+    "message": "Exporten är klar"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Utskriftsfönstret blockerades. Tillåt popup-fönster och försök igen."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Sparad översättning hittades"
+  },
+  "documentCacheResume": {
+    "message": "Återuppta översättning"
+  },
+  "documentCacheRetranslate": {
+    "message": "Översätt igen"
+  },
+  "documentCacheClear": {
+    "message": "Rensa cache"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Den lokala cachen är full; översättningen fortsätter utan att spara förloppet."
+  },
+  "documentSameLanguage": {
+    "message": "Dokumentet verkar redan vara på målspråket."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Översätt ändå"
+  },
+  "documentPdfScanned": {
+    "message": "Den här PDF:en ser ut att vara inskannad och saknar textlager."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Lokal OCR (engelska/latinska, gratis)"
+  },
+  "documentPdfVision": {
+    "message": "AI-vision (aktuell AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Lokal OCR stöder endast engelsk och latinsk skrift. Använd AI-vision för andra språk."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Lokal OCR är inte tillgänglig i den här webbläsaren. Använd Chrome/Edge eller AI-vision."
+  },
+  "documentPdfEncrypted": {
+    "message": "Den här PDF:en är krypterad. Ta bort lösenordet och försök igen."
+  },
+  "documentPdfCorrupt": {
+    "message": "Den här PDF:en kunde inte läsas."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Ogiltigt sidintervall."
+  },
+  "documentErrorUnsupported": {
+    "message": "Filformatet stöds inte."
+  },
+  "documentErrorTooLarge": {
+    "message": "Filen är för stor (max 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Ogiltig JSON-fil."
+  },
+  "documentErrorDocx": {
+    "message": "Ogiltig DOCX-fil."
+  },
+  "documentErrorEpub": {
+    "message": "Ogiltig ePub-fil."
+  },
+  "documentErrorProvider": {
+    "message": "Konfigurera en AI-leverantör först."
+  },
+  "documentNoText": {
+    "message": "Ingen översättningsbar text hittades i det här dokumentet."
+  },
+  "documentStatusReady": {
+    "message": "Klar"
+  },
+  "documentStatusTranslating": {
+    "message": "Översätter…"
+  },
+  "documentStatusDone": {
+    "message": "Översättning slutförd"
+  },
+  "documentStatusPartial": {
+    "message": "Översättning slutförd med fel"
+  },
+  "documentStatusCancelled": {
+    "message": "Översättning avbruten"
+  },
+  "documentStatusError": {
+    "message": "Fel"
+  },
+  "documentEpubChapters": {
+    "message": "Kapitel"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Översätt kapitel"
+  },
+  "documentEpubPrev": {
+    "message": "Föregående kapitel"
+  },
+  "documentEpubNext": {
+    "message": "Nästa kapitel"
+  },
+  "documentStart": {
+    "message": "Översätt"
+  },
+  "documentCancel": {
+    "message": "Avbryt"
+  },
+  "documentRetryFailed": {
+    "message": "Försök igen med misslyckade stycken"
+  },
+  "documentNewFile": {
+    "message": "Öppna ny fil"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "Avbryt"
+  },
+  "documentPromptSave": {
+    "message": "Spara"
+  },
+  "documentPromptSaved": {
+    "message": "Sparat"
+  },
+  "documentOptionsTitle": {
+    "message": "Dokumentöversättning"
+  },
+  "documentOptionsDesc": {
+    "message": "Översätt PDF-, ePub-, DOCX-, Markdown-, HTML-, TXT-, JSON- och undertextfiler i en lokal arbetsyta. Filerna lämnar aldrig din webbläsare; endast extraherad text skickas till den översättningstjänst du väljer."
+  },
+  "documentOptionsOpen": {
+    "message": "Öppna dokumentöversättning"
+  },
+  "documentOptionsSupported": {
+    "message": "Format som stöds: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (upp till 50 MB per fil)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Sekretess: analys och export sker lokalt i det här tillägget. Endast de extraherade textstyckena skickas till Google eller till den AI-leverantör du har konfigurerat."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Standard"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Lokal uppgiftscache"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Spara förloppet för dokumentöversättningen lokalt (återuppta efter stängning)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Håller upp till 5 jobb / 200 MB i 14 dagar i den här webbläsaren så att ett stängt dokument kan återupptas där det slutade. Ingenting laddas upp."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Rensa dokumentcache"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Dokumentcachen har rensats"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI-ordlista och prompt"
+  },
+  "documentGlossary": {
+    "message": "Ordlista"
+  },
+  "documentGlossaryDesc": {
+    "message": "En post per rad: källa = översättning. Tillämpas endast vid AI-dokumentöversättning (upp till 200 poster)."
+  },
+  "documentCustomPrompt": {
+    "message": "Ytterligare instruktioner"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Extra instruktioner som läggs till i varje AI-begäran om dokumentöversättning (upp till 1000 tecken)."
+  },
+  "documentContextToggle": {
+    "message": "Använd omgivande stycken som kontext"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Lokal historik"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Senaste dokumentnamnen sparas lokalt (upp till 20 poster i 30 dagar) så att du kan öppna en cachad uppgift igen."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Rensa dokumenthistorik"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Dokumenthistoriken har rensats"
+  },
+  "documentPopupTranslate": {
+    "message": "Översätt den här PDF-filen med DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF-filen öppnas i den lokala dokumentarbetsytan. Filer laddas aldrig upp."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Det gick inte att läsa den här PDF-filen. Ladda ner den och släpp den i dokumentöversättaren."
+  },
+  "documentPopupOpenApp": {
+    "message": "Öppna dokumentöversättaren"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Den här sidan innehåller en inbäddad PDF. Vill du översätta den med DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Dokumentöversättning"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Stäng"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Kunde inte läsa PDF-filen som är inbäddad i sidan. Ladda ner den och dra den hit."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Översätt denna PDF med DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Dokumentöversättning"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Undertexter"
+  },
+  "documentFormatFile": {
+    "message": "Dokument"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ ordlistetermer tillämpade",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TRANSLATED$ av $TOTAL$ stycken översatta $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ stycken",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Färdiga $DONE$/$TOTAL$ · lyckade $SUCCESS$ · misslyckade $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Packar $INDEX$ av $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ filer exporterade, $SKIPPED$ hoppades över",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Sida $PAGE$ av $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ cachade uppgifter ($SIZE$ kB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ historikposter",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Exporten misslyckades: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Exporterar sida $PAGE$ av $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Känner igen text på sida $PAGE$ av $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR misslyckades: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Skicka $PAGES$ sida/sidor till $PROVIDER$ / $MODEL$? Detta kan kosta pengar.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Läser och översätter sida $PAGE$ av $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI-vision misslyckades: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Något gick fel: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

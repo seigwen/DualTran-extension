@@ -24,6 +24,7 @@ module.exports = defineConfig({
       ["tests/videoSubtitle/**", "jsdom"],
       ["tests/imageTranslation/**", "jsdom"],
       ["tests/options/**", "jsdom"],
+      ["tests/document/**", "jsdom"],
       // Shared test helpers that read the DOM (visible-block-truth oracle, #72).
       ["tests/shared/**", "jsdom"],
     ],

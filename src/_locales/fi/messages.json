@@ -679,9 +679,6 @@
     "message": "Anna sivuston isäntänimi",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Virhe asiakirjan lataamisessa"
-  },
   "msgErrorLoadingModels": {
     "message": "Mallien lataus epäonnistui",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Kopioitu"
-  },
-  "msgFileLargerThan": {
-    "message": "Tämä palvelu ei tue tiedostoja, jotka ovat suurempia kuin $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Pikanäppäimet"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Avaa Yandex translatessa"
-  },
-  "msgOpenTranslated": {
-    "message": "Avaa käännetty PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF HTML-muotoon"
   },
   "msgPleaseWait": {
     "message": "Odota..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Viimeaikaiset"
   },
-  "msgSelectServiceConversion": {
-    "message": "Valitse palvelu tämän muuntamisen suorittamiseksi"
-  },
   "msgSelectTargetLanguage": {
     "message": "Käännä verkkosivustoja tälle kohdekielelle"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Tyyli"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Tämän asiakirjan $DOC_TYPE$ kääntämiseksi se on muutettava HTML-muotoon",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Käännä valittu teksti"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Näytä alkuperäinen teksti"
@@ -1117,7 +1084,7 @@
     "description": "Font family option: sans-serif"
   },
   "videoSubtitleFontMonospace": {
-    "message": "Monospace",
+    "message": "Tasalevyinen",
     "description": "Font family option: monospace"
   },
   "videoSubtitlePreview": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Asiakirjojen kääntäminen"
+  },
+  "documentPageSubtitle": {
+    "message": "Käännä PDF-, ePub-, HTML-, TXT-, JSON-, DOCX-, Markdown- ja tekstitystiedostot paikallisesti. Tiedostosi eivät koskaan poistu tästä selaimesta."
+  },
+  "documentModeSingle": {
+    "message": "Yksi tiedosto"
+  },
+  "documentModeBatch": {
+    "message": "Eräkäsittely"
+  },
+  "documentDropTitle": {
+    "message": "Pudota asiakirja tähän tai valitse tiedosto napsauttamalla"
+  },
+  "documentChooseFile": {
+    "message": "Valitse tiedosto"
+  },
+  "documentSupportedFormats": {
+    "message": "Tuetut muodot: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON ja SRT/VTT/ASS/LRC-tekstitykset (enintään 50 Mt)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Tiedostot jäsennetään selaimessasi; vain poimittu teksti lähetetään valitsemaasi käännöspalveluun."
+  },
+  "documentHistoryTitle": {
+    "message": "Viimeaikaiset käännökset"
+  },
+  "documentHistoryOpen": {
+    "message": "Avaa"
+  },
+  "documentHistoryDelete": {
+    "message": "Poista"
+  },
+  "documentHistoryClear": {
+    "message": "Tyhjennä historia"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Alkuperäistä tiedostoa ei ole enää paikallisessa välimuistissa. Valitse se uudelleen."
+  },
+  "documentBatchDropTitle": {
+    "message": "Pudota useita asiakirjoja tähän tai valitse tiedostot napsauttamalla"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Valitse tiedostot"
+  },
+  "documentBatchLimits": {
+    "message": "Enintään 20 tiedostoa, kukin 50 Mt, yhteensä 200 Mt"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Jono"
+  },
+  "documentBatchColumnFile": {
+    "message": "Tiedosto"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Tila"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Edistyminen"
+  },
+  "documentBatchColumnActions": {
+    "message": "Toiminnot"
+  },
+  "documentBatchStartAll": {
+    "message": "Käännä kaikki"
+  },
+  "documentBatchCancelAll": {
+    "message": "Peruuta kaikki"
+  },
+  "documentBatchResumeAll": {
+    "message": "Jatka kaikkia"
+  },
+  "documentBatchClear": {
+    "message": "Tyhjennä luettelo"
+  },
+  "documentBatchExportZip": {
+    "message": "Vie kaikki (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Odotetaan"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Jäsennetään"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Käännetään"
+  },
+  "documentBatchStatusDone": {
+    "message": "Valmis"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Osittain epäonnistui"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Epäonnistui"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Peruutettu"
+  },
+  "documentBatchActionView": {
+    "message": "Näytä"
+  },
+  "documentBatchActionExport": {
+    "message": "Vie"
+  },
+  "documentBatchActionRetry": {
+    "message": "Yritä uudelleen"
+  },
+  "documentBatchActionRemove": {
+    "message": "Poista"
+  },
+  "documentBatchTooMany": {
+    "message": "Voit lisätä jonoon enintään 20 tiedostoa kerrallaan."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Jonon kokonaiskoko ylittää 200 Mt."
+  },
+  "documentBatchZipTitle": {
+    "message": "Vie jono ZIP-tiedostona"
+  },
+  "documentBatchZipDesc": {
+    "message": "Vie valmiit tiedostot valitussa käännöstilassa. Epäonnistuneet kohteet ohitetaan."
+  },
+  "documentService": {
+    "message": "Käännöspalvelu"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (ilmainen)"
+  },
+  "documentServiceAi": {
+    "message": "AI (oma palveluntarjoajasi)"
+  },
+  "documentProviderMissing": {
+    "message": "AI-palveluntarjoajaa ei ole määritetty. Määritä sellainen asetuksissa."
+  },
+  "documentConfigureAi": {
+    "message": "Määritä AI-palveluntarjoaja"
+  },
+  "documentAiOnlyHint": {
+    "message": "Sanasto, mukautettu kehote ja konteksti koskevat vain AI-palvelua."
+  },
+  "documentDisplayMode": {
+    "message": "Näyttö"
+  },
+  "documentDisplayBilingual": {
+    "message": "Kaksikielinen"
+  },
+  "documentDisplayTranslation": {
+    "message": "Vain käännös"
+  },
+  "documentTxtBlankLines": {
+    "message": "Käsittele kaksi tai useampi rivinvaihto kappaleen erottimena"
+  },
+  "documentJsonScope": {
+    "message": "Käännä"
+  },
+  "documentJsonScopeAll": {
+    "message": "Avaimet ja arvot"
+  },
+  "documentJsonScopeKey": {
+    "message": "Vain avaimet"
+  },
+  "documentJsonScopeValue": {
+    "message": "Vain arvot"
+  },
+  "documentSubtitleOrder": {
+    "message": "Järjestys"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Alkuperäinen ensin"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Käännös ensin"
+  },
+  "documentSubtitleTrack": {
+    "message": "Raita"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Yksi raita"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Kaksi raitaa"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Säilytä aikaleimat"
+  },
+  "documentSubtitleStart": {
+    "message": "Käynnistä"
+  },
+  "documentSubtitleEnd": {
+    "message": "Lopeta"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Lataa käännetty tekstitys automaattisesti"
+  },
+  "documentPdfMode": {
+    "message": "PDF-tila"
+  },
+  "documentPdfModeReflow": {
+    "message": "Uudelleenvirtauttava luku"
+  },
+  "documentPdfModeInplace": {
+    "message": "Kaksikielinen paikan päällä (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Sivut (esim. 1,3-5 tai 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Jos jätät tyhjäksi, käytetään kaikkia sivuja."
+  },
+  "documentPdfStyle": {
+    "message": "Paikan päällä -tyyli"
+  },
+  "documentPdfStyleTone": {
+    "message": "Lukuteema"
+  },
+  "documentPdfToneOff": {
+    "message": "Pois"
+  },
+  "documentPdfToneDark": {
+    "message": "Tumma"
+  },
+  "documentPdfToneGreen": {
+    "message": "Vihreä"
+  },
+  "documentPdfToneSepia": {
+    "message": "Seepia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Automaattinen"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Ylivuodon rajoitus"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Tiivis väljys"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Ensimmäisen rivin sisennys"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Riviväli (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Siirrä tekstiä (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Fontin koko (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Loitonna"
+  },
+  "documentPdfZoomIn": {
+    "message": "Lähennä"
+  },
+  "documentTabsPreview": {
+    "message": "Esikatselu"
+  },
+  "documentTabsSegments": {
+    "message": "Segmentit"
+  },
+  "documentTabsEpub": {
+    "message": "Lue lukuja"
+  },
+  "documentSegmentsPrev": {
+    "message": "Edellinen"
+  },
+  "documentSegmentsNext": {
+    "message": "Seuraava"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Käännös"
+  },
+  "documentOriginal": {
+    "message": "Alkuperäinen"
+  },
+  "documentTranslated": {
+    "message": "Käännös"
+  },
+  "documentExport": {
+    "message": "Vie"
+  },
+  "documentExportDialogTitle": {
+    "message": "Vienti"
+  },
+  "documentExportMode": {
+    "message": "Käännöstila"
+  },
+  "documentExportModeBilingual": {
+    "message": "Kaksikielinen"
+  },
+  "documentExportModeTranslation": {
+    "message": "Vain käännös"
+  },
+  "documentExportKind": {
+    "message": "Muoto"
+  },
+  "documentExportKindOriginal": {
+    "message": "Alkuperäinen muoto"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML-lukunäkymä"
+  },
+  "documentExportKindPrint": {
+    "message": "Tulosta / tallenna PDF:nä"
+  },
+  "documentExportKindImagePdf": {
+    "message": "Kuvapohjainen PDF (sivut sellaisenaan)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Pelkkä teksti"
+  },
+  "documentExportConfirm": {
+    "message": "Vie"
+  },
+  "documentExportCancel": {
+    "message": "Peruuta"
+  },
+  "documentExportDone": {
+    "message": "Vienti valmis"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Tulostusikkuna estettiin. Salli ponnahdusikkunat ja yritä uudelleen."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Tallennettu käännös löytyi"
+  },
+  "documentCacheResume": {
+    "message": "Jatka kääntämistä"
+  },
+  "documentCacheRetranslate": {
+    "message": "Käännä uudelleen"
+  },
+  "documentCacheClear": {
+    "message": "Tyhjennä välimuisti"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Paikallinen välimuisti on täynnä; käännös jatkuu, mutta etenemistä ei tallenneta."
+  },
+  "documentSameLanguage": {
+    "message": "Tämä asiakirja näyttää jo olevan kohdekielellä."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Käännä silti"
+  },
+  "documentPdfScanned": {
+    "message": "Tämä PDF vaikuttaa skannatulta eikä sisällä tekstikerrosta."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Paikallinen OCR (englanti/latinalainen kirjaimisto, ilmainen)"
+  },
+  "documentPdfVision": {
+    "message": "AI-näkö (nykyinen AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Paikallinen OCR tukee vain englantia ja latinalaista kirjaimistoa. Käytä AI-näköä muille kielille."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Paikallinen OCR ei ole käytettävissä tässä selaimessa. Käytä Chromea/Edgeä tai AI-näköä."
+  },
+  "documentPdfEncrypted": {
+    "message": "Tämä PDF on salattu. Poista salasana ja yritä uudelleen."
+  },
+  "documentPdfCorrupt": {
+    "message": "Tätä PDF-tiedostoa ei voitu lukea."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Virheellinen sivualue."
+  },
+  "documentErrorUnsupported": {
+    "message": "Tiedostomuotoa ei tueta."
+  },
+  "documentErrorTooLarge": {
+    "message": "Tiedosto on liian suuri (enintään 50 Mt)."
+  },
+  "documentErrorJson": {
+    "message": "Virheellinen JSON-tiedosto."
+  },
+  "documentErrorDocx": {
+    "message": "Virheellinen DOCX-tiedosto."
+  },
+  "documentErrorEpub": {
+    "message": "Virheellinen ePub-tiedosto."
+  },
+  "documentErrorProvider": {
+    "message": "Määritä ensin AI-palveluntarjoaja."
+  },
+  "documentNoText": {
+    "message": "Asiakirjasta ei löytynyt käännettävää tekstiä."
+  },
+  "documentStatusReady": {
+    "message": "Valmis"
+  },
+  "documentStatusTranslating": {
+    "message": "Käännetään…"
+  },
+  "documentStatusDone": {
+    "message": "Käännös valmis"
+  },
+  "documentStatusPartial": {
+    "message": "Käännös valmistui virheiden kanssa"
+  },
+  "documentStatusCancelled": {
+    "message": "Käännös peruutettu"
+  },
+  "documentStatusError": {
+    "message": "Virhe"
+  },
+  "documentEpubChapters": {
+    "message": "Luvut"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Käännä luku"
+  },
+  "documentEpubPrev": {
+    "message": "Edellinen luku"
+  },
+  "documentEpubNext": {
+    "message": "Seuraava luku"
+  },
+  "documentStart": {
+    "message": "Käännä"
+  },
+  "documentCancel": {
+    "message": "Peruuta"
+  },
+  "documentRetryFailed": {
+    "message": "Yritä epäonnistuneita kappaleita uudelleen"
+  },
+  "documentNewFile": {
+    "message": "Avaa uusi tiedosto"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "Peruuta"
+  },
+  "documentPromptSave": {
+    "message": "Tallenna"
+  },
+  "documentPromptSaved": {
+    "message": "Tallennettu"
+  },
+  "documentOptionsTitle": {
+    "message": "Dokumenttien kääntäminen"
+  },
+  "documentOptionsDesc": {
+    "message": "Käännä PDF-, ePub-, DOCX-, Markdown-, HTML-, TXT-, JSON- ja tekstitystiedostoja paikallisessa työtilassa. Tiedostot eivät koskaan lähde selaimestasi; vain poimittu teksti lähetetään valitsemallesi käännöspalvelulle."
+  },
+  "documentOptionsOpen": {
+    "message": "Avaa dokumenttien kääntäminen"
+  },
+  "documentOptionsSupported": {
+    "message": "Tuetut muodot: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (enintään 50 Mt per tiedosto)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Tietosuoja: jäsentäminen ja vienti tapahtuvat paikallisesti tässä laajennuksessa. Vain poimitut tekstikappaleet lähetetään Googlelle tai määrittämällesi AI-tarjoajalle."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Oletukset"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Paikallinen tehtävävälimuisti"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Tallenna dokumenttikäännöksen edistyminen paikallisesti (voidaan jatkaa sulkemisen jälkeen)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Säilyttää enintään 5 tehtävää / 200 Mt 14 päivän ajan tässä selaimessa, jotta suljettu dokumentti voi jatkaa siitä, mihin se jäi. Mitään ei lähetetä palvelimelle."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Tyhjennä dokumenttivälimuisti"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Dokumenttivälimuisti tyhjennetty"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI-sanasto ja kehote"
+  },
+  "documentGlossary": {
+    "message": "Sanasto"
+  },
+  "documentGlossaryDesc": {
+    "message": "Yksi merkintä riviä kohden: lähde = käännös. Käytetään vain AI-asiakirjakäännöksessä (enintään 200 merkintää)."
+  },
+  "documentCustomPrompt": {
+    "message": "Lisäohjeet"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Lisäohjeet, jotka liitetään jokaiseen AI-asiakirjakäännöspyyntöön (enintään 1000 merkkiä)."
+  },
+  "documentContextToggle": {
+    "message": "Käytä ympäröiviä kappaleita kontekstina"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Paikallinen historia"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Viimeaikaiset asiakirjanimet säilytetään paikallisesti (enintään 20 merkintää 30 päivän ajan), jotta välimuistissa olevan tehtävän voi avata uudelleen."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Tyhjennä asiakirjahistoria"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Asiakirjahistoria tyhjennetty"
+  },
+  "documentPopupTranslate": {
+    "message": "Käännä tämä PDF DualTranilla"
+  },
+  "documentPopupHint": {
+    "message": "PDF avautuu paikallisessa asiakirjatyötilassa. Tiedostoja ei koskaan ladata verkkoon."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Tätä PDF-tiedostoa ei voitu lukea. Lataa se ja pudota se asiakirjakääntäjään."
+  },
+  "documentPopupOpenApp": {
+    "message": "Avaa asiakirjakääntäjä"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Tämä sivu sisältää upotetun PDF-tiedoston. Käännetäänkö se DualTranilla?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Asiakirjakäännös"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Sulje"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Sivulla olevaa upotettua PDF-tiedostoa ei voitu lukea. Lataa se ja pudota se tähän."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Käännä tämä PDF DualTranilla"
+  },
+  "navDocumentTranslation": {
+    "message": "Asiakirjakäännös"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Tekstitys"
+  },
+  "documentFormatFile": {
+    "message": "Asiakirja"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ sanastomerkintää käytössä",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "Käännetty $TRANSLATED$/$TOTAL$ kappaleesta $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ kappaleesta",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Valmistui $DONE$/$TOTAL$ · onnistuneita $SUCCESS$ · epäonnistuneita $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Paketoidaan $INDEX$/$TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ tiedostoa viety, $SKIPPED$ ohitettu",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Sivu $PAGE$ / $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "Välimuistissa $COUNT$ tehtävää ($SIZE$ kt)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ historiamerkintää",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Vienti epäonnistui: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Viedään sivua $PAGE$/$TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Tunnistetaan sivua $PAGE$/$TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR epäonnistui: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Lähetetäänkö $PAGES$ sivua palveluun $PROVIDER$ / $MODEL$? Tämä voi aiheuttaa kustannuksia.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Luetaan ja käännetään sivua $PAGE$/$TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "Tekoälyn kuvantunnistus epäonnistui: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Jokin meni pieleen: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

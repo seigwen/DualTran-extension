@@ -679,9 +679,6 @@
     "message": "Adja meg az oldal gazdagépnevét",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Hiba a dokumentum letöltésénél"
-  },
   "msgErrorLoadingModels": {
     "message": "Hiba a modellek betöltésekor",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Másolva"
-  },
-  "msgFileLargerThan": {
-    "message": "Ez a szolgáltatás nem támogatja a $FILE_SIZE$ -nál nagyobb fájlokat",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Gyorsbillentyűk"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Megnyitás Yandex fordítóban"
-  },
-  "msgOpenTranslated": {
-    "message": "Lefordított PDF megnyitása"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF-ből HTML-be"
   },
   "msgPleaseWait": {
     "message": "Kérem várjon..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Előzmények"
   },
-  "msgSelectServiceConversion": {
-    "message": "Válasszon szolgáltatást a konvertáláshoz"
-  },
   "msgSelectTargetLanguage": {
     "message": "Weboldalak fordítása erre a célnyelvre"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Stílus"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "A $DOC_TYPE$ lefordításához kérem konvertálja HTML formátumba",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "A kijelölt szöveg fordítása"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Eredeti szöveg megjelenítése"
@@ -1547,7 +1514,7 @@
     "description": "Manga site type: Japanese manga"
   },
   "imageSiteTypeManhwa": {
-    "message": "Manhwa",
+    "message": "Manhva",
     "description": "Manga site type: Korean manhwa"
   },
   "imageSiteTypeManhua": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Dokumentumfordítás"
+  },
+  "documentPageSubtitle": {
+    "message": "PDF, ePub, HTML, TXT, JSON, DOCX, Markdown és feliratfájlok fordítása helyben. Az Ön fájljai soha nem hagyják el ezt a böngészőt."
+  },
+  "documentModeSingle": {
+    "message": "Egy fájl"
+  },
+  "documentModeBatch": {
+    "message": "Kötegelt"
+  },
+  "documentDropTitle": {
+    "message": "Húzzon ide egy dokumentumot, vagy kattintson a fájl kiválasztásához"
+  },
+  "documentChooseFile": {
+    "message": "Fájl kiválasztása"
+  },
+  "documentSupportedFormats": {
+    "message": "Támogatott formátumok: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, valamint SRT/VTT/ASS/LRC feliratok (max. 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "A fájlok feldolgozása a böngészőjében történik; csak a kinyert szöveg kerül elküldésre az Ön által kiválasztott fordítási szolgáltatásnak."
+  },
+  "documentHistoryTitle": {
+    "message": "Legutóbbi fordítások"
+  },
+  "documentHistoryOpen": {
+    "message": "Megnyitás"
+  },
+  "documentHistoryDelete": {
+    "message": "Törlés"
+  },
+  "documentHistoryClear": {
+    "message": "Előzmények törlése"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Az eredeti fájl már nincs a helyi gyorsítótárban. Kérjük, válassza ki újra."
+  },
+  "documentBatchDropTitle": {
+    "message": "Húzzon ide több dokumentumot, vagy kattintson a fájlok kiválasztásához"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Fájlok kiválasztása"
+  },
+  "documentBatchLimits": {
+    "message": "Legfeljebb 20 fájl, egyenként 50 MB, összesen 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Várólista"
+  },
+  "documentBatchColumnFile": {
+    "message": "Fájl"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Állapot"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Folyamat"
+  },
+  "documentBatchColumnActions": {
+    "message": "Műveletek"
+  },
+  "documentBatchStartAll": {
+    "message": "Összes fordítása"
+  },
+  "documentBatchCancelAll": {
+    "message": "Összes megszakítása"
+  },
+  "documentBatchResumeAll": {
+    "message": "Összes folytatása"
+  },
+  "documentBatchClear": {
+    "message": "Lista törlése"
+  },
+  "documentBatchExportZip": {
+    "message": "Összes exportálása (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Várakozás"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Feldolgozás"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Fordítás"
+  },
+  "documentBatchStatusDone": {
+    "message": "Kész"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Részben sikertelen"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Sikertelen"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Megszakítva"
+  },
+  "documentBatchActionView": {
+    "message": "Megtekintés"
+  },
+  "documentBatchActionExport": {
+    "message": "Exportálás"
+  },
+  "documentBatchActionRetry": {
+    "message": "Újra"
+  },
+  "documentBatchActionRemove": {
+    "message": "Eltávolítás"
+  },
+  "documentBatchTooMany": {
+    "message": "Egyszer legfeljebb 20 fájlt vehet fel a várósorba."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "A várósor összesen meghaladja a 200 MB-ot."
+  },
+  "documentBatchZipTitle": {
+    "message": "Várósor exportálása ZIP-ként"
+  },
+  "documentBatchZipDesc": {
+    "message": "A kész fájlokat exportálja a kiválasztott fordítási módban. A sikertelen elemek kimaradnak."
+  },
+  "documentService": {
+    "message": "Fordítási szolgáltatás"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Fordító (ingyenes)"
+  },
+  "documentServiceAi": {
+    "message": "AI (saját szolgáltató)"
+  },
+  "documentProviderMissing": {
+    "message": "Nincs beállítva AI-szolgáltató. Konfiguráljon egyet a beállításokban."
+  },
+  "documentConfigureAi": {
+    "message": "AI-szolgáltató beállítása"
+  },
+  "documentAiOnlyHint": {
+    "message": "A szószedet, az egyéni prompt és a kontextus csak az AI-szolgáltatásra vonatkozik."
+  },
+  "documentDisplayMode": {
+    "message": "Megjelenítés"
+  },
+  "documentDisplayBilingual": {
+    "message": "Kétnyelvű"
+  },
+  "documentDisplayTranslation": {
+    "message": "Csak fordítás"
+  },
+  "documentTxtBlankLines": {
+    "message": "Két vagy több sortörés bekezdésválasztóként"
+  },
+  "documentJsonScope": {
+    "message": "Fordítás"
+  },
+  "documentJsonScopeAll": {
+    "message": "Kulcsok és értékek"
+  },
+  "documentJsonScopeKey": {
+    "message": "Csak kulcsok"
+  },
+  "documentJsonScopeValue": {
+    "message": "Csak értékek"
+  },
+  "documentSubtitleOrder": {
+    "message": "Sorrend"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Eredeti először"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Fordítás először"
+  },
+  "documentSubtitleTrack": {
+    "message": "Sáv"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Egysávos"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Kétsávos"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Időbélyegek megtartása"
+  },
+  "documentSubtitleStart": {
+    "message": "Eleje"
+  },
+  "documentSubtitleEnd": {
+    "message": "Vége"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Fordított felirat automatikus letöltése"
+  },
+  "documentPdfMode": {
+    "message": "PDF-mód"
+  },
+  "documentPdfModeReflow": {
+    "message": "Újratördeléses olvasás"
+  },
+  "documentPdfModeInplace": {
+    "message": "Beágyazott kétnyelvű (béta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Oldalak (pl. 1,3-5 vagy 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Hagyja üresen az összes oldalhoz."
+  },
+  "documentPdfStyle": {
+    "message": "Beágyazott stílus"
+  },
+  "documentPdfStyleTone": {
+    "message": "Olvasási tónus"
+  },
+  "documentPdfToneOff": {
+    "message": "Ki"
+  },
+  "documentPdfToneDark": {
+    "message": "Sötét"
+  },
+  "documentPdfToneGreen": {
+    "message": "Zöld"
+  },
+  "documentPdfToneSepia": {
+    "message": "Szépia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Automatikus"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Túlfolyás korlátozása"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Kompakt térköz"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Első sor behúzása"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Sorköz (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Szöveg eltolása (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Betűméret (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Kicsinyítés"
+  },
+  "documentPdfZoomIn": {
+    "message": "Nagyítás"
+  },
+  "documentTabsPreview": {
+    "message": "Előnézet"
+  },
+  "documentTabsSegments": {
+    "message": "Szakaszok"
+  },
+  "documentTabsEpub": {
+    "message": "Fejezetek olvasása"
+  },
+  "documentSegmentsPrev": {
+    "message": "Előző"
+  },
+  "documentSegmentsNext": {
+    "message": "Következő"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Fordítás"
+  },
+  "documentOriginal": {
+    "message": "Eredeti"
+  },
+  "documentTranslated": {
+    "message": "Fordítás"
+  },
+  "documentExport": {
+    "message": "Exportálás"
+  },
+  "documentExportDialogTitle": {
+    "message": "Exportálás"
+  },
+  "documentExportMode": {
+    "message": "Fordítási mód"
+  },
+  "documentExportModeBilingual": {
+    "message": "Kétnyelvű"
+  },
+  "documentExportModeTranslation": {
+    "message": "Csak fordítás"
+  },
+  "documentExportKind": {
+    "message": "Formátum"
+  },
+  "documentExportKindOriginal": {
+    "message": "Eredeti formátum"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML olvasónézet"
+  },
+  "documentExportKindPrint": {
+    "message": "Nyomtatás / Mentés PDF-ként"
+  },
+  "documentExportKindImagePdf": {
+    "message": "Képalapú PDF (helyben lévő oldalak)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Egyszerű szöveg"
+  },
+  "documentExportConfirm": {
+    "message": "Exportálás"
+  },
+  "documentExportCancel": {
+    "message": "Mégse"
+  },
+  "documentExportDone": {
+    "message": "Exportálás befejezve"
+  },
+  "documentExportPrintBlocked": {
+    "message": "A nyomtatási ablak blokkolva lett. Engedélyezze az előugró ablakokat, és próbálja újra."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Mentett fordítás található"
+  },
+  "documentCacheResume": {
+    "message": "Fordítás folytatása"
+  },
+  "documentCacheRetranslate": {
+    "message": "Újrafordítás"
+  },
+  "documentCacheClear": {
+    "message": "Gyorsítótár törlése"
+  },
+  "documentCacheSaveFailed": {
+    "message": "A helyi gyorsítótár megtelt; a fordítás a folyamat mentése nélkül folytatódik."
+  },
+  "documentSameLanguage": {
+    "message": "Úgy tűnik, a dokumentum már a célnyelven van."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Mégis fordítás"
+  },
+  "documentPdfScanned": {
+    "message": "Ez a PDF szkenneltnek tűnik, és nem tartalmaz szövegréteget."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Helyi OCR (angol/latin, ingyenes)"
+  },
+  "documentPdfVision": {
+    "message": "AI látás (aktuális AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "A helyi OCR csak az angol és a latin írást támogatja. Más nyelvekhez használjon AI látást."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "A helyi OCR nem érhető el ebben a böngészőben. Használja a Chrome/Edge böngészőt vagy az AI látást."
+  },
+  "documentPdfEncrypted": {
+    "message": "Ez a PDF titkosított. Távolítsa el a jelszót, és próbálja újra."
+  },
+  "documentPdfCorrupt": {
+    "message": "Ez a PDF nem olvasható be."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Érvénytelen oldaltartomány."
+  },
+  "documentErrorUnsupported": {
+    "message": "Nem támogatott fájlformátum."
+  },
+  "documentErrorTooLarge": {
+    "message": "A fájl túl nagy (max. 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Érvénytelen JSON-fájl."
+  },
+  "documentErrorDocx": {
+    "message": "Érvénytelen DOCX-fájl."
+  },
+  "documentErrorEpub": {
+    "message": "Érvénytelen ePub-fájl."
+  },
+  "documentErrorProvider": {
+    "message": "Kérjük, először konfiguráljon egy AI-szolgáltatót."
+  },
+  "documentNoText": {
+    "message": "Ebben a dokumentumban nem található fordítható szöveg."
+  },
+  "documentStatusReady": {
+    "message": "Kész"
+  },
+  "documentStatusTranslating": {
+    "message": "Fordítás folyamatban…"
+  },
+  "documentStatusDone": {
+    "message": "Fordítás befejezve"
+  },
+  "documentStatusPartial": {
+    "message": "Fordítás hibákkal fejeződött be"
+  },
+  "documentStatusCancelled": {
+    "message": "Fordítás megszakítva"
+  },
+  "documentStatusError": {
+    "message": "Hiba"
+  },
+  "documentEpubChapters": {
+    "message": "Fejezetek"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Fejezet fordítása"
+  },
+  "documentEpubPrev": {
+    "message": "Előző fejezet"
+  },
+  "documentEpubNext": {
+    "message": "Következő fejezet"
+  },
+  "documentStart": {
+    "message": "Fordítás"
+  },
+  "documentCancel": {
+    "message": "Mégse"
+  },
+  "documentRetryFailed": {
+    "message": "Sikertelen bekezdések újrapróbálása"
+  },
+  "documentNewFile": {
+    "message": "Új fájl megnyitása"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "Mégse"
+  },
+  "documentPromptSave": {
+    "message": "Mentés"
+  },
+  "documentPromptSaved": {
+    "message": "Elmentve"
+  },
+  "documentOptionsTitle": {
+    "message": "Dokumentumfordítás"
+  },
+  "documentOptionsDesc": {
+    "message": "PDF-, ePub-, DOCX-, Markdown-, HTML-, TXT-, JSON- és feliratfájlok fordítása egy helyi munkaterületen belül. A fájlok soha nem hagyják el a böngészőt; csak a kinyert szöveg kerül elküldésre az Ön által kiválasztott fordítási szolgáltatásnak."
+  },
+  "documentOptionsOpen": {
+    "message": "Dokumentumfordítás megnyitása"
+  },
+  "documentOptionsSupported": {
+    "message": "Támogatott formátumok: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (fájlonként legfeljebb 50 MB)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Adatvédelem: az elemzés és az exportálás helyben történik ebben a bővítményben. Csak a kinyert szövegbekezdések kerülnek elküldésre a Google vagy a beállított AI-szolgáltató felé."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Alapértelmezések"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Helyi feladatgyorsítótár"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "A dokumentumfordítás előrehaladásának helyi mentése (folytatás a bezárás után)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Legfeljebb 5 feladat / 200 MB tárolása 14 napig ebben a böngészőben, így a bezárt dokumentum ott folytatható, ahol abbamaradt. Semmi nem kerül feltöltésre."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Dokumentumgyorsítótár törlése"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Dokumentumgyorsítótár törölve"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI-szójegyzék és prompt"
+  },
+  "documentGlossary": {
+    "message": "Szójegyzék"
+  },
+  "documentGlossaryDesc": {
+    "message": "Soronként egy bejegyzés: forrás = fordítás. Csak az AI-alapú dokumentumfordításra vonatkozik (legfeljebb 200 bejegyzés)."
+  },
+  "documentCustomPrompt": {
+    "message": "További utasítások"
+  },
+  "documentCustomPromptDesc": {
+    "message": "További utasítások, amelyek minden AI-dokumentumfordítási kéréshez hozzáfűzésre kerülnek (legfeljebb 1000 karakter)."
+  },
+  "documentContextToggle": {
+    "message": "Környező bekezdések használata kontextusként"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Helyi előzmények"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "A legutóbbi dokumentumnevek helyben tárolódnak (legfeljebb 20 bejegyzés 30 napig), így újra megnyithatja a gyorsítótárazott feladatot."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Dokumentumelőzmények törlése"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Dokumentumelőzmények törölve"
+  },
+  "documentPopupTranslate": {
+    "message": "PDF fordítása a DualTran segítségével"
+  },
+  "documentPopupHint": {
+    "message": "A PDF a helyi dokumentum-munkaterületen nyílik meg. A fájlok soha nem kerülnek feltöltésre."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Nem sikerült beolvasni ezt a PDF-fájlt. Töltse le, majd húzza be a dokumentumfordítóba."
+  },
+  "documentPopupOpenApp": {
+    "message": "Dokumentumfordító megnyitása"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Az oldal beágyazott PDF-fájlt tartalmaz. Fordítás a DualTran segítségével?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Dokumentumfordítás"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Bezárás"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Nem sikerült beolvasni az oldalba ágyazott PDF-fájlt. Töltse le, majd húzza ide."
+  },
+  "documentPdfMenuTitle": {
+    "message": "PDF fordítása a DualTran segítségével"
+  },
+  "navDocumentTranslation": {
+    "message": "Dokumentumfordítás"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Feliratok"
+  },
+  "documentFormatFile": {
+    "message": "Dokumentum"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ szószedetbejegyzés alkalmazva",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TOTAL$ bekezdésből $TRANSLATED$ lefordítva $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ bekezdés",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Elkészült $DONE$/$TOTAL$ · sikeres $SUCCESS$ · sikertelen $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Csomagolás: $INDEX$ / $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ fájl exportálva, $SKIPPED$ kihagyva",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Oldal: $PAGE$ / $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ gyorsítótárazott feladat ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ előzménybejegyzés",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Exportálás sikertelen: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Oldal exportálása: $PAGE$ / $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Oldal felismerése: $PAGE$ / $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR sikertelen: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "$PAGES$ oldal elküldése ide: $PROVIDER$ / $MODEL$? Ez pénzbe kerülhet.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Oldal olvasása és fordítása: $PAGE$ / $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "Az AI képfeldolgozása sikertelen: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Hiba történt: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

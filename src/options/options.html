@@ -34,6 +34,7 @@
       <a href="#translations" class="w3-bar-item " data-i18n="msgTranslations">Translations</a>
       <a href="#videoSubtitles" class="w3-bar-item " data-i18n="navVideoSubtitles">Video subtitles</a>
       <a href="#mangaImage" class="w3-bar-item " data-i18n="navMangaImage">Manga / images</a>
+      <a href="#documentTranslation" class="w3-bar-item " data-i18n="navDocumentTranslation">Document translation</a>
       <a href="#ai" class="w3-bar-item " data-i18n="msgAi">AI</a>
       <a href="#style" class="w3-bar-item " data-i18n="msgStyle">Style</a>
       <a href="#hotkeys" class="w3-bar-item  desktopOnly" data-i18n="msgHotkeys">Hotkeys</a>
@@ -782,6 +783,70 @@
           <p class="w3-small w3-text-grey" data-i18n="imageAutoAdaptedSitesDesc">Sites you confirmed in the auto-adapt prompt. Re-adapt re-runs detection on the site and refreshes its rule.</p>
           <p id="imageAutoAdaptedSitesEmpty" class="w3-small w3-text-grey" data-i18n="imageAutoAdaptedSitesEmpty">No auto-adapted manga sites yet.</p>
           <ul id="imageAutoAdaptedSitesList" class="w3-ul w3-card-4 w3-round list"></ul>
+        </section>
+      </div>
+
+      <div id="documentTranslation" class="w3-container">
+        <p><b data-i18n="documentOptionsTitle">Document translation</b></p>
+        <p class="w3-small w3-text-grey" data-i18n="documentOptionsDesc">Translate PDF, ePub, DOCX, Markdown, HTML, TXT, JSON and subtitle files inside a local workspace. Files never leave your browser; only extracted text is sent to the translation service you pick.</p>
+        <section class="dt-settings-card">
+          <p>
+            <button id="documentTranslationOpen" class="w3-button w3-round w3-light-grey" data-i18n="documentOptionsOpen">Open document translation</button>
+          </p>
+          <p class="w3-small w3-text-grey" data-i18n="documentOptionsSupported">Supported formats: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (up to 50 MB per file).</p>
+          <p class="w3-small w3-text-grey" data-i18n="documentOptionsPrivacy">Privacy: parsing and export happen locally in this extension. Only the extracted text paragraphs are sent to Google or to the AI provider you configured.</p>
+        </section>
+        <section class="dt-settings-card">
+          <p class="w3-small" style="margin-top:10px"><b data-i18n="documentOptionsDefaultsGroup">Defaults</b></p>
+          <p><label for="documentTranslationDefaultService" data-i18n="documentService">Translation service</label></p>
+          <select id="documentTranslationDefaultService" class="w3-select w3-margin-bottom" data-keep-select>
+            <option value="google" data-i18n="documentServiceGoogle">Google Translate (free)</option>
+            <option value="ai" data-i18n="documentServiceAi">AI (your provider)</option>
+          </select>
+          <p><label for="documentTranslationDefaultDisplay" data-i18n="documentDisplayMode">Display</label></p>
+          <select id="documentTranslationDefaultDisplay" class="w3-select w3-margin" data-keep-select>
+            <option value="bilingual" data-i18n="documentDisplayBilingual">Bilingual</option>
+            <option value="translation" data-i18n="documentDisplayTranslation">Translation only</option>
+          </select>
+        </section>
+        <section class="dt-settings-card">
+          <p class="w3-small" style="margin-top:10px"><b data-i18n="documentOptionsCacheGroup">Local task cache</b></p>
+          <p>
+            <input type="checkbox" class="check" id="documentTranslationJobCache" />
+            <label for="documentTranslationJobCache" data-i18n="documentOptionsCacheToggle">Save document translation progress locally (resume after closing)</label>
+          </p>
+          <p class="w3-small w3-text-grey" data-i18n="documentOptionsCacheDesc">Keeps up to 5 jobs / 200 MB for 14 days in this browser so a closed document can resume where it stopped. Nothing is uploaded.</p>
+          <p>
+            <button id="documentJobCacheClear" class="w3-button w3-round w3-light-grey" data-i18n="documentOptionsCacheClear">Clear document cache</button>
+            <span id="documentJobCacheStatus" class="w3-small w3-text-grey"></span>
+          </p>
+          <p id="documentJobCacheStats" class="w3-small w3-text-grey"></p>
+        </section>
+        <section class="dt-settings-card">
+          <p class="w3-small" style="margin-top:10px"><b data-i18n="documentOptionsPromptGroup">AI glossary and prompt</b></p>
+          <p><b data-i18n="documentGlossary">Glossary</b></p>
+          <p class="w3-small w3-text-grey" data-i18n="documentGlossaryDesc">One entry per line: source = translation. Applied to AI document translation only (up to 200 entries).</p>
+          <textarea id="documentGlossary" class="w3-input w3-border w3-margin-bottom" rows="4"></textarea>
+          <p><b data-i18n="documentCustomPrompt">Additional instructions</b></p>
+          <p class="w3-small w3-text-grey" data-i18n="documentCustomPromptDesc">Extra instructions appended to each AI document translation request (up to 1000 characters).</p>
+          <textarea id="documentCustomPrompt" class="w3-input w3-border w3-margin-bottom" rows="3" maxlength="1000"></textarea>
+          <p>
+            <input type="checkbox" class="check" id="documentTranslationContext" />
+            <label for="documentTranslationContext" data-i18n="documentContextToggle">Use surrounding paragraphs as context</label>
+          </p>
+          <p>
+            <button id="documentGlossarySave" class="w3-button w3-round w3-light-grey" data-i18n="documentPromptSave">Save</button>
+            <span id="documentGlossarySaveStatus" class="w3-small w3-text-grey"></span>
+          </p>
+        </section>
+        <section class="dt-settings-card">
+          <p class="w3-small" style="margin-top:10px"><b data-i18n="documentOptionsHistoryGroup">Local history</b></p>
+          <p class="w3-small w3-text-grey" data-i18n="documentOptionsHistoryDesc">Recent document names are kept locally (up to 20 entries for 30 days) so you can reopen a cached task.</p>
+          <p id="documentHistoryStats" class="w3-small w3-text-grey"></p>
+          <p>
+            <button id="documentHistoryClear" class="w3-button w3-round w3-light-grey" data-i18n="documentOptionsHistoryClear">Clear document history</button>
+            <span id="documentHistoryClearStatus" class="w3-small w3-text-grey"></span>
+          </p>
         </section>
       </div>
 

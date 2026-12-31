@@ -679,9 +679,6 @@
     "message": "Skriv inn nettstedets vertsnavn",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Feil ved nedlasting av dokument"
-  },
   "msgErrorLoadingModels": {
     "message": "Feil ved lasting av modeller",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Kopiert"
-  },
-  "msgFileLargerThan": {
-    "message": "Denne tjenesten støtter ikke filer større enn $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Hurtigtaster"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Åpne i yandex translate"
-  },
-  "msgOpenTranslated": {
-    "message": "Åpne oversatt PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF til HTML"
   },
   "msgPleaseWait": {
     "message": "Vennligst vent..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Nylig"
   },
-  "msgSelectServiceConversion": {
-    "message": "Velg en tjeneste for å utføre denne konverteringen"
-  },
   "msgSelectTargetLanguage": {
     "message": "Oversett nettsteder til dette målspråket"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Stil"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "For å oversette dette dokumentet $DOC_TYPE$ er det nødvendig å konvertere det til HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Oversett valgt tekst"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Vis originaltekst"
@@ -1109,15 +1076,15 @@
     "description": "Button: restore default style for a style panel"
   },
   "videoSubtitleFontSerif": {
-    "message": "Serif",
+    "message": "Seriff",
     "description": "Font family option: serif"
   },
   "videoSubtitleFontSansSerif": {
-    "message": "Sans-serif",
+    "message": "Sans-seriff",
     "description": "Font family option: sans-serif"
   },
   "videoSubtitleFontMonospace": {
-    "message": "Monospace",
+    "message": "Fast bredde",
     "description": "Font family option: monospace"
   },
   "videoSubtitlePreview": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Dokumentoversettelse"
+  },
+  "documentPageSubtitle": {
+    "message": "Oversett PDF, ePub, HTML, TXT, JSON, DOCX, Markdown og undertekster lokalt. Filene dine forlater aldri denne nettleseren."
+  },
+  "documentModeSingle": {
+    "message": "Én fil"
+  },
+  "documentModeBatch": {
+    "message": "Flere filer"
+  },
+  "documentDropTitle": {
+    "message": "Slipp et dokument her, eller klikk for å velge en fil"
+  },
+  "documentChooseFile": {
+    "message": "Velg fil"
+  },
+  "documentSupportedFormats": {
+    "message": "Støtter PDF, ePub, DOCX, Markdown, HTML, TXT, JSON og undertekster i SRT/VTT/ASS/LRC (maks 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Filene analyseres i nettleseren din; kun den utpakkede teksten sendes til oversettelsestjenesten du velger."
+  },
+  "documentHistoryTitle": {
+    "message": "Nylige oversettelser"
+  },
+  "documentHistoryOpen": {
+    "message": "Åpne"
+  },
+  "documentHistoryDelete": {
+    "message": "Slett"
+  },
+  "documentHistoryClear": {
+    "message": "Tøm historikk"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Den opprinnelige filen er ikke lenger i lokal hurtigbuffer. Vennligst velg den på nytt."
+  },
+  "documentBatchDropTitle": {
+    "message": "Slipp flere dokumenter her, eller klikk for å velge filer"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Velg filer"
+  },
+  "documentBatchLimits": {
+    "message": "Opptil 20 filer, 50 MB hver, totalt 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Kø"
+  },
+  "documentBatchColumnFile": {
+    "message": "Fil"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Status"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Fremdrift"
+  },
+  "documentBatchColumnActions": {
+    "message": "Handlinger"
+  },
+  "documentBatchStartAll": {
+    "message": "Oversett alle"
+  },
+  "documentBatchCancelAll": {
+    "message": "Avbryt alle"
+  },
+  "documentBatchResumeAll": {
+    "message": "Fortsett alle"
+  },
+  "documentBatchClear": {
+    "message": "Tøm listen"
+  },
+  "documentBatchExportZip": {
+    "message": "Eksporter alle (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Venter"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Analyserer"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Oversetter"
+  },
+  "documentBatchStatusDone": {
+    "message": "Fullført"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Delvis mislykket"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Mislykket"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Kansellert"
+  },
+  "documentBatchActionView": {
+    "message": "Vis"
+  },
+  "documentBatchActionExport": {
+    "message": "Eksporter"
+  },
+  "documentBatchActionRetry": {
+    "message": "Prøv igjen"
+  },
+  "documentBatchActionRemove": {
+    "message": "Fjern"
+  },
+  "documentBatchTooMany": {
+    "message": "Du kan legge opptil 20 filer i kø om gangen."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Køen overstiger totalt 200 MB."
+  },
+  "documentBatchZipTitle": {
+    "message": "Eksporter køen som ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Eksporterer fullførte filer i valgt oversettelsesmodus. Mislykkede elementer hoppes over."
+  },
+  "documentService": {
+    "message": "Oversettelsestjeneste"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (gratis)"
+  },
+  "documentServiceAi": {
+    "message": "AI (din leverandør)"
+  },
+  "documentProviderMissing": {
+    "message": "Ingen AI-leverandør er konfigurert. Konfigurer en i innstillingene."
+  },
+  "documentConfigureAi": {
+    "message": "Konfigurer AI-leverandør"
+  },
+  "documentAiOnlyHint": {
+    "message": "Ordliste, egendefinert prompt og kontekst gjelder kun AI-tjenesten."
+  },
+  "documentDisplayMode": {
+    "message": "Visning"
+  },
+  "documentDisplayBilingual": {
+    "message": "Tospråklig"
+  },
+  "documentDisplayTranslation": {
+    "message": "Kun oversettelse"
+  },
+  "documentTxtBlankLines": {
+    "message": "Behandle 2+ linjeskift som avsnittseparator"
+  },
+  "documentJsonScope": {
+    "message": "Oversett"
+  },
+  "documentJsonScopeAll": {
+    "message": "Nøkler og verdier"
+  },
+  "documentJsonScopeKey": {
+    "message": "Kun nøkler"
+  },
+  "documentJsonScopeValue": {
+    "message": "Kun verdier"
+  },
+  "documentSubtitleOrder": {
+    "message": "Rekkefølge"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Original først"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Oversettelse først"
+  },
+  "documentSubtitleTrack": {
+    "message": "Spor"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Enkelt spor"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Dobbelt spor"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Behold tidsstempler"
+  },
+  "documentSubtitleStart": {
+    "message": "Start"
+  },
+  "documentSubtitleEnd": {
+    "message": "Slutt"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Last ned oversatt undertekst automatisk"
+  },
+  "documentPdfMode": {
+    "message": "PDF-modus"
+  },
+  "documentPdfModeReflow": {
+    "message": "Flyt-lesing"
+  },
+  "documentPdfModeInplace": {
+    "message": "Tospråklig på stedet (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Sider (f.eks. 1,3-5 eller 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "La stå tomt for alle sider."
+  },
+  "documentPdfStyle": {
+    "message": "Stil på stedet"
+  },
+  "documentPdfStyleTone": {
+    "message": "Lesetone"
+  },
+  "documentPdfToneOff": {
+    "message": "Av"
+  },
+  "documentPdfToneDark": {
+    "message": "Mørk"
+  },
+  "documentPdfToneGreen": {
+    "message": "Grønn"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sepia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Auto"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Overflytbegrensning"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Kompakt avstand"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Innrykk første linje"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Linjeavstand (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Forskyv tekst (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Skriftstørrelse (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Zoom ut"
+  },
+  "documentPdfZoomIn": {
+    "message": "Zoom inn"
+  },
+  "documentTabsPreview": {
+    "message": "Forhåndsvisning"
+  },
+  "documentTabsSegments": {
+    "message": "Segmenter"
+  },
+  "documentTabsEpub": {
+    "message": "Les kapitler"
+  },
+  "documentSegmentsPrev": {
+    "message": "Forrige"
+  },
+  "documentSegmentsNext": {
+    "message": "Neste"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Oversettelse"
+  },
+  "documentOriginal": {
+    "message": "Original"
+  },
+  "documentTranslated": {
+    "message": "Oversettelse"
+  },
+  "documentExport": {
+    "message": "Eksporter"
+  },
+  "documentExportDialogTitle": {
+    "message": "Eksporter"
+  },
+  "documentExportMode": {
+    "message": "Oversettelsesmodus"
+  },
+  "documentExportModeBilingual": {
+    "message": "Tospråklig"
+  },
+  "documentExportModeTranslation": {
+    "message": "Kun oversettelse"
+  },
+  "documentExportKind": {
+    "message": "Format"
+  },
+  "documentExportKindOriginal": {
+    "message": "Opprinnelig format"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML-lesevisning"
+  },
+  "documentExportKindPrint": {
+    "message": "Skriv ut / Lagre som PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "Bilde-PDF (sider på plass)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Ren tekst"
+  },
+  "documentExportConfirm": {
+    "message": "Eksporter"
+  },
+  "documentExportCancel": {
+    "message": "Avbryt"
+  },
+  "documentExportDone": {
+    "message": "Eksport fullført"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Utskriftsvinduet ble blokkert. Tillat sprettoppvinduer og prøv igjen."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Lagret oversettelse funnet"
+  },
+  "documentCacheResume": {
+    "message": "Fortsett oversettelse"
+  },
+  "documentCacheRetranslate": {
+    "message": "Oversett igjen"
+  },
+  "documentCacheClear": {
+    "message": "Tøm hurtigbuffer"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Lokal hurtigbuffer er full; oversettelsen fortsetter uten å lagre fremdriften."
+  },
+  "documentSameLanguage": {
+    "message": "Dette dokumentet ser allerede ut til å være på målspråket."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Oversett likevel"
+  },
+  "documentPdfScanned": {
+    "message": "Denne PDF-filen ser ut til å være skannet og mangler tekstlag."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Lokal OCR (engelsk/latinsk, gratis)"
+  },
+  "documentPdfVision": {
+    "message": "AI-syn (gjeldende AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Lokal OCR støtter bare engelsk og latinsk skrift. Bruk AI-syn for andre språk."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Lokal OCR er ikke tilgjengelig i denne nettleseren. Bruk Chrome/Edge eller AI-syn."
+  },
+  "documentPdfEncrypted": {
+    "message": "Denne PDF-filen er kryptert. Vennligst fjern passordet og prøv igjen."
+  },
+  "documentPdfCorrupt": {
+    "message": "Denne PDF-filen kunne ikke leses."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Ugyldig sideområde."
+  },
+  "documentErrorUnsupported": {
+    "message": "Filformatet støttes ikke."
+  },
+  "documentErrorTooLarge": {
+    "message": "Filen er for stor (maks. 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Ugyldig JSON-fil."
+  },
+  "documentErrorDocx": {
+    "message": "Ugyldig DOCX-fil."
+  },
+  "documentErrorEpub": {
+    "message": "Ugyldig ePub-fil."
+  },
+  "documentErrorProvider": {
+    "message": "Vennligst konfigurer en AI-leverandør først."
+  },
+  "documentNoText": {
+    "message": "Fant ingen oversettbar tekst i dette dokumentet."
+  },
+  "documentStatusReady": {
+    "message": "Klar"
+  },
+  "documentStatusTranslating": {
+    "message": "Oversetter…"
+  },
+  "documentStatusDone": {
+    "message": "Oversettelse fullført"
+  },
+  "documentStatusPartial": {
+    "message": "Oversettelse fullført med feil"
+  },
+  "documentStatusCancelled": {
+    "message": "Oversettelse avbrutt"
+  },
+  "documentStatusError": {
+    "message": "Feil"
+  },
+  "documentEpubChapters": {
+    "message": "Kapitler"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Oversett kapittel"
+  },
+  "documentEpubPrev": {
+    "message": "Forrige kapittel"
+  },
+  "documentEpubNext": {
+    "message": "Neste kapittel"
+  },
+  "documentStart": {
+    "message": "Oversett"
+  },
+  "documentCancel": {
+    "message": "Avbryt"
+  },
+  "documentRetryFailed": {
+    "message": "Prøv mislykkede avsnitt på nytt"
+  },
+  "documentNewFile": {
+    "message": "Åpne ny fil"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "Avbryt"
+  },
+  "documentPromptSave": {
+    "message": "Lagre"
+  },
+  "documentPromptSaved": {
+    "message": "Lagret"
+  },
+  "documentOptionsTitle": {
+    "message": "Dokumentoversettelse"
+  },
+  "documentOptionsDesc": {
+    "message": "Oversett PDF-, ePub-, DOCX-, Markdown-, HTML-, TXT-, JSON- og undertekstfiler i et lokalt arbeidsområde. Filene forlater aldri nettleseren din; kun uttrukket tekst sendes til oversettelsestjenesten du velger."
+  },
+  "documentOptionsOpen": {
+    "message": "Åpne dokumentoversettelse"
+  },
+  "documentOptionsSupported": {
+    "message": "Støttede formater: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (opptil 50 MB per fil)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Personvern: analyse og eksport skjer lokalt i denne utvidelsen. Kun de utpakkede tekstavsnittene sendes til Google eller til AI-leverandøren du har konfigurert."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Standardinnstillinger"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Lokal oppgavehurtigbuffer"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Lagre fremdriften for dokumentoversettelse lokalt (gjenoppta etter lukking)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Lagrer opptil 5 jobber / 200 MB i 14 dager i denne nettleseren slik at et lukket dokument kan fortsette der det stoppet. Ingenting lastes opp."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Tøm dokumenthurtigbufferen"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Dokumenthurtigbufferen er tømt"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI-ordliste og prompt"
+  },
+  "documentGlossary": {
+    "message": "Ordliste"
+  },
+  "documentGlossaryDesc": {
+    "message": "Én oppføring per linje: kilde = oversettelse. Gjelder kun for AI-dokumentoversettelse (opptil 200 oppføringer)."
+  },
+  "documentCustomPrompt": {
+    "message": "Tilleggsinstruksjoner"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Ekstra instruksjoner som legges til i hver forespørsel om dokumentoversettelse med AI (opptil 1000 tegn)."
+  },
+  "documentContextToggle": {
+    "message": "Bruk omkringliggende avsnitt som kontekst"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Lokal historikk"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Nylige dokumentnavn beholdes lokalt (opptil 20 oppføringer i 30 dager) slik at du kan gjenåpne en hurtigbufret oppgave."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Tøm dokumenthistorikken"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Dokumenthistorikken er tømt"
+  },
+  "documentPopupTranslate": {
+    "message": "Oversett denne PDF-en med DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF-en åpnes i det lokale dokumentarbeidsområdet. Filer lastes aldri opp."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Kunne ikke lese denne PDF-en. Last den ned og slip den inn i dokumentoversetteren."
+  },
+  "documentPopupOpenApp": {
+    "message": "Åpne dokumentoversetter"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Denne siden inneholder en innebygd PDF. Vil du oversette den med DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Dokumentoversettelse"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Lukk"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Kunne ikke lese PDF-en som er innebygd i siden. Last den ned og slipp den her."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Oversett denne PDF-en med DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Dokumentoversettelse"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Undertekster"
+  },
+  "documentFormatFile": {
+    "message": "Dokument"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ ordlistetermer brukt",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TRANSLATED$ av $TOTAL$ avsnitt oversatt $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ avsnitt",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Fullført $DONE$/$TOTAL$ · vellykket $SUCCESS$ · mislykket $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Pakker $INDEX$ av $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ filer eksportert, $SKIPPED$ hoppet over",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Side $PAGE$ av $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ bufrede oppgaver ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ historikkoppføringer",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Eksport mislyktes: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Eksporterer side $PAGE$ av $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Gjenkjenner side $PAGE$ av $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR mislyktes: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Send $PAGES$ side(r) til $PROVIDER$ / $MODEL$? Dette kan koste penger.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Leser og oversetter side $PAGE$ av $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI-bildeanalyse mislyktes: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Noe gikk galt: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

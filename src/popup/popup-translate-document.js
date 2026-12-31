@@ -1,27 +1,13 @@
-import twpLang from "../lib/languages.js"
-import twpConfig from "../lib/config.js"
-import "../lib/i18n.js"
+import twpConfig from "../lib/config.js";
+import "../lib/i18n.js";
+import { saveHandoff } from "../lib/documentHandoff.js";
 
-const send = document.getElementById("send");
-const error = document.getElementById("error");
-const selectService = document.getElementById("selectService");
+const translateBtn = document.getElementById("docTranslateBtn");
 const pleaseWait = document.getElementById("pleasewait");
-const googleTranslate = document.getElementById("googletranslate");
-const cannotUseGoogle = document.getElementById("cannotusegoogle");
-const cannotDownload = document.getElementById("cannotDownload");
-const conversion = document.getElementById("conversion");
-const conversionAlert = document.getElementById("conversionalert");
+const errorBox = document.getElementById("errorBox");
+const openDocumentBtn = document.getElementById("openDocumentBtn");
 
-async function showError(e) {
-  console.error(e);
-  selectService.style.display = "none";
-  conversion.style.display = "none";
-  conversionAlert.style.display = "none";
-  pleaseWait.style.display = "none";
-  cannotDownload.style.display = "block";
-}
-
-async function downloadDocument(url) {
+function downloadDocument(url) {
   return new Promise((resolve, reject) => {
     try {
       const http = new XMLHttpRequest();
@@ -30,119 +16,85 @@ async function downloadDocument(url) {
       http.onprogress = (e) => {
         if (e.lengthComputable) {
           const percentComplete = (e.loaded / e.total) * 100;
-          pleaseWait.textContent =
-            chrome.i18n.getMessage("msgPleaseWait") +
-            " " +
-            percentComplete.toFixed(1) +
-            "%";
+          pleaseWait.textContent = `${chrome.i18n.getMessage("msgPleaseWait")} ${percentComplete.toFixed(1)}%`;
         }
       };
-      http.onload = (e) => {
-        resolve(e.target.response);
-      };
-      http.onerror = (e) => {
-        showError(e);
-        reject(e);
-      };
+      http.onload = () => resolve(http.response);
+      http.onerror = (e) => reject(e);
       http.send();
     } catch (e) {
-      showError(e);
+      reject(e);
     }
   });
 }
 
-async function convertDocument(service, data) {
-  const file = new File([data], "document.pdf", {
-    type: "application/pdf",
-    lastModified: Date.now(),
-  });
-  const container = new DataTransfer();
-  container.items.add(file);
-  const myForm = document.getElementById("form_" + service);
-  myForm.querySelector('[type="file"]').files = container.files;
-  if (myForm.querySelector('[name="tl"]')) {
-    myForm.querySelector('[name="tl"]').value = twpConfig.get("targetLanguage");
+function fileNameFromUrl(url) {
+  try {
+    const parsed = new URL(url);
+    const last = parsed.pathname.split("/").filter(Boolean).pop();
+    if (last) {
+      const decoded = decodeURIComponent(last);
+      return /\.pdf$/i.test(decoded) ? decoded : `${decoded}.pdf`;
+    }
+  } catch (_) {
+    // ignore
   }
-  pleaseWait.style.display = "none";
-  send.style.display = "block";
-  send.onclick = (e) => {
-    myForm.querySelector('[type="submit"]').click();
-    window.close();
-  };
+  return "document.pdf";
 }
 
-selectService.onclick = async (e) => {
-  if (
-    e.target.dataset.name == "google" ||
-    e.target.dataset.name == "translatewebpages"
-  ) {
-    selectService.style.display = "none";
-    pleaseWait.style.display = "block";
-    conversion.style.display = "none";
-    conversionAlert.style.display = "none";
-    cannotUseGoogle.style.display = "none";
-    chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
-      try {
-        const service = e.target.dataset.name;
-        const tabUrl = tabs[0] && tabs[0].url || "";
-        if (tabUrl.startsWith("file:")) {
-          if (service == "google") {
-            chrome.tabs.create({
-              url: "https://translate.google.com/?op=docs",
-            });
-          } else {
-            chrome.tabs.create({ url: "https://translatewebpages.org/" });
-          }
-          return window.close();
-        }
-        const data = await downloadDocument(tabUrl);
-        pleaseWait.style.display = "none";
-        if (data.byteLength > 1024 * 1024 * 10 && service == "google") {
-          conversion.style.display = "block";
-          conversionAlert.style.display = "block";
-          googleTranslate.style.display = "none";
-          selectService.style.display = "block";
-          cannotUseGoogle.textContent = chrome.i18n.getMessage(
-            "msgFileLargerThan",
-            "10 MB"
-          );
-          cannotUseGoogle.style.display = "block";
-        } else {
-          convertDocument(service, data);
-        }
-      } catch (e) {
-        showError(e);
-      }
-    });
-  }
-};
+function showError() {
+  pleaseWait.style.display = "none";
+  translateBtn.style.display = "none";
+  errorBox.style.display = "block";
+  openDocumentBtn.style.display = "block";
+}
 
-$ = document.querySelector.bind(document);
+openDocumentBtn.addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("document/document.html") });
+  window.close();
+});
+
+translateBtn.addEventListener("click", () => {
+  translateBtn.disabled = true;
+  pleaseWait.style.display = "block";
+  errorBox.style.display = "none";
+  chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
+    try {
+      const tab = tabs && tabs[0];
+      const url = tab?.url || "";
+      if (!url || !/^https?:/i.test(url)) {
+        showError();
+        return;
+      }
+      const data = await downloadDocument(url);
+      const blob = new Blob([data], { type: "application/pdf" });
+      const id = await saveHandoff({ name: fileNameFromUrl(url), type: "application/pdf", blob });
+      pleaseWait.style.display = "none";
+      chrome.tabs.create({ url: chrome.runtime.getURL("document/document.html") + "?handoff=" + encodeURIComponent(id) });
+      window.close();
+    } catch (_) {
+      showError();
+    }
+  });
+});
 
 function disableDarkMode() {
-  if (!$("#lightModeElement")) {
+  if (!document.querySelector("#lightModeElement")) {
     const el = document.createElement("style");
     el.setAttribute("id", "lightModeElement");
     el.setAttribute("rel", "stylesheet");
     el.textContent = `
-        body {
-            color: rgb(0, 0, 0);
-            background-color: rgb(224, 224, 224);
-        }
-        .servicebutton, .sendbutton, .title {
-            background-color: rgba(0, 0, 0, 0.2);
-        }
-        
-        .servicebutton:hover, .sendbutton:hover {
-            background-color: rgba(0, 0, 0, 0.4);
-        }
+        body { color: rgb(0, 0, 0); background-color: rgb(224, 224, 224); }
+        .title { background-color: rgba(0, 0, 0, 0.2); }
+        .hint { color: #4b5563; }
         `;
     document.head.appendChild(el);
   }
 }
 
 function enableDarkMode() {
-  if ($("#lightModeElement")) $("#lightModeElement").remove();
+  const el = document.querySelector("#lightModeElement");
+  if (el) el.remove();
 }
 
 twpConfig.onReady(() => {

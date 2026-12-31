@@ -23,6 +23,7 @@ module.exports = {
     "/popup/popup-translate-text.js": '/src/popup/popup-translate-text.js',
     "/popup/popup.js": '/src/popup/popup.js',
     "/options/options.js": '/src/options/options.js',
+    "/document/document.js": '/src/document/document.js',
   },
   output: {
     filename: '[name]', // 保持源文件名
@@ -56,6 +57,10 @@ module.exports = {
         { from: 'src/icons', to: 'icons' },
         { from: 'src/options/options.css', to: 'options/options.css' },
         { from: 'src/options/options.html', to: 'options/options.html' },
+        // Document translation workspace (plan 180) + pdf.js worker.
+        { from: 'src/document/document.html', to: 'document/document.html' },
+        { from: 'src/document/document.css', to: 'document/document.css' },
+        { from: 'node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs', to: 'document/pdf.worker.min.mjs' },
         { from: 'src/popup/detect-pdf.js', to: 'popup/detect-pdf.js' },
         { from: 'src/popup/old-popup.css', to: 'popup/old-popup.css' },
         { from: 'src/popup/old-popup.html', to: 'popup/old-popup.html' },

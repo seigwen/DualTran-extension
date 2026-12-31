@@ -88,6 +88,7 @@ const SCENARIO_MODULE_PATHS = [
   "./bilingual-linebreak.mjs",
   "./video-subtitle.mjs",
   "./image-translation.mjs",
+  "./document-translation.mjs",
   "./content-update-conformance.mjs",
   "./translation-replace-original.mjs",
   "./observer-feedback-loop.mjs",

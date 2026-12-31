@@ -679,9 +679,6 @@
     "message": "Saisissez le nom d'hôte du site",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Erreur lors du téléchargement du document"
-  },
   "msgErrorLoadingModels": {
     "message": "Erreur lors du chargement des modèles",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Copié"
-  },
-  "msgFileLargerThan": {
-    "message": "Ce service ne prend pas en charge les fichiers de plus de $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Raccourcis"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Ouvrir avec Yandex traduction"
-  },
-  "msgOpenTranslated": {
-    "message": "Ouvrir le PDF traduit"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF à HTML"
   },
   "msgPleaseWait": {
     "message": "Veuillez patienter..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Récents"
   },
-  "msgSelectServiceConversion": {
-    "message": "Sélectionnez un service pour effectuer cette conversion"
-  },
   "msgSelectTargetLanguage": {
     "message": "Traduire des sites Web dans cette langue cible"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Style"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Pour traduire ce document $DOC_TYPE$, il est nécessaire de le convertir en HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Traduire le texte sélectionné"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Afficher le texte original"
@@ -1117,7 +1084,7 @@
     "description": "Font family option: sans-serif"
   },
   "videoSubtitleFontMonospace": {
-    "message": "Monospace",
+    "message": "Largeur fixe",
     "description": "Font family option: monospace"
   },
   "videoSubtitlePreview": {
@@ -1555,7 +1522,7 @@
     "description": "Manga site type: Chinese manhua"
   },
   "imageSiteTypeComic": {
-    "message": "Comic",
+    "message": "Comics",
     "description": "Manga site type: Western comic"
   },
   "imageSiteTypeWebtoon": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Traduction de documents"
+  },
+  "documentPageSubtitle": {
+    "message": "Traduisez des PDF, ePub, HTML, TXT, JSON, DOCX, Markdown et des sous-titres localement. Vos fichiers ne quittent jamais ce navigateur."
+  },
+  "documentModeSingle": {
+    "message": "Fichier unique"
+  },
+  "documentModeBatch": {
+    "message": "Lot"
+  },
+  "documentDropTitle": {
+    "message": "Déposez un document ici, ou cliquez pour choisir un fichier"
+  },
+  "documentChooseFile": {
+    "message": "Choisir un fichier"
+  },
+  "documentSupportedFormats": {
+    "message": "Prend en charge PDF, ePub, DOCX, Markdown, HTML, TXT, JSON et les sous-titres SRT/VTT/ASS/LRC (50 Mo max)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Les fichiers sont analysés dans votre navigateur ; seul le texte extrait est envoyé au service de traduction de votre choix."
+  },
+  "documentHistoryTitle": {
+    "message": "Traductions récentes"
+  },
+  "documentHistoryOpen": {
+    "message": "Ouvrir"
+  },
+  "documentHistoryDelete": {
+    "message": "Supprimer"
+  },
+  "documentHistoryClear": {
+    "message": "Effacer l'historique"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Le fichier original n'est plus présent dans le cache local. Veuillez le sélectionner à nouveau."
+  },
+  "documentBatchDropTitle": {
+    "message": "Déposez plusieurs documents ici, ou cliquez pour choisir des fichiers"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Choisir des fichiers"
+  },
+  "documentBatchLimits": {
+    "message": "Jusqu'à 20 fichiers, 50 Mo chacun, 200 Mo au total"
+  },
+  "documentBatchQueueTitle": {
+    "message": "File d'attente"
+  },
+  "documentBatchColumnFile": {
+    "message": "Fichier"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Statut"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Progression"
+  },
+  "documentBatchColumnActions": {
+    "message": "Actions"
+  },
+  "documentBatchStartAll": {
+    "message": "Tout traduire"
+  },
+  "documentBatchCancelAll": {
+    "message": "Tout annuler"
+  },
+  "documentBatchResumeAll": {
+    "message": "Tout reprendre"
+  },
+  "documentBatchClear": {
+    "message": "Vider la liste"
+  },
+  "documentBatchExportZip": {
+    "message": "Tout exporter (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "En attente"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Analyse"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Traduction"
+  },
+  "documentBatchStatusDone": {
+    "message": "Terminé"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Échec partiel"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Échec"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Annulé"
+  },
+  "documentBatchActionView": {
+    "message": "Afficher"
+  },
+  "documentBatchActionExport": {
+    "message": "Exporter"
+  },
+  "documentBatchActionRetry": {
+    "message": "Réessayer"
+  },
+  "documentBatchActionRemove": {
+    "message": "Retirer"
+  },
+  "documentBatchTooMany": {
+    "message": "Vous pouvez mettre en file d'attente jusqu'à 20 fichiers à la fois."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "La file d'attente dépasse 200 Mo au total."
+  },
+  "documentBatchZipTitle": {
+    "message": "Exporter la file d'attente en ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Exporte les fichiers terminés dans le mode de traduction choisi. Les éléments ayant échoué sont ignorés."
+  },
+  "documentService": {
+    "message": "Service de traduction"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (gratuit)"
+  },
+  "documentServiceAi": {
+    "message": "IA (votre fournisseur)"
+  },
+  "documentProviderMissing": {
+    "message": "Aucun fournisseur d'IA configuré. Configurez-en un dans les paramètres."
+  },
+  "documentConfigureAi": {
+    "message": "Configurer le fournisseur d'IA"
+  },
+  "documentAiOnlyHint": {
+    "message": "Le glossaire, le prompt personnalisé et le contexte s'appliquent uniquement au service d'IA."
+  },
+  "documentDisplayMode": {
+    "message": "Affichage"
+  },
+  "documentDisplayBilingual": {
+    "message": "Bilingue"
+  },
+  "documentDisplayTranslation": {
+    "message": "Traduction uniquement"
+  },
+  "documentTxtBlankLines": {
+    "message": "Traiter 2 sauts de ligne ou plus comme un séparateur de paragraphes"
+  },
+  "documentJsonScope": {
+    "message": "Traduire"
+  },
+  "documentJsonScopeAll": {
+    "message": "Clés et valeurs"
+  },
+  "documentJsonScopeKey": {
+    "message": "Clés uniquement"
+  },
+  "documentJsonScopeValue": {
+    "message": "Valeurs uniquement"
+  },
+  "documentSubtitleOrder": {
+    "message": "Ordre"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Original en premier"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Traduction en premier"
+  },
+  "documentSubtitleTrack": {
+    "message": "Piste"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Piste unique"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Double piste"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Conserver les horodatages"
+  },
+  "documentSubtitleStart": {
+    "message": "Début"
+  },
+  "documentSubtitleEnd": {
+    "message": "Fin"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Télécharger automatiquement le sous-titre traduit"
+  },
+  "documentPdfMode": {
+    "message": "Mode PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "Lecture reformatée"
+  },
+  "documentPdfModeInplace": {
+    "message": "Bilingue intégré (bêta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Pages (ex. 1,3-5 ou 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Laissez vide pour toutes les pages."
+  },
+  "documentPdfStyle": {
+    "message": "Style intégré"
+  },
+  "documentPdfStyleTone": {
+    "message": "Teinte de lecture"
+  },
+  "documentPdfToneOff": {
+    "message": "Désactivé"
+  },
+  "documentPdfToneDark": {
+    "message": "Sombre"
+  },
+  "documentPdfToneGreen": {
+    "message": "Vert"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sépia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Auto"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Restriction de débordement"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Espacement compact"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Retrait de première ligne"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Interligne (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Décalage du texte (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Taille de police (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Zoom arrière"
+  },
+  "documentPdfZoomIn": {
+    "message": "Zoom avant"
+  },
+  "documentTabsPreview": {
+    "message": "Aperçu"
+  },
+  "documentTabsSegments": {
+    "message": "Segments"
+  },
+  "documentTabsEpub": {
+    "message": "Lire les chapitres"
+  },
+  "documentSegmentsPrev": {
+    "message": "Précédent"
+  },
+  "documentSegmentsNext": {
+    "message": "Suivant"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Traduction"
+  },
+  "documentOriginal": {
+    "message": "Original"
+  },
+  "documentTranslated": {
+    "message": "Traduction"
+  },
+  "documentExport": {
+    "message": "Exporter"
+  },
+  "documentExportDialogTitle": {
+    "message": "Exporter"
+  },
+  "documentExportMode": {
+    "message": "Mode de traduction"
+  },
+  "documentExportModeBilingual": {
+    "message": "Bilingue"
+  },
+  "documentExportModeTranslation": {
+    "message": "Traduction uniquement"
+  },
+  "documentExportKind": {
+    "message": "Format"
+  },
+  "documentExportKindOriginal": {
+    "message": "Format d'origine"
+  },
+  "documentExportKindHtml": {
+    "message": "Vue de lecture HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "Imprimer / Enregistrer en PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF image (pages d'origine)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Texte brut"
+  },
+  "documentExportConfirm": {
+    "message": "Exporter"
+  },
+  "documentExportCancel": {
+    "message": "Annuler"
+  },
+  "documentExportDone": {
+    "message": "Export terminé"
+  },
+  "documentExportPrintBlocked": {
+    "message": "La fenêtre d'impression a été bloquée. Autorisez les pop-ups et réessayez."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Traduction enregistrée trouvée"
+  },
+  "documentCacheResume": {
+    "message": "Reprendre la traduction"
+  },
+  "documentCacheRetranslate": {
+    "message": "Traduire à nouveau"
+  },
+  "documentCacheClear": {
+    "message": "Vider le cache"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Le cache local est plein ; la traduction se poursuit sans sauvegarde de la progression."
+  },
+  "documentSameLanguage": {
+    "message": "Ce document semble déjà être dans la langue cible."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Traduire quand même"
+  },
+  "documentPdfScanned": {
+    "message": "Ce PDF semble scanné et ne contient aucune couche de texte."
+  },
+  "documentPdfOcrLocal": {
+    "message": "OCR local (anglais/latin, gratuit)"
+  },
+  "documentPdfVision": {
+    "message": "Vision IA (IA actuelle)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "L'OCR local ne prend en charge que l'anglais et l'écriture latine. Utilisez la vision IA pour les autres langues."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "L'OCR local n'est pas disponible dans ce navigateur. Utilisez Chrome/Edge ou la vision IA."
+  },
+  "documentPdfEncrypted": {
+    "message": "Ce PDF est chiffré. Veuillez supprimer le mot de passe et réessayer."
+  },
+  "documentPdfCorrupt": {
+    "message": "Impossible de lire ce PDF."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Plage de pages non valide."
+  },
+  "documentErrorUnsupported": {
+    "message": "Format de fichier non pris en charge."
+  },
+  "documentErrorTooLarge": {
+    "message": "Fichier trop volumineux (max 50 Mo)."
+  },
+  "documentErrorJson": {
+    "message": "Fichier JSON non valide."
+  },
+  "documentErrorDocx": {
+    "message": "Fichier DOCX non valide."
+  },
+  "documentErrorEpub": {
+    "message": "Fichier ePub invalide."
+  },
+  "documentErrorProvider": {
+    "message": "Veuillez d'abord configurer un fournisseur AI."
+  },
+  "documentNoText": {
+    "message": "Aucun texte traduisible trouvé dans ce document."
+  },
+  "documentStatusReady": {
+    "message": "Prêt"
+  },
+  "documentStatusTranslating": {
+    "message": "Traduction en cours…"
+  },
+  "documentStatusDone": {
+    "message": "Traduction terminée"
+  },
+  "documentStatusPartial": {
+    "message": "Traduction terminée avec des erreurs"
+  },
+  "documentStatusCancelled": {
+    "message": "Traduction annulée"
+  },
+  "documentStatusError": {
+    "message": "Erreur"
+  },
+  "documentEpubChapters": {
+    "message": "Chapitres"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Traduire le chapitre"
+  },
+  "documentEpubPrev": {
+    "message": "Chapitre précédent"
+  },
+  "documentEpubNext": {
+    "message": "Chapitre suivant"
+  },
+  "documentStart": {
+    "message": "Traduire"
+  },
+  "documentCancel": {
+    "message": "Annuler"
+  },
+  "documentRetryFailed": {
+    "message": "Réessayer les paragraphes en échec"
+  },
+  "documentNewFile": {
+    "message": "Ouvrir un nouveau fichier"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "Annuler"
+  },
+  "documentPromptSave": {
+    "message": "Enregistrer"
+  },
+  "documentPromptSaved": {
+    "message": "Enregistré"
+  },
+  "documentOptionsTitle": {
+    "message": "Traduction de documents"
+  },
+  "documentOptionsDesc": {
+    "message": "Traduisez des fichiers PDF, ePub, DOCX, Markdown, HTML, TXT, JSON et sous-titres dans un espace de travail local. Les fichiers ne quittent jamais votre navigateur ; seul le texte extrait est envoyé au service de traduction de votre choix."
+  },
+  "documentOptionsOpen": {
+    "message": "Ouvrir la traduction de documents"
+  },
+  "documentOptionsSupported": {
+    "message": "Formats pris en charge : PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (jusqu'à 50 Mo par fichier)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Confidentialité : l'analyse et l'exportation se font localement dans cette extension. Seuls les paragraphes de texte extraits sont envoyés à Google ou au fournisseur AI que vous avez configuré."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Par défaut"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Cache local des tâches"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Enregistrer localement la progression de la traduction du document (reprise après fermeture)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Conserve jusqu'à 5 tâches / 200 Mo pendant 14 jours dans ce navigateur, afin qu'un document fermé puisse reprendre là où il s'est arrêté. Rien n'est téléversé."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Effacer le cache des documents"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Cache des documents effacé"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "Glossaire et invite AI"
+  },
+  "documentGlossary": {
+    "message": "Glossaire"
+  },
+  "documentGlossaryDesc": {
+    "message": "Une entrée par ligne : source = traduction. S'applique uniquement à la traduction AI de documents (jusqu'à 200 entrées)."
+  },
+  "documentCustomPrompt": {
+    "message": "Instructions supplémentaires"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Instructions supplémentaires ajoutées à chaque requête de traduction AI de document (jusqu'à 1000 caractères)."
+  },
+  "documentContextToggle": {
+    "message": "Utiliser les paragraphes environnants comme contexte"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Historique local"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Les noms de documents récents sont conservés localement (jusqu'à 20 entrées pendant 30 jours) afin de pouvoir rouvrir une tâche en cache."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Effacer l'historique des documents"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Historique des documents effacé"
+  },
+  "documentPopupTranslate": {
+    "message": "Traduire ce PDF avec DualTran"
+  },
+  "documentPopupHint": {
+    "message": "Le PDF s'ouvre dans l'espace de travail local pour documents. Les fichiers ne sont jamais téléversés."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Impossible de lire ce PDF. Téléchargez-le et déposez-le dans le traducteur de documents."
+  },
+  "documentPopupOpenApp": {
+    "message": "Ouvrir le traducteur de documents"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Cette page contient un PDF intégré. Le traduire avec DualTran ?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Traduction de documents"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Fermer"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Impossible de lire le PDF intégré à la page. Téléchargez-le et déposez-le ici."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Traduire ce PDF avec DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Traduction de documents"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Sous-titres"
+  },
+  "documentFormatFile": {
+    "message": "Document"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ termes de glossaire appliqués",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI : $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TRANSLATED$ sur $TOTAL$ paragraphes traduits $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ paragraphes",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Terminés $DONE$/$TOTAL$ · succès $SUCCESS$ · échecs $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Empaquetage de $INDEX$ sur $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ fichiers exportés, $SKIPPED$ ignorés",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Page $PAGE$ sur $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ tâches en cache ($SIZE$ Ko)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ entrées d'historique",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Échec de l'export : $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Exportation de la page $PAGE$ sur $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Reconnaissance de la page $PAGE$ sur $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "Échec de l'OCR : $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Envoyer $PAGES$ page(s) à $PROVIDER$ / $MODEL$ ? Cela peut coûter de l'argent.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Lecture et traduction de la page $PAGE$ sur $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "Échec de la vision AI : $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Une erreur s'est produite : $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

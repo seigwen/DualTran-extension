@@ -679,9 +679,6 @@
     "message": "Nhập tên máy chủ của trang web",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Lỗi khi tải tài liệu"
-  },
   "msgErrorLoadingModels": {
     "message": "Lỗi khi tải mô hình",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Đã sao chép"
-  },
-  "msgFileLargerThan": {
-    "message": "Dịch vụ này không hỗ trợ tập tin lớn hơn $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Phím tắt"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Mở trong Yandex Translate"
-  },
-  "msgOpenTranslated": {
-    "message": "Mở PDF đã dịch"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF sang HTML"
   },
   "msgPleaseWait": {
     "message": "Xin chờ..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Gần đây"
   },
-  "msgSelectServiceConversion": {
-    "message": "Chọn một dịch vụ để thực hiện chuyển đổi"
-  },
   "msgSelectTargetLanguage": {
     "message": "Dịch các trang web sang ngôn ngữ mục tiêu này"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Hiển thị"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Để dịch tài liệu $DOC_TYPE$, cần phải chuyển đổi nó sang HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Dịch văn bản đã chọn"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Hiện văn bản gốc"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Dịch tài liệu"
+  },
+  "documentPageSubtitle": {
+    "message": "Dịch PDF, ePub, HTML, TXT, JSON, DOCX, Markdown và phụ đề ngay trên máy. Tệp của bạn không bao giờ rời khỏi trình duyệt này."
+  },
+  "documentModeSingle": {
+    "message": "Tệp đơn"
+  },
+  "documentModeBatch": {
+    "message": "Hàng loạt"
+  },
+  "documentDropTitle": {
+    "message": "Thả tài liệu vào đây, hoặc nhấp để chọn tệp"
+  },
+  "documentChooseFile": {
+    "message": "Chọn tệp"
+  },
+  "documentSupportedFormats": {
+    "message": "Hỗ trợ PDF, ePub, DOCX, Markdown, HTML, TXT, JSON và phụ đề SRT/VTT/ASS/LRC (tối đa 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Tệp được phân tích ngay trong trình duyệt của bạn; chỉ văn bản được trích xuất mới được gửi đến dịch vụ dịch thuật bạn chọn."
+  },
+  "documentHistoryTitle": {
+    "message": "Bản dịch gần đây"
+  },
+  "documentHistoryOpen": {
+    "message": "Mở"
+  },
+  "documentHistoryDelete": {
+    "message": "Xóa"
+  },
+  "documentHistoryClear": {
+    "message": "Xóa lịch sử"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Tệp gốc không còn trong bộ nhớ đệm cục bộ. Vui lòng chọn lại tệp."
+  },
+  "documentBatchDropTitle": {
+    "message": "Thả nhiều tài liệu vào đây, hoặc nhấp để chọn các tệp"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Chọn các tệp"
+  },
+  "documentBatchLimits": {
+    "message": "Tối đa 20 tệp, mỗi tệp 50 MB, tổng cộng 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Hàng đợi"
+  },
+  "documentBatchColumnFile": {
+    "message": "Tệp"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Trạng thái"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Tiến độ"
+  },
+  "documentBatchColumnActions": {
+    "message": "Thao tác"
+  },
+  "documentBatchStartAll": {
+    "message": "Dịch tất cả"
+  },
+  "documentBatchCancelAll": {
+    "message": "Hủy tất cả"
+  },
+  "documentBatchResumeAll": {
+    "message": "Tiếp tục tất cả"
+  },
+  "documentBatchClear": {
+    "message": "Xóa danh sách"
+  },
+  "documentBatchExportZip": {
+    "message": "Xuất tất cả (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Đang chờ"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Đang phân tích"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Đang dịch"
+  },
+  "documentBatchStatusDone": {
+    "message": "Hoàn tất"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Lỗi một phần"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Thất bại"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Đã hủy"
+  },
+  "documentBatchActionView": {
+    "message": "Xem"
+  },
+  "documentBatchActionExport": {
+    "message": "Xuất"
+  },
+  "documentBatchActionRetry": {
+    "message": "Thử lại"
+  },
+  "documentBatchActionRemove": {
+    "message": "Xóa"
+  },
+  "documentBatchTooMany": {
+    "message": "Bạn có thể đưa tối đa 20 tệp vào hàng đợi cùng lúc."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Tổng dung lượng hàng đợi vượt quá 200 MB."
+  },
+  "documentBatchZipTitle": {
+    "message": "Xuất hàng đợi dưới dạng ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Xuất các tệp đã hoàn tất theo chế độ dịch đã chọn. Các mục thất bại sẽ bị bỏ qua."
+  },
+  "documentService": {
+    "message": "Dịch vụ dịch thuật"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (miễn phí)"
+  },
+  "documentServiceAi": {
+    "message": "AI (nhà cung cấp của bạn)"
+  },
+  "documentProviderMissing": {
+    "message": "Chưa cấu hình nhà cung cấp AI. Hãy cấu hình trong cài đặt."
+  },
+  "documentConfigureAi": {
+    "message": "Cấu hình nhà cung cấp AI"
+  },
+  "documentAiOnlyHint": {
+    "message": "Bảng thuật ngữ, lời nhắc tùy chỉnh và ngữ cảnh chỉ áp dụng cho dịch vụ AI."
+  },
+  "documentDisplayMode": {
+    "message": "Hiển thị"
+  },
+  "documentDisplayBilingual": {
+    "message": "Song ngữ"
+  },
+  "documentDisplayTranslation": {
+    "message": "Chỉ bản dịch"
+  },
+  "documentTxtBlankLines": {
+    "message": "Coi 2 lần xuống dòng trở lên là dấu phân tách đoạn"
+  },
+  "documentJsonScope": {
+    "message": "Dịch"
+  },
+  "documentJsonScopeAll": {
+    "message": "Khóa và giá trị"
+  },
+  "documentJsonScopeKey": {
+    "message": "Chỉ khóa"
+  },
+  "documentJsonScopeValue": {
+    "message": "Chỉ giá trị"
+  },
+  "documentSubtitleOrder": {
+    "message": "Thứ tự"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Bản gốc trước"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Bản dịch trước"
+  },
+  "documentSubtitleTrack": {
+    "message": "Luồng"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Luồng đơn"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Luồng kép"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Giữ dấu thời gian"
+  },
+  "documentSubtitleStart": {
+    "message": "Bắt đầu"
+  },
+  "documentSubtitleEnd": {
+    "message": "Kết thúc"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Tự động tải xuống phụ đề đã dịch"
+  },
+  "documentPdfMode": {
+    "message": "Chế độ PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "Đọc dạng tràn"
+  },
+  "documentPdfModeInplace": {
+    "message": "Song ngữ tại chỗ (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Trang (ví dụ: 1,3-5 hoặc 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Để trống để dịch tất cả các trang."
+  },
+  "documentPdfStyle": {
+    "message": "Kiểu tại chỗ"
+  },
+  "documentPdfStyleTone": {
+    "message": "Tông màu đọc"
+  },
+  "documentPdfToneOff": {
+    "message": "Tắt"
+  },
+  "documentPdfToneDark": {
+    "message": "Tối"
+  },
+  "documentPdfToneGreen": {
+    "message": "Xanh lá"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sepia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Tự động"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Giới hạn tràn nội dung"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Thu gọn khoảng cách"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Lề đầu dòng"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Khoảng cách dòng (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Dịch chuyển văn bản (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Cỡ chữ (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Thu nhỏ"
+  },
+  "documentPdfZoomIn": {
+    "message": "Phóng to"
+  },
+  "documentTabsPreview": {
+    "message": "Xem trước"
+  },
+  "documentTabsSegments": {
+    "message": "Phân đoạn"
+  },
+  "documentTabsEpub": {
+    "message": "Đọc chương"
+  },
+  "documentSegmentsPrev": {
+    "message": "Trước"
+  },
+  "documentSegmentsNext": {
+    "message": "Sau"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Bản dịch"
+  },
+  "documentOriginal": {
+    "message": "Bản gốc"
+  },
+  "documentTranslated": {
+    "message": "Bản dịch"
+  },
+  "documentExport": {
+    "message": "Xuất"
+  },
+  "documentExportDialogTitle": {
+    "message": "Xuất"
+  },
+  "documentExportMode": {
+    "message": "Chế độ dịch"
+  },
+  "documentExportModeBilingual": {
+    "message": "Song ngữ"
+  },
+  "documentExportModeTranslation": {
+    "message": "Chỉ bản dịch"
+  },
+  "documentExportKind": {
+    "message": "Định dạng"
+  },
+  "documentExportKindOriginal": {
+    "message": "Định dạng gốc"
+  },
+  "documentExportKindHtml": {
+    "message": "Chế độ đọc HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "In / Lưu dưới dạng PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF dạng ảnh (trang giữ nguyên)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Văn bản thô"
+  },
+  "documentExportConfirm": {
+    "message": "Xuất"
+  },
+  "documentExportCancel": {
+    "message": "Hủy"
+  },
+  "documentExportDone": {
+    "message": "Xuất hoàn tất"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Cửa sổ in đã bị chặn. Hãy cho phép cửa sổ bật lên rồi thử lại."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Đã tìm thấy bản dịch đã lưu"
+  },
+  "documentCacheResume": {
+    "message": "Tiếp tục dịch"
+  },
+  "documentCacheRetranslate": {
+    "message": "Dịch lại"
+  },
+  "documentCacheClear": {
+    "message": "Xóa bộ nhớ đệm"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Bộ nhớ đệm cục bộ đã đầy; việc dịch vẫn tiếp tục nhưng không lưu tiến trình."
+  },
+  "documentSameLanguage": {
+    "message": "Tài liệu này dường như đã ở ngôn ngữ đích."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Vẫn dịch"
+  },
+  "documentPdfScanned": {
+    "message": "Tệp PDF có vẻ là bản quét và không có lớp văn bản."
+  },
+  "documentPdfOcrLocal": {
+    "message": "OCR cục bộ (tiếng Anh/chữ Latinh, miễn phí)"
+  },
+  "documentPdfVision": {
+    "message": "Thị giác AI (AI hiện tại)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "OCR cục bộ chỉ hỗ trợ tiếng Anh và chữ Latinh. Hãy dùng thị giác AI cho các ngôn ngữ khác."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "OCR cục bộ không khả dụng trên trình duyệt này. Hãy dùng Chrome/Edge hoặc thị giác AI."
+  },
+  "documentPdfEncrypted": {
+    "message": "Tệp PDF này đã được mã hóa. Vui lòng gỡ mật khẩu rồi thử lại."
+  },
+  "documentPdfCorrupt": {
+    "message": "Không thể đọc tệp PDF này."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Phạm vi trang không hợp lệ."
+  },
+  "documentErrorUnsupported": {
+    "message": "Định dạng tệp không được hỗ trợ."
+  },
+  "documentErrorTooLarge": {
+    "message": "Tệp quá lớn (tối đa 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Tệp JSON không hợp lệ."
+  },
+  "documentErrorDocx": {
+    "message": "Tệp DOCX không hợp lệ."
+  },
+  "documentErrorEpub": {
+    "message": "Tệp ePub không hợp lệ."
+  },
+  "documentErrorProvider": {
+    "message": "Vui lòng cấu hình nhà cung cấp AI trước."
+  },
+  "documentNoText": {
+    "message": "Không tìm thấy văn bản nào có thể dịch trong tài liệu này."
+  },
+  "documentStatusReady": {
+    "message": "Sẵn sàng"
+  },
+  "documentStatusTranslating": {
+    "message": "Đang dịch…"
+  },
+  "documentStatusDone": {
+    "message": "Dịch hoàn tất"
+  },
+  "documentStatusPartial": {
+    "message": "Dịch hoàn tất nhưng có lỗi"
+  },
+  "documentStatusCancelled": {
+    "message": "Đã hủy bản dịch"
+  },
+  "documentStatusError": {
+    "message": "Lỗi"
+  },
+  "documentEpubChapters": {
+    "message": "Chương"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Dịch chương"
+  },
+  "documentEpubPrev": {
+    "message": "Chương trước"
+  },
+  "documentEpubNext": {
+    "message": "Chương tiếp theo"
+  },
+  "documentStart": {
+    "message": "Dịch"
+  },
+  "documentCancel": {
+    "message": "Hủy"
+  },
+  "documentRetryFailed": {
+    "message": "Dịch lại các đoạn thất bại"
+  },
+  "documentNewFile": {
+    "message": "Mở tệp mới"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "Hủy"
+  },
+  "documentPromptSave": {
+    "message": "Lưu"
+  },
+  "documentPromptSaved": {
+    "message": "Đã lưu"
+  },
+  "documentOptionsTitle": {
+    "message": "Dịch tài liệu"
+  },
+  "documentOptionsDesc": {
+    "message": "Dịch các tệp PDF, ePub, DOCX, Markdown, HTML, TXT, JSON và tệp phụ đề ngay trong không gian làm việc cục bộ. Tệp không bao giờ rời khỏi trình duyệt của bạn; chỉ có văn bản được trích xuất mới được gửi tới dịch vụ dịch mà bạn chọn."
+  },
+  "documentOptionsOpen": {
+    "message": "Mở dịch tài liệu"
+  },
+  "documentOptionsSupported": {
+    "message": "Định dạng được hỗ trợ: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (tối đa 50 MB mỗi tệp)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Quyền riêng tư: việc phân tích và xuất dữ liệu diễn ra cục bộ trong tiện ích này. Chỉ các đoạn văn bản được trích xuất mới được gửi tới Google hoặc nhà cung cấp AI mà bạn đã cấu hình."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Mặc định"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Bộ nhớ đệm tác vụ cục bộ"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Lưu tiến trình dịch tài liệu cục bộ (tiếp tục sau khi đóng)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Lưu tối đa 5 tác vụ / 200 MB trong 14 ngày trên trình duyệt này để tài liệu đã đóng có thể tiếp tục từ nơi đã dừng. Không có gì được tải lên."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Xóa bộ nhớ đệm tài liệu"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Đã xóa bộ nhớ đệm tài liệu"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "Bảng thuật ngữ và lời nhắc AI"
+  },
+  "documentGlossary": {
+    "message": "Bảng thuật ngữ"
+  },
+  "documentGlossaryDesc": {
+    "message": "Mỗi dòng một mục: bản gốc = bản dịch. Chỉ áp dụng cho dịch tài liệu bằng AI (tối đa 200 mục)."
+  },
+  "documentCustomPrompt": {
+    "message": "Hướng dẫn bổ sung"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Hướng dẫn bổ sung được thêm vào mỗi yêu cầu dịch tài liệu bằng AI (tối đa 1000 ký tự)."
+  },
+  "documentContextToggle": {
+    "message": "Dùng các đoạn văn xung quanh làm ngữ cảnh"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Lịch sử cục bộ"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Tên tài liệu gần đây được lưu trên máy (tối đa 20 mục trong 30 ngày) để bạn có thể mở lại tác vụ đã lưu trong bộ nhớ đệm."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Xóa lịch sử tài liệu"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Đã xóa lịch sử tài liệu"
+  },
+  "documentPopupTranslate": {
+    "message": "Dịch PDF này bằng DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF sẽ được mở trong không gian làm việc tài liệu cục bộ. Tệp không bao giờ được tải lên."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Không thể đọc PDF này. Hãy tải xuống rồi kéo thả vào trình dịch tài liệu."
+  },
+  "documentPopupOpenApp": {
+    "message": "Mở trình dịch tài liệu"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Trang này có chứa PDF được nhúng. Dịch nó bằng DualTran không?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Dịch tài liệu"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Đóng"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Không thể đọc PDF được nhúng trong trang. Hãy tải xuống rồi kéo thả vào đây."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Dịch PDF này bằng DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Dịch tài liệu"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Phụ đề"
+  },
+  "documentFormatFile": {
+    "message": "Tài liệu"
+  },
+  "documentGlossaryStatus": {
+    "message": "Đã áp dụng $COUNT$ thuật ngữ từ bảng chú giải",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "Đã dịch $TRANSLATED$/$TOTAL$ đoạn văn $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ đoạn văn",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Đã hoàn thành $DONE$/$TOTAL$ · thành công $SUCCESS$ · thất bại $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Đang đóng gói $INDEX$/$TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "Đã xuất $EXPORTED$ tệp, bỏ qua $SKIPPED$",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Trang $PAGE$ trên $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ tác vụ đã lưu trong bộ nhớ đệm ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ mục trong lịch sử",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Xuất thất bại: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Đang xuất trang $PAGE$ trên $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Đang nhận dạng trang $PAGE$ trên $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR thất bại: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Gửi $PAGES$ trang tới $PROVIDER$ / $MODEL$? Có thể tốn phí.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Đang đọc và dịch trang $PAGE$ trên $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI nhận dạng hình ảnh thất bại: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Đã xảy ra lỗi: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

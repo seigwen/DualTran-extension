@@ -679,9 +679,6 @@
     "message": "تور بەك ئىسىمىنى كىرگۈزۈڭ",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "ھۆججەت چۈشۈرۈشتە خاتالىق"
-  },
   "msgErrorLoadingModels": {
     "message": "مودېللارنى يۈكلەشتە خاتالىق",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "كۆچۈرۈلدى"
-  },
-  "msgFileLargerThan": {
-    "message": "بۇ مۇلازىمەت $FILE_SIZE$دىن چوڭ ھۆججەتلەرنى قوللىمايدۇ",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "قىسقا كۇنۇپكىلار"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Yandex تەرجىمىسىدە ئېچىڭ"
-  },
-  "msgOpenTranslated": {
-    "message": "تەرجىمە قىلىنغان PDF نى ئاچىڭ"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF دىن HTML"
   },
   "msgPleaseWait": {
     "message": "ساقلاپ تۇرۇڭ ..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "قوبۇل قىلىدۇ"
   },
-  "msgSelectServiceConversion": {
-    "message": "بۇ ئايلاندۇرۇش ئۈچۈن مۇلازىمەت تاللاڭ"
-  },
   "msgSelectTargetLanguage": {
     "message": "تور بېكەتلەرنى بۇ نىشان تىلغا تەرجىمە قىلىڭ"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "ئۇسلۇب"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "بۇ ھۆججەتنى $DOC_TYPE$ قىلىش ئۈچۈن ئۇنى HTML غا ئايلاندۇرۇش كېرەك",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "تاللانغان تېكىستنى تەرجىمە قىلىڭ"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "ئەسلى تېكىستنى كۆرسىتىش"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "پۈتۈك تەرجىمىسى"
+  },
+  "documentPageSubtitle": {
+    "message": "PDF، ePub، HTML، TXT، JSON، DOCX، Markdown ۋە تارماق يازمىلارنى يەرلىك ھالەتتە تەرجىمە قىلىدۇ. ھۆججەتلىرىڭىز ھەرگىز بۇ تور كۆرگۈچتىن چىقىپ كەتمەيدۇ."
+  },
+  "documentModeSingle": {
+    "message": "يەككە ھۆججەت"
+  },
+  "documentModeBatch": {
+    "message": "توپلام"
+  },
+  "documentDropTitle": {
+    "message": "پۈتۈكنى مۇشۇ يەرگە تاشلاڭ، ياكى چېكىپ ھۆججەت تاللاڭ"
+  },
+  "documentChooseFile": {
+    "message": "ھۆججەت تاللاش"
+  },
+  "documentSupportedFormats": {
+    "message": "PDF، ePub، DOCX، Markdown، HTML، TXT، JSON ۋە SRT/VTT/ASS/LRC تارماق يازمىلىرىنى قوللايدۇ (ئەڭ چوڭ 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "ھۆججەتلەر تور كۆرگۈچىڭىزدە تەھلىل قىلىنىدۇ؛ پەقەت چىقىرىپ ئېلىنغان تېكىستلا سىز تاللىغان تەرجىمە مۇلازىمىتىگە يوللىنىدۇ."
+  },
+  "documentHistoryTitle": {
+    "message": "يېقىنقى تەرجىمىلەر"
+  },
+  "documentHistoryOpen": {
+    "message": "ئېچىش"
+  },
+  "documentHistoryDelete": {
+    "message": "ئۆچۈرۈش"
+  },
+  "documentHistoryClear": {
+    "message": "تارىخنى تازىلاش"
+  },
+  "documentHistoryFileMissing": {
+    "message": "ئەسلى ھۆججەت ئەمدى يەرلىك غەملەكتە يوق. ئۇنى قايتىدىن تاللاڭ."
+  },
+  "documentBatchDropTitle": {
+    "message": "بىر نەچچە پۈتۈكنى مۇشۇ يەرگە تاشلاڭ، ياكى چېكىپ ھۆججەتلەرنى تاللاڭ"
+  },
+  "documentBatchChooseFiles": {
+    "message": "ھۆججەتلەرنى تاللاش"
+  },
+  "documentBatchLimits": {
+    "message": "ئەڭ كۆپ 20 ھۆججەت، ھەر بىرى 50 MB، جەمئىي 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "نۆۋەت"
+  },
+  "documentBatchColumnFile": {
+    "message": "ھۆججەت"
+  },
+  "documentBatchColumnStatus": {
+    "message": "ھالەت"
+  },
+  "documentBatchColumnProgress": {
+    "message": "ئىلگىرىلەش"
+  },
+  "documentBatchColumnActions": {
+    "message": "مەشغۇلاتلار"
+  },
+  "documentBatchStartAll": {
+    "message": "ھەممىنى تەرجىمە قىلىش"
+  },
+  "documentBatchCancelAll": {
+    "message": "ھەممىنى بىكار قىلىش"
+  },
+  "documentBatchResumeAll": {
+    "message": "ھەممىنى داۋاملاشتۇرۇش"
+  },
+  "documentBatchClear": {
+    "message": "تىزىملىكنى تازىلاش"
+  },
+  "documentBatchExportZip": {
+    "message": "ھەممىسىنى چىقىرىش (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "كۈتۈلۈۋاتىدۇ"
+  },
+  "documentBatchStatusParsing": {
+    "message": "تەھلىل قىلىنىۋاتىدۇ"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "تەرجىمە قىلىنىۋاتىدۇ"
+  },
+  "documentBatchStatusDone": {
+    "message": "تامام"
+  },
+  "documentBatchStatusPartial": {
+    "message": "قىسمەن مەغلۇپ بولدى"
+  },
+  "documentBatchStatusFailed": {
+    "message": "مەغلۇپ بولدى"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "بىكار قىلىندى"
+  },
+  "documentBatchActionView": {
+    "message": "كۆرۈش"
+  },
+  "documentBatchActionExport": {
+    "message": "چىقىرىش"
+  },
+  "documentBatchActionRetry": {
+    "message": "قايتا سىناش"
+  },
+  "documentBatchActionRemove": {
+    "message": "ئۆچۈرۈش"
+  },
+  "documentBatchTooMany": {
+    "message": "بىر قېتىمدا ئەڭ كۆپ بولغاندا 20 ھۆججەتنى ئۆچرەتكە قوشالايسىز."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "ئۆچرەتنىڭ ئومۇمىي ھەجىمى 200 MB دىن ئېشىپ كەتتى."
+  },
+  "documentBatchZipTitle": {
+    "message": "ئۆچرەتنى ZIP سۈپىتىدە چىقىرىش"
+  },
+  "documentBatchZipDesc": {
+    "message": "تاماملانغان ھۆججەتلەرنى تاللانغان تەرجىمە ھالىتىدە چىقىرىدۇ. مەغلۇپ بولغان تۈرلەر ئاتلاپ ئۆتۈلىدۇ."
+  },
+  "documentService": {
+    "message": "تەرجىمە مۇلازىمىتى"
+  },
+  "documentServiceGoogle": {
+    "message": "Google تەرجىمانى (ھەقسىز)"
+  },
+  "documentServiceAi": {
+    "message": "AI (سىزنىڭ تەمىنلىگۈچىڭىز)"
+  },
+  "documentProviderMissing": {
+    "message": "ھېچقانداق AI تەمىنلىگۈچى سەپلەنمىگەن. تەڭشەكلەردىن بىرنى سەپلەڭ."
+  },
+  "documentConfigureAi": {
+    "message": "AI تەمىنلىگۈچىسىنى سەپلەش"
+  },
+  "documentAiOnlyHint": {
+    "message": "لۇغەت، ئىختىيارى پرومپت ۋە كونتېكست پەقەت AI مۇلازىمىتىگىلا قوللىنىلىدۇ."
+  },
+  "documentDisplayMode": {
+    "message": "كۆرسىتىش"
+  },
+  "documentDisplayBilingual": {
+    "message": "قوش تىللىق"
+  },
+  "documentDisplayTranslation": {
+    "message": "پەقەت تەرجىمە"
+  },
+  "documentTxtBlankLines": {
+    "message": "ئىككى ھەم ئۇنىڭدىن كۆپ قۇر ئايرىشنى ئابزاس ئايرىغۇچ دەپ ئېلىش"
+  },
+  "documentJsonScope": {
+    "message": "تەرجىمە قىلىش"
+  },
+  "documentJsonScopeAll": {
+    "message": "ئاچقۇچ ۋە قىممەتلەر"
+  },
+  "documentJsonScopeKey": {
+    "message": "پەقەت ئاچقۇلار"
+  },
+  "documentJsonScopeValue": {
+    "message": "پەقەت قىممەتلەر"
+  },
+  "documentSubtitleOrder": {
+    "message": "تەرتىپ"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "ئەسلى ئاۋۋال"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "تەرجىمە ئاۋۋال"
+  },
+  "documentSubtitleTrack": {
+    "message": "ترېك"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "تاق ئىز"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "قوش ئىز"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "ۋاقىت بەلگىلىرىنى ساقلاش"
+  },
+  "documentSubtitleStart": {
+    "message": "باشلىنىش"
+  },
+  "documentSubtitleEnd": {
+    "message": "ئاخىرى"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "تەرجىمە قىلىنغان ماۋزۇنى ئاپتوماتىك چۈشۈرۈش"
+  },
+  "documentPdfMode": {
+    "message": "PDF ھالىتى"
+  },
+  "documentPdfModeReflow": {
+    "message": "قايتا رەتلەپ ئوقۇش"
+  },
+  "documentPdfModeInplace": {
+    "message": "نەق ئورنىدا ئىككى تىللىق (بېتا)"
+  },
+  "documentPdfPageRange": {
+    "message": "بەتلەر (مەسىلەن 1,3-5 ياكى 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "بارلىق بەتلەر ئۈچۈن قۇرۇق قالدۇرۇڭ."
+  },
+  "documentPdfStyle": {
+    "message": "ئورنىدا كۆرسىتىش ئۇسلۇبى"
+  },
+  "documentPdfStyleTone": {
+    "message": "ئوقۇش ئاھاڭى"
+  },
+  "documentPdfToneOff": {
+    "message": "ئېتىك"
+  },
+  "documentPdfToneDark": {
+    "message": "قاراڭغۇ"
+  },
+  "documentPdfToneGreen": {
+    "message": "يېشىل"
+  },
+  "documentPdfToneSepia": {
+    "message": "سېپىيا"
+  },
+  "documentPdfToneAuto": {
+    "message": "ئاپتوماتىك"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "ئېشىپ كېتىشنى چەكلەش"
+  },
+  "documentPdfStyleCompact": {
+    "message": "زىچ ئارىلىق"
+  },
+  "documentPdfStyleIndent": {
+    "message": "تۇنجى قۇر كىرىندۈرمىسى"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "قۇر ئارىلىقى (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "تېكىستنى يۆتكەش (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "خەت چوڭلۇقى (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "كىچىكلىتىش"
+  },
+  "documentPdfZoomIn": {
+    "message": "چوڭايتىش"
+  },
+  "documentTabsPreview": {
+    "message": "ئالدىن كۆرۈش"
+  },
+  "documentTabsSegments": {
+    "message": "بۆلەكلەر"
+  },
+  "documentTabsEpub": {
+    "message": "باب ئوقۇش"
+  },
+  "documentSegmentsPrev": {
+    "message": "ئالدىنقى"
+  },
+  "documentSegmentsNext": {
+    "message": "كېيىنكى"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "تەرجىمە"
+  },
+  "documentOriginal": {
+    "message": "ئەسلى"
+  },
+  "documentTranslated": {
+    "message": "تەرجىمە"
+  },
+  "documentExport": {
+    "message": "چىقىرىش"
+  },
+  "documentExportDialogTitle": {
+    "message": "چىقىرىش"
+  },
+  "documentExportMode": {
+    "message": "تەرجىمە ھالەتى"
+  },
+  "documentExportModeBilingual": {
+    "message": "ئىككى تىللىق"
+  },
+  "documentExportModeTranslation": {
+    "message": "پەقەت تەرجىمە"
+  },
+  "documentExportKind": {
+    "message": "فورمات"
+  },
+  "documentExportKindOriginal": {
+    "message": "ئەسلى فورمات"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML ئوقۇش كۆرۈنۈشى"
+  },
+  "documentExportKindPrint": {
+    "message": "بېسىپ چىقىش / PDF قىلىپ ساقلاش"
+  },
+  "documentExportKindImagePdf": {
+    "message": "سۈرەتلىك PDF (بەتلەر ئەسلى ئورنىدا)"
+  },
+  "documentExportKindPlainText": {
+    "message": "ساپ تېكىست"
+  },
+  "documentExportConfirm": {
+    "message": "چىقىرىش"
+  },
+  "documentExportCancel": {
+    "message": "بىكار قىلىش"
+  },
+  "documentExportDone": {
+    "message": "چىقىرىش تاماملاندى"
+  },
+  "documentExportPrintBlocked": {
+    "message": "بېسىپ چىقىش كۆزنىكى چەكلەندى. قاڭقىپ چىقىدىغان كۆزنەكلەرگە رۇخسەت بېرىپ، قايتا سىناڭ."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "ساقلانغان تەرجىمە تېپىلدى"
+  },
+  "documentCacheResume": {
+    "message": "تەرجىمىنى داۋاملاشتۇرۇش"
+  },
+  "documentCacheRetranslate": {
+    "message": "قايتا تەرجىمە قىلىش"
+  },
+  "documentCacheClear": {
+    "message": "كاشېنى تازىلاش"
+  },
+  "documentCacheSaveFailed": {
+    "message": "يەرلىك كاشې تولدى؛ تەرجىمە جەريانى ساقلانماي داۋاملىشىدۇ."
+  },
+  "documentSameLanguage": {
+    "message": "بۇ ھۆججەت ئاللىقاچان نىشان تىلدا يېزىلغاندەك قىلىدۇ."
+  },
+  "documentSameLanguageProceed": {
+    "message": "يەنىلا تەرجىمە قىلىش"
+  },
+  "documentPdfScanned": {
+    "message": "بۇ PDF سكانىرلانغاندەك كۆرۈنىدۇ ھەمدە تېكىست قەۋىتى يوق."
+  },
+  "documentPdfOcrLocal": {
+    "message": "يەرلىك OCR (ئىنگلىزچە/لاتىنچە، ھەقسىز)"
+  },
+  "documentPdfVision": {
+    "message": "AI كۆرۈش ئىقتىدارى (نۆۋەتتىكى AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "يەرلىك OCR پەقەت ئىنگلىزچە ۋە لاتىن يېزىقىنى قوللايدۇ. باشقا تىللار ئۈچۈن AI كۆرۈش ئىقتىدارىنى ئىشلىتىڭ."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "يەرلىك OCR بۇ تور كۆرگۈچتە ئىشلەتكىلى بولمايدۇ. Chrome/Edge ياكى AI كۆرۈش ئىقتىدارىنى ئىشلىتىڭ."
+  },
+  "documentPdfEncrypted": {
+    "message": "بۇ PDF شىفىرلانغان. پارولنى ئۆچۈرۈپ، قايتا سىناڭ."
+  },
+  "documentPdfCorrupt": {
+    "message": "بۇ PDF نى ئوقۇشقا بولمىدى."
+  },
+  "documentPdfInvalidRange": {
+    "message": "بەت دائىرىسى ئىناۋەتسىز."
+  },
+  "documentErrorUnsupported": {
+    "message": "بۇ ھۆججەت فورماتىنى قوللىمايدۇ."
+  },
+  "documentErrorTooLarge": {
+    "message": "ھۆججەت بەك چوڭ (ئەڭ چوڭ بولغاندا 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "ئىناۋەتسىز JSON ھۆججىتى."
+  },
+  "documentErrorDocx": {
+    "message": "ئىناۋەتسىز DOCX ھۆججىتى."
+  },
+  "documentErrorEpub": {
+    "message": "ئىناۋەتسىز ePub ھۆججىتى."
+  },
+  "documentErrorProvider": {
+    "message": "ئاۋۋال AI تەمىنلىگۈچىنى تەڭشەڭ."
+  },
+  "documentNoText": {
+    "message": "بۇ ھۆججەتتە تەرجىمە قىلغىلى بولىدىغان تېكىست تېپىلمىدى."
+  },
+  "documentStatusReady": {
+    "message": "تەييار"
+  },
+  "documentStatusTranslating": {
+    "message": "تەرجىمە قىلىنىۋاتىدۇ…"
+  },
+  "documentStatusDone": {
+    "message": "تەرجىمە تامامىلاندى"
+  },
+  "documentStatusPartial": {
+    "message": "تەرجىمە خاتالىق بىلەن تامامىلاندى"
+  },
+  "documentStatusCancelled": {
+    "message": "تەرجىمە بىكار قىلىندى"
+  },
+  "documentStatusError": {
+    "message": "خاتالىق"
+  },
+  "documentEpubChapters": {
+    "message": "بابلار"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "بابنى تەرجىمە قىلىش"
+  },
+  "documentEpubPrev": {
+    "message": "ئالدىنقى باب"
+  },
+  "documentEpubNext": {
+    "message": "كېيىنكى باب"
+  },
+  "documentStart": {
+    "message": "تەرجىمە قىلىش"
+  },
+  "documentCancel": {
+    "message": "بىكار قىلىش"
+  },
+  "documentRetryFailed": {
+    "message": "مەغلۇپ بولغان ئابزاسلارنى قايتا سىناش"
+  },
+  "documentNewFile": {
+    "message": "يېڭى ھۆججەت ئېچىش"
+  },
+  "documentConfirmOk": {
+    "message": "ماقۇل"
+  },
+  "documentConfirmCancel": {
+    "message": "بىكار قىلىش"
+  },
+  "documentPromptSave": {
+    "message": "ساقلاش"
+  },
+  "documentPromptSaved": {
+    "message": "ساقلاندى"
+  },
+  "documentOptionsTitle": {
+    "message": "ھۆججەت تەرجىمىسى"
+  },
+  "documentOptionsDesc": {
+    "message": "يەرلىك خىزمەت بوشلۇقى ئىچىدىكى PDF ، ePub ، DOCX ، Markdown ، HTML ، TXT ، JSON ۋە تارماق ھۆججەتلەرنى تەرجىمە قىلىڭ. ھۆججەتلەر تور كۆرگۈچىڭىزدىن ھەرگىز ئايرىلمايدۇ. پەقەت ئېلىنغان تېكىست سىز تاللىغان تەرجىمە مۇلازىمىتىگە ئەۋەتىلىدۇ."
+  },
+  "documentOptionsOpen": {
+    "message": "ھۆججەت تەرجىمىسىنى ئېچىش"
+  },
+  "documentOptionsSupported": {
+    "message": "قوللايدىغان فورماتلار: PDF ، ePub ، DOCX ، Markdown ، HTML ، TXT ، JSON ، SRT ، VTT ، ASS ، LRC (ھەر بىر ھۆججەتتە 50 MB)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "مەخپىيەتلىك: تەھلىل ۋە ئېكسپورت بۇ كېڭەيتىلمە ئىچىدە يەرلىكتە يۈز بېرىدۇ. پەقەت چىقىرىۋېتىلگەن تېكىست ئابزاسلىرى گۇگۇلغا ياكى سىز تەڭشىگەن AI تەمىنلىگۈچىگە ئەۋەتىلىدۇ."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "كۆڭۈلدىكى تەڭشەكلەر"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "يەرلىك ۋەزىپە غەملىكى"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "ھۆججەت تەرجىمە جەريانىنى شۇ جايدا ساقلاش (تاقىغاندىن كېيىن داۋاملاشتۇرۇش)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "بۇ تور كۆرگۈچتە 14 كۈنگىچە ئەڭ كۆپ بولغاندا 5 ۋەزىپە / 200 MB ساقلاپ تۇرىدۇ، شۇنىڭ بىلەن تاقالغان ھۆججەت توختىغان يېرىدىن داۋاملاشتۇرالايدۇ. ھېچ نەرسە يۈكلەنمەيدۇ."
+  },
+  "documentOptionsCacheClear": {
+    "message": "ھۆججەت غەملەكنى تازىلاش"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "پۈتۈك ساقلانمىسى تازىلاندى"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI لۇغىتى ۋە كۆرسەتمىسى"
+  },
+  "documentGlossary": {
+    "message": "لۇغەت"
+  },
+  "documentGlossaryDesc": {
+    "message": "ھەر بىر قۇرغا بىر مەنبە: مەنبە = تەرجىمە. سۈنئىي ئەقىل ھۆججەت تەرجىمىسىگىلا قوللىنىلىدۇ (200 پارچە)."
+  },
+  "documentCustomPrompt": {
+    "message": "قوشۇمچە كۆرسەتمىلەر"
+  },
+  "documentCustomPromptDesc": {
+    "message": "ھەر قېتىملىق AI ھۆججەت تەرجىمە تەلىپىگە قوشۇلىدىغان قوشۇمچە كۆرسەتمىلەر (ئەڭ كۆپ بولغاندا 1000 ھەرپ)."
+  },
+  "documentContextToggle": {
+    "message": "ئەتراپتىكى ئابزاسلارنى كونتېكست سۈپىتىدە ئىشلىتىش"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "يەرلىك تارىخ"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "يېقىنقى ھۆججەت ناملىرى شۇ جايدا ساقلىنىدۇ (30 كۈن ئىچىدە ئەڭ كۆپ 20 تۈر)، بۇنىڭ بىلەن ساقلانغان ۋەزىپىنى قايتا ئاچالايسىز."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "ھۆججەت تارىخىنى ئۆچۈرۈش"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "پۈتۈك تارىخى تازىلاندى"
+  },
+  "documentPopupTranslate": {
+    "message": "بۇ PDF نى DualTran بىلەن تەرجىمە قىلىڭ"
+  },
+  "documentPopupHint": {
+    "message": "PDF يەرلىك پۈتۈك خىزمەت بوشلۇقىدا ئېچىلىدۇ. ھۆججەتلەر ھەرگىزمۇ يۈكلەنمەيدۇ."
+  },
+  "documentPopupFetchFailed": {
+    "message": "بۇ PDF نى ئوقۇغىلى بولمىدى. ئۇنى چۈشۈرۈۋېلىپ ھۆججەت تەرجىمانىغا تاشلاڭ."
+  },
+  "documentPopupOpenApp": {
+    "message": "ھۆججەت تەرجىمانىنى ئېچىش"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "بۇ بەتتە قىستۇرۇلغان PDF بار. ئۇنى DualTran بىلەن تەرجىمە قىلامسىز؟"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "ھۆججەت تەرجىمىسى"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "تاقاش"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "بەتكە سىڭدۈرۈلگەن PDF نى ئوقۇغىلى بولمىدى. ئۇنى چۈشۈرۈۋېلىپ بۇ يەرگە تاشلاڭ."
+  },
+  "documentPdfMenuTitle": {
+    "message": "بۇ PDF نى DualTran بىلەن تەرجىمە قىلىڭ"
+  },
+  "navDocumentTranslation": {
+    "message": "ھۆججەت تەرجىمىسى"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "تارماق يېزىقلىرى"
+  },
+  "documentFormatFile": {
+    "message": "ھۆججەت"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ لۇغەت ئاتالغۇسى قوللىنىلدى",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TOTAL$ ئابزاسنىڭ $TRANSLATED$ قىسمى تەرجىمە قىلىندى $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ ئابزاس",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "$DONE$/$TOTAL$ تاماملاندى · $SUCCESS$ مۇۋەپپەقىيەتلىك · $FAILED$ مەغلۇپ",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "ئوراپ قاچىلاش $INDEX$ / $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ ھۆججەت چىقىرىلدى، $SKIPPED$ ئاتلاندى",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "بەت $PAGE$، جەمئىي $PAGES$ بەت",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ غەملەنگەن ۋەزىپە ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ تارىخ خاتىرىسى",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "چىقىرىش مەغلۇپ بولدى: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "$TOTAL$ بەتتىكى $PAGE$-بەت چىقىرىلىۋاتىدۇ…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "$TOTAL$ بەتتىكى $PAGE$-بەت تونۇلۇۋاتىدۇ…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "ھەرپ تونۇش مەغلۇپ بولدى: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "$PAGES$ بەتنى $PROVIDER$ / $MODEL$ غا ئەۋەتەمسىز؟ بۇنىڭ ئۈچۈن ھەق تۆلىنىشى مۇمكىن.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "$TOTAL$ بەتتىكى $PAGE$-بەت ئوقۇلۇپ تەرجىمە قىلىنىۋاتىدۇ…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI كۆرۈش ئىقتىدارى مەغلۇپ بولدى: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "بىرەر مەسىلە كۆرۈلدى: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

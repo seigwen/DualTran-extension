@@ -21,6 +21,8 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import "fake-indexeddb/auto";
+import fakeIndexedDB from "fake-indexeddb/lib/fakeIndexedDB";
 
 /**
  * 构造一个平台形态的 chrome 桩 + 监听器账本。
@@ -197,37 +199,55 @@ describe("sw.js 平台形态矩阵（P1, issue #88）", () => {
     expect(listeners["commands.onCommand"]).toHaveLength(1);
   });
 
-  it("Chrome shape without action.openPopup: browserAction PDF menu falls back to the website", async () => {
+  const pdfFetchStub = () =>
+    vi.fn(() => Promise.resolve({
+      ok: true,
+      blob: async () => new Blob([new Uint8Array([1, 2, 3])], { type: "application/pdf" }),
+    }));
+  const useRealIndexedDb = () => vi.stubGlobal("indexedDB", fakeIndexedDB);
+
+  it("Chrome shape: browserAction PDF menu opens the document translator via handoff", async () => {
     const { chromeStub, listeners } = buildPlatformHarness({ withActionOpenPopup: false });
     globalThis.browser = { commands: { getAll: vi.fn() } };
 
     await importSwAndSettle(chromeStub);
+    useRealIndexedDb();
+    vi.stubGlobal("fetch", pdfFetchStub());
     await clickContextMenu(listeners, "browserAction-pdf-to-html");
 
-    expect(chromeStub.tabs.create).toHaveBeenCalledWith({ url: "https://translatewebpages.org/" });
+    expect(chromeStub.tabs.create).toHaveBeenCalledWith({
+      url: expect.stringContaining("document/document.html?handoff="),
+    });
+    expect(chromeStub.action.openPopup).toBeUndefined();
   });
 
-  it("Chrome shape with action.openPopup: browserAction PDF menu opens the popup", async () => {
+  it("Chrome shape with action.openPopup: browserAction PDF menu still uses the document translator", async () => {
     const { chromeStub, listeners } = buildPlatformHarness();
     globalThis.browser = { commands: { getAll: vi.fn() } };
 
     await importSwAndSettle(chromeStub);
+    useRealIndexedDb();
+    vi.stubGlobal("fetch", pdfFetchStub());
     await clickContextMenu(listeners, "browserAction-pdf-to-html");
 
-    expect(chromeStub.action.openPopup).toHaveBeenCalled();
-    expect(chromeStub.tabs.create).not.toHaveBeenCalled();
+    expect(chromeStub.action.openPopup).not.toHaveBeenCalled();
+    expect(chromeStub.tabs.create).toHaveBeenCalledWith({
+      url: expect.stringContaining("document/document.html?handoff="),
+    });
   });
 
-  it("Chrome shape: pageAction PDF menu path does not throw and falls back to the website (#88)", async () => {
+  it("Chrome shape: pageAction PDF menu opens the document translator with a fallback notice on fetch failure", async () => {
     const { chromeStub, listeners } = buildPlatformHarness();
     globalThis.browser = { commands: { getAll: vi.fn() } };
 
     await importSwAndSettle(chromeStub);
-    // Chrome 上 chrome.pageAction 完全不存在；本行曾无守护直接读属性 →
-    // TypeError: Cannot read properties of undefined (reading 'openPopup')（同 #85 族）。
+    useRealIndexedDb();
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve({ ok: false, status: 403, blob: async () => new Blob([]) })));
     await clickContextMenu(listeners, "pageAction-pdf-to-html");
 
-    expect(chromeStub.tabs.create).toHaveBeenCalledWith({ url: "https://translatewebpages.org/" });
+    expect(chromeStub.tabs.create).toHaveBeenCalledWith({
+      url: expect.stringContaining("document/document.html?notice=fetchFailed"),
+    });
   });
 
   it("Firefox shape: reads the current theme and subscribes to theme updates", async () => {
@@ -241,14 +261,17 @@ describe("sw.js 平台形态矩阵（P1, issue #88）", () => {
     expect(listeners["theme.onUpdated"]).toHaveLength(1);
   });
 
-  it("Firefox shape: pageAction PDF menu path opens the page-action popup (#88)", async () => {
+  it("Firefox shape: pageAction PDF menu opens the document translator via handoff", async () => {
     const { chromeStub, listeners } = buildPlatformHarness({ firefoxShape: true });
 
     await importSwAndSettle(chromeStub);
+    useRealIndexedDb();
+    vi.stubGlobal("fetch", pdfFetchStub());
     await clickContextMenu(listeners, "pageAction-pdf-to-html");
 
-    expect(chromeStub.pageAction.openPopup).toHaveBeenCalled();
-    expect(chromeStub.tabs.create).not.toHaveBeenCalled();
+    expect(chromeStub.tabs.create).toHaveBeenCalledWith({
+      url: expect.stringContaining("document/document.html?handoff="),
+    });
   });
 
   it("Degraded shape without chrome.commands: no command listener is registered", async () => {

@@ -679,9 +679,6 @@
     "message": "साइट का होस्टनाम दर्ज करें",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "दस्तावेज़ डाउनलोड करने में त्रुटि"
-  },
   "msgErrorLoadingModels": {
     "message": "मॉडल लोड करने में त्रुटि",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "कॉपी किया गया"
-  },
-  "msgFileLargerThan": {
-    "message": "यह सेवा $FILE_SIZE$से बड़ी फ़ाइलों का समर्थन नहीं करती है",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "हॉटकी"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "यैंडेक्स अनुवाद में खोलें"
-  },
-  "msgOpenTranslated": {
-    "message": "अनुवादित PDF खोलें"
-  },
-  "msgPDFtoHTML": {
-    "message": "पीडीएफ से एचटीएमएल"
   },
   "msgPleaseWait": {
     "message": "कृपया प्रतीक्षा करें..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "हाल ही"
   },
-  "msgSelectServiceConversion": {
-    "message": "इस रूपांतरण को करने के लिए एक सेवा का चयन करें"
-  },
   "msgSelectTargetLanguage": {
     "message": "वेबसाइटों का इस लक्षित भाषा में अनुवाद करें"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "अंदाज"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "इस दस्तावेज़ $DOC_TYPE$ का अनुवाद करने के लिए इसे HTML में बदलना आवश्यक है",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "चयनित विषय को अनूदित करें"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft अनुवादक"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "मूल पाठ दिखाएँ"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "दस्तावेज़ अनुवाद"
+  },
+  "documentPageSubtitle": {
+    "message": "PDF, ePub, HTML, TXT, JSON, DOCX, Markdown और सबटाइटल का अनुवाद स्थानीय रूप से करें। आपकी फ़ाइलें इस ब्राउज़र से कभी बाहर नहीं जातीं।"
+  },
+  "documentModeSingle": {
+    "message": "एक फ़ाइल"
+  },
+  "documentModeBatch": {
+    "message": "बैच"
+  },
+  "documentDropTitle": {
+    "message": "यहाँ दस्तावेज़ छोड़ें, या फ़ाइल चुनने के लिए क्लिक करें"
+  },
+  "documentChooseFile": {
+    "message": "फ़ाइल चुनें"
+  },
+  "documentSupportedFormats": {
+    "message": "PDF, ePub, DOCX, Markdown, HTML, TXT, JSON और SRT/VTT/ASS/LRC सबटाइटल समर्थित हैं (अधिकतम 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "फ़ाइलें आपके ब्राउज़र में पार्स की जाती हैं; केवल निकाला गया टेक्स्ट आपकी चुनी हुई अनुवाद सेवा को भेजा जाता है।"
+  },
+  "documentHistoryTitle": {
+    "message": "हाल के अनुवाद"
+  },
+  "documentHistoryOpen": {
+    "message": "खोलें"
+  },
+  "documentHistoryDelete": {
+    "message": "हटाएँ"
+  },
+  "documentHistoryClear": {
+    "message": "इतिहास साफ़ करें"
+  },
+  "documentHistoryFileMissing": {
+    "message": "मूल फ़ाइल अब स्थानीय कैश में नहीं है। कृपया इसे फिर से चुनें।"
+  },
+  "documentBatchDropTitle": {
+    "message": "यहाँ एकाधिक दस्तावेज़ छोड़ें, या फ़ाइलें चुनने के लिए क्लिक करें"
+  },
+  "documentBatchChooseFiles": {
+    "message": "फ़ाइलें चुनें"
+  },
+  "documentBatchLimits": {
+    "message": "अधिकतम 20 फ़ाइलें, प्रत्येक 50 MB, कुल 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "कतार"
+  },
+  "documentBatchColumnFile": {
+    "message": "फ़ाइल"
+  },
+  "documentBatchColumnStatus": {
+    "message": "स्थिति"
+  },
+  "documentBatchColumnProgress": {
+    "message": "प्रगति"
+  },
+  "documentBatchColumnActions": {
+    "message": "क्रियाएँ"
+  },
+  "documentBatchStartAll": {
+    "message": "सभी का अनुवाद करें"
+  },
+  "documentBatchCancelAll": {
+    "message": "सभी रद्द करें"
+  },
+  "documentBatchResumeAll": {
+    "message": "सभी जारी रखें"
+  },
+  "documentBatchClear": {
+    "message": "सूची साफ़ करें"
+  },
+  "documentBatchExportZip": {
+    "message": "सभी निर्यात करें (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "प्रतीक्षा में"
+  },
+  "documentBatchStatusParsing": {
+    "message": "पार्स हो रहा है"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "अनुवाद हो रहा है"
+  },
+  "documentBatchStatusDone": {
+    "message": "पूर्ण"
+  },
+  "documentBatchStatusPartial": {
+    "message": "आंशिक रूप से विफल"
+  },
+  "documentBatchStatusFailed": {
+    "message": "विफल"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "रद्द किया गया"
+  },
+  "documentBatchActionView": {
+    "message": "देखें"
+  },
+  "documentBatchActionExport": {
+    "message": "निर्यात करें"
+  },
+  "documentBatchActionRetry": {
+    "message": "पुनः प्रयास करें"
+  },
+  "documentBatchActionRemove": {
+    "message": "हटाएँ"
+  },
+  "documentBatchTooMany": {
+    "message": "आप एक बार में अधिकतम 20 फ़ाइलें कतार में लगा सकते हैं।"
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "कतार का कुल आकार 200 MB से अधिक है।"
+  },
+  "documentBatchZipTitle": {
+    "message": "कतार को ZIP के रूप में निर्यात करें"
+  },
+  "documentBatchZipDesc": {
+    "message": "चुने गए अनुवाद मोड में पूर्ण हुई फ़ाइलें निर्यात होती हैं। विफल प्रविष्टियाँ छोड़ दी जाती हैं।"
+  },
+  "documentService": {
+    "message": "अनुवाद सेवा"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (निःशुल्क)"
+  },
+  "documentServiceAi": {
+    "message": "AI (आपका प्रदाता)"
+  },
+  "documentProviderMissing": {
+    "message": "कोई AI प्रदाता कॉन्फ़िगर नहीं है। सेटिंग्स में इसे कॉन्फ़िगर करें।"
+  },
+  "documentConfigureAi": {
+    "message": "AI प्रदाता कॉन्फ़िगर करें"
+  },
+  "documentAiOnlyHint": {
+    "message": "शब्दावली, कस्टम प्रॉम्प्ट और संदर्भ केवल AI सेवा पर लागू होते हैं।"
+  },
+  "documentDisplayMode": {
+    "message": "प्रदर्शन"
+  },
+  "documentDisplayBilingual": {
+    "message": "द्विभाषी"
+  },
+  "documentDisplayTranslation": {
+    "message": "केवल अनुवाद"
+  },
+  "documentTxtBlankLines": {
+    "message": "2 या अधिक लाइन ब्रेक को पैराग्राफ विभाजक मानें"
+  },
+  "documentJsonScope": {
+    "message": "अनुवाद करें"
+  },
+  "documentJsonScopeAll": {
+    "message": "कुंजियाँ और मान"
+  },
+  "documentJsonScopeKey": {
+    "message": "केवल कुंजियाँ"
+  },
+  "documentJsonScopeValue": {
+    "message": "केवल मान"
+  },
+  "documentSubtitleOrder": {
+    "message": "क्रम"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "मूल पहले"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "अनुवाद पहले"
+  },
+  "documentSubtitleTrack": {
+    "message": "ट्रैक"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "एकल ट्रैक"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "दोहरा ट्रैक"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "टाइमस्टैम्प रखें"
+  },
+  "documentSubtitleStart": {
+    "message": "प्रारंभ"
+  },
+  "documentSubtitleEnd": {
+    "message": "अंत"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "अनुवादित सबटाइटल स्वतः डाउनलोड करें"
+  },
+  "documentPdfMode": {
+    "message": "PDF मोड"
+  },
+  "documentPdfModeReflow": {
+    "message": "पुनःप्रवाह पठन"
+  },
+  "documentPdfModeInplace": {
+    "message": "मूल स्थान पर द्विभाषी (बीटा)"
+  },
+  "documentPdfPageRange": {
+    "message": "पृष्ठ (जैसे 1,3-5 या 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "सभी पृष्ठों के लिए खाली छोड़ दें।"
+  },
+  "documentPdfStyle": {
+    "message": "मूल स्थान पर शैली"
+  },
+  "documentPdfStyleTone": {
+    "message": "पठन स्वर"
+  },
+  "documentPdfToneOff": {
+    "message": "बंद"
+  },
+  "documentPdfToneDark": {
+    "message": "डार्क"
+  },
+  "documentPdfToneGreen": {
+    "message": "हरा"
+  },
+  "documentPdfToneSepia": {
+    "message": "सेपिया"
+  },
+  "documentPdfToneAuto": {
+    "message": "स्वतः"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "ओवरफ़्लो प्रतिबंध"
+  },
+  "documentPdfStyleCompact": {
+    "message": "सघन अंतराल"
+  },
+  "documentPdfStyleIndent": {
+    "message": "प्रथम पंक्ति इंडेंट"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "पंक्ति अंतराल (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "पाठ खिसकाएँ (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "फ़ॉन्ट आकार (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "ज़ूम आउट"
+  },
+  "documentPdfZoomIn": {
+    "message": "ज़ूम इन"
+  },
+  "documentTabsPreview": {
+    "message": "पूर्वावलोकन"
+  },
+  "documentTabsSegments": {
+    "message": "खंड"
+  },
+  "documentTabsEpub": {
+    "message": "अध्याय पढ़ें"
+  },
+  "documentSegmentsPrev": {
+    "message": "पिछला"
+  },
+  "documentSegmentsNext": {
+    "message": "अगला"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "अनुवाद"
+  },
+  "documentOriginal": {
+    "message": "मूल"
+  },
+  "documentTranslated": {
+    "message": "अनुवाद"
+  },
+  "documentExport": {
+    "message": "निर्यात"
+  },
+  "documentExportDialogTitle": {
+    "message": "निर्यात"
+  },
+  "documentExportMode": {
+    "message": "अनुवाद मोड"
+  },
+  "documentExportModeBilingual": {
+    "message": "द्विभाषी"
+  },
+  "documentExportModeTranslation": {
+    "message": "केवल अनुवाद"
+  },
+  "documentExportKind": {
+    "message": "प्रारूप"
+  },
+  "documentExportKindOriginal": {
+    "message": "मूल प्रारूप"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML पठन दृश्य"
+  },
+  "documentExportKindPrint": {
+    "message": "प्रिंट करें / PDF के रूप में सहेजें"
+  },
+  "documentExportKindImagePdf": {
+    "message": "इमेज PDF (मूल स्थान पर पृष्ठ)"
+  },
+  "documentExportKindPlainText": {
+    "message": "सादा पाठ"
+  },
+  "documentExportConfirm": {
+    "message": "निर्यात करें"
+  },
+  "documentExportCancel": {
+    "message": "रद्द करें"
+  },
+  "documentExportDone": {
+    "message": "निर्यात पूर्ण हुआ"
+  },
+  "documentExportPrintBlocked": {
+    "message": "प्रिंट विंडो अवरुद्ध हो गई। कृपया पॉप-अप की अनुमति दें और फिर से प्रयास करें।"
+  },
+  "documentCacheRestoreTitle": {
+    "message": "सहेजा गया अनुवाद मिला"
+  },
+  "documentCacheResume": {
+    "message": "अनुवाद जारी रखें"
+  },
+  "documentCacheRetranslate": {
+    "message": "फिर से अनुवाद करें"
+  },
+  "documentCacheClear": {
+    "message": "कैश साफ़ करें"
+  },
+  "documentCacheSaveFailed": {
+    "message": "स्थानीय कैश भर गया है; अनुवाद प्रगति सहेजे बिना जारी रहेगा।"
+  },
+  "documentSameLanguage": {
+    "message": "यह दस्तावेज़ पहले से ही लक्ष्य भाषा में प्रतीत होता है।"
+  },
+  "documentSameLanguageProceed": {
+    "message": "फिर भी अनुवाद करें"
+  },
+  "documentPdfScanned": {
+    "message": "यह PDF स्कैन किया हुआ प्रतीत होता है और इसमें कोई पाठ परत नहीं है।"
+  },
+  "documentPdfOcrLocal": {
+    "message": "स्थानीय OCR (अंग्रेज़ी/लैटिन, निःशुल्क)"
+  },
+  "documentPdfVision": {
+    "message": "AI विज़न (वर्तमान AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "स्थानीय OCR केवल अंग्रेज़ी और लैटिन लिपियों का समर्थन करता है। अन्य भाषाओं के लिए AI विज़न का उपयोग करें।"
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "स्थानीय OCR इस ब्राउज़र में उपलब्ध नहीं है। कृपया Chrome/Edge या AI विज़न का उपयोग करें।"
+  },
+  "documentPdfEncrypted": {
+    "message": "यह PDF एन्क्रिप्टेड है। कृपया पासवर्ड हटाएँ और फिर से प्रयास करें।"
+  },
+  "documentPdfCorrupt": {
+    "message": "यह PDF पढ़ा नहीं जा सका।"
+  },
+  "documentPdfInvalidRange": {
+    "message": "अमान्य पृष्ठ श्रेणी।"
+  },
+  "documentErrorUnsupported": {
+    "message": "असमर्थित फ़ाइल प्रारूप।"
+  },
+  "documentErrorTooLarge": {
+    "message": "फ़ाइल बहुत बड़ी है (अधिकतम 50 MB)।"
+  },
+  "documentErrorJson": {
+    "message": "अमान्य JSON फ़ाइल।"
+  },
+  "documentErrorDocx": {
+    "message": "अमान्य DOCX फ़ाइल।"
+  },
+  "documentErrorEpub": {
+    "message": "अमान्य ePub फ़ाइल।"
+  },
+  "documentErrorProvider": {
+    "message": "कृपया पहले एक AI प्रदाता कॉन्फ़िगर करें।"
+  },
+  "documentNoText": {
+    "message": "इस दस्तावेज़ में अनुवाद योग्य कोई पाठ नहीं मिला।"
+  },
+  "documentStatusReady": {
+    "message": "तैयार"
+  },
+  "documentStatusTranslating": {
+    "message": "अनुवाद हो रहा है…"
+  },
+  "documentStatusDone": {
+    "message": "अनुवाद पूर्ण"
+  },
+  "documentStatusPartial": {
+    "message": "त्रुटियों के साथ अनुवाद पूर्ण"
+  },
+  "documentStatusCancelled": {
+    "message": "अनुवाद रद्द किया गया"
+  },
+  "documentStatusError": {
+    "message": "त्रुटि"
+  },
+  "documentEpubChapters": {
+    "message": "अध्याय"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "अध्याय अनुवाद करें"
+  },
+  "documentEpubPrev": {
+    "message": "पिछला अध्याय"
+  },
+  "documentEpubNext": {
+    "message": "अगला अध्याय"
+  },
+  "documentStart": {
+    "message": "अनुवाद करें"
+  },
+  "documentCancel": {
+    "message": "रद्द करें"
+  },
+  "documentRetryFailed": {
+    "message": "विफल पैराग्राफ पुनः प्रयास करें"
+  },
+  "documentNewFile": {
+    "message": "नई फ़ाइल खोलें"
+  },
+  "documentConfirmOk": {
+    "message": "ठीक"
+  },
+  "documentConfirmCancel": {
+    "message": "रद्द करें"
+  },
+  "documentPromptSave": {
+    "message": "सहेजें"
+  },
+  "documentPromptSaved": {
+    "message": "सहेजा गया"
+  },
+  "documentOptionsTitle": {
+    "message": "दस्तावेज़ अनुवाद"
+  },
+  "documentOptionsDesc": {
+    "message": "PDF, ePub, DOCX, Markdown, HTML, TXT, JSON और उपशीर्षक फ़ाइलों का अनुवाद स्थानीय वर्कस्पेस में करें। फ़ाइलें कभी भी आपके ब्राउज़र से बाहर नहीं जातीं; केवल निकाला गया टेक्स्ट आपके चुनी हुई अनुवाद सेवा को भेजा जाता है।"
+  },
+  "documentOptionsOpen": {
+    "message": "दस्तावेज़ अनुवाद खोलें"
+  },
+  "documentOptionsSupported": {
+    "message": "समर्थित फ़ॉर्मैट: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (प्रति फ़ाइल अधिकतम 50 MB)।"
+  },
+  "documentOptionsPrivacy": {
+    "message": "गोपनीयता: पार्सिंग और निर्यात इसी एक्सटेंशन में स्थानीय रूप से होते हैं। केवल निकाले गए टेक्स्ट पैराग्राफ Google या आपके द्वारा कॉन्फ़िगर किए गए AI प्रदाता को भेजे जाते हैं।"
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "डिफ़ॉल्ट"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "स्थानीय कार्य कैश"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "दस्तावेज़ अनुवाद की प्रगति स्थानीय रूप से सहेजें (बंद होने के बाद पुनः शुरू करें)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "इस ब्राउज़र में 14 दिनों तक अधिकतम 5 कार्य / 200 MB सहेजे रखता है ताकि बंद हुआ दस्तावेज़ जहाँ रुका था वहीं से फिर शुरू हो सके। कुछ भी अपलोड नहीं किया जाता।"
+  },
+  "documentOptionsCacheClear": {
+    "message": "दस्तावेज़ कैश साफ़ करें"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "दस्तावेज़ कैश साफ़ किया गया"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI शब्दावली और प्रॉम्प्ट"
+  },
+  "documentGlossary": {
+    "message": "शब्दावली"
+  },
+  "documentGlossaryDesc": {
+    "message": "प्रत्येक पंक्ति में एक प्रविष्टि: स्रोत = अनुवाद। केवल AI दस्तावेज़ अनुवाद पर लागू होती है (अधिकतम 200 प्रविष्टियाँ)।"
+  },
+  "documentCustomPrompt": {
+    "message": "अतिरिक्त निर्देश"
+  },
+  "documentCustomPromptDesc": {
+    "message": "अतिरिक्त निर्देश प्रत्येक AI दस्तावेज़ अनुवाद अनुरोध के साथ जोड़े जाते हैं (अधिकतम 1000 वर्ण)।"
+  },
+  "documentContextToggle": {
+    "message": "आस-पास के पैराग्राफ को संदर्भ के रूप में उपयोग करें"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "स्थानीय इतिहास"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "हाल के दस्तावेज़ों के नाम स्थानीय रूप से सहेजे रहते हैं (30 दिनों तक अधिकतम 20 प्रविष्टियाँ) ताकि आप कैश किए गए कार्य को दोबारा खोल सकें।"
+  },
+  "documentOptionsHistoryClear": {
+    "message": "दस्तावेज़ इतिहास साफ़ करें"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "दस्तावेज़ इतिहास साफ़ कर दिया गया"
+  },
+  "documentPopupTranslate": {
+    "message": "इस PDF का अनुवाद DualTran से करें"
+  },
+  "documentPopupHint": {
+    "message": "PDF स्थानीय दस्तावेज़ वर्कस्पेस में खुलता है। फ़ाइलें कभी अपलोड नहीं की जातीं।"
+  },
+  "documentPopupFetchFailed": {
+    "message": "इस PDF को पढ़ा नहीं जा सका। इसे डाउनलोड करके दस्तावेज़ अनुवादक में छोड़ें।"
+  },
+  "documentPopupOpenApp": {
+    "message": "दस्तावेज़ अनुवादक खोलें"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "इस पेज में एक एम्बेडेड PDF है। इसका अनुवाद DualTran से करें?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "दस्तावेज़ अनुवाद"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "बंद करें"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "पेज में एम्बेडेड PDF पढ़ा नहीं जा सका। इसे डाउनलोड करके यहाँ छोड़ें।"
+  },
+  "documentPdfMenuTitle": {
+    "message": "इस PDF का अनुवाद DualTran से करें"
+  },
+  "navDocumentTranslation": {
+    "message": "दस्तावेज़ अनुवाद"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "सबटाइटल"
+  },
+  "documentFormatFile": {
+    "message": "दस्तावेज़"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ शब्दावली शब्द लागू किए गए",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TOTAL$ में से $TRANSLATED$ पैराग्राफ अनुवादित $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ पैराग्राफ",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "पूर्ण $DONE$/$TOTAL$ · सफल $SUCCESS$ · विफल $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "$TOTAL$ में से $INDEX$ पैक हो रहे हैं…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ फ़ाइलें निर्यात की गईं, $SKIPPED$ छोड़ी गईं",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "पेज $PAGES$ में से $PAGE$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ कैश किए गए कार्य ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ इतिहास प्रविष्टियाँ",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "निर्यात विफल: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "$TOTAL$ में से पेज $PAGE$ निर्यात हो रहा है…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "$TOTAL$ में से पेज $PAGE$ पहचाना जा रहा है…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR विफल रहा: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "$PROVIDER$ / $MODEL$ को $PAGES$ पेज भेजें? इससे धन खर्च हो सकता है।",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "$TOTAL$ में से पेज $PAGE$ पढ़ा और अनुवाद किया जा रहा है…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI विज़न विफल रहा: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "कुछ गलत हो गया: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

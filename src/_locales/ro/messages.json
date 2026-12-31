@@ -679,9 +679,6 @@
     "message": "Introdu numele de gazdă al sitului",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Eroare la descărcarea documentului"
-  },
   "msgErrorLoadingModels": {
     "message": "Eroare la încărcarea modelelor",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Copiat"
-  },
-  "msgFileLargerThan": {
-    "message": "Acest serviciu nu acceptă fișiere mai mari de $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Taste rapide"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Deschide în Yandex Translate"
-  },
-  "msgOpenTranslated": {
-    "message": "Deschide PDF tradus"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF în HTML"
   },
   "msgPleaseWait": {
     "message": "Aşteaptă..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Recente"
   },
-  "msgSelectServiceConversion": {
-    "message": "Alege un serviciu pentru a face această transformare"
-  },
   "msgSelectTargetLanguage": {
     "message": "Traduceți site-uri web în această limbă țintă"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Aspect"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Pentru a traduce acest document $DOC_TYPE$ trebuie să-l transformi în HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Tradu textul selecționat"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Afișează textul original"
@@ -1117,7 +1084,7 @@
     "description": "Font family option: sans-serif"
   },
   "videoSubtitleFontMonospace": {
-    "message": "Monospace",
+    "message": "Monospațiat",
     "description": "Font family option: monospace"
   },
   "videoSubtitlePreview": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Traducere de documente"
+  },
+  "documentPageSubtitle": {
+    "message": "Traducere locală pentru PDF, ePub, HTML, TXT, JSON, DOCX, Markdown și subtitrări. Fișierele tale nu ies niciodată din acest browser."
+  },
+  "documentModeSingle": {
+    "message": "Un singur fișier"
+  },
+  "documentModeBatch": {
+    "message": "Lot"
+  },
+  "documentDropTitle": {
+    "message": "Trage un document aici sau apasă pentru a alege un fișier"
+  },
+  "documentChooseFile": {
+    "message": "Alege un fișier"
+  },
+  "documentSupportedFormats": {
+    "message": "Acceptă PDF, ePub, DOCX, Markdown, HTML, TXT, JSON și subtitrări SRT/VTT/ASS/LRC (maxim 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Fișierele sunt analizate în browserul tău; doar textul extras este trimis la serviciul de traducere pe care îl alegi."
+  },
+  "documentHistoryTitle": {
+    "message": "Traduceri recente"
+  },
+  "documentHistoryOpen": {
+    "message": "Deschide"
+  },
+  "documentHistoryDelete": {
+    "message": "Șterge"
+  },
+  "documentHistoryClear": {
+    "message": "Șterge istoricul"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Fișierul original nu se mai află în cache-ul local. Te rugăm să îl alegi din nou."
+  },
+  "documentBatchDropTitle": {
+    "message": "Trage mai multe documente aici sau dă clic pentru a alege fișiere"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Alege fișiere"
+  },
+  "documentBatchLimits": {
+    "message": "Până la 20 de fișiere, câte 50 MB fiecare, 200 MB în total"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Coadă"
+  },
+  "documentBatchColumnFile": {
+    "message": "Fișier"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Stare"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Progres"
+  },
+  "documentBatchColumnActions": {
+    "message": "Acțiuni"
+  },
+  "documentBatchStartAll": {
+    "message": "Tradu toate"
+  },
+  "documentBatchCancelAll": {
+    "message": "Anulează toate"
+  },
+  "documentBatchResumeAll": {
+    "message": "Reia toate"
+  },
+  "documentBatchClear": {
+    "message": "Golește lista"
+  },
+  "documentBatchExportZip": {
+    "message": "Exportă tot (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "În așteptare"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Se analizează"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Se traduce"
+  },
+  "documentBatchStatusDone": {
+    "message": "Finalizat"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Eșuat parțial"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Eșuat"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Anulat"
+  },
+  "documentBatchActionView": {
+    "message": "Vizualizează"
+  },
+  "documentBatchActionExport": {
+    "message": "Exportă"
+  },
+  "documentBatchActionRetry": {
+    "message": "Reîncearcă"
+  },
+  "documentBatchActionRemove": {
+    "message": "Elimină"
+  },
+  "documentBatchTooMany": {
+    "message": "Poți pune în coadă până la 20 de fișiere simultan."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Coada depășește 200 MB în total."
+  },
+  "documentBatchZipTitle": {
+    "message": "Exportă coada ca ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Exportă fișierele finalizate în modul de traducere ales. Elementele eșuate sunt omise."
+  },
+  "documentService": {
+    "message": "Serviciu de traducere"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (gratuit)"
+  },
+  "documentServiceAi": {
+    "message": "AI (furnizorul tău)"
+  },
+  "documentProviderMissing": {
+    "message": "Niciun furnizor AI configurat. Configurează unul în setări."
+  },
+  "documentConfigureAi": {
+    "message": "Configurează furnizorul AI"
+  },
+  "documentAiOnlyHint": {
+    "message": "Glosarul, promptul personalizat și contextul se aplică doar serviciului AI."
+  },
+  "documentDisplayMode": {
+    "message": "Afișare"
+  },
+  "documentDisplayBilingual": {
+    "message": "Bilingv"
+  },
+  "documentDisplayTranslation": {
+    "message": "Doar traducerea"
+  },
+  "documentTxtBlankLines": {
+    "message": "Consideră 2+ rânduri noi ca separator de paragraf"
+  },
+  "documentJsonScope": {
+    "message": "Tradu"
+  },
+  "documentJsonScopeAll": {
+    "message": "Chei și valori"
+  },
+  "documentJsonScopeKey": {
+    "message": "Doar chei"
+  },
+  "documentJsonScopeValue": {
+    "message": "Doar valori"
+  },
+  "documentSubtitleOrder": {
+    "message": "Ordine"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Originalul mai întâi"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Traducerea mai întâi"
+  },
+  "documentSubtitleTrack": {
+    "message": "Pistă"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Pistă unică"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Pistă dublă"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Păstrează marcajele de timp"
+  },
+  "documentSubtitleStart": {
+    "message": "Început"
+  },
+  "documentSubtitleEnd": {
+    "message": "Sfârșit"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Descarcă automat subtitrarea tradusă"
+  },
+  "documentPdfMode": {
+    "message": "Mod PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "Lectură cu reformatare"
+  },
+  "documentPdfModeInplace": {
+    "message": "Bilingv pe loc (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Pagini (de ex. 1,3-5 sau 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Lasă gol pentru toate paginile."
+  },
+  "documentPdfStyle": {
+    "message": "Stil pe loc"
+  },
+  "documentPdfStyleTone": {
+    "message": "Ton de lectură"
+  },
+  "documentPdfToneOff": {
+    "message": "Dezactivat"
+  },
+  "documentPdfToneDark": {
+    "message": "Întunecat"
+  },
+  "documentPdfToneGreen": {
+    "message": "Verde"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sepia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Automat"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Limitare depășire"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Spațiere compactă"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Indentare prima linie"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Interliniere (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Deplasare text (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Dimensiune font (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Depărtează"
+  },
+  "documentPdfZoomIn": {
+    "message": "Apropie"
+  },
+  "documentTabsPreview": {
+    "message": "Previzualizare"
+  },
+  "documentTabsSegments": {
+    "message": "Segmente"
+  },
+  "documentTabsEpub": {
+    "message": "Citește capitolele"
+  },
+  "documentSegmentsPrev": {
+    "message": "Anterior"
+  },
+  "documentSegmentsNext": {
+    "message": "Următor"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Traducere"
+  },
+  "documentOriginal": {
+    "message": "Original"
+  },
+  "documentTranslated": {
+    "message": "Traducere"
+  },
+  "documentExport": {
+    "message": "Exportare"
+  },
+  "documentExportDialogTitle": {
+    "message": "Exportare"
+  },
+  "documentExportMode": {
+    "message": "Mod de traducere"
+  },
+  "documentExportModeBilingual": {
+    "message": "Bilingv"
+  },
+  "documentExportModeTranslation": {
+    "message": "Doar traducere"
+  },
+  "documentExportKind": {
+    "message": "Format"
+  },
+  "documentExportKindOriginal": {
+    "message": "Format original"
+  },
+  "documentExportKindHtml": {
+    "message": "Vizualizare de lectură HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "Tipărire / Salvare ca PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF imagine (pagini la locul lor)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Text simplu"
+  },
+  "documentExportConfirm": {
+    "message": "Exportare"
+  },
+  "documentExportCancel": {
+    "message": "Anulare"
+  },
+  "documentExportDone": {
+    "message": "Export finalizat"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Fereastra de imprimare a fost blocată. Permite ferestrele pop-up și încearcă din nou."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Traducere salvată găsită"
+  },
+  "documentCacheResume": {
+    "message": "Reia traducerea"
+  },
+  "documentCacheRetranslate": {
+    "message": "Traduce din nou"
+  },
+  "documentCacheClear": {
+    "message": "Golește cache-ul"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Memoria cache locală este plină; traducerea continuă fără salvarea progresului."
+  },
+  "documentSameLanguage": {
+    "message": "Acest document pare să fie deja în limba țintă."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Traduce oricum"
+  },
+  "documentPdfScanned": {
+    "message": "Acest PDF pare scanat și nu are strat de text."
+  },
+  "documentPdfOcrLocal": {
+    "message": "OCR local (engleză/latină, gratuit)"
+  },
+  "documentPdfVision": {
+    "message": "Viziune AI (AI-ul curent)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "OCR-ul local acceptă doar alfabetele englez și latin. Folosește viziunea AI pentru alte limbi."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "OCR-ul local nu este disponibil în acest browser. Folosește Chrome/Edge sau viziunea AI."
+  },
+  "documentPdfEncrypted": {
+    "message": "Acest PDF este criptat. Te rugăm să elimini parola și să încerci din nou."
+  },
+  "documentPdfCorrupt": {
+    "message": "Acest PDF nu a putut fi citit."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Interval de pagini nevalid."
+  },
+  "documentErrorUnsupported": {
+    "message": "Format de fișier neacceptat."
+  },
+  "documentErrorTooLarge": {
+    "message": "Fișierul este prea mare (maxim 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Fișier JSON nevalid."
+  },
+  "documentErrorDocx": {
+    "message": "Fișier DOCX nevalid."
+  },
+  "documentErrorEpub": {
+    "message": "Fișier ePub nevalid."
+  },
+  "documentErrorProvider": {
+    "message": "Te rugăm să configurezi mai întâi un furnizor AI."
+  },
+  "documentNoText": {
+    "message": "Nu s-a găsit text traducibil în acest document."
+  },
+  "documentStatusReady": {
+    "message": "Gata"
+  },
+  "documentStatusTranslating": {
+    "message": "Se traduce…"
+  },
+  "documentStatusDone": {
+    "message": "Traducere finalizată"
+  },
+  "documentStatusPartial": {
+    "message": "Traducere finalizată cu erori"
+  },
+  "documentStatusCancelled": {
+    "message": "Traducere anulată"
+  },
+  "documentStatusError": {
+    "message": "Eroare"
+  },
+  "documentEpubChapters": {
+    "message": "Capitole"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Tradu capitolul"
+  },
+  "documentEpubPrev": {
+    "message": "Capitolul anterior"
+  },
+  "documentEpubNext": {
+    "message": "Capitolul următor"
+  },
+  "documentStart": {
+    "message": "Tradu"
+  },
+  "documentCancel": {
+    "message": "Anulează"
+  },
+  "documentRetryFailed": {
+    "message": "Reîncearcă paragrafele eșuate"
+  },
+  "documentNewFile": {
+    "message": "Deschide un fișier nou"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "Anulează"
+  },
+  "documentPromptSave": {
+    "message": "Salvează"
+  },
+  "documentPromptSaved": {
+    "message": "Salvat"
+  },
+  "documentOptionsTitle": {
+    "message": "Traducerea documentelor"
+  },
+  "documentOptionsDesc": {
+    "message": "Tradu fișiere PDF, ePub, DOCX, Markdown, HTML, TXT, JSON și fișiere de subtitrări într-un spațiu de lucru local. Fișierele nu părăsesc niciodată browserul; doar textul extras este trimis către serviciul de traducere pe care îl alegi."
+  },
+  "documentOptionsOpen": {
+    "message": "Deschide traducerea documentelor"
+  },
+  "documentOptionsSupported": {
+    "message": "Formate acceptate: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (până la 50 MB pe fișier)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Confidențialitate: analiza și exportul au loc local în această extensie. Doar paragrafele de text extrase sunt trimise către Google sau către furnizorul AI pe care l-ai configurat."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Valori implicite"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Cache local pentru sarcini"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Salvează local progresul traducerii documentelor (se poate relua după închidere)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Păstrează până la 5 sarcini / 200 MB timp de 14 zile în acest browser, astfel încât un document închis să poată relua de unde a rămas. Nimic nu este încărcat."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Golește cache-ul documentelor"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Cache-ul documentelor a fost golit"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "Glosar și prompt AI"
+  },
+  "documentGlossary": {
+    "message": "Glosar"
+  },
+  "documentGlossaryDesc": {
+    "message": "O intrare pe linie: sursă = traducere. Se aplică doar traducerii documentelor cu AI (până la 200 de intrări)."
+  },
+  "documentCustomPrompt": {
+    "message": "Instrucțiuni suplimentare"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Instrucțiuni suplimentare adăugate la fiecare cerere de traducere a documentelor cu AI (până la 1000 de caractere)."
+  },
+  "documentContextToggle": {
+    "message": "Folosește paragrafele înconjurătoare ca context"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Istoric local"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Numele documentelor recente sunt păstrate local (până la 20 de intrări, timp de 30 de zile), astfel încât să poți redeschide o sarcină din cache."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Golește istoricul documentelor"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Istoricul documentelor a fost golit"
+  },
+  "documentPopupTranslate": {
+    "message": "Tradu acest PDF cu DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF-ul se deschide în spațiul de lucru local pentru documente. Fișierele nu sunt niciodată încărcate."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Nu s-a putut citi acest PDF. Descarcă-l și trage-l în traducătorul de documente."
+  },
+  "documentPopupOpenApp": {
+    "message": "Deschide traducătorul de documente"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Această pagină conține un PDF încorporat. Îl traduci cu DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Traducere de documente"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Închide"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Nu s-a putut citi PDF-ul încorporat în pagină. Descarcă-l și trage-l aici."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Tradu acest PDF cu DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Traducere de documente"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Subtitrări"
+  },
+  "documentFormatFile": {
+    "message": "Document"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ termeni de glosar aplicați",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TRANSLATED$ din $TOTAL$ paragrafe traduse $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ paragrafe",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Finalizate $DONE$/$TOTAL$ · reușite $SUCCESS$ · eșuate $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Se împachetează $INDEX$ din $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ fișiere exportate, $SKIPPED$ ignorate",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Pagina $PAGE$ din $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ sarcini în cache ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ intrări în istoric",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Exportul a eșuat: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Se exportă pagina $PAGE$ din $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Se recunoaște pagina $PAGE$ din $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR a eșuat: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Trimite $PAGES$ pagină(e) către $PROVIDER$ / $MODEL$? Acest lucru poate costa bani.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Se citește și se traduce pagina $PAGE$ din $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "Viziunea AI a eșuat: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "A apărut o problemă: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }
