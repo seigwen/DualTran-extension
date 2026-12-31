@@ -679,9 +679,6 @@
     "message": "أدخل اسم مضيف الموقع",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "خطأ في تنزيل المستند"
-  },
   "msgErrorLoadingModels": {
     "message": "خطأ في تحميل النماذج",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "تم النسخ"
-  },
-  "msgFileLargerThan": {
-    "message": "هذه الخدمة لا تدعم ملفات أكبر من $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "مفاتيح التشغيل السريع"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "فتح في ترجمة yandex"
-  },
-  "msgOpenTranslated": {
-    "message": "فتح ملف PDF المترجم"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF إلى HTML"
   },
   "msgPleaseWait": {
     "message": "الرجاء الإنتظار..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "الأحدث"
   },
-  "msgSelectServiceConversion": {
-    "message": "حدد خدمة للقيام بهذا التحويل"
-  },
   "msgSelectTargetLanguage": {
     "message": "ترجمة المواقع إلى هذه اللغة الهدف"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "أسلوب"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "لترجمة هذا المستند $DOC_TYPE$ من الضروري تحويله إلى HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "ترجمة النص المحدد"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "مترجم Microsoft"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "عرض النص الأصلي"
@@ -1109,15 +1076,15 @@
     "description": "Button: restore default style for a style panel"
   },
   "videoSubtitleFontSerif": {
-    "message": "Serif",
+    "message": "مذيّل",
     "description": "Font family option: serif"
   },
   "videoSubtitleFontSansSerif": {
-    "message": "Sans-serif",
+    "message": "غير مذيّل",
     "description": "Font family option: sans-serif"
   },
   "videoSubtitleFontMonospace": {
-    "message": "Monospace",
+    "message": "أحادي المسافة",
     "description": "Font family option: monospace"
   },
   "videoSubtitlePreview": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "ترجمة المستندات"
+  },
+  "documentPageSubtitle": {
+    "message": "ترجمة ملفات PDF وePub وHTML وTXT وJSON وDOCX وMarkdown والترجمات المصاحبة محليًا. لن تُغادر ملفاتك هذا المتصفح أبدًا."
+  },
+  "documentModeSingle": {
+    "message": "ملف واحد"
+  },
+  "documentModeBatch": {
+    "message": "دفعة"
+  },
+  "documentDropTitle": {
+    "message": "أفلِت مستندًا هنا، أو انقر لاختيار ملف"
+  },
+  "documentChooseFile": {
+    "message": "اختيار ملف"
+  },
+  "documentSupportedFormats": {
+    "message": "يدعم PDF وePub وDOCX وMarkdown وHTML وTXT وJSON والترجمات المصاحبة بصيغ SRT/VTT/ASS/LRC (بحد أقصى 50 ميغابايت)"
+  },
+  "documentLocalPrivacy": {
+    "message": "تُحلَّل الملفات في متصفحك؛ ولا يُرسَل سوى النص المستخرَج إلى خدمة الترجمة التي تختارها."
+  },
+  "documentHistoryTitle": {
+    "message": "الترجمات الأخيرة"
+  },
+  "documentHistoryOpen": {
+    "message": "فتح"
+  },
+  "documentHistoryDelete": {
+    "message": "حذف"
+  },
+  "documentHistoryClear": {
+    "message": "مسح السجل"
+  },
+  "documentHistoryFileMissing": {
+    "message": "لم يعد الملف الأصلي موجودًا في ذاكرة التخزين المؤقتة المحلية. يرجى اختياره من جديد."
+  },
+  "documentBatchDropTitle": {
+    "message": "أفلِت عدة مستندات هنا، أو انقر لاختيار الملفات"
+  },
+  "documentBatchChooseFiles": {
+    "message": "اختيار الملفات"
+  },
+  "documentBatchLimits": {
+    "message": "بحد أقصى 20 ملفًا، 50 ميغابايت لكل ملف، و200 ميغابايت في المجموع"
+  },
+  "documentBatchQueueTitle": {
+    "message": "قائمة الانتظار"
+  },
+  "documentBatchColumnFile": {
+    "message": "الملف"
+  },
+  "documentBatchColumnStatus": {
+    "message": "الحالة"
+  },
+  "documentBatchColumnProgress": {
+    "message": "التقدم"
+  },
+  "documentBatchColumnActions": {
+    "message": "الإجراءات"
+  },
+  "documentBatchStartAll": {
+    "message": "ترجمة الكل"
+  },
+  "documentBatchCancelAll": {
+    "message": "إلغاء الكل"
+  },
+  "documentBatchResumeAll": {
+    "message": "استئناف الكل"
+  },
+  "documentBatchClear": {
+    "message": "مسح القائمة"
+  },
+  "documentBatchExportZip": {
+    "message": "تصدير الكل (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "في الانتظار"
+  },
+  "documentBatchStatusParsing": {
+    "message": "جارٍ التحليل"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "جارٍ الترجمة"
+  },
+  "documentBatchStatusDone": {
+    "message": "تم"
+  },
+  "documentBatchStatusPartial": {
+    "message": "فشل جزئي"
+  },
+  "documentBatchStatusFailed": {
+    "message": "فشل"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "ملغى"
+  },
+  "documentBatchActionView": {
+    "message": "عرض"
+  },
+  "documentBatchActionExport": {
+    "message": "تصدير"
+  },
+  "documentBatchActionRetry": {
+    "message": "إعادة المحاولة"
+  },
+  "documentBatchActionRemove": {
+    "message": "إزالة"
+  },
+  "documentBatchTooMany": {
+    "message": "يمكنك إضافة ما يصل إلى 20 ملفًا إلى قائمة الانتظار في المرة الواحدة."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "يتجاوز الحجم الإجمالي لقائمة الانتظار 200 ميغابايت."
+  },
+  "documentBatchZipTitle": {
+    "message": "تصدير قائمة الانتظار بصيغة ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "يصدّر الملفات المكتملة وفق وضع الترجمة المختار. يتم تخطي العناصر الفاشلة."
+  },
+  "documentService": {
+    "message": "خدمة الترجمة"
+  },
+  "documentServiceGoogle": {
+    "message": "ترجمة Google (مجانية)"
+  },
+  "documentServiceAi": {
+    "message": "AI (مزوّدك)"
+  },
+  "documentProviderMissing": {
+    "message": "لم يتم إعداد مزوّد AI. قم بإعداد مزوّد في الإعدادات."
+  },
+  "documentConfigureAi": {
+    "message": "إعداد مزوّد AI"
+  },
+  "documentAiOnlyHint": {
+    "message": "تسري قائمة المصطلحات والموجّه المخصص والسياق على خدمة AI فقط."
+  },
+  "documentDisplayMode": {
+    "message": "العرض"
+  },
+  "documentDisplayBilingual": {
+    "message": "ثنائي اللغة"
+  },
+  "documentDisplayTranslation": {
+    "message": "الترجمة فقط"
+  },
+  "documentTxtBlankLines": {
+    "message": "اعتبار فاصلين من الأسطر أو أكثر فاصلاً للفقرات"
+  },
+  "documentJsonScope": {
+    "message": "ترجمة"
+  },
+  "documentJsonScopeAll": {
+    "message": "المفاتيح والقيم"
+  },
+  "documentJsonScopeKey": {
+    "message": "المفاتيح فقط"
+  },
+  "documentJsonScopeValue": {
+    "message": "القيم فقط"
+  },
+  "documentSubtitleOrder": {
+    "message": "الترتيب"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "الأصل أولاً"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "الترجمة أولاً"
+  },
+  "documentSubtitleTrack": {
+    "message": "المسار"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "مسار واحد"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "مسار مزدوج"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "الاحتفاظ بالطوابع الزمنية"
+  },
+  "documentSubtitleStart": {
+    "message": "البداية"
+  },
+  "documentSubtitleEnd": {
+    "message": "النهاية"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "تنزيل الترجمة النصية تلقائيًا"
+  },
+  "documentPdfMode": {
+    "message": "وضع PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "قراءة بإعادة التدفق"
+  },
+  "documentPdfModeInplace": {
+    "message": "ثنائي اللغة في الموضع (تجريبي)"
+  },
+  "documentPdfPageRange": {
+    "message": "الصفحات (مثل 1,3-5 أو 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "اتركه فارغًا لجميع الصفحات."
+  },
+  "documentPdfStyle": {
+    "message": "نمط في الموضع"
+  },
+  "documentPdfStyleTone": {
+    "message": "درجة لون القراءة"
+  },
+  "documentPdfToneOff": {
+    "message": "إيقاف"
+  },
+  "documentPdfToneDark": {
+    "message": "داكن"
+  },
+  "documentPdfToneGreen": {
+    "message": "أخضر"
+  },
+  "documentPdfToneSepia": {
+    "message": "سيبيا"
+  },
+  "documentPdfToneAuto": {
+    "message": "تلقائي"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "تقييد التجاوز"
+  },
+  "documentPdfStyleCompact": {
+    "message": "تباعد مضغوط"
+  },
+  "documentPdfStyleIndent": {
+    "message": "مسافة بادئة للسطر الأول"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "تباعد الأسطر (بكسل)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "إزاحة النص (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "حجم الخط (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "تصغير"
+  },
+  "documentPdfZoomIn": {
+    "message": "تكبير"
+  },
+  "documentTabsPreview": {
+    "message": "معاينة"
+  },
+  "documentTabsSegments": {
+    "message": "المقاطع"
+  },
+  "documentTabsEpub": {
+    "message": "قراءة الفصول"
+  },
+  "documentSegmentsPrev": {
+    "message": "السابق"
+  },
+  "documentSegmentsNext": {
+    "message": "التالي"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "الترجمة"
+  },
+  "documentOriginal": {
+    "message": "الأصل"
+  },
+  "documentTranslated": {
+    "message": "الترجمة"
+  },
+  "documentExport": {
+    "message": "تصدير"
+  },
+  "documentExportDialogTitle": {
+    "message": "تصدير"
+  },
+  "documentExportMode": {
+    "message": "وضع الترجمة"
+  },
+  "documentExportModeBilingual": {
+    "message": "ثنائي اللغة"
+  },
+  "documentExportModeTranslation": {
+    "message": "الترجمة فقط"
+  },
+  "documentExportKind": {
+    "message": "الصيغة"
+  },
+  "documentExportKindOriginal": {
+    "message": "الصيغة الأصلية"
+  },
+  "documentExportKindHtml": {
+    "message": "عرض HTML للقراءة"
+  },
+  "documentExportKindPrint": {
+    "message": "طباعة / حفظ بتنسيق PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF صوري (الصفحات في موضعها)"
+  },
+  "documentExportKindPlainText": {
+    "message": "نص عادي"
+  },
+  "documentExportConfirm": {
+    "message": "تصدير"
+  },
+  "documentExportCancel": {
+    "message": "إلغاء"
+  },
+  "documentExportDone": {
+    "message": "اكتمل التصدير"
+  },
+  "documentExportPrintBlocked": {
+    "message": "تم حظر نافذة الطباعة. اسمح بالنوافذ المنبثقة وحاول مرة أخرى."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "تم العثور على ترجمة محفوظة"
+  },
+  "documentCacheResume": {
+    "message": "استئناف الترجمة"
+  },
+  "documentCacheRetranslate": {
+    "message": "إعادة الترجمة"
+  },
+  "documentCacheClear": {
+    "message": "مسح ذاكرة التخزين المؤقت"
+  },
+  "documentCacheSaveFailed": {
+    "message": "ذاكرة التخزين المؤقت المحلية ممتلئة؛ ستستمر الترجمة دون حفظ التقدم."
+  },
+  "documentSameLanguage": {
+    "message": "يبدو أن هذا المستند مكتوب بالفعل باللغة المستهدفة."
+  },
+  "documentSameLanguageProceed": {
+    "message": "ترجمة على أي حال"
+  },
+  "documentPdfScanned": {
+    "message": "يبدو أن ملف PDF هذا ممسوح ضوئيًا ولا يحتوي على طبقة نصية."
+  },
+  "documentPdfOcrLocal": {
+    "message": "OCR محلي (الإنجليزية/اللاتينية، مجاني)"
+  },
+  "documentPdfVision": {
+    "message": "رؤية AI (AI الحالي)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "يدعم OCR المحلي اللغة الإنجليزية والنصوص اللاتينية فقط. استخدم رؤية AI للغات الأخرى."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "OCR المحلي غير متوفر في هذا المتصفح. استخدم Chrome/Edge أو رؤية AI."
+  },
+  "documentPdfEncrypted": {
+    "message": "هذا الملف PDF مشفر. يرجى إزالة كلمة المرور والمحاولة مرة أخرى."
+  },
+  "documentPdfCorrupt": {
+    "message": "تعذّرت قراءة ملف PDF هذا."
+  },
+  "documentPdfInvalidRange": {
+    "message": "نطاق صفحات غير صالح."
+  },
+  "documentErrorUnsupported": {
+    "message": "تنسيق ملف غير مدعوم."
+  },
+  "documentErrorTooLarge": {
+    "message": "الملف كبير جدًا (الحد الأقصى 50 ميجابايت)."
+  },
+  "documentErrorJson": {
+    "message": "ملف JSON غير صالح."
+  },
+  "documentErrorDocx": {
+    "message": "ملف DOCX غير صالح."
+  },
+  "documentErrorEpub": {
+    "message": "ملف ePub غير صالح."
+  },
+  "documentErrorProvider": {
+    "message": "يرجى تكوين موفر الذكاء الاصطناعي أولاً."
+  },
+  "documentNoText": {
+    "message": "لم يتم العثور على نص قابل للترجمة في هذا المستند."
+  },
+  "documentStatusReady": {
+    "message": "جاهز"
+  },
+  "documentStatusTranslating": {
+    "message": "جارٍ الترجمة…"
+  },
+  "documentStatusDone": {
+    "message": "اكتملت الترجمة"
+  },
+  "documentStatusPartial": {
+    "message": "انتهت الترجمة مع وجود أخطاء"
+  },
+  "documentStatusCancelled": {
+    "message": "أُلغيت الترجمة"
+  },
+  "documentStatusError": {
+    "message": "خطأ"
+  },
+  "documentEpubChapters": {
+    "message": "الفصول"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "ترجمة الفصل"
+  },
+  "documentEpubPrev": {
+    "message": "الفصل السابق"
+  },
+  "documentEpubNext": {
+    "message": "الفصل التالي"
+  },
+  "documentStart": {
+    "message": "ترجمة"
+  },
+  "documentCancel": {
+    "message": "إلغاء"
+  },
+  "documentRetryFailed": {
+    "message": "إعادة محاولة الفقرات الفاشلة"
+  },
+  "documentNewFile": {
+    "message": "فتح ملف جديد"
+  },
+  "documentConfirmOk": {
+    "message": "موافق"
+  },
+  "documentConfirmCancel": {
+    "message": "إلغاء"
+  },
+  "documentPromptSave": {
+    "message": "حفظ"
+  },
+  "documentPromptSaved": {
+    "message": "تم الحفظ"
+  },
+  "documentOptionsTitle": {
+    "message": "ترجمة المستندات"
+  },
+  "documentOptionsDesc": {
+    "message": "ترجمة ملفات PDF وePub وDOCX وMarkdown وHTML وTXT وJSON وملفات الترجمة النصية داخل مساحة عمل محلية. لا تغادر الملفات متصفحك مطلقًا؛ ويُرسل النص المستخرج فقط إلى خدمة الترجمة التي تختارها."
+  },
+  "documentOptionsOpen": {
+    "message": "فتح ترجمة المستندات"
+  },
+  "documentOptionsSupported": {
+    "message": "التنسيقات المدعومة: PDF وePub وDOCX وMarkdown وHTML وTXT وJSON وSRT وVTT وASS وLRC (حتى 50 ميجابايت لكل ملف)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "الخصوصية: يتم التحليل والتصدير محليًا داخل هذه الإضافة. تُرسل الفقرات النصية المستخرجة فقط إلى Google أو إلى موفر الذكاء الاصطناعي الذي قمت بتكوينه."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "الإعدادات الافتراضية"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "ذاكرة التخزين المؤقت المحلية للمهام"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "حفظ تقدم ترجمة المستند محليًا (الاستئناف بعد الإغلاق)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "يحتفظ بما يصل إلى 5 مهام / 200 ميجابايت لمدة 14 يومًا في هذا المتصفح بحيث يمكن للمستند المغلق استئناف الترجمة من حيث توقف. لا يُرفع أي شيء."
+  },
+  "documentOptionsCacheClear": {
+    "message": "مسح ذاكرة التخزين المؤقت للمستند"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "تم مسح ذاكرة التخزين المؤقت للمستند"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "مسرد الذكاء الاصطناعي والمطالبة"
+  },
+  "documentGlossary": {
+    "message": "المسرد"
+  },
+  "documentGlossaryDesc": {
+    "message": "إدخال واحد لكل سطر: المصدر = الترجمة. يُطبَّق على ترجمة المستندات بالذكاء الاصطناعي فقط (حتى 200 إدخال)."
+  },
+  "documentCustomPrompt": {
+    "message": "تعليمات إضافية"
+  },
+  "documentCustomPromptDesc": {
+    "message": "تعليمات إضافية تُرفَق بكل طلب ترجمة مستندات بالذكاء الاصطناعي (حتى 1000 حرف)."
+  },
+  "documentContextToggle": {
+    "message": "استخدام الفقرات المحيطة كسياق"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "السجل المحلي"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "تُحفَظ أسماء المستندات الأخيرة محليًا (حتى 20 إدخالًا لمدة 30 يومًا) حتى تتمكن من إعادة فتح مهمة مخزّنة مؤقتًا."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "مسح سجل المستندات"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "تم مسح سجل المستندات"
+  },
+  "documentPopupTranslate": {
+    "message": "ترجمة هذا PDF باستخدام DualTran"
+  },
+  "documentPopupHint": {
+    "message": "يُفتَح ملف PDF في مساحة عمل المستندات المحلية. لا تُرفَع الملفات أبدًا."
+  },
+  "documentPopupFetchFailed": {
+    "message": "تعذّرت قراءة هذا PDF. نزّله وأفلته في مترجم المستندات."
+  },
+  "documentPopupOpenApp": {
+    "message": "فتح مترجم المستندات"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "تحتوي هذه الصفحة على ملف PDF مضمّن. هل تريد ترجمته باستخدام DualTran؟"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "ترجمة المستندات"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "إغلاق"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "تعذّرت قراءة ملف PDF المضمّن في الصفحة. نزّله وأفلته هنا."
+  },
+  "documentPdfMenuTitle": {
+    "message": "ترجمة هذا PDF باستخدام DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "ترجمة المستندات"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "ترجمة نصية"
+  },
+  "documentFormatFile": {
+    "message": "مستند"
+  },
+  "documentGlossaryStatus": {
+    "message": "تم تطبيق $COUNT$ من مصطلحات المسرد",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "الذكاء الاصطناعي: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "تمت ترجمة $TRANSLATED$ من أصل $TOTAL$ فقرة $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ فقرة",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "اكتمل $DONE$/$TOTAL$ · نجاح $SUCCESS$ · فشل $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "جارٍ ضغط $INDEX$ من $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "تم تصدير $EXPORTED$ ملفًا، وتخطّي $SKIPPED$",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "الصفحة $PAGE$ من $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ مهام مخزّنة مؤقتًا ($SIZE$ كيلوبايت)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ من إدخالات السجل",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "فشل التصدير: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "جارٍ تصدير الصفحة $PAGE$ من $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "جارٍ التعرّف على الصفحة $PAGE$ من $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "فشل التعرّف الضوئي على الحروف: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "إرسال $PAGES$ من الصفحات إلى $PROVIDER$ / $MODEL$؟ قد يترتب على ذلك تكلفة.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "جارٍ قراءة الصفحة $PAGE$ من $TOTAL$ وترجمتها…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "فشل الرؤية بالذكاء الاصطناعي: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "حدث خطأ ما: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

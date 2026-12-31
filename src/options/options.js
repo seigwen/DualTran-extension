@@ -463,6 +463,19 @@ import {
 } from "../core/imageTranslation/autoAdapt.js";
 import 'toolcool-color-picker'; // Import third-party color picker component (custom element)
 import { enhanceSelectsToCheckbox, enhanceSelectsToRadio } from "../lib/radioGroup.js";
+import {
+  parseDocumentGlossaryText,
+  formatDocumentGlossaryText,
+  normalizeDocumentCustomPrompt,
+  normalizeDocumentGlossary,
+} from "../core/document/glossary.js";
+import {
+  getCacheStats,
+  clearAllJobs,
+  listHistory,
+  clearHistory,
+  pruneJobs,
+} from "../document/jobStore.js";
 
 // Execute main initialization logic after config is loaded
 twpConfig.onReady(function () {
@@ -499,6 +512,7 @@ twpConfig.onReady(function () {
     "translations",
     "videoSubtitles",
     "mangaImage",
+    "documentTranslation",
     "ai",
     "style",
     "hotkeys",
@@ -3992,6 +4006,127 @@ twpConfig.onReady(function () {
         }
       };
     }
+  })();
+
+  // ── Document translation section (plan 180) ──────────────────────────
+  (function wireDocumentTranslationSection() {
+    const sectionRoot = document.getElementById("documentTranslation");
+    if (!sectionRoot) return;
+    const serviceSelect = $("#documentTranslationDefaultService");
+    const displaySelect = $("#documentTranslationDefaultDisplay");
+    const cacheToggle = $("#documentTranslationJobCache");
+    const cacheClear = $("#documentJobCacheClear");
+    const cacheStatus = $("#documentJobCacheStatus");
+    const cacheStats = $("#documentJobCacheStats");
+    const glossaryInput = $("#documentGlossary");
+    const promptInput = $("#documentCustomPrompt");
+    const contextToggle = $("#documentTranslationContext");
+    const saveBtn = $("#documentGlossarySave");
+    const saveStatus = $("#documentGlossarySaveStatus");
+    const historyStats = $("#documentHistoryStats");
+    const historyClear = $("#documentHistoryClear");
+    const historyStatus = $("#documentHistoryClearStatus");
+    const openBtn = $("#documentTranslationOpen");
+
+    const refreshStats = async () => {
+      try {
+        const stats = await getCacheStats();
+        if (cacheStats) {
+          cacheStats.textContent = i18nOrDefault(
+            "documentOptionsCacheStats",
+            "{0} cached tasks ({1} KB)",
+            [String(stats.count), String(Math.round(stats.bytes / 1024))]
+          );
+        }
+      } catch (_) {
+        // IndexedDB may be unavailable in tests / private contexts.
+      }
+      try {
+        const history = await listHistory();
+        if (historyStats) {
+          historyStats.textContent = i18nOrDefault("documentOptionsHistoryStats", "{0} history entries", [String(history.length)]);
+        }
+      } catch (_) {
+        // ignore
+      }
+    };
+
+    if (serviceSelect) {
+      serviceSelect.value = twpConfig.get("documentTranslationService") === "ai" ? "ai" : "google";
+      serviceSelect.onchange = () => {
+        twpConfig.set("documentTranslationService", serviceSelect.value === "ai" ? "ai" : "google");
+      };
+    }
+    if (displaySelect) {
+      displaySelect.value = twpConfig.get("documentTranslationDisplayMode") === "translation" ? "translation" : "bilingual";
+      displaySelect.onchange = () => {
+        twpConfig.set("documentTranslationDisplayMode", displaySelect.value === "translation" ? "translation" : "bilingual");
+      };
+    }
+    if (cacheToggle) {
+      cacheToggle.checked = twpConfig.get("documentTranslationJobCache") !== false;
+      cacheToggle.onchange = () => {
+        twpConfig.set("documentTranslationJobCache", Boolean(cacheToggle.checked));
+      };
+    }
+    if (openBtn) {
+      openBtn.onclick = () => {
+        chrome.tabs.create({ url: chrome.runtime.getURL("document/document.html") });
+      };
+    }
+    if (cacheClear) {
+      cacheClear.onclick = async () => {
+        try {
+          await clearAllJobs();
+          await pruneJobs();
+          if (cacheStatus) cacheStatus.textContent = i18nOrDefault("documentOptionsCacheCleared", "Document cache cleared");
+        } catch (_) {
+          if (cacheStatus) cacheStatus.textContent = "";
+        }
+        await refreshStats();
+      };
+    }
+    if (glossaryInput) {
+      glossaryInput.value = formatDocumentGlossaryText(normalizeDocumentGlossary(twpConfig.get("documentGlossary")));
+    }
+    if (promptInput) {
+      promptInput.value = normalizeDocumentCustomPrompt(twpConfig.get("documentCustomPrompt") || "");
+    }
+    if (contextToggle) {
+      contextToggle.checked = twpConfig.get("documentTranslationContextEnabled") !== false;
+      contextToggle.onchange = () => {
+        twpConfig.set("documentTranslationContextEnabled", Boolean(contextToggle.checked));
+      };
+    }
+    if (saveBtn) {
+      saveBtn.onclick = () => {
+        const entries = parseDocumentGlossaryText(glossaryInput ? glossaryInput.value : "");
+        twpConfig.set("documentGlossary", entries);
+        if (glossaryInput) glossaryInput.value = formatDocumentGlossaryText(entries);
+        const prompt = normalizeDocumentCustomPrompt(promptInput ? promptInput.value : "");
+        twpConfig.set("documentCustomPrompt", prompt);
+        if (promptInput) promptInput.value = prompt;
+        if (contextToggle) twpConfig.set("documentTranslationContextEnabled", Boolean(contextToggle.checked));
+        if (saveStatus) {
+          saveStatus.textContent = i18nOrDefault("documentPromptSaved", "Saved");
+          setTimeout(() => {
+            if (saveStatus) saveStatus.textContent = "";
+          }, 1500);
+        }
+      };
+    }
+    if (historyClear) {
+      historyClear.onclick = async () => {
+        try {
+          await clearHistory();
+          if (historyStatus) historyStatus.textContent = i18nOrDefault("documentOptionsHistoryCleared", "Document history cleared");
+        } catch (_) {
+          if (historyStatus) historyStatus.textContent = "";
+        }
+        await refreshStats();
+      };
+    }
+    refreshStats();
   })();
 
   // ── Feedback section (plan 35 — user feedback channel) ──────────────

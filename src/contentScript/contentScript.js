@@ -7,3 +7,4 @@ import(/* webpackMode: "eager" */ "./translateSelected.js") // Translate selecte
 import(/* webpackMode: "eager" */ "./floatingBtn.js") // Floating button, click to translate page text
 import(/* webpackMode: "eager" */ "../videoSubtitle/content.js") // Video subtitles (YouTube; host-gated + opt-in)
 import(/* webpackMode: "eager" */ "./imageTranslation/content.js") // Manga / image translation (opt-in, default off)
+import(/* webpackMode: "eager" */ "./embeddedPdfDetect.js") // Embedded PDF toast (plan 180 P2)

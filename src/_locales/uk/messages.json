@@ -679,9 +679,6 @@
     "message": "Введіть ім'я хоста сайту",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Помилка завантаження документа"
-  },
   "msgErrorLoadingModels": {
     "message": "Помилка завантаження моделей",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Скопійовано"
-  },
-  "msgFileLargerThan": {
-    "message": "Ця служба не підтримує файли більше $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Гарячі клавіші"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Відкрити в перекладі Yandex"
-  },
-  "msgOpenTranslated": {
-    "message": "Відкрити перекладений PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF у HTML"
   },
   "msgPleaseWait": {
     "message": "Зачекайте..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Нещодавні"
   },
-  "msgSelectServiceConversion": {
-    "message": "Виберіть сервіс для конвертації"
-  },
   "msgSelectTargetLanguage": {
     "message": "Перекладайте веб-сайти цією цільовою мовою"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Стиль"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Для перекладу документа $DOC_TYPE$ необхідно конвертувати його в HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Перекласти виділений текст"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Показати оригінальний текст"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Переклад документів"
+  },
+  "documentPageSubtitle": {
+    "message": "Перекладайте PDF, ePub, HTML, TXT, JSON, DOCX, Markdown і субтитри локально. Ваші файли не залишають цей браузер."
+  },
+  "documentModeSingle": {
+    "message": "Один файл"
+  },
+  "documentModeBatch": {
+    "message": "Пакет"
+  },
+  "documentDropTitle": {
+    "message": "Перетягніть документ сюди або натисніть, щоб вибрати файл"
+  },
+  "documentChooseFile": {
+    "message": "Вибрати файл"
+  },
+  "documentSupportedFormats": {
+    "message": "Підтримуються PDF, ePub, DOCX, Markdown, HTML, TXT, JSON і субтитри SRT/VTT/ASS/LRC (макс. 50 МБ)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Файли обробляються у вашому браузері; до обраного сервісу перекладу надсилається лише витягнутий текст."
+  },
+  "documentHistoryTitle": {
+    "message": "Нещодавні переклади"
+  },
+  "documentHistoryOpen": {
+    "message": "Відкрити"
+  },
+  "documentHistoryDelete": {
+    "message": "Видалити"
+  },
+  "documentHistoryClear": {
+    "message": "Очистити історію"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Оригінального файлу більше немає в локальному кеші. Виберіть його знову."
+  },
+  "documentBatchDropTitle": {
+    "message": "Перетягніть кілька документів сюди або натисніть, щоб вибрати файли"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Вибрати файли"
+  },
+  "documentBatchLimits": {
+    "message": "До 20 файлів, по 50 МБ кожен, загалом 200 МБ"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Черга"
+  },
+  "documentBatchColumnFile": {
+    "message": "Файл"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Статус"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Прогрес"
+  },
+  "documentBatchColumnActions": {
+    "message": "Дії"
+  },
+  "documentBatchStartAll": {
+    "message": "Перекласти всі"
+  },
+  "documentBatchCancelAll": {
+    "message": "Скасувати всі"
+  },
+  "documentBatchResumeAll": {
+    "message": "Продовжити всі"
+  },
+  "documentBatchClear": {
+    "message": "Очистити список"
+  },
+  "documentBatchExportZip": {
+    "message": "Експортувати все (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Очікування"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Аналіз"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Переклад"
+  },
+  "documentBatchStatusDone": {
+    "message": "Готово"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Часткова помилка"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Помилка"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Скасовано"
+  },
+  "documentBatchActionView": {
+    "message": "Переглянути"
+  },
+  "documentBatchActionExport": {
+    "message": "Експортувати"
+  },
+  "documentBatchActionRetry": {
+    "message": "Повторити"
+  },
+  "documentBatchActionRemove": {
+    "message": "Видалити"
+  },
+  "documentBatchTooMany": {
+    "message": "До черги можна додати щонайбільше 20 файлів одночасно."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Загальний обсяг черги перевищує 200 МБ."
+  },
+  "documentBatchZipTitle": {
+    "message": "Експорт черги як ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Експортує завершені файли в обраному режимі перекладу. Невдалі елементи пропускаються."
+  },
+  "documentService": {
+    "message": "Служба перекладу"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Перекладач (безкоштовно)"
+  },
+  "documentServiceAi": {
+    "message": "AI (ваш провайдер)"
+  },
+  "documentProviderMissing": {
+    "message": "AI-провайдер не налаштовано. Налаштуйте його в налаштуваннях."
+  },
+  "documentConfigureAi": {
+    "message": "Налаштувати AI-провайдера"
+  },
+  "documentAiOnlyHint": {
+    "message": "Глосарій, власний запит і контекст застосовуються лише до служби AI."
+  },
+  "documentDisplayMode": {
+    "message": "Показ"
+  },
+  "documentDisplayBilingual": {
+    "message": "Двомовний"
+  },
+  "documentDisplayTranslation": {
+    "message": "Тільки переклад"
+  },
+  "documentTxtBlankLines": {
+    "message": "Вважати 2+ розриви рядків роздільником абзаців"
+  },
+  "documentJsonScope": {
+    "message": "Перекладати"
+  },
+  "documentJsonScopeAll": {
+    "message": "Ключі та значення"
+  },
+  "documentJsonScopeKey": {
+    "message": "Тільки ключі"
+  },
+  "documentJsonScopeValue": {
+    "message": "Тільки значення"
+  },
+  "documentSubtitleOrder": {
+    "message": "Порядок"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Спочатку оригінал"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Спочатку переклад"
+  },
+  "documentSubtitleTrack": {
+    "message": "Доріжка"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Одна доріжка"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Дві доріжки"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Зберігати мітки часу"
+  },
+  "documentSubtitleStart": {
+    "message": "Початок"
+  },
+  "documentSubtitleEnd": {
+    "message": "Кінець"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Автоматично завантажувати перекладені субтитри"
+  },
+  "documentPdfMode": {
+    "message": "Режим PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "Читання з переформатуванням"
+  },
+  "documentPdfModeInplace": {
+    "message": "Двомовний поверх оригіналу (бета)"
+  },
+  "documentPdfPageRange": {
+    "message": "Сторінки (напр. 1,3-5 або 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Залиште порожнім для всіх сторінок."
+  },
+  "documentPdfStyle": {
+    "message": "Стиль поверх оригіналу"
+  },
+  "documentPdfStyleTone": {
+    "message": "Тон читання"
+  },
+  "documentPdfToneOff": {
+    "message": "Вимк."
+  },
+  "documentPdfToneDark": {
+    "message": "Темний"
+  },
+  "documentPdfToneGreen": {
+    "message": "Зелений"
+  },
+  "documentPdfToneSepia": {
+    "message": "Сепія"
+  },
+  "documentPdfToneAuto": {
+    "message": "Авто"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Обмеження переповнення"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Компактні інтервали"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Абзацний відступ"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Міжрядковий інтервал (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Зсув тексту (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Розмір шрифту (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Зменшити"
+  },
+  "documentPdfZoomIn": {
+    "message": "Збільшити"
+  },
+  "documentTabsPreview": {
+    "message": "Перегляд"
+  },
+  "documentTabsSegments": {
+    "message": "Сегменти"
+  },
+  "documentTabsEpub": {
+    "message": "Читати розділи"
+  },
+  "documentSegmentsPrev": {
+    "message": "Попередній"
+  },
+  "documentSegmentsNext": {
+    "message": "Наступний"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Переклад"
+  },
+  "documentOriginal": {
+    "message": "Оригінал"
+  },
+  "documentTranslated": {
+    "message": "Переклад"
+  },
+  "documentExport": {
+    "message": "Експорт"
+  },
+  "documentExportDialogTitle": {
+    "message": "Експорт"
+  },
+  "documentExportMode": {
+    "message": "Режим перекладу"
+  },
+  "documentExportModeBilingual": {
+    "message": "Двомовний"
+  },
+  "documentExportModeTranslation": {
+    "message": "Лише переклад"
+  },
+  "documentExportKind": {
+    "message": "Формат"
+  },
+  "documentExportKindOriginal": {
+    "message": "Оригінальний формат"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML-версія для читання"
+  },
+  "documentExportKindPrint": {
+    "message": "Друк / Зберегти як PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF зі зображень (сторінки на місцях)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Звичайний текст"
+  },
+  "documentExportConfirm": {
+    "message": "Експортувати"
+  },
+  "documentExportCancel": {
+    "message": "Скасувати"
+  },
+  "documentExportDone": {
+    "message": "Експорт завершено"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Вікно друку було заблоковано. Дозвольте спливні вікна та спробуйте ще раз."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Знайдено збережений переклад"
+  },
+  "documentCacheResume": {
+    "message": "Продовжити переклад"
+  },
+  "documentCacheRetranslate": {
+    "message": "Перекласти знову"
+  },
+  "documentCacheClear": {
+    "message": "Очистити кеш"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Локальний кеш заповнено; переклад продовжиться без збереження прогресу."
+  },
+  "documentSameLanguage": {
+    "message": "Схоже, цей документ уже написано цільовою мовою."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Все одно перекласти"
+  },
+  "documentPdfScanned": {
+    "message": "Цей PDF виглядає відсканованим і не має текстового шару."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Локальне OCR (англійська/латиниця, безкоштовно)"
+  },
+  "documentPdfVision": {
+    "message": "AI-зір (поточний AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Локальне OCR підтримує лише англійську та латиницю. Для інших мов використовуйте AI-зір."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Локальне OCR недоступне в цьому браузері. Використовуйте Chrome/Edge або AI-зір."
+  },
+  "documentPdfEncrypted": {
+    "message": "Цей PDF зашифровано. Вилучіть пароль і спробуйте ще раз."
+  },
+  "documentPdfCorrupt": {
+    "message": "Не вдалося прочитати цей PDF."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Недійсний діапазон сторінок."
+  },
+  "documentErrorUnsupported": {
+    "message": "Непідтримуваний формат файлу."
+  },
+  "documentErrorTooLarge": {
+    "message": "Файл завеликий (макс. 50 МБ)."
+  },
+  "documentErrorJson": {
+    "message": "Недійсний файл JSON."
+  },
+  "documentErrorDocx": {
+    "message": "Недійсний файл DOCX."
+  },
+  "documentErrorEpub": {
+    "message": "Недійсний файл ePub."
+  },
+  "documentErrorProvider": {
+    "message": "Спочатку налаштуйте AI-провайдера."
+  },
+  "documentNoText": {
+    "message": "У цьому документі не знайдено тексту для перекладу."
+  },
+  "documentStatusReady": {
+    "message": "Готово"
+  },
+  "documentStatusTranslating": {
+    "message": "Переклад…"
+  },
+  "documentStatusDone": {
+    "message": "Переклад завершено"
+  },
+  "documentStatusPartial": {
+    "message": "Переклад завершено з помилками"
+  },
+  "documentStatusCancelled": {
+    "message": "Переклад скасовано"
+  },
+  "documentStatusError": {
+    "message": "Помилка"
+  },
+  "documentEpubChapters": {
+    "message": "Розділи"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Перекласти розділ"
+  },
+  "documentEpubPrev": {
+    "message": "Попередній розділ"
+  },
+  "documentEpubNext": {
+    "message": "Наступний розділ"
+  },
+  "documentStart": {
+    "message": "Перекласти"
+  },
+  "documentCancel": {
+    "message": "Скасувати"
+  },
+  "documentRetryFailed": {
+    "message": "Повторити невдалі абзаци"
+  },
+  "documentNewFile": {
+    "message": "Відкрити новий файл"
+  },
+  "documentConfirmOk": {
+    "message": "Гаразд"
+  },
+  "documentConfirmCancel": {
+    "message": "Скасувати"
+  },
+  "documentPromptSave": {
+    "message": "Зберегти"
+  },
+  "documentPromptSaved": {
+    "message": "Збережено"
+  },
+  "documentOptionsTitle": {
+    "message": "Переклад документів"
+  },
+  "documentOptionsDesc": {
+    "message": "Переклад файлів PDF, ePub, DOCX, Markdown, HTML, TXT, JSON і субтитрів у локальному робочому просторі. Файли ніколи не залишають ваш браузер; на службу перекладу, яку ви обрали, надсилається лише витягнутий текст."
+  },
+  "documentOptionsOpen": {
+    "message": "Відкрити переклад документів"
+  },
+  "documentOptionsSupported": {
+    "message": "Підтримувані формати: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (до 50 МБ на файл)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Приватність: розбір і експорт виконуються локально в цьому розширенні. До Google або налаштованого вами провайдера AI надсилаються лише витягнуті текстові абзаци."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Типові налаштування"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Локальний кеш завдань"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Зберігати перебіг перекладу документів локально (відновлення після закриття)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Зберігає до 5 завдань / 200 МБ протягом 14 днів у цьому браузері, щоб закритий документ міг продовжити з місця зупинки. Нічого не надсилається на сервер."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Очистити кеш документів"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Кеш документів очищено"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "Глосарій і запит для AI"
+  },
+  "documentGlossary": {
+    "message": "Глосарій"
+  },
+  "documentGlossaryDesc": {
+    "message": "Один запис на рядок: джерело = переклад. Застосовується лише до перекладу документів через AI (до 200 записів)."
+  },
+  "documentCustomPrompt": {
+    "message": "Додаткові інструкції"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Додаткові вказівки, які додаються до кожного запиту перекладу документів через AI (до 1000 символів)."
+  },
+  "documentContextToggle": {
+    "message": "Використовувати навколишні абзаци як контекст"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Локальна історія"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Назви нещодавніх документів зберігаються локально (до 20 записів протягом 30 днів), тож можна знову відкрити кешоване завдання."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Очистити історію документів"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Історію документів очищено"
+  },
+  "documentPopupTranslate": {
+    "message": "Перекладіть цей PDF за допомогою DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF відкривається в локальному робочому просторі документів. Файли ніколи не надсилаються на сервер."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Не вдалося прочитати цей PDF. Завантажте його та перетягніть у перекладач документів."
+  },
+  "documentPopupOpenApp": {
+    "message": "Відкрити перекладач документів"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Ця сторінка містить вбудований PDF. Перекласти його за допомогою DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Переклад документів"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Закрити"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Не вдалося прочитати PDF, вбудований у сторінку. Завантажте його та перетягніть сюди."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Перекладіть цей PDF за допомогою DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Переклад документів"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Субтитри"
+  },
+  "documentFormatFile": {
+    "message": "Документ"
+  },
+  "documentGlossaryStatus": {
+    "message": "Застосовано термінів глосарію: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "Перекладено $TRANSLATED$ з $TOTAL$ абзаців $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ абзаців",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Завершено $DONE$/$TOTAL$ · успішно $SUCCESS$ · невдало $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Упаковка $INDEX$ з $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "Експортовано файлів: $EXPORTED$, пропущено: $SKIPPED$",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Сторінка $PAGE$ з $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ завдань у кеші ($SIZE$ КБ)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ записів історії",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Помилка експорту: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Експортування сторінки $PAGE$ із $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Розпізнавання сторінки $PAGE$ із $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "Помилка розпізнавання тексту: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Надіслати сторінки ($PAGES$) до $PROVIDER$ / $MODEL$? Це може бути платно.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Читання та переклад сторінки $PAGE$ із $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "Помилка AI-розпізнавання: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Щось пішло не так: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -679,9 +679,6 @@
     "message": "Ievadiet vietnes resursdatora nosaukumu",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Kļūda, lejupielādējot dokumentu"
-  },
   "msgErrorLoadingModels": {
     "message": "Kļūda, ielādējot modeļus",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Kopēts"
-  },
-  "msgFileLargerThan": {
-    "message": "Šis pakalpojums neatbalsta failus, kas ir lielāki par $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Īsinājumtaustiņi"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Atvērt Yandex tulkot"
-  },
-  "msgOpenTranslated": {
-    "message": "Atvērt tulkotu PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF uz HTML"
   },
   "msgPleaseWait": {
     "message": "Lūdzu, uzgaidiet..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Nesenie"
   },
-  "msgSelectServiceConversion": {
-    "message": "Izvēlieties konvertēšanas pakalpojumu"
-  },
   "msgSelectTargetLanguage": {
     "message": "Tulkojiet vietnes šajā mērķa valodā"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Stils"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Lai tulkotu $DOC_TYPE$ dokumentu, tas ir jāpārvērš HTML formātā",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Tulkot atlasīto tekstu"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Rādīt oriģinālo tekstu"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Dokumentu tulkošana"
+  },
+  "documentPageSubtitle": {
+    "message": "Tulkot PDF, ePub, HTML, TXT, JSON, DOCX, Markdown un subtitrus lokāli. Jūsu faili nekad neatstāj šo pārlūku."
+  },
+  "documentModeSingle": {
+    "message": "Viens fails"
+  },
+  "documentModeBatch": {
+    "message": "Pakete"
+  },
+  "documentDropTitle": {
+    "message": "Ievelciet dokumentu šeit vai noklikšķiniet, lai izvēlētos failu"
+  },
+  "documentChooseFile": {
+    "message": "Izvēlēties failu"
+  },
+  "documentSupportedFormats": {
+    "message": "Atbalsta PDF, ePub, DOCX, Markdown, HTML, TXT, JSON un SRT/VTT/ASS/LRC subtitrus (maks. 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Faili tiek apstrādāti jūsu pārlūkā; tikai izvilktais teksts tiek nosūtīts uz jūsu izvēlēto tulkošanas servisu."
+  },
+  "documentHistoryTitle": {
+    "message": "Jaunākie tulkojumi"
+  },
+  "documentHistoryOpen": {
+    "message": "Atvērt"
+  },
+  "documentHistoryDelete": {
+    "message": "Dzēst"
+  },
+  "documentHistoryClear": {
+    "message": "Notīrīt vēsturi"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Oriģinālais fails vairs nav vietējā kešatmiņā. Lūdzu, izvēlieties to vēlreiz."
+  },
+  "documentBatchDropTitle": {
+    "message": "Ievelciet vairākus dokumentus šeit vai noklikšķiniet, lai izvēlētos failus"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Izvēlēties failus"
+  },
+  "documentBatchLimits": {
+    "message": "Līdz 20 failiem, 50 MB katram, 200 MB kopā"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Rinda"
+  },
+  "documentBatchColumnFile": {
+    "message": "Fails"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Statuss"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Progress"
+  },
+  "documentBatchColumnActions": {
+    "message": "Darbības"
+  },
+  "documentBatchStartAll": {
+    "message": "Tulkot visu"
+  },
+  "documentBatchCancelAll": {
+    "message": "Atcelt visu"
+  },
+  "documentBatchResumeAll": {
+    "message": "Turpināt visu"
+  },
+  "documentBatchClear": {
+    "message": "Notīrīt sarakstu"
+  },
+  "documentBatchExportZip": {
+    "message": "Eksportēt visu (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Gaida"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Analizē"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Tulko"
+  },
+  "documentBatchStatusDone": {
+    "message": "Pabeigts"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Daļēji neizdevās"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Neizdevās"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Atcelts"
+  },
+  "documentBatchActionView": {
+    "message": "Apskatīt"
+  },
+  "documentBatchActionExport": {
+    "message": "Eksportēt"
+  },
+  "documentBatchActionRetry": {
+    "message": "Mēģināt vēlreiz"
+  },
+  "documentBatchActionRemove": {
+    "message": "Noņemt"
+  },
+  "documentBatchTooMany": {
+    "message": "Vienlaikus varat ievietot rindā līdz 20 failiem."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Rindas kopējais apjoms pārsniedz 200 MB."
+  },
+  "documentBatchZipTitle": {
+    "message": "Eksportēt rindu kā ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Eksportē pabeigtos failus izvēlētajā tulkošanas režīmā. Neizdevušies vienumi tiek izlaisti."
+  },
+  "documentService": {
+    "message": "Tulkošanas pakalpojums"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (bez maksas)"
+  },
+  "documentServiceAi": {
+    "message": "AI (jūsu pakalpojumu sniedzējs)"
+  },
+  "documentProviderMissing": {
+    "message": "Nav konfigurēts neviens AI pakalpojumu sniedzējs. Konfigurējiet to iestatījumos."
+  },
+  "documentConfigureAi": {
+    "message": "Konfigurēt AI pakalpojumu sniedzēju"
+  },
+  "documentAiOnlyHint": {
+    "message": "Glosārijs, pielāgota uzvedne un konteksts attiecas tikai uz AI pakalpojumu."
+  },
+  "documentDisplayMode": {
+    "message": "Rādīšana"
+  },
+  "documentDisplayBilingual": {
+    "message": "Divvalodu"
+  },
+  "documentDisplayTranslation": {
+    "message": "Tikai tulkojums"
+  },
+  "documentTxtBlankLines": {
+    "message": "Uzskatīt 2+ rindas pārrāvienus par rindkopas atdalītāju"
+  },
+  "documentJsonScope": {
+    "message": "Tulkot"
+  },
+  "documentJsonScopeAll": {
+    "message": "Atslēgas un vērtības"
+  },
+  "documentJsonScopeKey": {
+    "message": "Tikai atslēgas"
+  },
+  "documentJsonScopeValue": {
+    "message": "Tikai vērtības"
+  },
+  "documentSubtitleOrder": {
+    "message": "Secība"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Vispirms oriģināls"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Vispirms tulkojums"
+  },
+  "documentSubtitleTrack": {
+    "message": "Celiņš"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Viens celiņš"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Divi celiņi"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Paturēt laika atzīmes"
+  },
+  "documentSubtitleStart": {
+    "message": "Sākums"
+  },
+  "documentSubtitleEnd": {
+    "message": "Beigas"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Automātiski lejupielādēt tulkotos subtitrus"
+  },
+  "documentPdfMode": {
+    "message": "PDF režīms"
+  },
+  "documentPdfModeReflow": {
+    "message": "Lasīšana ar pārplūdi"
+  },
+  "documentPdfModeInplace": {
+    "message": "Divvalodu oriģināla vietā (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Lappuses (piem., 1,3-5 vai 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Atstājiet tukšu, lai attiektos uz visām lapām."
+  },
+  "documentPdfStyle": {
+    "message": "Stils uz vietas"
+  },
+  "documentPdfStyleTone": {
+    "message": "Lasīšanas tonis"
+  },
+  "documentPdfToneOff": {
+    "message": "Izslēgts"
+  },
+  "documentPdfToneDark": {
+    "message": "Tumšs"
+  },
+  "documentPdfToneGreen": {
+    "message": "Zaļš"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sēpija"
+  },
+  "documentPdfToneAuto": {
+    "message": "Automātisks"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Pārplūdes ierobežojums"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Kompakta atstarpe"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Pirmās rindas atkāpe"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Rindstarpa (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Teksta nobīde (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Fonta lielums (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Tālināt"
+  },
+  "documentPdfZoomIn": {
+    "message": "Tuvāt"
+  },
+  "documentTabsPreview": {
+    "message": "Priekšskatījums"
+  },
+  "documentTabsSegments": {
+    "message": "Segmenti"
+  },
+  "documentTabsEpub": {
+    "message": "Lasīt nodaļas"
+  },
+  "documentSegmentsPrev": {
+    "message": "Iepriekšējais"
+  },
+  "documentSegmentsNext": {
+    "message": "Nākamais"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Tulkojums"
+  },
+  "documentOriginal": {
+    "message": "Oriģināls"
+  },
+  "documentTranslated": {
+    "message": "Tulkojums"
+  },
+  "documentExport": {
+    "message": "Eksportēt"
+  },
+  "documentExportDialogTitle": {
+    "message": "Eksportēt"
+  },
+  "documentExportMode": {
+    "message": "Tulkošanas režīms"
+  },
+  "documentExportModeBilingual": {
+    "message": "Divvalodu"
+  },
+  "documentExportModeTranslation": {
+    "message": "Tikai tulkojums"
+  },
+  "documentExportKind": {
+    "message": "Formāts"
+  },
+  "documentExportKindOriginal": {
+    "message": "Oriģinālais formāts"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML lasīšanas skats"
+  },
+  "documentExportKindPrint": {
+    "message": "Drukāt / saglabāt kā PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "Attēla PDF (lapas sākotnējā izkārtojumā)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Vienkāršs teksts"
+  },
+  "documentExportConfirm": {
+    "message": "Eksportēt"
+  },
+  "documentExportCancel": {
+    "message": "Atcelt"
+  },
+  "documentExportDone": {
+    "message": "Eksportēšana pabeigta"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Drukāšanas logs tika bloķēts. Atļaujiet uznirstošos logus un mēģiniet vēlreiz."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Atrasts saglabāts tulkojums"
+  },
+  "documentCacheResume": {
+    "message": "Turpināt tulkošanu"
+  },
+  "documentCacheRetranslate": {
+    "message": "Tulkot vēlreiz"
+  },
+  "documentCacheClear": {
+    "message": "Notīrīt kešatmiņu"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Vietējā kešatmiņa ir pilna; tulkošana turpinās, nesaglabājot progresu."
+  },
+  "documentSameLanguage": {
+    "message": "Šķiet, ka šis dokuments jau ir mērķa valodā."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Tulkot tomēr"
+  },
+  "documentPdfScanned": {
+    "message": "Šis PDF izskatās skenēts un tam nav teksta slāņa."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Vietējais OCR (angļu/latīņu, bez maksas)"
+  },
+  "documentPdfVision": {
+    "message": "AI redze (pašreizējais AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Vietējais OCR atbalsta tikai angļu valodu un latīņu rakstus. Citām valodām izmantojiet AI redzi."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Vietējais OCR šajā pārlūkā nav pieejams. Izmantojiet Chrome/Edge vai AI redzi."
+  },
+  "documentPdfEncrypted": {
+    "message": "Šis PDF ir šifrēts. Lūdzu, noņemiet paroli un mēģiniet vēlreiz."
+  },
+  "documentPdfCorrupt": {
+    "message": "Nevarēja nolasīt šo PDF failu."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Nederīgs lappušu diapazons."
+  },
+  "documentErrorUnsupported": {
+    "message": "Neatbalstīts faila formāts."
+  },
+  "documentErrorTooLarge": {
+    "message": "Fails ir pārāk liels (maks. 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Nederīgs JSON fails."
+  },
+  "documentErrorDocx": {
+    "message": "Nederīgs DOCX fails."
+  },
+  "documentErrorEpub": {
+    "message": "Nederīgs ePub fails."
+  },
+  "documentErrorProvider": {
+    "message": "Lūdzu, vispirms konfigurējiet AI pakalpojumu sniedzēju."
+  },
+  "documentNoText": {
+    "message": "Šajā dokumentā netika atrasts tulkojams teksts."
+  },
+  "documentStatusReady": {
+    "message": "Gatavs"
+  },
+  "documentStatusTranslating": {
+    "message": "Tulko…"
+  },
+  "documentStatusDone": {
+    "message": "Tulkošana pabeigta"
+  },
+  "documentStatusPartial": {
+    "message": "Tulkošana pabeigta ar kļūdām"
+  },
+  "documentStatusCancelled": {
+    "message": "Tulkošana atcelta"
+  },
+  "documentStatusError": {
+    "message": "Kļūda"
+  },
+  "documentEpubChapters": {
+    "message": "Nodaļas"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Tulkot nodaļu"
+  },
+  "documentEpubPrev": {
+    "message": "Iepriekšējā nodaļa"
+  },
+  "documentEpubNext": {
+    "message": "Nākamā nodaļa"
+  },
+  "documentStart": {
+    "message": "Tulkot"
+  },
+  "documentCancel": {
+    "message": "Atcelt"
+  },
+  "documentRetryFailed": {
+    "message": "Atkārtot neizdevušās rindkopas"
+  },
+  "documentNewFile": {
+    "message": "Atvērt jaunu failu"
+  },
+  "documentConfirmOk": {
+    "message": "Labi"
+  },
+  "documentConfirmCancel": {
+    "message": "Atcelt"
+  },
+  "documentPromptSave": {
+    "message": "Saglabāt"
+  },
+  "documentPromptSaved": {
+    "message": "Saglabāts"
+  },
+  "documentOptionsTitle": {
+    "message": "Dokumentu tulkošana"
+  },
+  "documentOptionsDesc": {
+    "message": "Tulkojiet PDF, ePub, DOCX, Markdown, HTML, TXT, JSON un subtitru failus lokālā darbvietā. Faili nekad neatstāj jūsu pārlūku; uz jūsu izvēlēto tulkošanas servisu tiek nosūtīts tikai izvilktais teksts."
+  },
+  "documentOptionsOpen": {
+    "message": "Atvērt dokumentu tulkošanu"
+  },
+  "documentOptionsSupported": {
+    "message": "Atbalstītie formāti: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (līdz 50 MB vienā failā)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Konfidencialitāte: parsēšana un eksportēšana notiek lokāli šajā paplašinājumā. Uz Google vai jūsu konfigurēto AI pakalpojumu sniedzēju tiek nosūtītas tikai izvilktās teksta rindkopas."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Noklusējumi"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Lokālā uzdevumu kešatmiņa"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Saglabāt dokumentu tulkošanas progresu lokāli (turpināt pēc aizvēršanas)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Šajā pārlūkā līdz 14 dienām tiek glabāti līdz 5 uzdevumi / 200 MB, lai aizvērts dokuments varētu turpināt tur, kur tas apstājās. Nekas netiek augšupielādēts."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Notīrīt dokumentu kešatmiņu"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Dokumentu kešatmiņa notīrīta"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI glosārijs un uzvedne"
+  },
+  "documentGlossary": {
+    "message": "Glosārijs"
+  },
+  "documentGlossaryDesc": {
+    "message": "Viens ieraksts rindā: avots = tulkojums. Tiek piemērots tikai AI dokumentu tulkošanai (līdz 200 ierakstiem)."
+  },
+  "documentCustomPrompt": {
+    "message": "Papildu norādījumi"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Papildu norādījumi, kas tiek pievienoti katram AI dokumentu tulkošanas pieprasījumam (līdz 1000 rakstzīmēm)."
+  },
+  "documentContextToggle": {
+    "message": "Izmantot apkārtējās rindkopas kā kontekstu"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Lokālā vēsture"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Neseno dokumentu nosaukumi tiek glabāti lokāli (līdz 20 ierakstiem uz 30 dienām), lai varētu atkārtoti atvērt kešatmiņā saglabātu uzdevumu."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Notīrīt dokumentu vēsturi"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Dokumentu vēsture notīrīta"
+  },
+  "documentPopupTranslate": {
+    "message": "Tulkot šo PDF ar DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF tiek atvērts lokālajā dokumentu darbvietā. Faili nekad netiek augšupielādēti."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Nevarēja nolasīt šo PDF. Lejupielādējiet to un ivelciet dokumentu tulkotājā."
+  },
+  "documentPopupOpenApp": {
+    "message": "Atvērt dokumentu tulkotāju"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Šī lapa satur iegultu PDF. Vai tulkot to ar DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Dokumentu tulkošana"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Aizvērt"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Nevarēja nolasīt lapā iegulto PDF. Lejupielādējiet to un ivelciet to šeit."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Tulkot šo PDF ar DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Dokumentu tulkošana"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Subtitri"
+  },
+  "documentFormatFile": {
+    "message": "Dokuments"
+  },
+  "documentGlossaryStatus": {
+    "message": "Piemēroti $COUNT$ glosārija termini",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TRANSLATED$ no $TOTAL$ rindkopām iztulkotas $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ rindkopas",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Pabeigts $DONE$/$TOTAL$ · veiksmīgi $SUCCESS$ · neveiksmīgi $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Iepako $INDEX$ no $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "Eksportēti $EXPORTED$ faili, izlaisti $SKIPPED$",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Lapa $PAGE$ no $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ kešoti uzdevumi ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ vēstures ieraksti",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Eksportēšana neizdevās: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Eksportē $PAGE$. lappusi no $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Atpazīst $PAGE$. lappusi no $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR neizdevās: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Nosūtīt $PAGES$ lappusi(-es) uz $PROVIDER$ / $MODEL$? Tas var maksāt naudu.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Lasa un tulko $PAGE$. lappusi no $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI redze neizdevās: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Radās kļūda: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

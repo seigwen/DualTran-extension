@@ -669,9 +669,6 @@
   "msgEnterSiteHostname": {
     "message": "輸入網站主機名"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "下載文件時發生錯誤"
-  },
   "msgErrorLoadingModels": {
     "message": "模型載入失敗",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -681,15 +678,6 @@
   },
   "msgFeedbackCopied": {
     "message": "已複製"
-  },
-  "msgFileLargerThan": {
-    "message": "這個翻譯伺服器不支援檔案長度超過 $FILE_SIZE$ 的檔案",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "快捷鍵"
@@ -720,12 +708,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "在 Yandex 翻譯中打開"
-  },
-  "msgOpenTranslated": {
-    "message": "開啟已翻譯的 PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF 轉 HTML"
   },
   "msgPleaseWait": {
     "message": "請稍候……"
@@ -769,9 +751,6 @@
   "msgRecents": {
     "message": "最近記錄"
   },
-  "msgSelectServiceConversion": {
-    "message": "選擇一個翻譯伺服器來轉換"
-  },
   "msgSelectTargetLanguage": {
     "message": "將網站翻譯成該目標語言"
   },
@@ -786,15 +765,6 @@
   },
   "msgStyle": {
     "message": "樣式"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "如要翻譯此文件類型 $DOC_TYPE$ 需要先轉換為 HTML 格式",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "翻譯選取文字"
@@ -882,9 +852,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "微軟翻譯"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "顯示原文"
@@ -1907,5 +1874,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "文件翻譯"
+  },
+  "documentPageSubtitle": {
+    "message": "於本機翻譯 PDF、ePub、HTML、TXT、JSON、DOCX、Markdown 及字幕檔。您的檔案絕不會離開此瀏覽器。"
+  },
+  "documentModeSingle": {
+    "message": "單一檔案"
+  },
+  "documentModeBatch": {
+    "message": "批次"
+  },
+  "documentDropTitle": {
+    "message": "將文件拖曳至此，或點擊選擇檔案"
+  },
+  "documentChooseFile": {
+    "message": "選擇檔案"
+  },
+  "documentSupportedFormats": {
+    "message": "支援 PDF、ePub、DOCX、Markdown、HTML、TXT、JSON 及 SRT/VTT/ASS/LRC 字幕（上限 50 MB）"
+  },
+  "documentLocalPrivacy": {
+    "message": "檔案會在您的瀏覽器中解析；僅有擷取出的文字會傳送至您選擇的翻譯服務。"
+  },
+  "documentHistoryTitle": {
+    "message": "最近的翻譯"
+  },
+  "documentHistoryOpen": {
+    "message": "開啟"
+  },
+  "documentHistoryDelete": {
+    "message": "刪除"
+  },
+  "documentHistoryClear": {
+    "message": "清除記錄"
+  },
+  "documentHistoryFileMissing": {
+    "message": "原始檔案已不在本機快取中，請重新選擇。"
+  },
+  "documentBatchDropTitle": {
+    "message": "將多個文件拖曳至此，或點擊選擇檔案"
+  },
+  "documentBatchChooseFiles": {
+    "message": "選擇檔案"
+  },
+  "documentBatchLimits": {
+    "message": "最多 20 個檔案，每個上限 50 MB，總計 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "佇列"
+  },
+  "documentBatchColumnFile": {
+    "message": "檔案"
+  },
+  "documentBatchColumnStatus": {
+    "message": "狀態"
+  },
+  "documentBatchColumnProgress": {
+    "message": "進度"
+  },
+  "documentBatchColumnActions": {
+    "message": "動作"
+  },
+  "documentBatchStartAll": {
+    "message": "全部翻譯"
+  },
+  "documentBatchCancelAll": {
+    "message": "全部取消"
+  },
+  "documentBatchResumeAll": {
+    "message": "全部繼續"
+  },
+  "documentBatchClear": {
+    "message": "清除清單"
+  },
+  "documentBatchExportZip": {
+    "message": "匯出全部（ZIP）"
+  },
+  "documentBatchStatusQueued": {
+    "message": "排隊中"
+  },
+  "documentBatchStatusParsing": {
+    "message": "解析中"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "翻譯中"
+  },
+  "documentBatchStatusDone": {
+    "message": "完成"
+  },
+  "documentBatchStatusPartial": {
+    "message": "部分失敗"
+  },
+  "documentBatchStatusFailed": {
+    "message": "失敗"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "已取消"
+  },
+  "documentBatchActionView": {
+    "message": "檢視"
+  },
+  "documentBatchActionExport": {
+    "message": "匯出"
+  },
+  "documentBatchActionRetry": {
+    "message": "重試"
+  },
+  "documentBatchActionRemove": {
+    "message": "移除"
+  },
+  "documentBatchTooMany": {
+    "message": "一次最多可排入 20 個檔案。"
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "佇列總大小超過 200 MB。"
+  },
+  "documentBatchZipTitle": {
+    "message": "將佇列匯出為 ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "以所選翻譯模式匯出已完成的檔案。失敗的項目將被略過。"
+  },
+  "documentService": {
+    "message": "翻譯服務"
+  },
+  "documentServiceGoogle": {
+    "message": "Google 翻譯（免費）"
+  },
+  "documentServiceAi": {
+    "message": "AI（您的供應商）"
+  },
+  "documentProviderMissing": {
+    "message": "尚未設定 AI 供應商。請在設定中進行設定。"
+  },
+  "documentConfigureAi": {
+    "message": "設定 AI 供應商"
+  },
+  "documentAiOnlyHint": {
+    "message": "詞彙表、自訂提示詞與上下文僅適用於 AI 服務。"
+  },
+  "documentDisplayMode": {
+    "message": "顯示"
+  },
+  "documentDisplayBilingual": {
+    "message": "雙語"
+  },
+  "documentDisplayTranslation": {
+    "message": "僅顯示譯文"
+  },
+  "documentTxtBlankLines": {
+    "message": "將 2 個以上換行視為段落分隔"
+  },
+  "documentJsonScope": {
+    "message": "翻譯範圍"
+  },
+  "documentJsonScopeAll": {
+    "message": "鍵與值"
+  },
+  "documentJsonScopeKey": {
+    "message": "僅鍵"
+  },
+  "documentJsonScopeValue": {
+    "message": "僅值"
+  },
+  "documentSubtitleOrder": {
+    "message": "順序"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "原文在前"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "譯文在前"
+  },
+  "documentSubtitleTrack": {
+    "message": "軌道"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "單軌"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "雙軌"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "保留時間戳記"
+  },
+  "documentSubtitleStart": {
+    "message": "開始"
+  },
+  "documentSubtitleEnd": {
+    "message": "結束"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "自動下載翻譯後的字幕"
+  },
+  "documentPdfMode": {
+    "message": "PDF 模式"
+  },
+  "documentPdfModeReflow": {
+    "message": "重排閱讀"
+  },
+  "documentPdfModeInplace": {
+    "message": "原位雙語（Beta）"
+  },
+  "documentPdfPageRange": {
+    "message": "頁碼（例如 1,3-5 或 3--2）"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "留空表示翻譯所有頁面。"
+  },
+  "documentPdfStyle": {
+    "message": "原位樣式"
+  },
+  "documentPdfStyleTone": {
+    "message": "閱讀色調"
+  },
+  "documentPdfToneOff": {
+    "message": "關閉"
+  },
+  "documentPdfToneDark": {
+    "message": "深色"
+  },
+  "documentPdfToneGreen": {
+    "message": "綠色"
+  },
+  "documentPdfToneSepia": {
+    "message": "棕褐色"
+  },
+  "documentPdfToneAuto": {
+    "message": "自動"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "限制溢出"
+  },
+  "documentPdfStyleCompact": {
+    "message": "緊湊間距"
+  },
+  "documentPdfStyleIndent": {
+    "message": "首行縮排"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "行距 (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "文字位移 (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "字型大小 (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "縮小"
+  },
+  "documentPdfZoomIn": {
+    "message": "放大"
+  },
+  "documentTabsPreview": {
+    "message": "預覽"
+  },
+  "documentTabsSegments": {
+    "message": "分段"
+  },
+  "documentTabsEpub": {
+    "message": "閱讀章節"
+  },
+  "documentSegmentsPrev": {
+    "message": "上一個"
+  },
+  "documentSegmentsNext": {
+    "message": "下一個"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "譯文"
+  },
+  "documentOriginal": {
+    "message": "原文"
+  },
+  "documentTranslated": {
+    "message": "譯文"
+  },
+  "documentExport": {
+    "message": "匯出"
+  },
+  "documentExportDialogTitle": {
+    "message": "匯出"
+  },
+  "documentExportMode": {
+    "message": "翻譯模式"
+  },
+  "documentExportModeBilingual": {
+    "message": "雙語"
+  },
+  "documentExportModeTranslation": {
+    "message": "僅譯文"
+  },
+  "documentExportKind": {
+    "message": "格式"
+  },
+  "documentExportKindOriginal": {
+    "message": "原始格式"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML 閱讀檢視"
+  },
+  "documentExportKindPrint": {
+    "message": "列印 / 另存為 PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "影像 PDF（原地頁面）"
+  },
+  "documentExportKindPlainText": {
+    "message": "純文字"
+  },
+  "documentExportConfirm": {
+    "message": "匯出"
+  },
+  "documentExportCancel": {
+    "message": "取消"
+  },
+  "documentExportDone": {
+    "message": "匯出完成"
+  },
+  "documentExportPrintBlocked": {
+    "message": "列印視窗被封鎖。請允許彈出式視窗後再試一次。"
+  },
+  "documentCacheRestoreTitle": {
+    "message": "找到已儲存的翻譯"
+  },
+  "documentCacheResume": {
+    "message": "繼續翻譯"
+  },
+  "documentCacheRetranslate": {
+    "message": "重新翻譯"
+  },
+  "documentCacheClear": {
+    "message": "清除快取"
+  },
+  "documentCacheSaveFailed": {
+    "message": "本機快取已滿；翻譯將繼續，但不會儲存進度。"
+  },
+  "documentSameLanguage": {
+    "message": "此文件似乎已經是目標語言。"
+  },
+  "documentSameLanguageProceed": {
+    "message": "仍要翻譯"
+  },
+  "documentPdfScanned": {
+    "message": "此 PDF 似乎是掃描檔，且沒有文字層。"
+  },
+  "documentPdfOcrLocal": {
+    "message": "本機 OCR（英文/拉丁字母，免費）"
+  },
+  "documentPdfVision": {
+    "message": "AI 視覺（目前的 AI）"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "本機 OCR 僅支援英文和拉丁字母。其他語言請使用 AI 視覺。"
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "此瀏覽器不支援本機 OCR。請使用 Chrome/Edge 或 AI 視覺。"
+  },
+  "documentPdfEncrypted": {
+    "message": "此 PDF 已加密。請移除密碼後再試一次。"
+  },
+  "documentPdfCorrupt": {
+    "message": "無法讀取此 PDF。"
+  },
+  "documentPdfInvalidRange": {
+    "message": "頁面範圍無效。"
+  },
+  "documentErrorUnsupported": {
+    "message": "不支援的檔案格式。"
+  },
+  "documentErrorTooLarge": {
+    "message": "檔案過大（上限 50 MB）。"
+  },
+  "documentErrorJson": {
+    "message": "JSON 檔案無效。"
+  },
+  "documentErrorDocx": {
+    "message": "DOCX 檔案無效。"
+  },
+  "documentErrorEpub": {
+    "message": "ePub 檔案無效。"
+  },
+  "documentErrorProvider": {
+    "message": "請先設定 AI 提供者。"
+  },
+  "documentNoText": {
+    "message": "在此文件中找不到可翻譯的文字。"
+  },
+  "documentStatusReady": {
+    "message": "就緒"
+  },
+  "documentStatusTranslating": {
+    "message": "翻譯中…"
+  },
+  "documentStatusDone": {
+    "message": "翻譯完成"
+  },
+  "documentStatusPartial": {
+    "message": "翻譯完成，但有錯誤"
+  },
+  "documentStatusCancelled": {
+    "message": "翻譯已取消"
+  },
+  "documentStatusError": {
+    "message": "錯誤"
+  },
+  "documentEpubChapters": {
+    "message": "章節"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "翻譯章節"
+  },
+  "documentEpubPrev": {
+    "message": "上一章"
+  },
+  "documentEpubNext": {
+    "message": "下一章"
+  },
+  "documentStart": {
+    "message": "翻譯"
+  },
+  "documentCancel": {
+    "message": "取消"
+  },
+  "documentRetryFailed": {
+    "message": "重試失敗的段落"
+  },
+  "documentNewFile": {
+    "message": "開啟新檔案"
+  },
+  "documentConfirmOk": {
+    "message": "確定"
+  },
+  "documentConfirmCancel": {
+    "message": "取消"
+  },
+  "documentPromptSave": {
+    "message": "儲存"
+  },
+  "documentPromptSaved": {
+    "message": "已儲存"
+  },
+  "documentOptionsTitle": {
+    "message": "文件翻譯"
+  },
+  "documentOptionsDesc": {
+    "message": "在本機工作區中翻譯 PDF、ePub、DOCX、Markdown、HTML、TXT、JSON 及字幕檔案。檔案絕不離開您的瀏覽器；僅擷取的文字會傳送至您所選的翻譯服務。"
+  },
+  "documentOptionsOpen": {
+    "message": "開啟文件翻譯"
+  },
+  "documentOptionsSupported": {
+    "message": "支援的格式：PDF、ePub、DOCX、Markdown、HTML、TXT、JSON、SRT、VTT、ASS、LRC（每個檔案最大 50 MB）。"
+  },
+  "documentOptionsPrivacy": {
+    "message": "隱私權：解析與匯出皆於本機在此擴充功能中完成。僅擷取的文字段落會傳送至 Google 或您設定的 AI 供應商。"
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "預設值"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "本機工作快取"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "在本機儲存文件翻譯進度（關閉後可繼續）"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "在此瀏覽器中保留最多 5 個工作 / 200 MB，為期 14 天，讓關閉的文件可從中斷處繼續。不會上傳任何內容。"
+  },
+  "documentOptionsCacheClear": {
+    "message": "清除文件快取"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "文件快取已清除"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI 字彙表與提示"
+  },
+  "documentGlossary": {
+    "message": "字彙表"
+  },
+  "documentGlossaryDesc": {
+    "message": "每行一筆項目：原文 = 譯文。僅適用於 AI 文件翻譯（最多 200 筆）。"
+  },
+  "documentCustomPrompt": {
+    "message": "其他指示"
+  },
+  "documentCustomPromptDesc": {
+    "message": "附加至每個 AI 文件翻譯要求的額外指示（最多 1000 字元）。"
+  },
+  "documentContextToggle": {
+    "message": "使用前後段落作為上下文"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "本機記錄"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "最近的文件名稱會保留在本機（最多 20 筆，為期 30 天），方便您重新開啟已快取的工作。"
+  },
+  "documentOptionsHistoryClear": {
+    "message": "清除文件記錄"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "已清除文件歷史記錄"
+  },
+  "documentPopupTranslate": {
+    "message": "使用 DualTran 翻譯此 PDF"
+  },
+  "documentPopupHint": {
+    "message": "PDF 會在本機文件工作區中開啟。檔案絕不會上傳。"
+  },
+  "documentPopupFetchFailed": {
+    "message": "無法讀取此 PDF。請下載後拖放到文件翻譯器中。"
+  },
+  "documentPopupOpenApp": {
+    "message": "開啟文件翻譯器"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "此頁面包含內嵌的 PDF。要使用 DualTran 翻譯嗎？"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "文件翻譯"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "關閉"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "無法讀取頁面中內嵌的 PDF。請下載後拖放到此處。"
+  },
+  "documentPdfMenuTitle": {
+    "message": "使用 DualTran 翻譯此 PDF"
+  },
+  "navDocumentTranslation": {
+    "message": "文件翻譯"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "字幕"
+  },
+  "documentFormatFile": {
+    "message": "文件"
+  },
+  "documentGlossaryStatus": {
+    "message": "已套用 $COUNT$ 個詞彙表術語",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI：$PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "已翻譯 $TRANSLATED$ / $TOTAL$ 個段落（$TIME$）",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ 個段落",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "已完成 $DONE$/$TOTAL$ · 成功 $SUCCESS$ · 失敗 $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "正在封裝 $INDEX$ / $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "已匯出 $EXPORTED$ 個檔案，略過 $SKIPPED$ 個",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "第 $PAGE$ 頁，共 $PAGES$ 頁",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ 個快取任務（$SIZE$ KB）",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ 筆歷史記錄",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "匯出失敗：$ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "正在匯出第 $PAGE$ 頁，共 $TOTAL$ 頁…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "正在辨識第 $PAGE$ 頁，共 $TOTAL$ 頁…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "文字辨識失敗：$ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "要將 $PAGES$ 頁傳送至 $PROVIDER$ / $MODEL$ 嗎？這可能會產生費用。",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "正在讀取並翻譯第 $PAGE$ 頁，共 $TOTAL$ 頁…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI 視覺辨識失敗：$ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "發生錯誤：$ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

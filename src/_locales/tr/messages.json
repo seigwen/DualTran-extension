@@ -679,9 +679,6 @@
     "message": "Site ana bilgisayar adını girin",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Belge indirilirken hata oluştu"
-  },
   "msgErrorLoadingModels": {
     "message": "Modeller yüklenirken hata oluştu",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Kopyalandı"
-  },
-  "msgFileLargerThan": {
-    "message": "Bu hizmet $FILE_SIZE$ değerinden büyük dosyaları desteklemiyor",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Kısayol Tuşları"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Yandex Çeviri'de aç"
-  },
-  "msgOpenTranslated": {
-    "message": "Çevrilmiş PDF\u001fyi aç"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF'den HTML'e"
   },
   "msgPleaseWait": {
     "message": "Lütfen bekleyin..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Son işlemler"
   },
-  "msgSelectServiceConversion": {
-    "message": "Bu dönüştürmeyi yapmak için bir hizmet seçin"
-  },
   "msgSelectTargetLanguage": {
     "message": "Web sitelerini bu hedef dile çevirin"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Görünüm"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Bu belgeyi $DOC_TYPE$ türüne çevirmek için HTML'e dönüştürmek gerekiyor",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Seçili metni çevir"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Çeviri"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Orijinal metni göster"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Belge Çevirisi"
+  },
+  "documentPageSubtitle": {
+    "message": "PDF, ePub, HTML, TXT, JSON, DOCX, Markdown ve altyazıları yerel olarak çevirin. Dosyalarınız bu tarayıcıdan asla dışarı çıkmaz."
+  },
+  "documentModeSingle": {
+    "message": "Tek dosya"
+  },
+  "documentModeBatch": {
+    "message": "Toplu"
+  },
+  "documentDropTitle": {
+    "message": "Belgeyi buraya bırakın veya dosya seçmek için tıklayın"
+  },
+  "documentChooseFile": {
+    "message": "Dosya seç"
+  },
+  "documentSupportedFormats": {
+    "message": "PDF, ePub, DOCX, Markdown, HTML, TXT, JSON ve SRT/VTT/ASS/LRC altyazıları desteklenir (en fazla 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Dosyalar tarayıcınızda ayrıştırılır; yalnızca ayıklanan metin, seçtiğiniz çeviri hizmetine gönderilir."
+  },
+  "documentHistoryTitle": {
+    "message": "Son çeviriler"
+  },
+  "documentHistoryOpen": {
+    "message": "Aç"
+  },
+  "documentHistoryDelete": {
+    "message": "Sil"
+  },
+  "documentHistoryClear": {
+    "message": "Geçmişi temizle"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Orijinal dosya artık yerel önbellekte değil. Lütfen yeniden seçin."
+  },
+  "documentBatchDropTitle": {
+    "message": "Birden fazla belgeyi buraya bırakın veya dosyaları seçmek için tıklayın"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Dosyaları seç"
+  },
+  "documentBatchLimits": {
+    "message": "En fazla 20 dosya, her biri 50 MB, toplam 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Kuyruk"
+  },
+  "documentBatchColumnFile": {
+    "message": "Dosya"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Durum"
+  },
+  "documentBatchColumnProgress": {
+    "message": "İlerleme"
+  },
+  "documentBatchColumnActions": {
+    "message": "İşlemler"
+  },
+  "documentBatchStartAll": {
+    "message": "Tümünü çevir"
+  },
+  "documentBatchCancelAll": {
+    "message": "Tümünü iptal et"
+  },
+  "documentBatchResumeAll": {
+    "message": "Tümünü sürdür"
+  },
+  "documentBatchClear": {
+    "message": "Listeyi temizle"
+  },
+  "documentBatchExportZip": {
+    "message": "Tümünü dışa aktar (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Bekliyor"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Ayrıştırılıyor"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Çevriliyor"
+  },
+  "documentBatchStatusDone": {
+    "message": "Tamamlandı"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Kısmen başarısız"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Başarısız"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "İptal edildi"
+  },
+  "documentBatchActionView": {
+    "message": "Görüntüle"
+  },
+  "documentBatchActionExport": {
+    "message": "Dışa aktar"
+  },
+  "documentBatchActionRetry": {
+    "message": "Yeniden dene"
+  },
+  "documentBatchActionRemove": {
+    "message": "Kaldır"
+  },
+  "documentBatchTooMany": {
+    "message": "Aynı anda en fazla 20 dosya kuyruğa ekleyebilirsiniz."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Kuyruk toplamda 200 MB sınırını aşıyor."
+  },
+  "documentBatchZipTitle": {
+    "message": "Kuyruğu ZIP olarak dışa aktar"
+  },
+  "documentBatchZipDesc": {
+    "message": "Tamamlanan dosyaları seçilen çeviri modunda dışa aktarır. Başarısız öğeler atlanır."
+  },
+  "documentService": {
+    "message": "Çeviri servisi"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (ücretsiz)"
+  },
+  "documentServiceAi": {
+    "message": "AI (kendi sağlayıcınız)"
+  },
+  "documentProviderMissing": {
+    "message": "AI sağlayıcısı yapılandırılmadı. Ayarlardan bir sağlayıcı yapılandırın."
+  },
+  "documentConfigureAi": {
+    "message": "AI sağlayıcısını yapılandır"
+  },
+  "documentAiOnlyHint": {
+    "message": "Sözlük, özel istem ve bağlam yalnızca AI servisi için geçerlidir."
+  },
+  "documentDisplayMode": {
+    "message": "Görünüm"
+  },
+  "documentDisplayBilingual": {
+    "message": "Çift dilli"
+  },
+  "documentDisplayTranslation": {
+    "message": "Yalnızca çeviri"
+  },
+  "documentTxtBlankLines": {
+    "message": "2+ satır sonunu paragraf ayracı olarak değerlendir"
+  },
+  "documentJsonScope": {
+    "message": "Çevir"
+  },
+  "documentJsonScopeAll": {
+    "message": "Anahtarlar ve değerler"
+  },
+  "documentJsonScopeKey": {
+    "message": "Yalnızca anahtarlar"
+  },
+  "documentJsonScopeValue": {
+    "message": "Yalnızca değerler"
+  },
+  "documentSubtitleOrder": {
+    "message": "Sıra"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Önce orijinal"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Önce çeviri"
+  },
+  "documentSubtitleTrack": {
+    "message": "İz"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Tek iz"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Çift iz"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Zaman damgalarını koru"
+  },
+  "documentSubtitleStart": {
+    "message": "Başlat"
+  },
+  "documentSubtitleEnd": {
+    "message": "Son"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Çevrilen altyazıyı otomatik olarak indir"
+  },
+  "documentPdfMode": {
+    "message": "PDF modu"
+  },
+  "documentPdfModeReflow": {
+    "message": "Yeniden akışlı okuma"
+  },
+  "documentPdfModeInplace": {
+    "message": "Yerinde iki dilli (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Sayfalar (örn. 1,3-5 veya 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Tüm sayfalar için boş bırakın."
+  },
+  "documentPdfStyle": {
+    "message": "Yerinde stil"
+  },
+  "documentPdfStyleTone": {
+    "message": "Okuma tonu"
+  },
+  "documentPdfToneOff": {
+    "message": "Kapalı"
+  },
+  "documentPdfToneDark": {
+    "message": "Koyu"
+  },
+  "documentPdfToneGreen": {
+    "message": "Yeşil"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sepya"
+  },
+  "documentPdfToneAuto": {
+    "message": "Otomatik"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Taşma kısıtlaması"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Kompakt aralık"
+  },
+  "documentPdfStyleIndent": {
+    "message": "İlk satır girintisi"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Satır aralığı (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Metni kaydır (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Yazı boyutu (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Uzaklaştır"
+  },
+  "documentPdfZoomIn": {
+    "message": "Yakınlaştır"
+  },
+  "documentTabsPreview": {
+    "message": "Önizleme"
+  },
+  "documentTabsSegments": {
+    "message": "Segmentler"
+  },
+  "documentTabsEpub": {
+    "message": "Bölümleri oku"
+  },
+  "documentSegmentsPrev": {
+    "message": "Önceki"
+  },
+  "documentSegmentsNext": {
+    "message": "Sonraki"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Çeviri"
+  },
+  "documentOriginal": {
+    "message": "Orijinal"
+  },
+  "documentTranslated": {
+    "message": "Çeviri"
+  },
+  "documentExport": {
+    "message": "Dışa aktar"
+  },
+  "documentExportDialogTitle": {
+    "message": "Dışa aktar"
+  },
+  "documentExportMode": {
+    "message": "Çeviri modu"
+  },
+  "documentExportModeBilingual": {
+    "message": "İki dilli"
+  },
+  "documentExportModeTranslation": {
+    "message": "Yalnızca çeviri"
+  },
+  "documentExportKind": {
+    "message": "Biçim"
+  },
+  "documentExportKindOriginal": {
+    "message": "Orijinal biçim"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML okuma görünümü"
+  },
+  "documentExportKindPrint": {
+    "message": "Yazdır / PDF olarak kaydet"
+  },
+  "documentExportKindImagePdf": {
+    "message": "Görüntü PDF (yerinde sayfalar)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Düz metin"
+  },
+  "documentExportConfirm": {
+    "message": "Dışa aktar"
+  },
+  "documentExportCancel": {
+    "message": "İptal"
+  },
+  "documentExportDone": {
+    "message": "Dışa aktarma tamamlandı"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Yazdırma penceresi engellendi. Açılır pencerelere izin verin ve yeniden deneyin."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Kayıtlı çeviri bulundu"
+  },
+  "documentCacheResume": {
+    "message": "Çeviriyi sürdür"
+  },
+  "documentCacheRetranslate": {
+    "message": "Yeniden çevir"
+  },
+  "documentCacheClear": {
+    "message": "Önbelleği temizle"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Yerel önbellek dolu; çeviri, ilerleme kaydedilmeden devam ediyor."
+  },
+  "documentSameLanguage": {
+    "message": "Bu belge zaten hedef dilde görünüyor."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Yine de çevir"
+  },
+  "documentPdfScanned": {
+    "message": "Bu PDF taranmış görünüyor ve metin katmanı içermiyor."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Yerel OCR (İngilizce/Latin, ücretsiz)"
+  },
+  "documentPdfVision": {
+    "message": "AI ile görme (mevcut AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Yerel OCR yalnızca İngilizce ve Latin yazı sistemlerini destekler. Diğer diller için AI ile görme özelliğini kullanın."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Yerel OCR bu tarayıcıda kullanılamıyor. Chrome/Edge veya AI ile görme özelliğini kullanın."
+  },
+  "documentPdfEncrypted": {
+    "message": "Bu PDF şifreli. Lütfen parolayı kaldırın ve yeniden deneyin."
+  },
+  "documentPdfCorrupt": {
+    "message": "Bu PDF okunamadı."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Geçersiz sayfa aralığı."
+  },
+  "documentErrorUnsupported": {
+    "message": "Desteklenmeyen dosya biçimi."
+  },
+  "documentErrorTooLarge": {
+    "message": "Dosya çok büyük (en fazla 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Geçersiz JSON dosyası."
+  },
+  "documentErrorDocx": {
+    "message": "Geçersiz DOCX dosyası."
+  },
+  "documentErrorEpub": {
+    "message": "Geçersiz ePub dosyası."
+  },
+  "documentErrorProvider": {
+    "message": "Lütfen önce bir AI sağlayıcısı yapılandırın."
+  },
+  "documentNoText": {
+    "message": "Bu belgede çevrilebilir metin bulunamadı."
+  },
+  "documentStatusReady": {
+    "message": "Hazır"
+  },
+  "documentStatusTranslating": {
+    "message": "Çevriliyor…"
+  },
+  "documentStatusDone": {
+    "message": "Çeviri tamamlandı"
+  },
+  "documentStatusPartial": {
+    "message": "Çeviri hatalarla tamamlandı"
+  },
+  "documentStatusCancelled": {
+    "message": "Çeviri iptal edildi"
+  },
+  "documentStatusError": {
+    "message": "Hata"
+  },
+  "documentEpubChapters": {
+    "message": "Bölümler"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Bölümü çevir"
+  },
+  "documentEpubPrev": {
+    "message": "Önceki bölüm"
+  },
+  "documentEpubNext": {
+    "message": "Sonraki bölüm"
+  },
+  "documentStart": {
+    "message": "Çevir"
+  },
+  "documentCancel": {
+    "message": "İptal"
+  },
+  "documentRetryFailed": {
+    "message": "Başarısız paragrafları yeniden dene"
+  },
+  "documentNewFile": {
+    "message": "Yeni dosya aç"
+  },
+  "documentConfirmOk": {
+    "message": "Tamam"
+  },
+  "documentConfirmCancel": {
+    "message": "İptal"
+  },
+  "documentPromptSave": {
+    "message": "Kaydet"
+  },
+  "documentPromptSaved": {
+    "message": "Kaydedildi"
+  },
+  "documentOptionsTitle": {
+    "message": "Belge çevirisi"
+  },
+  "documentOptionsDesc": {
+    "message": "PDF, ePub, DOCX, Markdown, HTML, TXT, JSON ve altyazı dosyalarını yerel bir çalışma alanında çevirin. Dosyalar tarayıcınızdan asla çıkmaz; yalnızca ayıklanan metin, seçtiğiniz çeviri hizmetine gönderilir."
+  },
+  "documentOptionsOpen": {
+    "message": "Belge çevirisini aç"
+  },
+  "documentOptionsSupported": {
+    "message": "Desteklenen biçimler: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (dosya başına en fazla 50 MB)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Gizlilik: ayrıştırma ve dışa aktarma bu uzantıda yerel olarak gerçekleşir. Yalnızca ayıklanan metin paragrafları Google'a veya yapılandırdığınız AI sağlayıcısına gönderilir."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Varsayılanlar"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Yerel görev önbelleği"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Belge çevirisi ilerlemesini yerel olarak kaydet (kapattıktan sonra devam et)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Kapatılan bir belgenin kaldığı yerden devam edebilmesi için bu tarayıcıda 14 gün boyunca en fazla 5 görev / 200 MB saklar. Hiçbir şey yüklenmez."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Belge önbelleğini temizle"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Belge önbelleği temizlendi"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI sözlüğü ve istem"
+  },
+  "documentGlossary": {
+    "message": "Sözlük"
+  },
+  "documentGlossaryDesc": {
+    "message": "Satır başına bir giriş: kaynak = çeviri. Yalnızca AI belge çevirisinde uygulanır (en fazla 200 giriş)."
+  },
+  "documentCustomPrompt": {
+    "message": "Ek talimatlar"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Her AI belge çevirisi isteğine eklenen ek talimatlar (en fazla 1000 karakter)."
+  },
+  "documentContextToggle": {
+    "message": "Çevredeki paragrafları bağlam olarak kullan"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Yerel geçmiş"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Son belge adları yerel olarak saklanır (30 gün boyunca en fazla 20 giriş), böylece önbelleğe alınmış bir görevi yeniden açabilirsiniz."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Belge geçmişini temizle"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Belge geçmişi temizlendi"
+  },
+  "documentPopupTranslate": {
+    "message": "Bu PDF'i DualTran ile çevir"
+  },
+  "documentPopupHint": {
+    "message": "PDF, yerel belge çalışma alanında açılır. Dosyalar asla karşıya yüklenmez."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Bu PDF okunamadı. İndirip belge çevirmenine bırakın."
+  },
+  "documentPopupOpenApp": {
+    "message": "Belge çevirmenini aç"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Bu sayfa gömülü bir PDF içeriyor. DualTran ile çevirmek ister misiniz?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Belge çevirisi"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Kapat"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Sayfadaki gömülü PDF okunamadı. İndirip buraya bırakın."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Bu PDF'i DualTran ile çevir"
+  },
+  "navDocumentTranslation": {
+    "message": "Belge çevirisi"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Altyazılar"
+  },
+  "documentFormatFile": {
+    "message": "Belge"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ sözlük terimi uygulandı",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TOTAL$ paragrafın $TRANSLATED$ kadarı çevrildi $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ paragraf",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "$DONE$/$TOTAL$ tamamlandı · $SUCCESS$ başarılı · $FAILED$ başarısız",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "$INDEX$ / $TOTAL$ paketleniyor…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ dosya dışa aktarıldı, $SKIPPED$ atlandı",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Sayfa $PAGE$ / $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ önbelleğe alınmış görev ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ geçmiş kaydı",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Dışa aktarma başarısız: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Sayfa $PAGE$ / $TOTAL$ dışa aktarılıyor…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Sayfa $PAGE$ / $TOTAL$ tanınıyor…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR başarısız: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "$PROVIDER$ / $MODEL$ için $PAGES$ sayfa gönderilsin mi? Bu işlem ücretli olabilir.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Sayfa $PAGE$ / $TOTAL$ okunuyor ve çevriliyor…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI görüntü analizi başarısız: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Bir hata oluştu: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

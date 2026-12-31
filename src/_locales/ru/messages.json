@@ -679,9 +679,6 @@
     "message": "Введите имя хоста сайта",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Ошибка при скачивании документа"
-  },
   "msgErrorLoadingModels": {
     "message": "Ошибка загрузки моделей",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Скопировано"
-  },
-  "msgFileLargerThan": {
-    "message": "Эта служба не поддерживает файлы размером более $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Горячие клавиши"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Открыть в Яндекс.Переводчике"
-  },
-  "msgOpenTranslated": {
-    "message": "Открыть переведённый PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF в HTML"
   },
   "msgPleaseWait": {
     "message": "Подождите..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Недавние"
   },
-  "msgSelectServiceConversion": {
-    "message": "Выберите сервис для конвертации"
-  },
   "msgSelectTargetLanguage": {
     "message": "Перевод веб-сайтов на этот целевой язык"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Стиль"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Для перевода документа $DOC_TYPE$ необходимо сконвертировать его в HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Перевести выделенный текст"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Показать оригинальный текст"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Перевод документов"
+  },
+  "documentPageSubtitle": {
+    "message": "Переводите PDF, ePub, HTML, TXT, JSON, DOCX, Markdown и субтитры локально. Ваши файлы не покидают этот браузер."
+  },
+  "documentModeSingle": {
+    "message": "Один файл"
+  },
+  "documentModeBatch": {
+    "message": "Пакетный режим"
+  },
+  "documentDropTitle": {
+    "message": "Перетащите документ сюда или нажмите, чтобы выбрать файл"
+  },
+  "documentChooseFile": {
+    "message": "Выбрать файл"
+  },
+  "documentSupportedFormats": {
+    "message": "Поддерживаются PDF, ePub, DOCX, Markdown, HTML, TXT, JSON и субтитры SRT/VTT/ASS/LRC (до 50 МБ)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Файлы обрабатываются в вашем браузере; на выбранный вами сервис перевода отправляется только извлечённый текст."
+  },
+  "documentHistoryTitle": {
+    "message": "Недавние переводы"
+  },
+  "documentHistoryOpen": {
+    "message": "Открыть"
+  },
+  "documentHistoryDelete": {
+    "message": "Удалить"
+  },
+  "documentHistoryClear": {
+    "message": "Очистить историю"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Исходного файла больше нет в локальном кэше. Выберите его ещё раз."
+  },
+  "documentBatchDropTitle": {
+    "message": "Перетащите несколько документов сюда или нажмите, чтобы выбрать файлы"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Выбрать файлы"
+  },
+  "documentBatchLimits": {
+    "message": "До 20 файлов, по 50 МБ каждый, всего 200 МБ"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Очередь"
+  },
+  "documentBatchColumnFile": {
+    "message": "Файл"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Статус"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Прогресс"
+  },
+  "documentBatchColumnActions": {
+    "message": "Действия"
+  },
+  "documentBatchStartAll": {
+    "message": "Перевести всё"
+  },
+  "documentBatchCancelAll": {
+    "message": "Отменить всё"
+  },
+  "documentBatchResumeAll": {
+    "message": "Возобновить всё"
+  },
+  "documentBatchClear": {
+    "message": "Очистить список"
+  },
+  "documentBatchExportZip": {
+    "message": "Экспортировать все (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Ожидание"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Разбор"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Перевод"
+  },
+  "documentBatchStatusDone": {
+    "message": "Готово"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Частичный сбой"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Ошибка"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Отменено"
+  },
+  "documentBatchActionView": {
+    "message": "Просмотр"
+  },
+  "documentBatchActionExport": {
+    "message": "Экспорт"
+  },
+  "documentBatchActionRetry": {
+    "message": "Повторить"
+  },
+  "documentBatchActionRemove": {
+    "message": "Удалить"
+  },
+  "documentBatchTooMany": {
+    "message": "Одновременно можно поставить в очередь до 20 файлов."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Общий размер очереди превышает 200 МБ."
+  },
+  "documentBatchZipTitle": {
+    "message": "Экспорт очереди в ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Экспортирует завершённые файлы в выбранном режиме перевода. Ошибочные файлы пропускаются."
+  },
+  "documentService": {
+    "message": "Сервис перевода"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (бесплатно)"
+  },
+  "documentServiceAi": {
+    "message": "AI (ваш провайдер)"
+  },
+  "documentProviderMissing": {
+    "message": "AI-провайдер не настроен. Настройте его в параметрах."
+  },
+  "documentConfigureAi": {
+    "message": "Настроить AI-провайдера"
+  },
+  "documentAiOnlyHint": {
+    "message": "Глоссарий, собственный промпт и контекст применяются только к сервису AI."
+  },
+  "documentDisplayMode": {
+    "message": "Отображение"
+  },
+  "documentDisplayBilingual": {
+    "message": "Двуязычный"
+  },
+  "documentDisplayTranslation": {
+    "message": "Только перевод"
+  },
+  "documentTxtBlankLines": {
+    "message": "Считать 2+ переноса строки разделителем абзацев"
+  },
+  "documentJsonScope": {
+    "message": "Переводить"
+  },
+  "documentJsonScopeAll": {
+    "message": "Ключи и значения"
+  },
+  "documentJsonScopeKey": {
+    "message": "Только ключи"
+  },
+  "documentJsonScopeValue": {
+    "message": "Только значения"
+  },
+  "documentSubtitleOrder": {
+    "message": "Порядок"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Сначала оригинал"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Сначала перевод"
+  },
+  "documentSubtitleTrack": {
+    "message": "Дорожка"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Одна дорожка"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Две дорожки"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Сохранять метки времени"
+  },
+  "documentSubtitleStart": {
+    "message": "Начало"
+  },
+  "documentSubtitleEnd": {
+    "message": "Конец"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Автоматически скачивать переведённые субтитры"
+  },
+  "documentPdfMode": {
+    "message": "Режим PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "Чтение с переформатированием"
+  },
+  "documentPdfModeInplace": {
+    "message": "Двуязычный поверх оригинала (бета)"
+  },
+  "documentPdfPageRange": {
+    "message": "Страницы (напр. 1,3-5 или 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Оставьте пустым для всех страниц."
+  },
+  "documentPdfStyle": {
+    "message": "Стиль наложения"
+  },
+  "documentPdfStyleTone": {
+    "message": "Тон для чтения"
+  },
+  "documentPdfToneOff": {
+    "message": "Выкл."
+  },
+  "documentPdfToneDark": {
+    "message": "Тёмный"
+  },
+  "documentPdfToneGreen": {
+    "message": "Зелёный"
+  },
+  "documentPdfToneSepia": {
+    "message": "Сепия"
+  },
+  "documentPdfToneAuto": {
+    "message": "Авто"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Ограничение переполнения"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Компактные интервалы"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Отступ первой строки"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Межстрочный интервал (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Смещение текста (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Размер шрифта (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Уменьшить"
+  },
+  "documentPdfZoomIn": {
+    "message": "Увеличить"
+  },
+  "documentTabsPreview": {
+    "message": "Предпросмотр"
+  },
+  "documentTabsSegments": {
+    "message": "Сегменты"
+  },
+  "documentTabsEpub": {
+    "message": "Чтение глав"
+  },
+  "documentSegmentsPrev": {
+    "message": "Предыдущий"
+  },
+  "documentSegmentsNext": {
+    "message": "Следующий"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Перевод"
+  },
+  "documentOriginal": {
+    "message": "Оригинал"
+  },
+  "documentTranslated": {
+    "message": "Перевод"
+  },
+  "documentExport": {
+    "message": "Экспорт"
+  },
+  "documentExportDialogTitle": {
+    "message": "Экспорт"
+  },
+  "documentExportMode": {
+    "message": "Режим перевода"
+  },
+  "documentExportModeBilingual": {
+    "message": "Двуязычный"
+  },
+  "documentExportModeTranslation": {
+    "message": "Только перевод"
+  },
+  "documentExportKind": {
+    "message": "Формат"
+  },
+  "documentExportKindOriginal": {
+    "message": "Исходный формат"
+  },
+  "documentExportKindHtml": {
+    "message": "Режим чтения HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "Печать / Сохранить как PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF из изображений (страницы без изменений)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Обычный текст"
+  },
+  "documentExportConfirm": {
+    "message": "Экспортировать"
+  },
+  "documentExportCancel": {
+    "message": "Отмена"
+  },
+  "documentExportDone": {
+    "message": "Экспорт завершён"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Окно печати было заблокировано. Разрешите всплывающие окна и повторите попытку."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Найден сохранённый перевод"
+  },
+  "documentCacheResume": {
+    "message": "Продолжить перевод"
+  },
+  "documentCacheRetranslate": {
+    "message": "Перевести снова"
+  },
+  "documentCacheClear": {
+    "message": "Очистить кэш"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Локальный кэш заполнен; перевод продолжается без сохранения прогресса."
+  },
+  "documentSameLanguage": {
+    "message": "Похоже, этот документ уже на целевом языке."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Всё равно перевести"
+  },
+  "documentPdfScanned": {
+    "message": "Этот PDF выглядит как скан и не содержит текстового слоя."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Локальный OCR (английский/латиница, бесплатно)"
+  },
+  "documentPdfVision": {
+    "message": "AI-зрение (текущий AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Локальный OCR поддерживает только английский и латиницу. Для других языков используйте AI-зрение."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Локальный OCR недоступен в этом браузере. Используйте Chrome/Edge или AI-зрение."
+  },
+  "documentPdfEncrypted": {
+    "message": "Этот PDF-файл зашифрован. Удалите пароль и попробуйте снова."
+  },
+  "documentPdfCorrupt": {
+    "message": "Не удалось прочитать этот PDF-файл."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Недопустимый диапазон страниц."
+  },
+  "documentErrorUnsupported": {
+    "message": "Неподдерживаемый формат файла."
+  },
+  "documentErrorTooLarge": {
+    "message": "Файл слишком большой (максимум 50 МБ)."
+  },
+  "documentErrorJson": {
+    "message": "Недопустимый файл JSON."
+  },
+  "documentErrorDocx": {
+    "message": "Недопустимый файл DOCX."
+  },
+  "documentErrorEpub": {
+    "message": "Недопустимый файл ePub."
+  },
+  "documentErrorProvider": {
+    "message": "Сначала настройте AI-провайдера."
+  },
+  "documentNoText": {
+    "message": "В этом документе не найден текст, доступный для перевода."
+  },
+  "documentStatusReady": {
+    "message": "Готово"
+  },
+  "documentStatusTranslating": {
+    "message": "Выполняется перевод…"
+  },
+  "documentStatusDone": {
+    "message": "Перевод завершён"
+  },
+  "documentStatusPartial": {
+    "message": "Перевод завершён с ошибками"
+  },
+  "documentStatusCancelled": {
+    "message": "Перевод отменён"
+  },
+  "documentStatusError": {
+    "message": "Ошибка"
+  },
+  "documentEpubChapters": {
+    "message": "Главы"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Перевести главу"
+  },
+  "documentEpubPrev": {
+    "message": "Предыдущая глава"
+  },
+  "documentEpubNext": {
+    "message": "Следующая глава"
+  },
+  "documentStart": {
+    "message": "Перевести"
+  },
+  "documentCancel": {
+    "message": "Отмена"
+  },
+  "documentRetryFailed": {
+    "message": "Повторить неудавшиеся абзацы"
+  },
+  "documentNewFile": {
+    "message": "Открыть новый файл"
+  },
+  "documentConfirmOk": {
+    "message": "ОК"
+  },
+  "documentConfirmCancel": {
+    "message": "Отмена"
+  },
+  "documentPromptSave": {
+    "message": "Сохранить"
+  },
+  "documentPromptSaved": {
+    "message": "Сохранено"
+  },
+  "documentOptionsTitle": {
+    "message": "Перевод документов"
+  },
+  "documentOptionsDesc": {
+    "message": "Переводите файлы PDF, ePub, DOCX, Markdown, HTML, TXT, JSON и субтитры в локальном рабочем пространстве. Файлы не покидают ваш браузер; в выбранный вами сервис перевода отправляется только извлечённый текст."
+  },
+  "documentOptionsOpen": {
+    "message": "Открыть перевод документов"
+  },
+  "documentOptionsSupported": {
+    "message": "Поддерживаемые форматы: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (до 50 МБ на файл)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Приватность: разбор и экспорт выполняются локально в этом расширении. В Google или к настроенному вами AI-провайдеру отправляются только извлечённые текстовые абзацы."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Значения по умолчанию"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Локальный кэш задач"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Сохранять прогресс перевода документов локально (продолжение после закрытия)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Хранит до 5 заданий / 200 МБ в течение 14 дней в этом браузере, чтобы закрытый документ можно было продолжить с места остановки. Ничего не выгружается на сервер."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Очистить кэш документов"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Кэш документов очищен"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "Глоссарий и промпт AI"
+  },
+  "documentGlossary": {
+    "message": "Глоссарий"
+  },
+  "documentGlossaryDesc": {
+    "message": "По одной записи на строку: исходный текст = перевод. Применяется только к переводу документов через AI (до 200 записей)."
+  },
+  "documentCustomPrompt": {
+    "message": "Дополнительные инструкции"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Дополнительные инструкции, добавляемые к каждому запросу на перевод документов через AI (до 1000 символов)."
+  },
+  "documentContextToggle": {
+    "message": "Использовать соседние абзацы как контекст"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Локальная история"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Названия недавних документов хранятся локально (до 20 записей в течение 30 дней), чтобы вы могли снова открыть кэшированное задание."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Очистить историю документов"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "История документов очищена"
+  },
+  "documentPopupTranslate": {
+    "message": "Перевести этот PDF с помощью DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF открывается в локальной рабочей области документов. Файлы не отправляются на сервер."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Не удалось прочитать этот PDF. Скачайте его и перетащите в переводчик документов."
+  },
+  "documentPopupOpenApp": {
+    "message": "Открыть переводчик документов"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "На этой странице есть встроенный PDF. Перевести его с помощью DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Перевод документов"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Закрыть"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Не удалось прочитать PDF, встроенный в страницу. Скачайте его и перетащите сюда."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Перевести этот PDF с помощью DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Перевод документов"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Субтитры"
+  },
+  "documentFormatFile": {
+    "message": "Документ"
+  },
+  "documentGlossaryStatus": {
+    "message": "Применено терминов глоссария: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "Переведено $TRANSLATED$ из $TOTAL$ абзацев $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ абзацев",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Выполнено $DONE$/$TOTAL$ · успешных: $SUCCESS$ · неудачных: $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Упаковка $INDEX$ из $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "Экспортировано файлов: $EXPORTED$, пропущено: $SKIPPED$",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Страница $PAGE$ из $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "Задач в кэше: $COUNT$ ($SIZE$ КБ)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "Записей в истории: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Ошибка экспорта: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Экспорт страницы $PAGE$ из $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Распознавание страницы $PAGE$ из $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "Не удалось распознать текст: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Отправить $PAGES$ страниц(у) в $PROVIDER$ / $MODEL$? Это может потребовать оплаты.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Чтение и перевод страницы $PAGE$ из $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "Ошибка компьютерного зрения ИИ: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Что-то пошло не так: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

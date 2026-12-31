@@ -184,6 +184,16 @@ newLine 模式的 `<translated>` 有两种形态（判定与阈值见 CLAUDE.md�
 
 - **P3 增补（DUAA-39）：** `tests/imageTranslation/{exportChapter,aiInpaint,controllerP3.integration}.test.js` + `tests/ai/generateImage.test.js` + `tests/background/imageInpaint.test.js` — 术语表规范化/解析/回填与上限、自定义 prompt 截断、prompt 空配置与 P1 逐字符一致/术语转义/注入顺序（视觉 + inpaint）、provider 图像输出能力（未知不开放）、`generateImageChat` 请求构造（data URL image part）/无图报错、background `imageInpaint` 校验/大小上限/错误码、aiInpaint 请求构造/模型覆盖/超时与错误映射、controller inpainting 路径（缓存 inpaint 维度/开关切换隔离缓存/不支持 toast + overlay 回退/请求失败超时回退）、导出纯函数（文件名/日期/特殊字符/CRC32/store ZIP/顺序/manifest/64MB 截断/空集）、controller 导出（文档顺序/跳过失败图/字节读取失败/下载字节校验/空导出提示/入口按钮禁用→启用）、E2E `image-translation.mjs` 7d/7e 覆盖真实 `/openai/v1/images/edits` 重绘 + 500 overlay 回退 + ZIP 下载可读且零网络。**Chrome i18n 坑：** 含 `$PLACEHOLDER$` 的 message 缺少 `placeholders` 定义时 Chrome 加载扩展会卡死（测试用最小扩展即可复现）——新增占位符键必须同时写 placeholders（见 `tests/static/i18nCompleteness.test.js` 与 e2e 启动前置）。
 
+### 文档翻译（Document Translation，plan 180 / P1–P3）
+
+- **单元（纯函数，`src/core/document/*`）：** `tests/document/core.test.js` — 格式识别/导出种类、PDF 样式归一化与 clamp、segment skip/dedupe/batch/stats/split、Markdown 行内 token 保护与丢失返回 null、PDF 页范围（含 `3--2`）、扫描判定、行/段/多栏排序与归一化框、OCR 行聚段、批队列状态机、指纹稳定、语言比较、上下文、术语表 parse/format/normalize、原位字号收缩/裁切/缩进。
+- **格式往返：** `tests/document/formats.test.js` — TXT 段落/空行选项/双语与仅译文导出；Markdown 标题/段落/列表/表格/代码围栏与行内保护恢复；HTML 双语注入与仅译文行内标签保留（`<b>` 保真）；JSON 值/键范围与重命名；字幕 SRT 单/双轨、顺序、纯文本、VTT/ASS/LRC；DOCX 正文+页眉翻译与双语克隆、重新打开 zip 校验；EPUB 双章节解析与导出 zip（mimetype 存留）。
+- **管线/缓存/批导出：** `tests/document/pipeline.test.js` — 去重+批处理+失败拆半重试+编辑保护+abort；`<译泽>` prompt（术语表/自定义/上下文不干扰解析、实体解码、仅接受本批 id）；JobStore（jobs/files/history、翻译更新、storedPages、prune）；`tests/document/batchExport.test.js` — 完成/失败跳过、双语/仅译文、重名后缀；`tests/document/handoff.test.js` — handoff 存取即删与过期清理。
+- **background/content/popup：** `tests/background/documentHandoffBridge.test.js`（port 分块保存、抓取成功 handoff/失败 notice）、`tests/contentScript/embeddedPdfDetect.test.js`（嵌入 iframe toast、普通页不弹、分块上传+opener 消息）、`tests/popup/popupTranslateDocument.test.js`（点击下载 → saveHandoff → 打开 `document.html?handoff=`；失败兜底；暗色模式）；`tests/background/swPlatformShapes.test.js` 已改为 PDF 菜单打开文档工作区（handoff/notice）。
+- **E2E：** `tests/browser-e2e/document-translation.mjs`（needsMock=false；fixture `extra/e2e/document-sample.pdf`）— D1 上传 TXT→编辑→导出双语 TXT 校验内容/文件名；D2 刷新后同文件出现缓存横幅→恢复后 done 且译文回填；D3 PDF 文本层解析 + 原位模式 2 页页对/4 canvas；D4 options#documentTranslation 控件存在。
+- **不变量：** 文件只在本地解析，只有文本段落发往所选服务；空/URL/纯数字段跳过；编辑段不被重试/重译覆盖；失败批拆半重试且只接受本批 id；术语表/自定义 prompt/上下文仅 AI 生效；扫描 PDF 显示 OCR/vision 面板而不是静默失败；无新增 manifest 权限；`document/pdf.worker.min.mjs` 必须与 vendor 原文件一致（Terser exclude，重新压缩会破坏私有字段导致 worker 加载失败）。
+- **i18n 踩坑：** `i18n:sync` 不会给非 allowlist 新键填英文（blocked），新增键需先写入各 locale 英文值再真实翻译；`i18n-translate run` 只处理 mirror/stale 对，完成后 `seed` 盖 ledger；合法同形词（Original/Format/Status/Sepia/Auto/OK 等）进 allowlist，过期的 pair 条目要同步移除。
+
 ### 空译文失败不变量（Blank Translation Result Invariants，#259）
 
 非空源文（trim 后非空）的空/纯空白译文是**引擎失败**，不是成功译文——负向不变量：禁止把空串写入 `.dualtran-google` / 显示空 `<translated>` 块（newLine 的 `<translated>` 必须保持 `display:none` 且探针高度不增加）、禁止清空 replaceOriginal 源文或属性值、禁止写入持久缓存、禁止把空行 outcome 报成 complete。

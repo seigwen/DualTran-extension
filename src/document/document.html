@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Translation - DualTran</title>
+  <link rel="stylesheet" href="document.css">
+</head>
+<body>
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <a class="doc-brand" href="#" id="docBrand" title="DualTran">DualTran</a>
+      <span class="doc-title" data-i18n="documentPageTitle">Document Translation</span>
+    </div>
+    <div class="doc-topbar-right">
+      <a id="docOpenSettings" href="#" class="doc-link" data-i18n="lblSettings">Settings</a>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <section id="docEmpty" class="doc-empty">
+      <h1 data-i18n="documentPageTitle">Document Translation</h1>
+      <p class="doc-sub" data-i18n="documentPageSubtitle">Translate PDF, ePub, HTML, TXT, JSON, DOCX, Markdown and subtitles locally. Your files never leave this browser.</p>
+      <div class="doc-mode-tabs" role="tablist">
+        <button id="docTabSingle" class="doc-tab active" data-i18n="documentModeSingle">Single file</button>
+        <button id="docTabBatch" class="doc-tab" data-i18n="documentModeBatch">Batch</button>
+      </div>
+
+      <div id="docSingleEmpty">
+        <div id="docDropzone" class="doc-dropzone" tabindex="0">
+          <p class="doc-drop-title" data-i18n="documentDropTitle">Drop a document here, or click to choose a file</p>
+          <button id="docChooseFile" class="doc-btn primary" data-i18n="documentChooseFile">Choose file</button>
+          <p class="doc-hint" data-i18n="documentSupportedFormats">Supports PDF, ePub, DOCX, Markdown, HTML, TXT, JSON and SRT/VTT/ASS/LRC subtitles (max 50 MB)</p>
+          <p class="doc-hint" data-i18n="documentLocalPrivacy">Files are parsed in your browser; only extracted text is sent to the translation service you pick.</p>
+        </div>
+        <input type="file" id="docFileInput" hidden>
+        <div id="docHistory" class="doc-history" hidden>
+          <div class="doc-history-head">
+            <h3 data-i18n="documentHistoryTitle">Recent translations</h3>
+            <button id="docHistoryClear" class="doc-btn small" data-i18n="documentHistoryClear">Clear history</button>
+          </div>
+          <ul id="docHistoryList" class="doc-history-list"></ul>
+        </div>
+      </div>
+
+      <div id="docBatchEmpty" hidden>
+        <div id="docBatchDropzone" class="doc-dropzone" tabindex="0">
+          <p class="doc-drop-title" data-i18n="documentBatchDropTitle">Drop multiple documents here, or click to choose files</p>
+          <button id="docBatchChooseFiles" class="doc-btn primary" data-i18n="documentBatchChooseFiles">Choose files</button>
+          <p class="doc-hint" data-i18n="documentBatchLimits">Up to 20 files, 50 MB each, 200 MB total</p>
+        </div>
+        <input type="file" id="docBatchInput" multiple hidden>
+      </div>
+    </section>
+
+    <section id="docWorkspace" class="doc-workspace" hidden>
+      <aside class="doc-sidebar">
+        <div class="doc-file-info">
+          <strong id="docFileName"></strong>
+          <span id="docFileMeta" class="doc-hint"></span>
+        </div>
+        <div class="doc-settings">
+          <label for="docTargetLanguage" data-i18n="lblTargetLanguage">Target language</label>
+          <select id="docTargetLanguage"></select>
+
+          <label for="docService" data-i18n="documentService">Translation service</label>
+          <select id="docService">
+            <option value="google" data-i18n="documentServiceGoogle">Google Translate (free)</option>
+            <option value="ai" data-i18n="documentServiceAi">AI (your provider)</option>
+          </select>
+          <p id="docProviderStatus" class="doc-hint"></p>
+          <a id="docConfigureAi" href="#" class="doc-link" data-i18n="documentConfigureAi">Configure AI provider</a>
+
+          <label for="docDisplayMode" data-i18n="documentDisplayMode">Display</label>
+          <select id="docDisplayMode">
+            <option value="bilingual" data-i18n="documentDisplayBilingual">Bilingual</option>
+            <option value="translation" data-i18n="documentDisplayTranslation">Translation only</option>
+          </select>
+
+          <div id="docTxtOptions" class="doc-format-options" hidden>
+            <label class="doc-check"><input type="checkbox" id="docTxtBlankLines"> <span data-i18n="documentTxtBlankLines">Treat 2+ line breaks as paragraph separator</span></label>
+          </div>
+
+          <div id="docJsonOptions" class="doc-format-options" hidden>
+            <label for="docJsonScope" data-i18n="documentJsonScope">Translate</label>
+            <select id="docJsonScope">
+              <option value="all" data-i18n="documentJsonScopeAll">Keys and values</option>
+              <option value="key" data-i18n="documentJsonScopeKey">Keys only</option>
+              <option value="value" data-i18n="documentJsonScopeValue">Values only</option>
+            </select>
+          </div>
+
+          <div id="docSubtitleOptions" class="doc-format-options" hidden>
+            <label for="docSubtitleOrder" data-i18n="documentSubtitleOrder">Order</label>
+            <select id="docSubtitleOrder">
+              <option value="original" data-i18n="documentSubtitleOrderOriginal">Original first</option>
+              <option value="translation" data-i18n="documentSubtitleOrderTranslation">Translation first</option>
+            </select>
+            <label for="docSubtitleTrack" data-i18n="documentSubtitleTrack">Track</label>
+            <select id="docSubtitleTrack">
+              <option value="single" data-i18n="documentSubtitleTrackSingle">Single track</option>
+              <option value="dual" data-i18n="documentSubtitleTrackDual">Dual track</option>
+            </select>
+            <label class="doc-check"><input type="checkbox" id="docSubtitleIncludeTimestamp"> <span data-i18n="documentSubtitleIncludeTimestamp">Keep timestamps</span></label>
+            <label class="doc-check"><input type="checkbox" id="docSubtitleAutoExport"> <span data-i18n="documentSubtitleAutoExport">Download translated subtitle automatically</span></label>
+          </div>
+
+          <div id="docPdfOptions" class="doc-format-options" hidden>
+            <label for="docPdfMode" data-i18n="documentPdfMode">PDF mode</label>
+            <select id="docPdfMode">
+              <option value="reflow" data-i18n="documentPdfModeReflow">Reflow reading</option>
+              <option value="inplace" data-i18n="documentPdfModeInplace">In-place bilingual (Beta)</option>
+            </select>
+            <label for="docPdfPageRange" data-i18n="documentPdfPageRange">Pages (e.g. 1,3-5 or 3--2)</label>
+            <input type="text" id="docPdfPageRange" autocomplete="off">
+            <p class="doc-hint" data-i18n="documentPdfPageRangeHint">Leave empty for all pages.</p>
+            <details id="docPdfStyleDetails" class="doc-pdf-style">
+              <summary data-i18n="documentPdfStyle">In-place style</summary>
+              <label for="docPdfTone" data-i18n="documentPdfStyleTone">Reading tone</label>
+              <select id="docPdfTone">
+                <option value="off" data-i18n="documentPdfToneOff">Off</option>
+                <option value="dark" data-i18n="documentPdfToneDark">Dark</option>
+                <option value="green" data-i18n="documentPdfToneGreen">Green</option>
+                <option value="sepia" data-i18n="documentPdfToneSepia">Sepia</option>
+                <option value="auto" data-i18n="documentPdfToneAuto">Auto</option>
+              </select>
+              <label class="doc-check"><input type="checkbox" id="docPdfOverflowRestriction"> <span data-i18n="documentPdfStyleOverflow">Overflow restriction</span></label>
+              <label class="doc-check"><input type="checkbox" id="docPdfCompactSpacing"> <span data-i18n="documentPdfStyleCompact">Compact spacing</span></label>
+              <label class="doc-check"><input type="checkbox" id="docPdfFirstLineIndent"> <span data-i18n="documentPdfStyleIndent">First line indent</span></label>
+              <label for="docPdfLineSpacing" data-i18n="documentPdfStyleLineSpacing">Line spacing (px)</label>
+              <input type="number" id="docPdfLineSpacing" min="0" max="60" step="1">
+              <label for="docPdfAdjustLayout" data-i18n="documentPdfStyleAdjustLayout">Shift text (%)</label>
+              <input type="number" id="docPdfAdjustLayout" min="-20" max="30" step="1">
+              <label for="docPdfAdjustFontSize" data-i18n="documentPdfStyleFontSize">Font size (%)</label>
+              <input type="number" id="docPdfAdjustFontSize" min="60" max="140" step="5">
+            </details>
+          </div>
+
+          <p id="docGlossaryStatus" class="doc-hint" hidden></p>
+          <p id="docAiOnlyHint" class="doc-hint" hidden data-i18n="documentAiOnlyHint">Glossary, custom prompt and context apply to the AI service only.</p>
+        </div>
+
+        <div class="doc-actions">
+          <button id="docStartBtn" class="doc-btn primary" data-i18n="documentStart">Translate</button>
+          <button id="docCancelBtn" class="doc-btn" hidden data-i18n="documentCancel">Cancel</button>
+          <button id="docRetryBtn" class="doc-btn" hidden data-i18n="documentRetryFailed">Retry failed paragraphs</button>
+          <button id="docExportBtn" class="doc-btn" disabled data-i18n="documentExport">Export</button>
+          <button id="docNewFileBtn" class="doc-btn" data-i18n="documentNewFile">Open new file</button>
+        </div>
+
+        <div id="docProgressWrap" class="doc-progress-wrap" hidden>
+          <progress id="docProgress" max="100" value="0"></progress>
+          <p id="docProgressText" class="doc-hint"></p>
+        </div>
+        <p id="docStateNote" class="doc-hint"></p>
+
+        <div id="docOcrPanel" class="doc-ocr-panel" hidden>
+          <p id="docOcrMessage" class="doc-hint"></p>
+          <button id="docOcrLocalBtn" class="doc-btn" data-i18n="documentPdfOcrLocal">Local OCR (English/Latin, free)</button>
+          <button id="docVisionBtn" class="doc-btn" data-i18n="documentPdfVision">AI vision (current AI)</button>
+        </div>
+      </aside>
+
+      <section class="doc-content">
+        <div id="docCacheBanner" class="doc-banner" hidden>
+          <div>
+            <strong data-i18n="documentCacheRestoreTitle">Saved translation found</strong>
+            <p id="docCacheBannerDesc" class="doc-hint"></p>
+          </div>
+          <div class="doc-banner-actions">
+            <button id="docCacheResume" class="doc-btn primary" data-i18n="documentCacheResume">Resume translation</button>
+            <button id="docCacheRetranslate" class="doc-btn" data-i18n="documentCacheRetranslate">Translate again</button>
+            <button id="docCacheClear" class="doc-btn" data-i18n="documentCacheClear">Clear cache</button>
+          </div>
+        </div>
+        <div id="docSameLanguageBanner" class="doc-banner" hidden>
+          <span data-i18n="documentSameLanguage">This document already appears to be in the target language.</span>
+          <button id="docSameLanguageProceed" class="doc-btn small" data-i18n="documentSameLanguageProceed">Translate anyway</button>
+        </div>
+
+        <div class="doc-view-tabs">
+          <button id="docPreviewTab" class="doc-tab active" data-i18n="documentTabsPreview">Preview</button>
+          <button id="docSegmentsTab" class="doc-tab" data-i18n="documentTabsSegments">Segments</button>
+          <button id="docEpubReadTab" class="doc-tab" hidden data-i18n="documentTabsEpub">Read chapters</button>
+        </div>
+
+        <div id="docPreviewPane" class="doc-pane">
+          <iframe id="docPreviewFrame" class="doc-preview-frame" sandbox=""></iframe>
+          <div id="docJsonPreview" class="doc-json-preview" hidden>
+            <div class="doc-json-col">
+              <h3 data-i18n="documentOriginal">Original</h3>
+              <pre id="docJsonOriginal"></pre>
+            </div>
+            <div class="doc-json-col">
+              <h3 data-i18n="documentTranslated">Translation</h3>
+              <pre id="docJsonTranslated"></pre>
+            </div>
+          </div>
+          <div id="docSubtitlePreview" class="doc-subtitle-preview" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="documentSubtitleStart">Start</th>
+                  <th data-i18n="documentSubtitleEnd">End</th>
+                  <th data-i18n="documentOriginal">Original</th>
+                  <th data-i18n="documentTranslated">Translation</th>
+                </tr>
+              </thead>
+              <tbody id="docSubtitleBody"></tbody>
+            </table>
+          </div>
+          <div id="docPdfInplace" class="doc-pdf-inplace" hidden></div>
+          <div id="docEpubReader" class="doc-epub-reader" hidden>
+            <div class="doc-epub-sidebar">
+              <h3 data-i18n="documentEpubChapters">Chapters</h3>
+              <ul id="docEpubChapterList"></ul>
+              <div class="doc-epub-actions">
+                <button id="docEpubPrev" class="doc-btn small" data-i18n="documentEpubPrev">Previous chapter</button>
+                <button id="docEpubNext" class="doc-btn small" data-i18n="documentEpubNext">Next chapter</button>
+                <button id="docEpubTranslateChapter" class="doc-btn small" data-i18n="documentEpubTranslateChapter">Translate chapter</button>
+              </div>
+            </div>
+            <iframe id="docEpubFrame" class="doc-epub-frame" sandbox=""></iframe>
+          </div>
+        </div>
+
+        <div id="docSegmentsPane" class="doc-pane" hidden>
+          <div id="docSegmentsList" class="doc-segments-list"></div>
+          <div class="doc-pager">
+            <button id="docSegPrev" class="doc-btn small" data-i18n="documentSegmentsPrev">Previous</button>
+            <span id="docSegPageInfo"></span>
+            <button id="docSegNext" class="doc-btn small" data-i18n="documentSegmentsNext">Next</button>
+          </div>
+        </div>
+
+        <div class="doc-pdf-toolbar" id="docPdfZoomBar" hidden>
+          <button id="docPdfZoomOut" class="doc-btn small" data-i18n="documentPdfZoomOut">Zoom out</button>
+          <button id="docPdfZoomIn" class="doc-btn small" data-i18n="documentPdfZoomIn">Zoom in</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="docBatchWorkspace" class="doc-batch-workspace" hidden>
+      <div class="doc-batch-head">
+        <h2 data-i18n="documentBatchQueueTitle">Queue</h2>
+        <div class="doc-batch-controls">
+          <label for="docBatchTargetLanguage" data-i18n="lblTargetLanguage">Target language</label>
+          <select id="docBatchTargetLanguage"></select>
+          <label for="docBatchService" data-i18n="documentService">Translation service</label>
+          <select id="docBatchService">
+            <option value="google" data-i18n="documentServiceGoogle">Google Translate (free)</option>
+            <option value="ai" data-i18n="documentServiceAi">AI (your provider)</option>
+          </select>
+          <label for="docBatchDisplayMode" data-i18n="documentDisplayMode">Display</label>
+          <select id="docBatchDisplayMode">
+            <option value="bilingual" data-i18n="documentDisplayBilingual">Bilingual</option>
+            <option value="translation" data-i18n="documentDisplayTranslation">Translation only</option>
+          </select>
+        </div>
+        <div class="doc-batch-actions">
+          <button id="docBatchStart" class="doc-btn primary" data-i18n="documentBatchStartAll">Translate all</button>
+          <button id="docBatchCancel" class="doc-btn" data-i18n="documentBatchCancelAll">Cancel all</button>
+          <button id="docBatchResume" class="doc-btn" hidden data-i18n="documentBatchResumeAll">Resume all</button>
+          <button id="docBatchExportZip" class="doc-btn" data-i18n="documentBatchExportZip">Export all (ZIP)</button>
+          <button id="docBatchClear" class="doc-btn" data-i18n="documentBatchClear">Clear list</button>
+          <button id="docBatchBack" class="doc-btn" data-i18n="documentNewFile">Open new file</button>
+        </div>
+        <p id="docBatchSummary" class="doc-hint"></p>
+      </div>
+      <table class="doc-queue-table">
+        <thead>
+          <tr>
+            <th data-i18n="documentBatchColumnFile">File</th>
+            <th data-i18n="documentBatchColumnStatus">Status</th>
+            <th data-i18n="documentBatchColumnProgress">Progress</th>
+            <th data-i18n="documentBatchColumnActions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="docBatchQueueBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="docExportDialog" class="doc-modal" hidden>
+    <div class="doc-modal-card" role="dialog" aria-modal="true">
+      <h2 id="docExportDialogTitle" data-i18n="documentExportDialogTitle">Export</h2>
+      <p id="docExportZipDesc" class="doc-hint" hidden data-i18n="documentBatchZipDesc">Exports completed files in the chosen translation mode. Failed items are skipped.</p>
+      <fieldset>
+        <legend data-i18n="documentExportMode">Translation mode</legend>
+        <label class="doc-radio"><input type="radio" name="docExportMode" value="bilingual" checked> <span data-i18n="documentExportModeBilingual">Bilingual</span></label>
+        <label class="doc-radio"><input type="radio" name="docExportMode" value="translation"> <span data-i18n="documentExportModeTranslation">Translation only</span></label>
+      </fieldset>
+      <div id="docExportKindWrap">
+        <label for="docExportKind" data-i18n="documentExportKind">Format</label>
+        <select id="docExportKind">
+          <option value="original" data-i18n="documentExportKindOriginal">Original format</option>
+          <option value="html" data-i18n="documentExportKindHtml">HTML reading view</option>
+          <option value="print" data-i18n="documentExportKindPrint">Print / Save as PDF</option>
+          <option value="imagePdf" data-i18n="documentExportKindImagePdf">Image PDF (in-place pages)</option>
+          <option value="plainText" data-i18n="documentExportKindPlainText">Plain text</option>
+        </select>
+      </div>
+      <div class="doc-modal-actions">
+        <button id="docExportConfirm" class="doc-btn primary" data-i18n="documentExportConfirm">Export</button>
+        <button id="docExportCancel" class="doc-btn" data-i18n="documentExportCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="docConfirmDialog" class="doc-modal" hidden>
+    <div class="doc-modal-card" role="dialog" aria-modal="true">
+      <p id="docConfirmMessage"></p>
+      <div class="doc-modal-actions">
+        <button id="docConfirmOk" class="doc-btn primary" data-i18n="documentConfirmOk">OK</button>
+        <button id="docConfirmCancel" class="doc-btn" data-i18n="documentConfirmCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="docToast" class="doc-toast" hidden></div>
+
+  <script src="document.js" type="module"></script>
+</body>
+</html>

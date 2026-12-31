@@ -679,9 +679,6 @@
     "message": "Introdueix el nom d'amfitrió del lloc",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "S'ha produït un error en baixar el document"
-  },
   "msgErrorLoadingModels": {
     "message": "Error en carregar els models",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Copiat"
-  },
-  "msgFileLargerThan": {
-    "message": "Aquest servei no admet fitxers més grans de $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Dreceres del teclat"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Obre al traductor de Yandex"
-  },
-  "msgOpenTranslated": {
-    "message": "Obrir el PDF traduït"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF a HTML"
   },
   "msgPleaseWait": {
     "message": "Espereu..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Recents"
   },
-  "msgSelectServiceConversion": {
-    "message": "Seleccioneu un servei per fer aquesta conversió"
-  },
   "msgSelectTargetLanguage": {
     "message": "Tradueix llocs web a aquesta llengua d'arribada"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Estil"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Per traduir aquest document $DOC_TYPE$, cal convertir-lo a HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Tradueix el text selecionat"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Mostra el text original"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Traducció de documents"
+  },
+  "documentPageSubtitle": {
+    "message": "Tradueix PDF, ePub, HTML, TXT, JSON, DOCX, Markdown i subtítols localment. Els fitxers no surten mai d'aquest navegador."
+  },
+  "documentModeSingle": {
+    "message": "Un sol fitxer"
+  },
+  "documentModeBatch": {
+    "message": "Per lots"
+  },
+  "documentDropTitle": {
+    "message": "Deixa anar un document aquí o fes clic per triar un fitxer"
+  },
+  "documentChooseFile": {
+    "message": "Tria un fitxer"
+  },
+  "documentSupportedFormats": {
+    "message": "Admet PDF, ePub, DOCX, Markdown, HTML, TXT, JSON i subtítols SRT/VTT/ASS/LRC (màx. 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Els fitxers s'analitzen al teu navegador; només el text extret s'envia al servei de traducció que escullis."
+  },
+  "documentHistoryTitle": {
+    "message": "Traduccions recents"
+  },
+  "documentHistoryOpen": {
+    "message": "Obre"
+  },
+  "documentHistoryDelete": {
+    "message": "Suprimeix"
+  },
+  "documentHistoryClear": {
+    "message": "Esborra l'historial"
+  },
+  "documentHistoryFileMissing": {
+    "message": "El fitxer original ja no és a la memòria cau local. Torna a triar-lo."
+  },
+  "documentBatchDropTitle": {
+    "message": "Deixa anar diversos documents aquí o fes clic per triar fitxers"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Tria fitxers"
+  },
+  "documentBatchLimits": {
+    "message": "Fins a 20 fitxers, 50 MB cadascun, 200 MB en total"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Cua"
+  },
+  "documentBatchColumnFile": {
+    "message": "Fitxer"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Estat"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Progrés"
+  },
+  "documentBatchColumnActions": {
+    "message": "Accions"
+  },
+  "documentBatchStartAll": {
+    "message": "Tradueix-ho tot"
+  },
+  "documentBatchCancelAll": {
+    "message": "Cancel·la-ho tot"
+  },
+  "documentBatchResumeAll": {
+    "message": "Reprèn-ho tot"
+  },
+  "documentBatchClear": {
+    "message": "Esborra la llista"
+  },
+  "documentBatchExportZip": {
+    "message": "Exporta-ho tot (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "En espera"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Analitzant"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Traduint"
+  },
+  "documentBatchStatusDone": {
+    "message": "Fet"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Fallat parcialment"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Fallat"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Cancel·lat"
+  },
+  "documentBatchActionView": {
+    "message": "Mostra"
+  },
+  "documentBatchActionExport": {
+    "message": "Exporta"
+  },
+  "documentBatchActionRetry": {
+    "message": "Reintenta"
+  },
+  "documentBatchActionRemove": {
+    "message": "Elimina"
+  },
+  "documentBatchTooMany": {
+    "message": "Pots posar a la cua fins a 20 fitxers alhora."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "La cua supera els 200 MB en total."
+  },
+  "documentBatchZipTitle": {
+    "message": "Exporta la cua com a ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Exporta els fitxers completats amb el mode de traducció triat. Els elements fallits s'ometen."
+  },
+  "documentService": {
+    "message": "Servei de traducció"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (gratuït)"
+  },
+  "documentServiceAi": {
+    "message": "AI (el teu proveïdor)"
+  },
+  "documentProviderMissing": {
+    "message": "No s'ha configurat cap proveïdor d'AI. Configura'n un als paràmetres."
+  },
+  "documentConfigureAi": {
+    "message": "Configura el proveïdor d'AI"
+  },
+  "documentAiOnlyHint": {
+    "message": "El glossari, l'indicació personalitzada i el context només s'apliquen al servei d'AI."
+  },
+  "documentDisplayMode": {
+    "message": "Visualització"
+  },
+  "documentDisplayBilingual": {
+    "message": "Bilingüe"
+  },
+  "documentDisplayTranslation": {
+    "message": "Només la traducció"
+  },
+  "documentTxtBlankLines": {
+    "message": "Tracta 2 o més salts de línia com a separador de paràgrafs"
+  },
+  "documentJsonScope": {
+    "message": "Tradueix"
+  },
+  "documentJsonScopeAll": {
+    "message": "Claus i valors"
+  },
+  "documentJsonScopeKey": {
+    "message": "Només claus"
+  },
+  "documentJsonScopeValue": {
+    "message": "Només valors"
+  },
+  "documentSubtitleOrder": {
+    "message": "Ordre"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Primer l'original"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Primer la traducció"
+  },
+  "documentSubtitleTrack": {
+    "message": "Pista"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Pista única"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Pista dual"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Conserva les marques de temps"
+  },
+  "documentSubtitleStart": {
+    "message": "Inici"
+  },
+  "documentSubtitleEnd": {
+    "message": "Fi"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Baixa automàticament el subtítol traduït"
+  },
+  "documentPdfMode": {
+    "message": "Mode PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "Lectura reajustada"
+  },
+  "documentPdfModeInplace": {
+    "message": "Bilingüe in situ (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Pàgines (p. ex. 1,3-5 o 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Deixa-ho buit per a totes les pàgines."
+  },
+  "documentPdfStyle": {
+    "message": "Estil in situ"
+  },
+  "documentPdfStyleTone": {
+    "message": "To de lectura"
+  },
+  "documentPdfToneOff": {
+    "message": "Desactivat"
+  },
+  "documentPdfToneDark": {
+    "message": "Fosc"
+  },
+  "documentPdfToneGreen": {
+    "message": "Verd"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sèpia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Automàtic"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Restricció de desbordament"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Espaiat compacte"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Sagnat de la primera línia"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Interlineat (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Desplaça el text (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Mida de la lletra (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Redueix"
+  },
+  "documentPdfZoomIn": {
+    "message": "Amplia"
+  },
+  "documentTabsPreview": {
+    "message": "Vista prèvia"
+  },
+  "documentTabsSegments": {
+    "message": "Segments"
+  },
+  "documentTabsEpub": {
+    "message": "Llegir capítols"
+  },
+  "documentSegmentsPrev": {
+    "message": "Anterior"
+  },
+  "documentSegmentsNext": {
+    "message": "Següent"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Traducció"
+  },
+  "documentOriginal": {
+    "message": "Original"
+  },
+  "documentTranslated": {
+    "message": "Traducció"
+  },
+  "documentExport": {
+    "message": "Exporta"
+  },
+  "documentExportDialogTitle": {
+    "message": "Exporta"
+  },
+  "documentExportMode": {
+    "message": "Mode de traducció"
+  },
+  "documentExportModeBilingual": {
+    "message": "Bilingüe"
+  },
+  "documentExportModeTranslation": {
+    "message": "Només traducció"
+  },
+  "documentExportKind": {
+    "message": "Format"
+  },
+  "documentExportKindOriginal": {
+    "message": "Format original"
+  },
+  "documentExportKindHtml": {
+    "message": "Vista de lectura HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "Imprimeix / Desa com a PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF d'imatges (pàgines in situ)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Text sense format"
+  },
+  "documentExportConfirm": {
+    "message": "Exporta"
+  },
+  "documentExportCancel": {
+    "message": "Cancel·la"
+  },
+  "documentExportDone": {
+    "message": "Exportació completada"
+  },
+  "documentExportPrintBlocked": {
+    "message": "La finestra d'impressió ha estat bloquejada. Permet les finestres emergents i torna-ho a provar."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "S'ha trobat una traducció desada"
+  },
+  "documentCacheResume": {
+    "message": "Reprèn la traducció"
+  },
+  "documentCacheRetranslate": {
+    "message": "Torna a traduir"
+  },
+  "documentCacheClear": {
+    "message": "Esborra la memòria cau"
+  },
+  "documentCacheSaveFailed": {
+    "message": "La memòria cau local és plena; la traducció continua sense desar el progrés."
+  },
+  "documentSameLanguage": {
+    "message": "Aquest document ja sembla estar en l'idioma de destinació."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Tradueix igualment"
+  },
+  "documentPdfScanned": {
+    "message": "Aquest PDF sembla escanejat i no té capa de text."
+  },
+  "documentPdfOcrLocal": {
+    "message": "OCR local (anglès/llatí, gratuït)"
+  },
+  "documentPdfVision": {
+    "message": "Visió AI (l'AI actual)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "L'OCR local només admet l'anglès i l'alfabet llatí. Utilitza la visió AI per a altres idiomes."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "L'OCR local no està disponible en aquest navegador. Utilitza Chrome/Edge o la visió AI."
+  },
+  "documentPdfEncrypted": {
+    "message": "Aquest PDF està xifrat. Treu la contrasenya i torna-ho a provar."
+  },
+  "documentPdfCorrupt": {
+    "message": "No s'ha pogut llegir aquest PDF."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Interval de pàgines no vàlid."
+  },
+  "documentErrorUnsupported": {
+    "message": "Format de fitxer no compatible."
+  },
+  "documentErrorTooLarge": {
+    "message": "El fitxer és massa gran (màx. 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Fitxer JSON no vàlid."
+  },
+  "documentErrorDocx": {
+    "message": "Fitxer DOCX no vàlid."
+  },
+  "documentErrorEpub": {
+    "message": "Fitxer ePub no vàlid."
+  },
+  "documentErrorProvider": {
+    "message": "Configura primer un proveïdor d'AI."
+  },
+  "documentNoText": {
+    "message": "No s'ha trobat text traductible en aquest document."
+  },
+  "documentStatusReady": {
+    "message": "A punt"
+  },
+  "documentStatusTranslating": {
+    "message": "Traduint…"
+  },
+  "documentStatusDone": {
+    "message": "Traducció completada"
+  },
+  "documentStatusPartial": {
+    "message": "Traducció finalitzada amb errors"
+  },
+  "documentStatusCancelled": {
+    "message": "Traducció cancel·lada"
+  },
+  "documentStatusError": {
+    "message": "Error"
+  },
+  "documentEpubChapters": {
+    "message": "Capítols"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Tradueix el capítol"
+  },
+  "documentEpubPrev": {
+    "message": "Capítol anterior"
+  },
+  "documentEpubNext": {
+    "message": "Capítol següent"
+  },
+  "documentStart": {
+    "message": "Tradueix"
+  },
+  "documentCancel": {
+    "message": "Cancel·la"
+  },
+  "documentRetryFailed": {
+    "message": "Reintenta els paràgrafs amb errors"
+  },
+  "documentNewFile": {
+    "message": "Obre un fitxer nou"
+  },
+  "documentConfirmOk": {
+    "message": "D'acord"
+  },
+  "documentConfirmCancel": {
+    "message": "Cancel·la"
+  },
+  "documentPromptSave": {
+    "message": "Desa"
+  },
+  "documentPromptSaved": {
+    "message": "Desat"
+  },
+  "documentOptionsTitle": {
+    "message": "Traducció de documents"
+  },
+  "documentOptionsDesc": {
+    "message": "Tradueix fitxers PDF, ePub, DOCX, Markdown, HTML, TXT, JSON i fitxers de subtítols dins d'un espai de treball local. Els fitxers mai no surten del teu navegador; només el text extret s'envia al servei de traducció que tries."
+  },
+  "documentOptionsOpen": {
+    "message": "Obre la traducció de documents"
+  },
+  "documentOptionsSupported": {
+    "message": "Formats compatibles: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (fins a 50 MB per fitxer)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Privadesa: l'anàlisi i l'exportació es fan localment en aquesta extensió. Només els paràgrafs de text extrets s'envien a Google o al proveïdor d'AI que has configurat."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Valors per defecte"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Memòria cau local de tasques"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Desa localment el progrés de la traducció del document (es reprèn després de tancar-lo)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Conserva fins a 5 tasques / 200 MB durant 14 dies en aquest navegador perquè un document tancat pugui continuar allà on es va aturar. No es puja res."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Esborra la memòria cau de documents"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "S'ha esborrat la memòria cau de documents"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "Glossari i instruccions d'IA"
+  },
+  "documentGlossary": {
+    "message": "Glossari"
+  },
+  "documentGlossaryDesc": {
+    "message": "Una entrada per línia: original = traducció. Només s'aplica a la traducció de documents amb IA (fins a 200 entrades)."
+  },
+  "documentCustomPrompt": {
+    "message": "Instruccions addicionals"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Instruccions extres que s'afegeixen a cada sol·licitud de traducció de documents amb IA (fins a 1000 caràcters)."
+  },
+  "documentContextToggle": {
+    "message": "Utilitza els paràgrafs del voltant com a context"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Historial local"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Els noms dels documents recents es desem localment (fins a 20 entrades durant 30 dies) perquè puguis reobrir una tasca desada."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Esborra l'historial de documents"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "S'ha esborrat l'historial de documents"
+  },
+  "documentPopupTranslate": {
+    "message": "Tradueix aquest PDF amb DualTran"
+  },
+  "documentPopupHint": {
+    "message": "El PDF s'obre a l'espai de treball local de documents. Els fitxers no es pengen mai."
+  },
+  "documentPopupFetchFailed": {
+    "message": "No s'ha pogut llegir aquest PDF. Baixa'l i arrossega'l al traductor de documents."
+  },
+  "documentPopupOpenApp": {
+    "message": "Obre el traductor de documents"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Aquesta pàgina conté un PDF incrustat. Vols traduir-lo amb DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Traducció de documents"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Tanca"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "No s'ha pogut llegir el PDF incrustat a la pàgina. Baixa'l i arrossega'l aquí."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Tradueix aquest PDF amb DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Traducció de documents"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Subtítols"
+  },
+  "documentFormatFile": {
+    "message": "Document"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ termes de glossari aplicats",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TRANSLATED$ de $TOTAL$ paràgrafs traduïts $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ paràgrafs",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Completats $DONE$/$TOTAL$ · correctes $SUCCESS$ · amb errors $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Empaquetant $INDEX$ de $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ fitxers exportats, $SKIPPED$ omesos",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Pàgina $PAGE$ de $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ tasques a la memòria cau ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ entrades de l'historial",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "L'exportació ha fallat: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Exportant la pàgina $PAGE$ de $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Reconeixent la pàgina $PAGE$ de $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "L'OCR ha fallat: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Enviar $PAGES$ pàgina(es) a $PROVIDER$ / $MODEL$? Això pot costar diners.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Llegint i traduint la pàgina $PAGE$ de $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "La visió AI ha fallat: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "S'ha produït un error: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

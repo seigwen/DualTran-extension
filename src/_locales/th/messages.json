@@ -679,9 +679,6 @@
     "message": "ป้อนชื่อโฮสต์ของไซต์",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "เกิดข้อผิดพลาดในการดาวน์โหลดเอกสาร"
-  },
   "msgErrorLoadingModels": {
     "message": "เกิดข้อผิดพลาดในการโหลดโมเดล",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "คัดลอกแล้ว"
-  },
-  "msgFileLargerThan": {
-    "message": "บริการนี้ไม่รองรับไฟล์ที่มีขนาดใหญ่กว่า $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "ปุ่มลัด"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "เปิดในยานเดกซ์แปล"
-  },
-  "msgOpenTranslated": {
-    "message": "เปิด PDF ที่แปลแล้ว"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF เป็น HTML"
   },
   "msgPleaseWait": {
     "message": "โปรดรอ..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "ล่าสุด"
   },
-  "msgSelectServiceConversion": {
-    "message": "เลือกบริการเพื่อทำการแปลงนี้"
-  },
   "msgSelectTargetLanguage": {
     "message": "แปลเว็บไซต์เป็นภาษาเป้าหมายนี้"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "สไตล์"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "ในการแปลเอกสารนี้ $DOC_TYPE$ จำเป็นต้องแปลงเป็น HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "แปลข้อความที่เลือก"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "แสดงข้อความต้นฉบับ"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "การแปลเอกสาร"
+  },
+  "documentPageSubtitle": {
+    "message": "แปล PDF, ePub, HTML, TXT, JSON, DOCX, Markdown และไฟล์คำบรรยายได้ในเครื่องของคุณ ไฟล์ของคุณจะไม่ออกจากเบราว์เซอร์นี้เลย"
+  },
+  "documentModeSingle": {
+    "message": "ไฟล์เดียว"
+  },
+  "documentModeBatch": {
+    "message": "แบบกลุ่ม"
+  },
+  "documentDropTitle": {
+    "message": "ลากเอกสารมาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์"
+  },
+  "documentChooseFile": {
+    "message": "เลือกไฟล์"
+  },
+  "documentSupportedFormats": {
+    "message": "รองรับ PDF, ePub, DOCX, Markdown, HTML, TXT, JSON และคำบรรยาย SRT/VTT/ASS/LRC (สูงสุด 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "ไฟล์จะถูกแยกวิเคราะห์ในเบราว์เซอร์ของคุณ โดยส่งเฉพาะข้อความที่ดึงออกมาไปยังบริการแปลที่คุณเลือกเท่านั้น"
+  },
+  "documentHistoryTitle": {
+    "message": "การแปลล่าสุด"
+  },
+  "documentHistoryOpen": {
+    "message": "เปิด"
+  },
+  "documentHistoryDelete": {
+    "message": "ลบ"
+  },
+  "documentHistoryClear": {
+    "message": "ล้างประวัติ"
+  },
+  "documentHistoryFileMissing": {
+    "message": "ไฟล์ต้นฉบับไม่อยู่ในแคชภายในเครื่องอีกต่อไป โปรดเลือกไฟล์อีกครั้ง"
+  },
+  "documentBatchDropTitle": {
+    "message": "ลากเอกสารหลายไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์"
+  },
+  "documentBatchChooseFiles": {
+    "message": "เลือกไฟล์"
+  },
+  "documentBatchLimits": {
+    "message": "สูงสุด 20 ไฟล์ ไฟล์ละ 50 MB รวมทั้งหมด 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "คิว"
+  },
+  "documentBatchColumnFile": {
+    "message": "ไฟล์"
+  },
+  "documentBatchColumnStatus": {
+    "message": "สถานะ"
+  },
+  "documentBatchColumnProgress": {
+    "message": "ความคืบหน้า"
+  },
+  "documentBatchColumnActions": {
+    "message": "การดำเนินการ"
+  },
+  "documentBatchStartAll": {
+    "message": "แปลทั้งหมด"
+  },
+  "documentBatchCancelAll": {
+    "message": "ยกเลิกทั้งหมด"
+  },
+  "documentBatchResumeAll": {
+    "message": "ทำต่อทั้งหมด"
+  },
+  "documentBatchClear": {
+    "message": "ล้างรายการ"
+  },
+  "documentBatchExportZip": {
+    "message": "ส่งออกทั้งหมด (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "กำลังรอ"
+  },
+  "documentBatchStatusParsing": {
+    "message": "กำลังแยกวิเคราะห์"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "กำลังแปล"
+  },
+  "documentBatchStatusDone": {
+    "message": "สำเร็จ"
+  },
+  "documentBatchStatusPartial": {
+    "message": "ล้มเหลวบางส่วน"
+  },
+  "documentBatchStatusFailed": {
+    "message": "ล้มเหลว"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "ยกเลิกแล้ว"
+  },
+  "documentBatchActionView": {
+    "message": "ดู"
+  },
+  "documentBatchActionExport": {
+    "message": "ส่งออก"
+  },
+  "documentBatchActionRetry": {
+    "message": "ลองใหม่"
+  },
+  "documentBatchActionRemove": {
+    "message": "นำออก"
+  },
+  "documentBatchTooMany": {
+    "message": "คุณสามารถเพิ่มลงคิวได้ครั้งละไม่เกิน 20 ไฟล์."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "คิวมีขนาดรวมเกิน 200 MB."
+  },
+  "documentBatchZipTitle": {
+    "message": "ส่งออกคิวเป็นไฟล์ ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "ส่งออกไฟล์ที่แปลเสร็จแล้วตามโหมดการแปลที่เลือก รายการที่ล้มเหลวจะถูกข้าม."
+  },
+  "documentService": {
+    "message": "บริการแปล"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (ฟรี)"
+  },
+  "documentServiceAi": {
+    "message": "AI (ผู้ให้บริการของคุณ)"
+  },
+  "documentProviderMissing": {
+    "message": "ยังไม่ได้ตั้งค่าผู้ให้บริการ AI โปรดกำหนดค่าในหน้าตั้งค่า."
+  },
+  "documentConfigureAi": {
+    "message": "กำหนดค่าผู้ให้บริการ AI"
+  },
+  "documentAiOnlyHint": {
+    "message": "คำศัพท์เฉพาะ พรอมต์ที่กำหนดเอง และบริบท ใช้ได้กับบริการ AI เท่านั้น."
+  },
+  "documentDisplayMode": {
+    "message": "การแสดงผล"
+  },
+  "documentDisplayBilingual": {
+    "message": "สองภาษา"
+  },
+  "documentDisplayTranslation": {
+    "message": "เฉพาะคำแปล"
+  },
+  "documentTxtBlankLines": {
+    "message": "ถือว่าการขึ้นบรรทัดใหม่ 2 ครั้งขึ้นไปเป็นตัวคั่นย่อหน้า"
+  },
+  "documentJsonScope": {
+    "message": "แปล"
+  },
+  "documentJsonScopeAll": {
+    "message": "คีย์และค่า"
+  },
+  "documentJsonScopeKey": {
+    "message": "เฉพาะคีย์"
+  },
+  "documentJsonScopeValue": {
+    "message": "เฉพาะค่า"
+  },
+  "documentSubtitleOrder": {
+    "message": "ลำดับ"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "ต้นฉบับก่อน"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "คำแปลก่อน"
+  },
+  "documentSubtitleTrack": {
+    "message": "แทร็ก"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "แทร็กเดียว"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "สองแทร็ก"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "รักษาการประทับเวลาไว้"
+  },
+  "documentSubtitleStart": {
+    "message": "เริ่มต้น"
+  },
+  "documentSubtitleEnd": {
+    "message": "สิ้นสุด"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "ดาวน์โหลดคำบรรยายที่แปลแล้วโดยอัตโนมัติ"
+  },
+  "documentPdfMode": {
+    "message": "โหมด PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "อ่านแบบปรับเรียงใหม่"
+  },
+  "documentPdfModeInplace": {
+    "message": "สองภาษาในตำแหน่งเดิม (เบต้า)"
+  },
+  "documentPdfPageRange": {
+    "message": "หน้า (เช่น 1,3-5 หรือ 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "เว้นว่างไว้สำหรับทุกหน้า."
+  },
+  "documentPdfStyle": {
+    "message": "สไตล์ในตำแหน่งเดิม"
+  },
+  "documentPdfStyleTone": {
+    "message": "โทนการอ่าน"
+  },
+  "documentPdfToneOff": {
+    "message": "ปิด"
+  },
+  "documentPdfToneDark": {
+    "message": "โทนมืด"
+  },
+  "documentPdfToneGreen": {
+    "message": "โทนเขียว"
+  },
+  "documentPdfToneSepia": {
+    "message": "โทนซีเปีย"
+  },
+  "documentPdfToneAuto": {
+    "message": "อัตโนมัติ"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "จำกัดการล้นของข้อความ"
+  },
+  "documentPdfStyleCompact": {
+    "message": "ระยะห่างแบบกระชับ"
+  },
+  "documentPdfStyleIndent": {
+    "message": "ย่อหน้าบรรทัดแรก"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "ระยะห่างระหว่างบรรทัด (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "เลื่อนข้อความ (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "ขนาดตัวอักษร (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "ซูมออก"
+  },
+  "documentPdfZoomIn": {
+    "message": "ซูมเข้า"
+  },
+  "documentTabsPreview": {
+    "message": "ตัวอย่าง"
+  },
+  "documentTabsSegments": {
+    "message": "กลุ่มข้อความ"
+  },
+  "documentTabsEpub": {
+    "message": "อ่านบท"
+  },
+  "documentSegmentsPrev": {
+    "message": "ก่อนหน้า"
+  },
+  "documentSegmentsNext": {
+    "message": "ถัดไป"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "คำแปล"
+  },
+  "documentOriginal": {
+    "message": "ต้นฉบับ"
+  },
+  "documentTranslated": {
+    "message": "คำแปล"
+  },
+  "documentExport": {
+    "message": "ส่งออก"
+  },
+  "documentExportDialogTitle": {
+    "message": "ส่งออก"
+  },
+  "documentExportMode": {
+    "message": "โหมดการแปล"
+  },
+  "documentExportModeBilingual": {
+    "message": "สองภาษา"
+  },
+  "documentExportModeTranslation": {
+    "message": "เฉพาะคำแปล"
+  },
+  "documentExportKind": {
+    "message": "รูปแบบ"
+  },
+  "documentExportKindOriginal": {
+    "message": "รูปแบบต้นฉบับ"
+  },
+  "documentExportKindHtml": {
+    "message": "มุมมองอ่าน HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "พิมพ์ / บันทึกเป็น PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF แบบรูปภาพ (หน้าตำแหน่งเดิม)"
+  },
+  "documentExportKindPlainText": {
+    "message": "ข้อความธรรมดา"
+  },
+  "documentExportConfirm": {
+    "message": "ส่งออก"
+  },
+  "documentExportCancel": {
+    "message": "ยกเลิก"
+  },
+  "documentExportDone": {
+    "message": "ส่งออกเสร็จสมบูรณ์"
+  },
+  "documentExportPrintBlocked": {
+    "message": "หน้าต่างการพิมพ์ถูกบล็อก โปรดอนุญาตป๊อปอัพแล้วลองอีกครั้ง."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "พบคำแปลที่บันทึกไว้"
+  },
+  "documentCacheResume": {
+    "message": "แปลต่อ"
+  },
+  "documentCacheRetranslate": {
+    "message": "แปลอีกครั้ง"
+  },
+  "documentCacheClear": {
+    "message": "ล้างแคช"
+  },
+  "documentCacheSaveFailed": {
+    "message": "แคชในเครื่องเต็ม การแปลจะดำเนินต่อโดยไม่บันทึกความคืบหน้า."
+  },
+  "documentSameLanguage": {
+    "message": "เอกสารนี้ดูเหมือนจะเป็นภาษาเป้าหมายอยู่แล้ว."
+  },
+  "documentSameLanguageProceed": {
+    "message": "แปลอย่างไรก็ตาม"
+  },
+  "documentPdfScanned": {
+    "message": "PDF นี้ดูเหมือนเป็นเอกสารสแกนและไม่มีเลเยอร์ข้อความ."
+  },
+  "documentPdfOcrLocal": {
+    "message": "OCR ในเครื่อง (อังกฤษ/ละติน, ฟรี)"
+  },
+  "documentPdfVision": {
+    "message": "AI แบบมองเห็นภาพ (AI ปัจจุบัน)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "OCR ในเครื่องรองรับเฉพาะภาษาอังกฤษและอักษรละติน โปรดใช้ AI แบบมองเห็นภาพสำหรับภาษาอื่น."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "OCR ในเครื่องไม่พร้อมใช้งานในเบราว์เซอร์นี้ โปรดใช้ Chrome/Edge หรือ AI แบบมองเห็นภาพ."
+  },
+  "documentPdfEncrypted": {
+    "message": "ไฟล์ PDF นี้ถูกเข้ารหัส โปรดนำรหัสผ่านออกแล้วลองอีกครั้ง."
+  },
+  "documentPdfCorrupt": {
+    "message": "ไม่สามารถอ่านไฟล์ PDF นี้ได้."
+  },
+  "documentPdfInvalidRange": {
+    "message": "ช่วงหน้าไม่ถูกต้อง."
+  },
+  "documentErrorUnsupported": {
+    "message": "รูปแบบไฟล์ไม่รองรับ."
+  },
+  "documentErrorTooLarge": {
+    "message": "ไฟล์ใหญ่เกินไป (สูงสุด 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "ไฟล์ JSON ไม่ถูกต้อง."
+  },
+  "documentErrorDocx": {
+    "message": "ไฟล์ DOCX ไม่ถูกต้อง."
+  },
+  "documentErrorEpub": {
+    "message": "ไฟล์ ePub ไม่ถูกต้อง."
+  },
+  "documentErrorProvider": {
+    "message": "โปรดตั้งค่าผู้ให้บริการ AI ก่อน."
+  },
+  "documentNoText": {
+    "message": "ไม่พบข้อความที่แปลได้ในเอกสารนี้."
+  },
+  "documentStatusReady": {
+    "message": "พร้อม"
+  },
+  "documentStatusTranslating": {
+    "message": "กำลังแปล…"
+  },
+  "documentStatusDone": {
+    "message": "แปลเสร็จสมบูรณ์"
+  },
+  "documentStatusPartial": {
+    "message": "แปลเสร็จแต่มีข้อผิดพลาด"
+  },
+  "documentStatusCancelled": {
+    "message": "ยกเลิกการแปลแล้ว"
+  },
+  "documentStatusError": {
+    "message": "ข้อผิดพลาด"
+  },
+  "documentEpubChapters": {
+    "message": "บท"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "แปลบท"
+  },
+  "documentEpubPrev": {
+    "message": "บทก่อนหน้า"
+  },
+  "documentEpubNext": {
+    "message": "บทถัดไป"
+  },
+  "documentStart": {
+    "message": "แปล"
+  },
+  "documentCancel": {
+    "message": "ยกเลิก"
+  },
+  "documentRetryFailed": {
+    "message": "ลองแปลย่อหน้าที่ล้มเหลวอีกครั้ง"
+  },
+  "documentNewFile": {
+    "message": "เปิดไฟล์ใหม่"
+  },
+  "documentConfirmOk": {
+    "message": "ตกลง"
+  },
+  "documentConfirmCancel": {
+    "message": "ยกเลิก"
+  },
+  "documentPromptSave": {
+    "message": "บันทึก"
+  },
+  "documentPromptSaved": {
+    "message": "บันทึกแล้ว"
+  },
+  "documentOptionsTitle": {
+    "message": "การแปลเอกสาร"
+  },
+  "documentOptionsDesc": {
+    "message": "แปลไฟล์ PDF, ePub, DOCX, Markdown, HTML, TXT, JSON และไฟล์คำบรรยายภายในพื้นที่ทำงานในเครื่อง ไฟล์จะไม่ออกจากเบราว์เซอร์ของคุณเลย มีเพียงข้อความที่แยกออกมาเท่านั้นที่ถูกส่งไปยังบริการแปลที่คุณเลือก."
+  },
+  "documentOptionsOpen": {
+    "message": "เปิดการแปลเอกสาร"
+  },
+  "documentOptionsSupported": {
+    "message": "รูปแบบที่รองรับ: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (ไม่เกิน 50 MB ต่อไฟล์)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "ความเป็นส่วนตัว: การแยกวิเคราะห์และการส่งออกจะดำเนินการในเครื่องภายในส่วนขยายนี้ มีเพียงย่อหน้าข้อความที่แยกออกมาเท่านั้นที่ถูกส่งไปยัง Google หรือผู้ให้บริการ AI ที่คุณตั้งค่าไว้."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "ค่าเริ่มต้น"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "แคชงานในเครื่อง"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "บันทึกความคืบหน้าของการแปลเอกสารไว้ในเครื่อง (กลับมาแปลต่อได้หลังจากปิด)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "เก็บงานได้สูงสุด 5 งาน / 200 MB นาน 14 วันในเบราว์เซอร์นี้ เพื่อให้เอกสารที่ปิดไปแล้วแปลต่อจากจุดที่หยุดได้ ไม่มีการอัปโหลดข้อมูลใด ๆ."
+  },
+  "documentOptionsCacheClear": {
+    "message": "ล้างแคชเอกสาร"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "ล้างแคชเอกสารแล้ว"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "อภิธานศัพท์และพรอมต์ AI"
+  },
+  "documentGlossary": {
+    "message": "อภิธานศัพท์"
+  },
+  "documentGlossaryDesc": {
+    "message": "หนึ่งรายการต่อบรรทัด: ต้นฉบับ = คำแปล ใช้กับการแปลเอกสารด้วย AI เท่านั้น (สูงสุด 200 รายการ)."
+  },
+  "documentCustomPrompt": {
+    "message": "คำแนะนำเพิ่มเติม"
+  },
+  "documentCustomPromptDesc": {
+    "message": "คำแนะนำเพิ่มเติมที่ต่อท้ายคำขอแปลเอกสารแต่ละครั้งของ AI (สูงสุด 1000 ตัวอักษร)."
+  },
+  "documentContextToggle": {
+    "message": "ใช้ย่อหน้าโดยรอบเป็นบริบท"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "ประวัติในเครื่อง"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "ชื่อเอกสารล่าสุดจะถูกเก็บไว้ในเครื่อง (สูงสุด 20 รายการ นาน 30 วัน) เพื่อให้คุณเปิดงานที่แคชไว้ซ้ำได้."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "ล้างประวัติเอกสาร"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "ล้างประวัติเอกสารแล้ว"
+  },
+  "documentPopupTranslate": {
+    "message": "แปล PDF นี้ด้วย DualTran"
+  },
+  "documentPopupHint": {
+    "message": "PDF จะเปิดในพื้นที่ทำงานเอกสารภายในเครื่อง ไฟล์จะไม่ถูกอัปโหลดเด็ดขาด"
+  },
+  "documentPopupFetchFailed": {
+    "message": "ไม่สามารถอ่าน PDF นี้ได้ โปรดดาวน์โหลดแล้วลากมาวางลงในเครื่องมือแปลเอกสาร"
+  },
+  "documentPopupOpenApp": {
+    "message": "เปิดเครื่องมือแปลเอกสาร"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "หน้านี้มี PDF ฝังอยู่ ต้องการแปลด้วย DualTran หรือไม่?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "การแปลเอกสาร"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "ปิด"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "ไม่สามารถอ่าน PDF ที่ฝังอยู่ในหน้าได้ โปรดดาวน์โหลดแล้วลากมาวางที่นี่"
+  },
+  "documentPdfMenuTitle": {
+    "message": "แปล PDF นี้ด้วย DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "การแปลเอกสาร"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "คำบรรยาย"
+  },
+  "documentFormatFile": {
+    "message": "เอกสาร"
+  },
+  "documentGlossaryStatus": {
+    "message": "นำคำในอภิธานศัพท์ไปใช้แล้ว $COUNT$ รายการ",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "แปลย่อหน้าแล้ว $TRANSLATED$ จาก $TOTAL$ ย่อหน้า $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ ย่อหน้า",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "เสร็จสิ้น $DONE$/$TOTAL$ · สำเร็จ $SUCCESS$ · ล้มเหลว $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "กำลังบรรจุไฟล์ $INDEX$ จาก $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "ส่งออกแล้ว $EXPORTED$ ไฟล์ ข้าม $SKIPPED$ ไฟล์",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "หน้า $PAGE$ จาก $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "งานที่แคชไว้ $COUNT$ รายการ ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "ประวัติการแปล $COUNT$ รายการ",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "ส่งออกไม่สำเร็จ: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "กำลังส่งออกหน้า $PAGE$ จาก $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "กำลังจดจำตัวอักษรหน้า $PAGE$ จาก $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "การจดจำตัวอักษรล้มเหลว: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "ส่ง $PAGES$ หน้าไปยัง $PROVIDER$ / $MODEL$? การดำเนินการนี้อาจมีค่าใช้จ่าย",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "กำลังอ่านและแปลหน้า $PAGE$ จาก $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "การมองเห็นของ AI ล้มเหลว: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "เกิดข้อผิดพลาด: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

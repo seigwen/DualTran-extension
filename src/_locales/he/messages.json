@@ -679,9 +679,6 @@
     "message": "הזן את שם המארח של האתר",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "שגיאה בהורדת המסמך"
-  },
   "msgErrorLoadingModels": {
     "message": "שגיאה בטעינת מודלים",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "הועתק"
-  },
-  "msgFileLargerThan": {
-    "message": "שירות זה אינו תומך בקבצים גדולים מ $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "מקשי קיצור"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "פתח ביאנדקס תרגום"
-  },
-  "msgOpenTranslated": {
-    "message": "פתיחת PDF מתורגם"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF ל-HTML"
   },
   "msgPleaseWait": {
     "message": "המתן בבקשה..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "אחרונים"
   },
-  "msgSelectServiceConversion": {
-    "message": "בחר שירות לביצוע המרה זו"
-  },
   "msgSelectTargetLanguage": {
     "message": "תרגם אתרים לשפת יעד זו"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "סִגְנוֹן"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "כדי לתרגם מסמך זה $DOC_TYPE$ יש צורך להמיר אותו ל-HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "תרגם טקסט נבחר"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "הצג טקסט מקורי"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "תרגום מסמכים"
+  },
+  "documentPageSubtitle": {
+    "message": "תרגם PDF, ePub, HTML, TXT, JSON, DOCX, Markdown וכתוביות באופן מקומי. הקבצים שלך לעולם לא עוזבים את הדפדפן הזה."
+  },
+  "documentModeSingle": {
+    "message": "קובץ בודד"
+  },
+  "documentModeBatch": {
+    "message": "אצווה"
+  },
+  "documentDropTitle": {
+    "message": "גרור מסמך לכאן, או לחץ לבחירת קובץ"
+  },
+  "documentChooseFile": {
+    "message": "בחירת קובץ"
+  },
+  "documentSupportedFormats": {
+    "message": "תמיכה ב-PDF, ePub, DOCX, Markdown, HTML, TXT, JSON ובכתוביות SRT/VTT/ASS/LRC (עד 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "הקבצים מנותחים בדפדפן שלך; רק הטקסט שחולץ נשלח לשירות התרגום שתבחר."
+  },
+  "documentHistoryTitle": {
+    "message": "תרגומים אחרונים"
+  },
+  "documentHistoryOpen": {
+    "message": "פתיחה"
+  },
+  "documentHistoryDelete": {
+    "message": "מחיקה"
+  },
+  "documentHistoryClear": {
+    "message": "ניקוי היסטוריה"
+  },
+  "documentHistoryFileMissing": {
+    "message": "הקובץ המקורי אינו נמצא עוד במטמון המקומי. נא לבחור בו שוב."
+  },
+  "documentBatchDropTitle": {
+    "message": "גרור לכאן מספר מסמכים, או לחץ לבחירת קבצים"
+  },
+  "documentBatchChooseFiles": {
+    "message": "בחירת קבצים"
+  },
+  "documentBatchLimits": {
+    "message": "עד 20 קבצים, 50 MB לקובץ, 200 MB בסך הכול"
+  },
+  "documentBatchQueueTitle": {
+    "message": "תור"
+  },
+  "documentBatchColumnFile": {
+    "message": "קובץ"
+  },
+  "documentBatchColumnStatus": {
+    "message": "מצב"
+  },
+  "documentBatchColumnProgress": {
+    "message": "התקדמות"
+  },
+  "documentBatchColumnActions": {
+    "message": "פעולות"
+  },
+  "documentBatchStartAll": {
+    "message": "תרגם הכול"
+  },
+  "documentBatchCancelAll": {
+    "message": "בטל הכול"
+  },
+  "documentBatchResumeAll": {
+    "message": "המשך הכול"
+  },
+  "documentBatchClear": {
+    "message": "נקה רשימה"
+  },
+  "documentBatchExportZip": {
+    "message": "ייצוא הכול (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "בהמתנה"
+  },
+  "documentBatchStatusParsing": {
+    "message": "בניתוח"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "בתרגום"
+  },
+  "documentBatchStatusDone": {
+    "message": "הושלם"
+  },
+  "documentBatchStatusPartial": {
+    "message": "נכשל חלקית"
+  },
+  "documentBatchStatusFailed": {
+    "message": "נכשל"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "בוטל"
+  },
+  "documentBatchActionView": {
+    "message": "הצג"
+  },
+  "documentBatchActionExport": {
+    "message": "ייצוא"
+  },
+  "documentBatchActionRetry": {
+    "message": "נסה שוב"
+  },
+  "documentBatchActionRemove": {
+    "message": "הסר"
+  },
+  "documentBatchTooMany": {
+    "message": "ניתן להציב בתור עד 20 קבצים בו-זמנית."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "התור חורג מ-200 MB בסך הכול."
+  },
+  "documentBatchZipTitle": {
+    "message": "ייצוא התור כקובץ ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "מייצא את הקבצים שהושלמו במצב התרגום הנבחר. פריטים שנכשלו מדולגים."
+  },
+  "documentService": {
+    "message": "שירות תרגום"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (חינמי)"
+  },
+  "documentServiceAi": {
+    "message": "AI (הספק שלך)"
+  },
+  "documentProviderMissing": {
+    "message": "לא הוגדר ספק AI. הגדר ספק בהגדרות."
+  },
+  "documentConfigureAi": {
+    "message": "הגדר ספק AI"
+  },
+  "documentAiOnlyHint": {
+    "message": "מונחון, הנחיה מותאמת אישית והקשר חלים על שירות ה-AI בלבד."
+  },
+  "documentDisplayMode": {
+    "message": "תצוגה"
+  },
+  "documentDisplayBilingual": {
+    "message": "דו-לשוני"
+  },
+  "documentDisplayTranslation": {
+    "message": "תרגום בלבד"
+  },
+  "documentTxtBlankLines": {
+    "message": "התייחס לשני מעברי שורה או יותר כמפריד בין פסקאות"
+  },
+  "documentJsonScope": {
+    "message": "תרגם"
+  },
+  "documentJsonScopeAll": {
+    "message": "מפתחות וערכים"
+  },
+  "documentJsonScopeKey": {
+    "message": "מפתחות בלבד"
+  },
+  "documentJsonScopeValue": {
+    "message": "ערכים בלבד"
+  },
+  "documentSubtitleOrder": {
+    "message": "סדר"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "מקור תחילה"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "תרגום תחילה"
+  },
+  "documentSubtitleTrack": {
+    "message": "רצועה"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "רצועה בודדת"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "רצועה כפולה"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "שמור חותמות זמן"
+  },
+  "documentSubtitleStart": {
+    "message": "התחלה"
+  },
+  "documentSubtitleEnd": {
+    "message": "סיום"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "הורד את הכתוביות המתורגמות אוטומטית"
+  },
+  "documentPdfMode": {
+    "message": "מצב PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "קריאת זרימה מחדש"
+  },
+  "documentPdfModeInplace": {
+    "message": "דו-לשוני במקום (בטא)"
+  },
+  "documentPdfPageRange": {
+    "message": "עמודים (למשל 1,3-5 או 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "השאר ריק לכל העמודים."
+  },
+  "documentPdfStyle": {
+    "message": "סגנון במקום"
+  },
+  "documentPdfStyleTone": {
+    "message": "גוון קריאה"
+  },
+  "documentPdfToneOff": {
+    "message": "כבוי"
+  },
+  "documentPdfToneDark": {
+    "message": "כהה"
+  },
+  "documentPdfToneGreen": {
+    "message": "ירוק"
+  },
+  "documentPdfToneSepia": {
+    "message": "ספיה"
+  },
+  "documentPdfToneAuto": {
+    "message": "אוטומטי"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "הגבלת גלישה"
+  },
+  "documentPdfStyleCompact": {
+    "message": "ריווח צפוף"
+  },
+  "documentPdfStyleIndent": {
+    "message": "הזחת שורה ראשונה"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "ריווח שורות (פיקסל)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "הזזת טקסט (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "גודל גופן (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "הקטן"
+  },
+  "documentPdfZoomIn": {
+    "message": "הגדל"
+  },
+  "documentTabsPreview": {
+    "message": "תצוגה מקדימה"
+  },
+  "documentTabsSegments": {
+    "message": "מקטעים"
+  },
+  "documentTabsEpub": {
+    "message": "קריאת פרקים"
+  },
+  "documentSegmentsPrev": {
+    "message": "הקודם"
+  },
+  "documentSegmentsNext": {
+    "message": "הבא"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "תרגום"
+  },
+  "documentOriginal": {
+    "message": "מקור"
+  },
+  "documentTranslated": {
+    "message": "תרגום"
+  },
+  "documentExport": {
+    "message": "ייצוא"
+  },
+  "documentExportDialogTitle": {
+    "message": "ייצוא"
+  },
+  "documentExportMode": {
+    "message": "מצב תרגום"
+  },
+  "documentExportModeBilingual": {
+    "message": "דו-לשוני"
+  },
+  "documentExportModeTranslation": {
+    "message": "תרגום בלבד"
+  },
+  "documentExportKind": {
+    "message": "פורמט"
+  },
+  "documentExportKindOriginal": {
+    "message": "הפורמט המקורי"
+  },
+  "documentExportKindHtml": {
+    "message": "תצוגת קריאה ב-HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "הדפסה / שמירה כ-PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF תמונה (דפים במקומם)"
+  },
+  "documentExportKindPlainText": {
+    "message": "טקסט פשוט"
+  },
+  "documentExportConfirm": {
+    "message": "ייצוא"
+  },
+  "documentExportCancel": {
+    "message": "ביטול"
+  },
+  "documentExportDone": {
+    "message": "הייצוא הושלם"
+  },
+  "documentExportPrintBlocked": {
+    "message": "חלון ההדפסה נחסם. אפשר חלונות קופצים ונסה שוב."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "נמצא תרגום שמור"
+  },
+  "documentCacheResume": {
+    "message": "המשך תרגום"
+  },
+  "documentCacheRetranslate": {
+    "message": "תרגם שוב"
+  },
+  "documentCacheClear": {
+    "message": "נקה מטמון"
+  },
+  "documentCacheSaveFailed": {
+    "message": "המטמון המקומי מלא; התרגום ממשיך ללא שמירת ההתקדמות."
+  },
+  "documentSameLanguage": {
+    "message": "נראה שהמסמך הזה כבר נמצא בשפת היעד."
+  },
+  "documentSameLanguageProceed": {
+    "message": "תרגם בכל זאת"
+  },
+  "documentPdfScanned": {
+    "message": "ה-PDF הזה נראה סרוק ואין בו שכבת טקסט."
+  },
+  "documentPdfOcrLocal": {
+    "message": "OCR מקומי (אנגלית/לטינית, בחינם)"
+  },
+  "documentPdfVision": {
+    "message": "ראיית AI (ה-AI הנוכחי)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "ה-OCR המקומי תומך באנגלית ובכתב לטיני בלבד. השתמש בראיית AI לשפות אחרות."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "ה-OCR המקומי אינו זמין בדפדפן זה. השתמש ב-Chrome/Edge או בראיית AI."
+  },
+  "documentPdfEncrypted": {
+    "message": "קובץ ה-PDF מוצפן. הסר את הסיסמה ונסה שוב."
+  },
+  "documentPdfCorrupt": {
+    "message": "לא ניתן לקרוא את קובץ ה-PDF."
+  },
+  "documentPdfInvalidRange": {
+    "message": "טווח עמודים לא תקין."
+  },
+  "documentErrorUnsupported": {
+    "message": "פורמט קובץ לא נתמך."
+  },
+  "documentErrorTooLarge": {
+    "message": "הקובץ גדול מדי (מקסימום 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "קובץ JSON לא תקין."
+  },
+  "documentErrorDocx": {
+    "message": "קובץ DOCX לא תקין."
+  },
+  "documentErrorEpub": {
+    "message": "קובץ ePub לא תקין."
+  },
+  "documentErrorProvider": {
+    "message": "אנא הגדר ספק AI תחילה."
+  },
+  "documentNoText": {
+    "message": "לא נמצא טקסט לתרגום במסמך זה."
+  },
+  "documentStatusReady": {
+    "message": "מוכן"
+  },
+  "documentStatusTranslating": {
+    "message": "מתרגם…"
+  },
+  "documentStatusDone": {
+    "message": "התרגום הושלם"
+  },
+  "documentStatusPartial": {
+    "message": "התרגום הסתיים עם שגיאות"
+  },
+  "documentStatusCancelled": {
+    "message": "התרגום בוטל"
+  },
+  "documentStatusError": {
+    "message": "שגיאה"
+  },
+  "documentEpubChapters": {
+    "message": "פרקים"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "תרגם פרק"
+  },
+  "documentEpubPrev": {
+    "message": "הפרק הקודם"
+  },
+  "documentEpubNext": {
+    "message": "הפרק הבא"
+  },
+  "documentStart": {
+    "message": "תרגם"
+  },
+  "documentCancel": {
+    "message": "בטל"
+  },
+  "documentRetryFailed": {
+    "message": "נסה שוב פסקאות שנכשלו"
+  },
+  "documentNewFile": {
+    "message": "פתח קובץ חדש"
+  },
+  "documentConfirmOk": {
+    "message": "אישור"
+  },
+  "documentConfirmCancel": {
+    "message": "ביטול"
+  },
+  "documentPromptSave": {
+    "message": "שמור"
+  },
+  "documentPromptSaved": {
+    "message": "נשמר"
+  },
+  "documentOptionsTitle": {
+    "message": "תרגום מסמכים"
+  },
+  "documentOptionsDesc": {
+    "message": "תרגום קבצי PDF, ePub, DOCX, Markdown, HTML, TXT, JSON וקובצי כתוביות בתוך סביבת עבודה מקומית. הקבצים לעולם לא עוזבים את הדפדפן שלך; רק הטקסט שחולץ נשלח לשירות התרגום שתבחר."
+  },
+  "documentOptionsOpen": {
+    "message": "פתח תרגום מסמכים"
+  },
+  "documentOptionsSupported": {
+    "message": "פורמטים נתמכים: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (עד 50 MB לכל קובץ)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "פרטיות: ניתוח וייצוא מתבצעים מקומית בתוספת זו. רק פסקאות הטקסט שחולצו נשלחות אל Google או אל ספק ה-AI שהגדרת."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "ברירות מחדל"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "מטמון משימות מקומי"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "שמור התקדמות תרגום מסמכים מקומית (המשך לאחר הסגירה)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "שומר עד 5 משימות / 200 MB למשך 14 ימים בדפדפן זה כדי שמסמך שנסגר יוכל להמשיך מהמקום שבו עצר. שום דבר לא מועלה."
+  },
+  "documentOptionsCacheClear": {
+    "message": "נקה מטמון מסמכים"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "מטמון המסמכים נוקה"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "מילון מונחים והנחיה ל-AI"
+  },
+  "documentGlossary": {
+    "message": "מילון מונחים"
+  },
+  "documentGlossaryDesc": {
+    "message": "פריט אחד בכל שורה: מקור = תרגום. חל על תרגום מסמכים באמצעות AI בלבד (עד 200 פריטים)."
+  },
+  "documentCustomPrompt": {
+    "message": "הנחיות נוספות"
+  },
+  "documentCustomPromptDesc": {
+    "message": "הנחיות נוספות שמתווספות לכל בקשת תרגום מסמכים של AI (עד 1000 תווים)."
+  },
+  "documentContextToggle": {
+    "message": "השתמש בפסקאות הסמוכות כהקשר"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "היסטוריה מקומית"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "שמות המסמכים האחרונים נשמרים מקומית (עד 20 פריטים למשך 30 ימים) כדי שתוכל לפתוח מחדש משימה במטמון."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "נקה היסטוריית מסמכים"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "היסטוריית המסמכים נוקתה"
+  },
+  "documentPopupTranslate": {
+    "message": "תרגם קובץ PDF זה באמצעות DualTran"
+  },
+  "documentPopupHint": {
+    "message": "קובץ ה-PDF נפתח בסביבת העבודה המקומית למסמכים. אף קובץ אינו מועלה לעולם."
+  },
+  "documentPopupFetchFailed": {
+    "message": "לא ניתן היה לקרוא את קובץ ה-PDF הזה. הורד אותו וגרור אותו אל מתרגם המסמכים."
+  },
+  "documentPopupOpenApp": {
+    "message": "פתח את מתרגם המסמכים"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "דף זה מכיל PDF מוטמע. לתרגם אותו באמצעות DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "תרגום מסמכים"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "סגירה"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "לא ניתן היה לקרוא את ה-PDF המוטמע בדף. הורד אותו וגרור אותו לכאן."
+  },
+  "documentPdfMenuTitle": {
+    "message": "תרגם קובץ PDF זה באמצעות DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "תרגום מסמכים"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "כתוביות"
+  },
+  "documentFormatFile": {
+    "message": "מסמך"
+  },
+  "documentGlossaryStatus": {
+    "message": "הוחלו $COUNT$ מונחי מילון",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "תורגמו $TRANSLATED$ מתוך $TOTAL$ פסקאות $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ פסקאות",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "הושלמו $DONE$/$TOTAL$ · הצלחות $SUCCESS$ · כשלים $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "אורז $INDEX$ מתוך $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "יוצאו $EXPORTED$ קבצים, דולגו $SKIPPED$",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "עמוד $PAGE$ מתוך $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ משימות במטמון ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ רשומות בהיסטוריה",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "הייצוא נכשל: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "מייצא דף $PAGE$ מתוך $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "מזהה דף $PAGE$ מתוך $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "זיהוי תווים אופטי נכשל: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "לשלוח $PAGES$ דף/דפים אל $PROVIDER$ / $MODEL$? פעולה זו עשויה לעלות כסף.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "קורא ומתרגם דף $PAGE$ מתוך $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "ראיית AI נכשלה: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "משהו השתבש: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

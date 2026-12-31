@@ -679,9 +679,6 @@
     "message": "Εισαγάγετε το όνομα κεντρικού υπολογιστή της ιστοσελίδας",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Σφάλμα λήψης εγγράφου"
-  },
   "msgErrorLoadingModels": {
     "message": "Σφάλμα φόρτωσης μοντέλων",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Αντιγράφηκε"
-  },
-  "msgFileLargerThan": {
-    "message": "Η υπηρεσία δεν υποστηρίζει αρχεία μεγαλύτερα από $FILE_SIZE$",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Πλήκτρα συντόμευσης"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Άνοιγμα μεταφραστή Yandex"
-  },
-  "msgOpenTranslated": {
-    "message": "Άνοιγμα μεταφρασμένου PDF"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF σε HTML"
   },
   "msgPleaseWait": {
     "message": "Παρακαλώ περιμένετε..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Πρόσφατα"
   },
-  "msgSelectServiceConversion": {
-    "message": "Επιλέξτε μια υπηρεσία για να κάνετε αυτή τη μετατροπή"
-  },
   "msgSelectTargetLanguage": {
     "message": "Μεταφράστε ιστότοπους σε αυτήν τη γλώσσα-στόχο"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Τύπος"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Για να μεταφράσετε αυτό το έγγραφο $DOC_TYPE$ είναι απαραίτητο να το μετατρέψετε σε HTML",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Μετάφραση επιλεγμένου κειμένου"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Εμφάνιση αρχικού κειμένου"
@@ -1109,15 +1076,15 @@
     "description": "Button: restore default style for a style panel"
   },
   "videoSubtitleFontSerif": {
-    "message": "Serif",
+    "message": "Με σερίφ",
     "description": "Font family option: serif"
   },
   "videoSubtitleFontSansSerif": {
-    "message": "Sans-serif",
+    "message": "Χωρίς σερίφ",
     "description": "Font family option: sans-serif"
   },
   "videoSubtitleFontMonospace": {
-    "message": "Monospace",
+    "message": "Σταθερού πλάτους",
     "description": "Font family option: monospace"
   },
   "videoSubtitlePreview": {
@@ -1543,7 +1510,7 @@
     "description": "Prefilled GitHub issue body for requesting a new manga site"
   },
   "imageSiteTypeManga": {
-    "message": "Manga",
+    "message": "Μάνγκα",
     "description": "Manga site type: Japanese manga"
   },
   "imageSiteTypeManhwa": {
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Μετάφραση εγγράφων"
+  },
+  "documentPageSubtitle": {
+    "message": "Μεταφράστε PDF, ePub, HTML, TXT, JSON, DOCX, Markdown και υποτίτλους τοπικά. Τα αρχεία σας δεν εγκαταλείπουν ποτέ αυτόν τον περιηγητή."
+  },
+  "documentModeSingle": {
+    "message": "Ένα αρχείο"
+  },
+  "documentModeBatch": {
+    "message": "Μαζικά"
+  },
+  "documentDropTitle": {
+    "message": "Σύρετε ένα έγγραφο εδώ ή κάντε κλικ για να επιλέξετε αρχείο"
+  },
+  "documentChooseFile": {
+    "message": "Επιλογή αρχείου"
+  },
+  "documentSupportedFormats": {
+    "message": "Υποστηρίζει PDF, ePub, DOCX, Markdown, HTML, TXT, JSON και υποτίτλους SRT/VTT/ASS/LRC (έως 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Τα αρχεία αναλύονται στον περιηγητή σας· μόνο το εξαγόμενο κείμενο αποστέλλεται στην υπηρεσία μετάφρασης που επιλέγετε."
+  },
+  "documentHistoryTitle": {
+    "message": "Πρόσφατες μεταφράσεις"
+  },
+  "documentHistoryOpen": {
+    "message": "Άνοιγμα"
+  },
+  "documentHistoryDelete": {
+    "message": "Διαγραφή"
+  },
+  "documentHistoryClear": {
+    "message": "Εκκαθάριση ιστορικού"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Το αρχικό αρχείο δεν υπάρχει πλέον στην τοπική προσωρινή μνήμη. Παρακαλώ επιλέξτε το ξανά."
+  },
+  "documentBatchDropTitle": {
+    "message": "Σύρετε πολλαπλά έγγραφα εδώ ή κάντε κλικ για να επιλέξετε αρχεία"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Επιλογή αρχείων"
+  },
+  "documentBatchLimits": {
+    "message": "Έως 20 αρχεία, 50 MB το καθένα, 200 MB συνολικά"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Ουρά"
+  },
+  "documentBatchColumnFile": {
+    "message": "Αρχείο"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Κατάσταση"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Πρόοδος"
+  },
+  "documentBatchColumnActions": {
+    "message": "Ενέργειες"
+  },
+  "documentBatchStartAll": {
+    "message": "Μετάφραση όλων"
+  },
+  "documentBatchCancelAll": {
+    "message": "Ακύρωση όλων"
+  },
+  "documentBatchResumeAll": {
+    "message": "Συνέχιση όλων"
+  },
+  "documentBatchClear": {
+    "message": "Καθαρισμός λίστας"
+  },
+  "documentBatchExportZip": {
+    "message": "Εξαγωγή όλων (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Σε αναμονή"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Ανάλυση"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Μετάφραση"
+  },
+  "documentBatchStatusDone": {
+    "message": "Ολοκληρώθηκε"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Μερική αποτυχία"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Απέτυχε"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Ακυρώθηκε"
+  },
+  "documentBatchActionView": {
+    "message": "Προβολή"
+  },
+  "documentBatchActionExport": {
+    "message": "Εξαγωγή"
+  },
+  "documentBatchActionRetry": {
+    "message": "Επανάληψη"
+  },
+  "documentBatchActionRemove": {
+    "message": "Αφαίρεση"
+  },
+  "documentBatchTooMany": {
+    "message": "Μπορείτε να προσθέσετε στην ουρά έως 20 αρχεία κάθε φορά."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Το συνολικό μέγεθος της ουράς υπερβαίνει τα 200 MB."
+  },
+  "documentBatchZipTitle": {
+    "message": "Εξαγωγή ουράς ως ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Εξάγει τα ολοκληρωμένα αρχεία στην επιλεγμένη λειτουργία μετάφρασης. Τα αποτυχημένα στοιχεία παραλείπονται."
+  },
+  "documentService": {
+    "message": "Υπηρεσία μετάφρασης"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (δωρεάν)"
+  },
+  "documentServiceAi": {
+    "message": "AI (ο πάροχός σας)"
+  },
+  "documentProviderMissing": {
+    "message": "Δεν έχει ρυθμιστεί πάροχος AI. Ρυθμίστε έναν στις ρυθμίσεις."
+  },
+  "documentConfigureAi": {
+    "message": "Ρύθμιση πάροχου AI"
+  },
+  "documentAiOnlyHint": {
+    "message": "Το γλωσσάρι, το προσαρμοσμένο prompt και το πλαίσιο ισχύουν μόνο για την υπηρεσία AI."
+  },
+  "documentDisplayMode": {
+    "message": "Εμφάνιση"
+  },
+  "documentDisplayBilingual": {
+    "message": "Δίγλωσσο"
+  },
+  "documentDisplayTranslation": {
+    "message": "Μόνο μετάφραση"
+  },
+  "documentTxtBlankLines": {
+    "message": "2+ αλλαγές γραμμής αντιμετωπίζονται ως διαχωριστικό παραγράφου"
+  },
+  "documentJsonScope": {
+    "message": "Μετάφραση"
+  },
+  "documentJsonScopeAll": {
+    "message": "Κλειδιά και τιμές"
+  },
+  "documentJsonScopeKey": {
+    "message": "Μόνο κλειδιά"
+  },
+  "documentJsonScopeValue": {
+    "message": "Μόνο τιμές"
+  },
+  "documentSubtitleOrder": {
+    "message": "Σειρά"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Πρώτα το πρωτότυπο"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Πρώτα η μετάφραση"
+  },
+  "documentSubtitleTrack": {
+    "message": "Κανάλι"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Μονό κανάλι"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Διπλό κανάλι"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Διατήρηση χρονικών σημάνσεων"
+  },
+  "documentSubtitleStart": {
+    "message": "Έναρξη"
+  },
+  "documentSubtitleEnd": {
+    "message": "Λήξη"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Αυτόματη λήψη του μεταφρασμένου υπότιτλου"
+  },
+  "documentPdfMode": {
+    "message": "Λειτουργία PDF"
+  },
+  "documentPdfModeReflow": {
+    "message": "Ανάγνωση με αναδιάταξη"
+  },
+  "documentPdfModeInplace": {
+    "message": "Δίγλωσσο στην ίδια θέση (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Σελίδες (π.χ. 1,3-5 ή 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Αφήστε κενό για όλες τις σελίδες."
+  },
+  "documentPdfStyle": {
+    "message": "Στυλ δίγλωσσης προβολής"
+  },
+  "documentPdfStyleTone": {
+    "message": "Τόνος ανάγνωσης"
+  },
+  "documentPdfToneOff": {
+    "message": "Χωρίς"
+  },
+  "documentPdfToneDark": {
+    "message": "Σκούρο"
+  },
+  "documentPdfToneGreen": {
+    "message": "Πράσινο"
+  },
+  "documentPdfToneSepia": {
+    "message": "Σέπια"
+  },
+  "documentPdfToneAuto": {
+    "message": "Αυτόματο"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Περιορισμός υπερχείλισης"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Συμπαγής διάταξη"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Εσοχή πρώτης γραμμής"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Διάστιχο (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Μετατόπιση κειμένου (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Μέγεθος γραμματοσειράς (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Σμίκρυνση"
+  },
+  "documentPdfZoomIn": {
+    "message": "Μεγέθυνση"
+  },
+  "documentTabsPreview": {
+    "message": "Προεπισκόπηση"
+  },
+  "documentTabsSegments": {
+    "message": "Τμήματα"
+  },
+  "documentTabsEpub": {
+    "message": "Ανάγνωση κεφαλαίων"
+  },
+  "documentSegmentsPrev": {
+    "message": "Προηγούμενο"
+  },
+  "documentSegmentsNext": {
+    "message": "Επόμενο"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Μετάφραση"
+  },
+  "documentOriginal": {
+    "message": "Πρωτότυπο"
+  },
+  "documentTranslated": {
+    "message": "Μετάφραση"
+  },
+  "documentExport": {
+    "message": "Εξαγωγή"
+  },
+  "documentExportDialogTitle": {
+    "message": "Εξαγωγή"
+  },
+  "documentExportMode": {
+    "message": "Λειτουργία μετάφρασης"
+  },
+  "documentExportModeBilingual": {
+    "message": "Δίγλωσσο"
+  },
+  "documentExportModeTranslation": {
+    "message": "Μόνο μετάφραση"
+  },
+  "documentExportKind": {
+    "message": "Μορφή"
+  },
+  "documentExportKindOriginal": {
+    "message": "Πρωτότυπη μορφή"
+  },
+  "documentExportKindHtml": {
+    "message": "Προβολή ανάγνωσης HTML"
+  },
+  "documentExportKindPrint": {
+    "message": "Εκτύπωση / Αποθήκευση ως PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "PDF εικόνας (σελίδες στην αρχική θέση)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Απλό κείμενο"
+  },
+  "documentExportConfirm": {
+    "message": "Εξαγωγή"
+  },
+  "documentExportCancel": {
+    "message": "Άκυρο"
+  },
+  "documentExportDone": {
+    "message": "Η εξαγωγή ολοκληρώθηκε"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Το παράθυρο εκτύπωσης μπλοκαρίστηκε. Επιτρέψτε τα αναδυόμενα παράθυρα και δοκιμάστε ξανά."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Βρέθηκε αποθηκευμένη μετάφραση"
+  },
+  "documentCacheResume": {
+    "message": "Συνέχιση μετάφρασης"
+  },
+  "documentCacheRetranslate": {
+    "message": "Μετάφραση ξανά"
+  },
+  "documentCacheClear": {
+    "message": "Εκκαθάριση προσωρινής μνήμης"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Η τοπική προσωρινή μνήμη είναι γεμάτη. Η μετάφραση συνεχίζεται χωρίς αποθήκευση της προόδου."
+  },
+  "documentSameLanguage": {
+    "message": "Αυτό το έγγραφο φαίνεται να είναι ήδη στη γλώσσα-στόχο."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Μετάφραση παρ' όλα αυτά"
+  },
+  "documentPdfScanned": {
+    "message": "Αυτό το PDF φαίνεται σαρωμένο και δεν έχει επίπεδο κειμένου."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Τοπικό OCR (Αγγλικά/Λατινικά, δωρεάν)"
+  },
+  "documentPdfVision": {
+    "message": "AI όραση (τρέχον AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Το τοπικό OCR υποστηρίζει μόνο αγγλική και λατινική γραφή. Χρησιμοποιήστε AI όραση για άλλες γλώσσες."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Το τοπικό OCR δεν είναι διαθέσιμο σε αυτόν τον περιηγητή. Χρησιμοποιήστε Chrome/Edge ή AI όραση."
+  },
+  "documentPdfEncrypted": {
+    "message": "Αυτό το PDF είναι κρυπτογραφημένο. Αφαιρέστε τον κωδικό πρόσβασης και δοκιμάστε ξανά."
+  },
+  "documentPdfCorrupt": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση αυτού του PDF."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Μη έγκυρο εύρος σελίδων."
+  },
+  "documentErrorUnsupported": {
+    "message": "Μη υποστηριζόμενη μορφή αρχείου."
+  },
+  "documentErrorTooLarge": {
+    "message": "Το αρχείο είναι πολύ μεγάλο (μέγιστο 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Μη έγκυρο αρχείο JSON."
+  },
+  "documentErrorDocx": {
+    "message": "Μη έγκυρο αρχείο DOCX."
+  },
+  "documentErrorEpub": {
+    "message": "Μη έγκυρο αρχείο ePub."
+  },
+  "documentErrorProvider": {
+    "message": "Παρακαλώ ρυθμίστε πρώτα έναν πάροχο AI."
+  },
+  "documentNoText": {
+    "message": "Δεν βρέθηκε κείμενο προς μετάφραση σε αυτό το έγγραφο."
+  },
+  "documentStatusReady": {
+    "message": "Έτοιμο"
+  },
+  "documentStatusTranslating": {
+    "message": "Μετάφραση…"
+  },
+  "documentStatusDone": {
+    "message": "Η μετάφραση ολοκληρώθηκε"
+  },
+  "documentStatusPartial": {
+    "message": "Η μετάφραση ολοκληρώθηκε με σφάλματα"
+  },
+  "documentStatusCancelled": {
+    "message": "Η μετάφραση ακυρώθηκε"
+  },
+  "documentStatusError": {
+    "message": "Σφάλμα"
+  },
+  "documentEpubChapters": {
+    "message": "Κεφάλαια"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Μετάφραση κεφαλαίου"
+  },
+  "documentEpubPrev": {
+    "message": "Προηγούμενο κεφάλαιο"
+  },
+  "documentEpubNext": {
+    "message": "Επόμενο κεφάλαιο"
+  },
+  "documentStart": {
+    "message": "Μετάφραση"
+  },
+  "documentCancel": {
+    "message": "Ακύρωση"
+  },
+  "documentRetryFailed": {
+    "message": "Επανάληψη αποτυχημένων παραγράφων"
+  },
+  "documentNewFile": {
+    "message": "Άνοιγμα νέου αρχείου"
+  },
+  "documentConfirmOk": {
+    "message": "ΟΚ"
+  },
+  "documentConfirmCancel": {
+    "message": "Ακύρωση"
+  },
+  "documentPromptSave": {
+    "message": "Αποθήκευση"
+  },
+  "documentPromptSaved": {
+    "message": "Αποθηκεύτηκε"
+  },
+  "documentOptionsTitle": {
+    "message": "Μετάφραση εγγράφων"
+  },
+  "documentOptionsDesc": {
+    "message": "Μεταφράστε αρχεία PDF, ePub, DOCX, Markdown, HTML, TXT, JSON και υποτίτλων μέσα σε τοπικό χώρο εργασίας. Τα αρχεία δεν εγκαταλείπουν ποτέ το πρόγραμμα περιήγησής σας· μόνο το εξαχμένο κείμενο αποστέλλεται στην υπηρεσία μετάφρασης που θα επιλέξετε."
+  },
+  "documentOptionsOpen": {
+    "message": "Άνοιγμα μετάφρασης εγγράφων"
+  },
+  "documentOptionsSupported": {
+    "message": "Υποστηριζόμενες μορφές: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (έως 50 MB ανά αρχείο)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Απόρρητο: η ανάλυση και η εξαγωγή πραγματοποιούνται τοπικά σε αυτήν την επέκταση. Μόνο οι εξαχμένες παράγραφοι κειμένου αποστέλλονται στην Google ή στον πάροχο AI που έχετε ρυθμίσει."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Προεπιλογές"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Τοπική προσωρινή μνήμη εργασιών"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Τοπική αποθήκευση της προόδου μετάφρασης εγγράφων (συνέχεια μετά το κλείσιμο)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Διατηρεί έως 5 εργασίες / 200 MB για 14 ημέρες σε αυτό το πρόγραμμα περιήγησης, ώστε ένα έγγραφο που έχει κλείσει να μπορεί να συνεχίσει από εκεί όπου σταμάτησε. Δεν αποστέλλεται τίποτα."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Εκκαθάριση προσωρινής μνήμης εγγράφου"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Η προσωρινή μνήμη εγγράφου εκκαθαρίστηκε"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "Γλωσσάρι και προτροπή AI"
+  },
+  "documentGlossary": {
+    "message": "Γλωσσάρι"
+  },
+  "documentGlossaryDesc": {
+    "message": "Μία καταχώρηση ανά γραμμή: πηγαίο κείμενο = μετάφραση. Εφαρμόζεται μόνο στη μετάφραση εγγράφων με AI (έως 200 καταχωρήσεις)."
+  },
+  "documentCustomPrompt": {
+    "message": "Πρόσθετες οδηγίες"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Επιπλέον οδηγίες που προσαρτώνται σε κάθε αίτημα μετάφρασης εγγράφων με AI (έως 1000 χαρακτήρες)."
+  },
+  "documentContextToggle": {
+    "message": "Χρήση των γύρω παραγράφων ως πλαίσιο"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Τοπικό ιστορικό"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Τα πρόσφατα ονόματα εγγράφων διατηρούνται τοπικά (έως 20 καταχωρήσεις για 30 ημέρες) ώστε να μπορείτε να ανοίξετε ξανά μια αποθηκευμένη εργασία."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Εκκαθάριση ιστορικού εγγράφων"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Το ιστορικό εγγράφων διαγράφηκε"
+  },
+  "documentPopupTranslate": {
+    "message": "Μετάφραση αυτού του PDF με το DualTran"
+  },
+  "documentPopupHint": {
+    "message": "Το PDF ανοίγει στον τοπικό χώρο εργασίας εγγράφων. Τα αρχεία δεν μεταφορτώνονται ποτέ."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση αυτού του PDF. Κάντε λήψη του και αποθέστε το στον μεταφραστή εγγράφων."
+  },
+  "documentPopupOpenApp": {
+    "message": "Άνοιγμα μεταφραστή εγγράφων"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Αυτή η σελίδα περιέχει ενσωματωμένο PDF. Να μεταφραστεί με το DualTran;"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Μετάφραση εγγράφων"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Κλείσιμο"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση του PDF που είναι ενσωματωμένο στη σελίδα. Κάντε λήψη του και αποθέστε το εδώ."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Μετάφραση αυτού του PDF με το DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Μετάφραση εγγράφων"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Υπότιτλοι"
+  },
+  "documentFormatFile": {
+    "message": "Έγγραφο"
+  },
+  "documentGlossaryStatus": {
+    "message": "Εφαρμόστηκαν $COUNT$ όροι γλωσσαρίου",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "Μεταφράστηκαν $TRANSLATED$ από $TOTAL$ παραγράφους $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ παραγράφων",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Ολοκληρώθηκαν $DONE$/$TOTAL$ · επιτυχία $SUCCESS$ · αποτυχία $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Συμπίεση $INDEX$ από $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "Εξήχθησαν $EXPORTED$ αρχεία, παραλείφθηκαν $SKIPPED$",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Σελίδα $PAGE$ από $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ εργασίες στην προσωρινή μνήμη ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ καταχωρήσεις ιστορικού",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Η εξαγωγή απέτυχε: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Εξαγωγή σελίδας $PAGE$ από $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Αναγνώριση σελίδας $PAGE$ από $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "Το OCR απέτυχε: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Να σταλούν $PAGES$ σελίδα(ες) σε $PROVIDER$ / $MODEL$; Αυτό μπορεί να κοστίσει χρήματα.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Ανάγνωση και μετάφραση σελίδας $PAGE$ από $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "Η AI όραση απέτυχε: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Κάτι πήγε στραβά: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

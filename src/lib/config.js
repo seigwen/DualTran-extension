@@ -6,6 +6,7 @@ import twpLang from "../lib/languages.js"
 import { GOOGLE_ENGINE_COLORS, AI_ENGINE_COLORS } from "../lib/engineColors.js"
 import { DEFAULT_LINE_BREAK_MODE } from "./lineBreakLayout.js"
 import { DEFAULT_VIDEO_SUBTITLE_STYLE } from "../core/videoSubtitle/style.js"
+import { PDF_STYLE_DEFAULTS } from "../core/document/options.js"
 
 const twpConfig = (function () {
   /**
@@ -94,6 +95,22 @@ const twpConfig = (function () {
     imageInpaintTimeoutMs: 120000,
     imageGlossary: [],
     imageCustomPrompt: "",
+    // Document translation (plan 180 P1-P3). All work happens inside the
+    // document translator tab; nothing here triggers background work.
+    documentTranslationService: "google", // google ai
+    documentTranslationDisplayMode: "bilingual", // bilingual translation
+    documentTranslationTxtBlankLines: false,
+    documentTranslationJsonScope: "value", // all key value
+    documentTranslationSubtitleOrder: "original", // original translation
+    documentTranslationSubtitleTrack: "single", // single dual
+    documentTranslationSubtitleIncludeTimestamp: true,
+    documentTranslationSubtitleAutoExport: false,
+    documentTranslationPdfMode: "reflow", // reflow inplace
+    documentTranslationPdfStyle: { ...PDF_STYLE_DEFAULTS },
+    documentTranslationJobCache: true,
+    documentGlossary: [],
+    documentCustomPrompt: "",
+    documentTranslationContextEnabled: true,
     pageTranslatorService: "google", // google yandex microsoft
     googleTransport: "batch", // batch | legacy — hidden rollback switch, no options UI
     textTranslatorService: "google", // google yandex bing deepl microsoft

@@ -679,9 +679,6 @@
     "message": "Voer die webwerf se gasheernaam in",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "Kon nie dokument aflaai nie"
-  },
   "msgErrorLoadingModels": {
     "message": "Fout met die laai van modelle",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "Gekopieer"
-  },
-  "msgFileLargerThan": {
-    "message": "Hierdie diens ondersteun nie lêers groter as $FILE_SIZE$nie",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "Sneltoetse"
@@ -731,12 +719,6 @@
   "msgOpenOnYandexTranslator": {
     "message": "Maak oop in yandex translate"
   },
-  "msgOpenTranslated": {
-    "message": "Maak vertaalde PDF oop"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF na HTML"
-  },
   "msgPleaseWait": {
     "message": "Wag asseblief..."
   },
@@ -757,7 +739,7 @@
     "description": "Reasoning depth option label (models.dev effort value: max)."
   },
   "msgReasoningDepthMedium": {
-    "message": "Medium",
+    "message": "Gemiddeld",
     "description": "Reasoning depth option label (models.dev effort value: medium)."
   },
   "msgReasoningDepthMinimal": {
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "Onlangse"
   },
-  "msgSelectServiceConversion": {
-    "message": "Kies 'n diens om hierdie omskakeling te doen"
-  },
   "msgSelectTargetLanguage": {
     "message": "Vertaal webwerwe na hierdie teikentaal"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "Styl"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "Om hierdie dokument $DOC_TYPE$ te vertaal is dit nodig om dit na HTML om te skakel",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "Vertaal geselekteerde teks"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "Wys oorspronklike teks"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "Dokumentvertaling"
+  },
+  "documentPageSubtitle": {
+    "message": "Vertaal PDF, ePub, HTML, TXT, JSON, DOCX, Markdown en onderskrifte plaaslik. Jou lêers verlaat nooit hierdie blaaier."
+  },
+  "documentModeSingle": {
+    "message": "Enkele lêer"
+  },
+  "documentModeBatch": {
+    "message": "Bondel"
+  },
+  "documentDropTitle": {
+    "message": "Sleep 'n dokument hierheen, of klik om 'n lêer te kies"
+  },
+  "documentChooseFile": {
+    "message": "Kies lêer"
+  },
+  "documentSupportedFormats": {
+    "message": "Ondersteun PDF, ePub, DOCX, Markdown, HTML, TXT, JSON en SRT/VTT/ASS/LRC-onderskrifte (maks 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "Lêers word in jou blaaier ontleed; slegs die ekstraheerde teks word na die vertaaldiens gestuur wat jy kies."
+  },
+  "documentHistoryTitle": {
+    "message": "Onlangse vertalings"
+  },
+  "documentHistoryOpen": {
+    "message": "Maak oop"
+  },
+  "documentHistoryDelete": {
+    "message": "Vee uit"
+  },
+  "documentHistoryClear": {
+    "message": "Vee geskiedenis uit"
+  },
+  "documentHistoryFileMissing": {
+    "message": "Die oorspronklike lêer is nie meer in die plaaslike kas nie. Kies dit asseblief weer."
+  },
+  "documentBatchDropTitle": {
+    "message": "Sleep meerdere dokumente hierheen, of klik om lêers te kies"
+  },
+  "documentBatchChooseFiles": {
+    "message": "Kies lêers"
+  },
+  "documentBatchLimits": {
+    "message": "Tot 20 lêers, 50 MB elk, 200 MB in totaal"
+  },
+  "documentBatchQueueTitle": {
+    "message": "Wagtou"
+  },
+  "documentBatchColumnFile": {
+    "message": "Lêer"
+  },
+  "documentBatchColumnStatus": {
+    "message": "Status"
+  },
+  "documentBatchColumnProgress": {
+    "message": "Vordering"
+  },
+  "documentBatchColumnActions": {
+    "message": "Aksies"
+  },
+  "documentBatchStartAll": {
+    "message": "Vertaal alles"
+  },
+  "documentBatchCancelAll": {
+    "message": "Kanselleer alles"
+  },
+  "documentBatchResumeAll": {
+    "message": "Hervat alles"
+  },
+  "documentBatchClear": {
+    "message": "Vee lys uit"
+  },
+  "documentBatchExportZip": {
+    "message": "Voer alles uit (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "Wag"
+  },
+  "documentBatchStatusParsing": {
+    "message": "Word ontleed"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "Word vertaal"
+  },
+  "documentBatchStatusDone": {
+    "message": "Klaar"
+  },
+  "documentBatchStatusPartial": {
+    "message": "Gedeeltelik misluk"
+  },
+  "documentBatchStatusFailed": {
+    "message": "Misluk"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "Gekanselleer"
+  },
+  "documentBatchActionView": {
+    "message": "Bekyk"
+  },
+  "documentBatchActionExport": {
+    "message": "Voer uit"
+  },
+  "documentBatchActionRetry": {
+    "message": "Probeer weer"
+  },
+  "documentBatchActionRemove": {
+    "message": "Verwyder"
+  },
+  "documentBatchTooMany": {
+    "message": "Jy kan tot 20 lêers op 'n slag in die wagtou plaas."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "Die wagtou oorskry 200 MB in totaal."
+  },
+  "documentBatchZipTitle": {
+    "message": "Voer wagtou uit as ZIP"
+  },
+  "documentBatchZipDesc": {
+    "message": "Voer voltooide lêers uit in die gekose vertaalmodus. Mislukte items word oorgeslaan."
+  },
+  "documentService": {
+    "message": "Vertaaldiens"
+  },
+  "documentServiceGoogle": {
+    "message": "Google Translate (gratis)"
+  },
+  "documentServiceAi": {
+    "message": "AI (jou verskaffer)"
+  },
+  "documentProviderMissing": {
+    "message": "Geen AI-verskaffer opgestel nie. Stel een in die instellings op."
+  },
+  "documentConfigureAi": {
+    "message": "Stel AI-verskaffer op"
+  },
+  "documentAiOnlyHint": {
+    "message": "Woordelys, aangepaste prompt en konteks geld slegs vir die AI-diens."
+  },
+  "documentDisplayMode": {
+    "message": "Vertoon"
+  },
+  "documentDisplayBilingual": {
+    "message": "Tweetalig"
+  },
+  "documentDisplayTranslation": {
+    "message": "Slegs vertaling"
+  },
+  "documentTxtBlankLines": {
+    "message": "Behandel 2+ reëlbreuke as paragraafskeiding"
+  },
+  "documentJsonScope": {
+    "message": "Vertaal"
+  },
+  "documentJsonScopeAll": {
+    "message": "Sleutels en waardes"
+  },
+  "documentJsonScopeKey": {
+    "message": "Slegs sleutels"
+  },
+  "documentJsonScopeValue": {
+    "message": "Slegs waardes"
+  },
+  "documentSubtitleOrder": {
+    "message": "Volgorde"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "Oorspronklike eerste"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "Vertaling eerste"
+  },
+  "documentSubtitleTrack": {
+    "message": "Snit"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "Enkele snit"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "Dubbele snit"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "Behou tydstempels"
+  },
+  "documentSubtitleStart": {
+    "message": "Begin"
+  },
+  "documentSubtitleEnd": {
+    "message": "Einde"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "Laai vertaalde ondertitel outomaties af"
+  },
+  "documentPdfMode": {
+    "message": "PDF-modus"
+  },
+  "documentPdfModeReflow": {
+    "message": "Dynamiese leesmodus"
+  },
+  "documentPdfModeInplace": {
+    "message": "In-plek tweetalig (Beta)"
+  },
+  "documentPdfPageRange": {
+    "message": "Bladsye (bv. 1,3-5 of 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "Laat leeg vir alle bladsye."
+  },
+  "documentPdfStyle": {
+    "message": "In-plek-styl"
+  },
+  "documentPdfStyleTone": {
+    "message": "Leestint"
+  },
+  "documentPdfToneOff": {
+    "message": "Af"
+  },
+  "documentPdfToneDark": {
+    "message": "Donker"
+  },
+  "documentPdfToneGreen": {
+    "message": "Groen"
+  },
+  "documentPdfToneSepia": {
+    "message": "Sepia"
+  },
+  "documentPdfToneAuto": {
+    "message": "Outo"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "Oorvloeibeperking"
+  },
+  "documentPdfStyleCompact": {
+    "message": "Kompakte spasiëring"
+  },
+  "documentPdfStyleIndent": {
+    "message": "Eerste reël-inspringing"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "Reëlspasiëring (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "Skuif teks (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "Fontgrootte (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "Zoem uit"
+  },
+  "documentPdfZoomIn": {
+    "message": "Zoem in"
+  },
+  "documentTabsPreview": {
+    "message": "Voorskou"
+  },
+  "documentTabsSegments": {
+    "message": "Segmente"
+  },
+  "documentTabsEpub": {
+    "message": "Lees hoofstukke"
+  },
+  "documentSegmentsPrev": {
+    "message": "Vorige"
+  },
+  "documentSegmentsNext": {
+    "message": "Volgende"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "Vertaling"
+  },
+  "documentOriginal": {
+    "message": "Oorspronklik"
+  },
+  "documentTranslated": {
+    "message": "Vertaling"
+  },
+  "documentExport": {
+    "message": "Uitvoer"
+  },
+  "documentExportDialogTitle": {
+    "message": "Uitvoer"
+  },
+  "documentExportMode": {
+    "message": "Vertaalmodus"
+  },
+  "documentExportModeBilingual": {
+    "message": "Tweetalig"
+  },
+  "documentExportModeTranslation": {
+    "message": "Slegs vertaling"
+  },
+  "documentExportKind": {
+    "message": "Formaat"
+  },
+  "documentExportKindOriginal": {
+    "message": "Oorspronklike formaat"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML-leesaansig"
+  },
+  "documentExportKindPrint": {
+    "message": "Druk / Stoor as PDF"
+  },
+  "documentExportKindImagePdf": {
+    "message": "Beeld-PDF (bladsye op hul plek)"
+  },
+  "documentExportKindPlainText": {
+    "message": "Suiwer teks"
+  },
+  "documentExportConfirm": {
+    "message": "Uitvoer"
+  },
+  "documentExportCancel": {
+    "message": "Kanselleer"
+  },
+  "documentExportDone": {
+    "message": "Uitvoer voltooi"
+  },
+  "documentExportPrintBlocked": {
+    "message": "Die drukvenster is geblokkeer. Laat opspringvensters toe en probeer weer."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "Gestoorde vertaling gevind"
+  },
+  "documentCacheResume": {
+    "message": "Hervat vertaling"
+  },
+  "documentCacheRetranslate": {
+    "message": "Vertaal weer"
+  },
+  "documentCacheClear": {
+    "message": "Maak kasgeheue skoon"
+  },
+  "documentCacheSaveFailed": {
+    "message": "Plaaslike kasgeheue is vol; vertaling gaan voort sonder om vordering te stoor."
+  },
+  "documentSameLanguage": {
+    "message": "Dit lyk of hierdie dokument reeds in die teikentaal is."
+  },
+  "documentSameLanguageProceed": {
+    "message": "Vertaal tog"
+  },
+  "documentPdfScanned": {
+    "message": "Hierdie PDF lyk geskandeer en het geen tekslaag nie."
+  },
+  "documentPdfOcrLocal": {
+    "message": "Plaaslike OCR (Engels/Latyn, gratis)"
+  },
+  "documentPdfVision": {
+    "message": "AI-visie (huidige AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "Plaaslike OCR ondersteun slegs Engelse en Latynse skrifte. Gebruik AI-visie vir ander tale."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "Plaaslike OCR is nie in hierdie blaaier beskikbaar nie. Gebruik Chrome/Edge of AI-visie."
+  },
+  "documentPdfEncrypted": {
+    "message": "Hierdie PDF is versleutel. Verwyder asseblief die wagwoord en probeer weer."
+  },
+  "documentPdfCorrupt": {
+    "message": "Hierdie PDF kon nie gelees word nie."
+  },
+  "documentPdfInvalidRange": {
+    "message": "Ongeldige bladsyreeks."
+  },
+  "documentErrorUnsupported": {
+    "message": "Nie-ondersteunde lêerformaat."
+  },
+  "documentErrorTooLarge": {
+    "message": "Lêer is te groot (maks. 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "Ongeldige JSON-lêer."
+  },
+  "documentErrorDocx": {
+    "message": "Ongeldige DOCX-lêer."
+  },
+  "documentErrorEpub": {
+    "message": "Ongeldige ePub-lêer."
+  },
+  "documentErrorProvider": {
+    "message": "Stel asseblief eers 'n AI-verskaffer op."
+  },
+  "documentNoText": {
+    "message": "Geen vertaalbare teks in hierdie dokument gevind nie."
+  },
+  "documentStatusReady": {
+    "message": "Gereed"
+  },
+  "documentStatusTranslating": {
+    "message": "Besig om te vertaal…"
+  },
+  "documentStatusDone": {
+    "message": "Vertaling voltooi"
+  },
+  "documentStatusPartial": {
+    "message": "Vertaling afgehandel met foute"
+  },
+  "documentStatusCancelled": {
+    "message": "Vertaling gekanselleer"
+  },
+  "documentStatusError": {
+    "message": "Fout"
+  },
+  "documentEpubChapters": {
+    "message": "Hoofstukke"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "Vertaal hoofstuk"
+  },
+  "documentEpubPrev": {
+    "message": "Vorige hoofstuk"
+  },
+  "documentEpubNext": {
+    "message": "Volgende hoofstuk"
+  },
+  "documentStart": {
+    "message": "Vertaal"
+  },
+  "documentCancel": {
+    "message": "Kanselleer"
+  },
+  "documentRetryFailed": {
+    "message": "Probeer mislukte paragrawe weer"
+  },
+  "documentNewFile": {
+    "message": "Maak nuwe lêer oop"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "Kanselleer"
+  },
+  "documentPromptSave": {
+    "message": "Stoor"
+  },
+  "documentPromptSaved": {
+    "message": "Gestoor"
+  },
+  "documentOptionsTitle": {
+    "message": "Dokumentvertaling"
+  },
+  "documentOptionsDesc": {
+    "message": "Vertaal PDF-, ePub-, DOCX-, Markdown-, HTML-, TXT-, JSON- en onderskriflêers binne 'n plaaslike werkruimte. Lêers verlaat nooit jou blaaier nie; slegs die geëkstraheerde teks word na die vertalingsdiens gestuur wat jy kies."
+  },
+  "documentOptionsOpen": {
+    "message": "Maak dokumentvertaling oop"
+  },
+  "documentOptionsSupported": {
+    "message": "Ondersteunde formate: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (tot 50 MB per lêer)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "Privaatheid: ontleding en uitvoer geskied lokaal in hierdie uitbreiding. Slegs die geëkstraheerde teksparagrawe word na Google of na die AI-verskaffer gestuur wat jy opgestel het."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "Verstekwaardes"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "Plaaslike taakkas"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "Stoor vordering van dokumentvertaling plaaslik (hervat ná afsluiting)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "Hou tot 5 take / 200 MB vir 14 dae in hierdie blaaier sodat 'n geslote dokument kan voortgaan waar dit opgehou het. Niks word opgelaai nie."
+  },
+  "documentOptionsCacheClear": {
+    "message": "Vee dokumentkas uit"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "Dokumentkas uitgevee"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI-woordelys en -prompt"
+  },
+  "documentGlossary": {
+    "message": "Woordelys"
+  },
+  "documentGlossaryDesc": {
+    "message": "Een inskrywing per reël: bron = vertaling. Toegepas slegs by AI-dokumentvertaling (tot 200 inskrywings)."
+  },
+  "documentCustomPrompt": {
+    "message": "Bykomende instruksies"
+  },
+  "documentCustomPromptDesc": {
+    "message": "Ekstra instruksies wat by elke AI-dokumentvertalingsversoek gevoeg word (tot 1000 karakters)."
+  },
+  "documentContextToggle": {
+    "message": "Gebruik omliggende paragrawe as konteks"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "Plaaslike geskiedenis"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "Onlangse dokumentname word plaaslik bewaar (tot 20 inskrywings vir 30 dae) sodat jy 'n gekashte taak weer kan oopmaak."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "Vee dokumentgeskiedenis uit"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "Dokumentgeskiedenis uitgevee"
+  },
+  "documentPopupTranslate": {
+    "message": "Vertaal hierdie PDF met DualTran"
+  },
+  "documentPopupHint": {
+    "message": "Die PDF maak oop in die plaaslike dokumentwerkruimte. Lêers word nooit opgelaai nie."
+  },
+  "documentPopupFetchFailed": {
+    "message": "Kon hierdie PDF nie lees nie. Laai dit af en sleep dit na die dokumentvertaler."
+  },
+  "documentPopupOpenApp": {
+    "message": "Maak dokumentvertaler oop"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "Hierdie bladsy bevat 'n ingebedde PDF. Vertaal dit met DualTran?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "Dokumentvertaling"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "Maak toe"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "Kon die ingebedde PDF op die bladsy nie lees nie. Laai dit af en sleep dit hierheen."
+  },
+  "documentPdfMenuTitle": {
+    "message": "Vertaal hierdie PDF met DualTran"
+  },
+  "navDocumentTranslation": {
+    "message": "Dokumentvertaling"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "Onderskrifte"
+  },
+  "documentFormatFile": {
+    "message": "Dokument"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ woordelysterme toegepas",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TRANSLATED$ van $TOTAL$ paragrawe vertaal $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ paragrawe",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "Voltooi $DONE$/$TOTAL$ · sukses $SUCCESS$ · misluk $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "Verpak $INDEX$ van $TOTAL$…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ lêers uitgevoer, $SKIPPED$ oorgeslaan",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "Bladsy $PAGE$ van $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ gekaste take ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ geskiedenisinskrywings",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "Uitvoer het misluk: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "Voer bladsy $PAGE$ van $TOTAL$ uit…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "Herken bladsy $PAGE$ van $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR het misluk: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "Stuur $PAGES$ bladsy(e) na $PROVIDER$ / $MODEL$? Dit kan geld kos.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "Lees en vertaal bladsy $PAGE$ van $TOTAL$…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI-visie het misluk: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "Iets het verkeerd gegaan: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

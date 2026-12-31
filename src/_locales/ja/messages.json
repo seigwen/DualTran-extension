@@ -679,9 +679,6 @@
     "message": "サイトのホスト名を入力してください",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "ドキュメントのダウンロードに失敗"
-  },
   "msgErrorLoadingModels": {
     "message": "モデルの読み込みエラー",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "コピーしました"
-  },
-  "msgFileLargerThan": {
-    "message": "このサービスは$FILE_SIZE$より大きいファイルに対応していません。",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "ショートカット"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Yandex翻訳で開く"
-  },
-  "msgOpenTranslated": {
-    "message": "翻訳済みPDFを開く"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDFをHTMLに変換"
   },
   "msgPleaseWait": {
     "message": "処理中…"
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "最近"
   },
-  "msgSelectServiceConversion": {
-    "message": "変換に使用するサービスを選択"
-  },
   "msgSelectTargetLanguage": {
     "message": "ウェブサイトをこのターゲット言語に翻訳する"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "外観"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "このドキュメント $DOC_TYPE$ を翻訳するには、まずHTMLに変換する必要があります。",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "選択したテキストを翻訳"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft Translator"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "原文を表示"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "ドキュメント翻訳"
+  },
+  "documentPageSubtitle": {
+    "message": "PDF、ePub、HTML、TXT、JSON、DOCX、Markdown、字幕をローカルで翻訳します。ファイルがこのブラウザの外に出ることはありません。"
+  },
+  "documentModeSingle": {
+    "message": "単一ファイル"
+  },
+  "documentModeBatch": {
+    "message": "一括"
+  },
+  "documentDropTitle": {
+    "message": "ここにドキュメントをドロップするか、クリックしてファイルを選択してください"
+  },
+  "documentChooseFile": {
+    "message": "ファイルを選択"
+  },
+  "documentSupportedFormats": {
+    "message": "PDF、ePub、DOCX、Markdown、HTML、TXT、JSON、SRT/VTT/ASS/LRC 字幕に対応（最大 50 MB）"
+  },
+  "documentLocalPrivacy": {
+    "message": "ファイルはブラウザ内で解析され、抽出されたテキストのみが選択した翻訳サービスに送信されます。"
+  },
+  "documentHistoryTitle": {
+    "message": "最近の翻訳"
+  },
+  "documentHistoryOpen": {
+    "message": "開く"
+  },
+  "documentHistoryDelete": {
+    "message": "削除"
+  },
+  "documentHistoryClear": {
+    "message": "履歴を消去"
+  },
+  "documentHistoryFileMissing": {
+    "message": "元のファイルがローカルキャッシュに存在しません。もう一度選択してください。"
+  },
+  "documentBatchDropTitle": {
+    "message": "ここに複数のドキュメントをドロップするか、クリックしてファイルを選択してください"
+  },
+  "documentBatchChooseFiles": {
+    "message": "ファイルを選択"
+  },
+  "documentBatchLimits": {
+    "message": "最大 20 ファイル、1 ファイルあたり 50 MB、合計 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "キュー"
+  },
+  "documentBatchColumnFile": {
+    "message": "ファイル"
+  },
+  "documentBatchColumnStatus": {
+    "message": "ステータス"
+  },
+  "documentBatchColumnProgress": {
+    "message": "進行状況"
+  },
+  "documentBatchColumnActions": {
+    "message": "操作"
+  },
+  "documentBatchStartAll": {
+    "message": "すべて翻訳"
+  },
+  "documentBatchCancelAll": {
+    "message": "すべてキャンセル"
+  },
+  "documentBatchResumeAll": {
+    "message": "すべて再開"
+  },
+  "documentBatchClear": {
+    "message": "リストをクリア"
+  },
+  "documentBatchExportZip": {
+    "message": "すべてエクスポート(ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "待機中"
+  },
+  "documentBatchStatusParsing": {
+    "message": "解析中"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "翻訳中"
+  },
+  "documentBatchStatusDone": {
+    "message": "完了"
+  },
+  "documentBatchStatusPartial": {
+    "message": "一部失敗"
+  },
+  "documentBatchStatusFailed": {
+    "message": "失敗"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "キャンセル"
+  },
+  "documentBatchActionView": {
+    "message": "表示"
+  },
+  "documentBatchActionExport": {
+    "message": "エクスポート"
+  },
+  "documentBatchActionRetry": {
+    "message": "再試行"
+  },
+  "documentBatchActionRemove": {
+    "message": "削除"
+  },
+  "documentBatchTooMany": {
+    "message": "一度に最大20ファイルまでキューに追加できます。"
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "キューの合計サイズが200 MBを超えています。"
+  },
+  "documentBatchZipTitle": {
+    "message": "キューをZIPでエクスポート"
+  },
+  "documentBatchZipDesc": {
+    "message": "選択した翻訳モードで完了したファイルをエクスポートします。失敗した項目はスキップされます。"
+  },
+  "documentService": {
+    "message": "翻訳サービス"
+  },
+  "documentServiceGoogle": {
+    "message": "Google翻訳(無料)"
+  },
+  "documentServiceAi": {
+    "message": "AI(ご自身のプロバイダー)"
+  },
+  "documentProviderMissing": {
+    "message": "AIプロバイダーが設定されていません。設定画面で構成してください。"
+  },
+  "documentConfigureAi": {
+    "message": "AIプロバイダーを設定"
+  },
+  "documentAiOnlyHint": {
+    "message": "用語集、カスタムプロンプト、コンテキストはAIサービスにのみ適用されます。"
+  },
+  "documentDisplayMode": {
+    "message": "表示"
+  },
+  "documentDisplayBilingual": {
+    "message": "バイリンガル"
+  },
+  "documentDisplayTranslation": {
+    "message": "翻訳のみ"
+  },
+  "documentTxtBlankLines": {
+    "message": "2つ以上の改行を段落の区切りとして扱う"
+  },
+  "documentJsonScope": {
+    "message": "翻訳対象"
+  },
+  "documentJsonScopeAll": {
+    "message": "キーと値"
+  },
+  "documentJsonScopeKey": {
+    "message": "キーのみ"
+  },
+  "documentJsonScopeValue": {
+    "message": "値のみ"
+  },
+  "documentSubtitleOrder": {
+    "message": "順序"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "原文を先に"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "翻訳を先に"
+  },
+  "documentSubtitleTrack": {
+    "message": "トラック"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "シングルトラック"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "デュアルトラック"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "タイムスタンプを保持"
+  },
+  "documentSubtitleStart": {
+    "message": "開始"
+  },
+  "documentSubtitleEnd": {
+    "message": "終了"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "翻訳済みの字幕を自動的にダウンロード"
+  },
+  "documentPdfMode": {
+    "message": "PDFモード"
+  },
+  "documentPdfModeReflow": {
+    "message": "リフロー表示"
+  },
+  "documentPdfModeInplace": {
+    "message": "埋め込みバイリンガル (ベータ)"
+  },
+  "documentPdfPageRange": {
+    "message": "ページ (例: 1,3-5 または 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "空欄の場合はすべてのページが対象。"
+  },
+  "documentPdfStyle": {
+    "message": "埋め込みスタイル"
+  },
+  "documentPdfStyleTone": {
+    "message": "読み取りトーン"
+  },
+  "documentPdfToneOff": {
+    "message": "オフ"
+  },
+  "documentPdfToneDark": {
+    "message": "ダーク"
+  },
+  "documentPdfToneGreen": {
+    "message": "グリーン"
+  },
+  "documentPdfToneSepia": {
+    "message": "セピア"
+  },
+  "documentPdfToneAuto": {
+    "message": "自動"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "はみ出し制限"
+  },
+  "documentPdfStyleCompact": {
+    "message": "狭い間隔"
+  },
+  "documentPdfStyleIndent": {
+    "message": "1行目インデント"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "行間 (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "テキスト移動 (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "フォントサイズ (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "縮小"
+  },
+  "documentPdfZoomIn": {
+    "message": "拡大"
+  },
+  "documentTabsPreview": {
+    "message": "プレビュー"
+  },
+  "documentTabsSegments": {
+    "message": "セグメント"
+  },
+  "documentTabsEpub": {
+    "message": "章を読む"
+  },
+  "documentSegmentsPrev": {
+    "message": "前へ"
+  },
+  "documentSegmentsNext": {
+    "message": "次へ"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "翻訳"
+  },
+  "documentOriginal": {
+    "message": "原文"
+  },
+  "documentTranslated": {
+    "message": "翻訳"
+  },
+  "documentExport": {
+    "message": "エクスポート"
+  },
+  "documentExportDialogTitle": {
+    "message": "エクスポート"
+  },
+  "documentExportMode": {
+    "message": "翻訳モード"
+  },
+  "documentExportModeBilingual": {
+    "message": "対訳"
+  },
+  "documentExportModeTranslation": {
+    "message": "翻訳のみ"
+  },
+  "documentExportKind": {
+    "message": "形式"
+  },
+  "documentExportKindOriginal": {
+    "message": "元の形式"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML 閲覧ビュー"
+  },
+  "documentExportKindPrint": {
+    "message": "印刷 / PDF に保存"
+  },
+  "documentExportKindImagePdf": {
+    "message": "画像 PDF (ページ位置を維持)"
+  },
+  "documentExportKindPlainText": {
+    "message": "プレーンテキスト"
+  },
+  "documentExportConfirm": {
+    "message": "エクスポート"
+  },
+  "documentExportCancel": {
+    "message": "キャンセル"
+  },
+  "documentExportDone": {
+    "message": "エクスポート完了"
+  },
+  "documentExportPrintBlocked": {
+    "message": "印刷ウィンドウがブロックされました。ポップアップを許可して再試行してください。"
+  },
+  "documentCacheRestoreTitle": {
+    "message": "保存済みの翻訳が見つかりました"
+  },
+  "documentCacheResume": {
+    "message": "翻訳を再開"
+  },
+  "documentCacheRetranslate": {
+    "message": "再翻訳"
+  },
+  "documentCacheClear": {
+    "message": "キャッシュを消去"
+  },
+  "documentCacheSaveFailed": {
+    "message": "ローカルキャッシュが満杯のため、進行状況を保存せずに翻訳を続行します。"
+  },
+  "documentSameLanguage": {
+    "message": "このドキュメントはすでにターゲット言語で書かれているようです。"
+  },
+  "documentSameLanguageProceed": {
+    "message": "それでも翻訳する"
+  },
+  "documentPdfScanned": {
+    "message": "この PDF はスキャン画像のようで、テキスト層がありません。"
+  },
+  "documentPdfOcrLocal": {
+    "message": "ローカル OCR (英語/ラテン文字、無料)"
+  },
+  "documentPdfVision": {
+    "message": "AI ビジョン (現在の AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "ローカル OCR は英語とラテン文字のみ対応しています。その他の言語には AI ビジョンをご利用ください。"
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "ローカル OCR はこのブラウザーでは利用できません。Chrome/Edge または AI ビジョンをご利用ください。"
+  },
+  "documentPdfEncrypted": {
+    "message": "このPDFは暗号化されています。パスワードを解除してから、もう一度お試しください。"
+  },
+  "documentPdfCorrupt": {
+    "message": "このPDFを読み込めませんでした。"
+  },
+  "documentPdfInvalidRange": {
+    "message": "ページ範囲が無効です。"
+  },
+  "documentErrorUnsupported": {
+    "message": "サポートされていないファイル形式です。"
+  },
+  "documentErrorTooLarge": {
+    "message": "ファイルが大きすぎます (最大50MB)。"
+  },
+  "documentErrorJson": {
+    "message": "無効なJSONファイルです。"
+  },
+  "documentErrorDocx": {
+    "message": "無効なDOCXファイルです。"
+  },
+  "documentErrorEpub": {
+    "message": "無効なePubファイルです。"
+  },
+  "documentErrorProvider": {
+    "message": "最初にAIプロバイダーを設定してください。"
+  },
+  "documentNoText": {
+    "message": "このドキュメントには翻訳可能なテキストが見つかりません。"
+  },
+  "documentStatusReady": {
+    "message": "準備完了"
+  },
+  "documentStatusTranslating": {
+    "message": "翻訳中…"
+  },
+  "documentStatusDone": {
+    "message": "翻訳完了"
+  },
+  "documentStatusPartial": {
+    "message": "翻訳完了 (エラーあり)"
+  },
+  "documentStatusCancelled": {
+    "message": "翻訳キャンセル"
+  },
+  "documentStatusError": {
+    "message": "エラー"
+  },
+  "documentEpubChapters": {
+    "message": "章"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "章を翻訳"
+  },
+  "documentEpubPrev": {
+    "message": "前の章"
+  },
+  "documentEpubNext": {
+    "message": "次の章"
+  },
+  "documentStart": {
+    "message": "翻訳"
+  },
+  "documentCancel": {
+    "message": "キャンセル"
+  },
+  "documentRetryFailed": {
+    "message": "失敗した段落を再試行"
+  },
+  "documentNewFile": {
+    "message": "新しいファイルを開く"
+  },
+  "documentConfirmOk": {
+    "message": "OK"
+  },
+  "documentConfirmCancel": {
+    "message": "キャンセル"
+  },
+  "documentPromptSave": {
+    "message": "保存"
+  },
+  "documentPromptSaved": {
+    "message": "保存しました"
+  },
+  "documentOptionsTitle": {
+    "message": "ドキュメント翻訳"
+  },
+  "documentOptionsDesc": {
+    "message": "ローカルワークスペース内で PDF、ePub、DOCX、Markdown、HTML、TXT、JSON、字幕ファイルを翻訳します。ファイルがブラウザーの外に出ることはなく、抽出されたテキストのみが選択した翻訳サービスに送信されます。"
+  },
+  "documentOptionsOpen": {
+    "message": "ドキュメント翻訳を開く"
+  },
+  "documentOptionsSupported": {
+    "message": "対応形式: PDF、ePub、DOCX、Markdown、HTML、TXT、JSON、SRT、VTT、ASS、LRC (1ファイルあたり最大50 MB)。"
+  },
+  "documentOptionsPrivacy": {
+    "message": "プライバシー: 解析とエクスポートはこの拡張機能内でローカルに行われます。抽出されたテキスト段落のみが、Google または設定した AI プロバイダーに送信されます。"
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "デフォルト"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "ローカルタスクキャッシュ"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "ドキュメント翻訳の進行状況をローカルに保存 (閉じた後に再開)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "このブラウザー内に最大5件 / 200 MBのタスクを14日間保持し、閉じたドキュメントを中断した箇所から再開できるようにします。アップロードは一切行われません。"
+  },
+  "documentOptionsCacheClear": {
+    "message": "ドキュメントキャッシュを消去"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "ドキュメントキャッシュを消去しました"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI 用語集とプロンプト"
+  },
+  "documentGlossary": {
+    "message": "用語集"
+  },
+  "documentGlossaryDesc": {
+    "message": "1行に1件: 原文 = 訳語。AI ドキュメント翻訳にのみ適用されます (最大200件)。"
+  },
+  "documentCustomPrompt": {
+    "message": "追加の指示"
+  },
+  "documentCustomPromptDesc": {
+    "message": "各 AI ドキュメント翻訳リクエストに追加される補足指示 (最大1000文字)。"
+  },
+  "documentContextToggle": {
+    "message": "前後の段落を文脈として使用"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "ローカル履歴"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "最近のドキュメント名をローカルに保持し (最大20件を30日間)、キャッシュ済みのタスクを再び開けるようにします。"
+  },
+  "documentOptionsHistoryClear": {
+    "message": "ドキュメント履歴を消去"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "ドキュメント履歴を消去しました"
+  },
+  "documentPopupTranslate": {
+    "message": "DualTran でこの PDF を翻訳"
+  },
+  "documentPopupHint": {
+    "message": "PDF はローカルのドキュメントワークスペースで開きます。ファイルがアップロードされることはありません。"
+  },
+  "documentPopupFetchFailed": {
+    "message": "この PDF を読み取れませんでした。ダウンロードして、ドキュメント翻訳ツールにドロップしてください。"
+  },
+  "documentPopupOpenApp": {
+    "message": "ドキュメント翻訳ツールを開く"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "このページには埋め込み PDF が含まれています。DualTran で翻訳しますか？"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "ドキュメント翻訳"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "閉じる"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "ページに埋め込まれた PDF を読み取れませんでした。ダウンロードして、ここにドロップしてください。"
+  },
+  "documentPdfMenuTitle": {
+    "message": "DualTran でこの PDF を翻訳"
+  },
+  "navDocumentTranslation": {
+    "message": "ドキュメント翻訳"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "字幕"
+  },
+  "documentFormatFile": {
+    "message": "ドキュメント"
+  },
+  "documentGlossaryStatus": {
+    "message": "$COUNT$ 件の用語を適用しました",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$・$MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TOTAL$ 段落のうち $TRANSLATED$ 段落を翻訳済み $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "$DONE$ / $TOTAL$ 段落",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "完了 $DONE$/$TOTAL$ · 成功 $SUCCESS$ · 失敗 $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "$TOTAL$ 件中 $INDEX$ 件目を圧縮中…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$ 件のファイルをエクスポート、$SKIPPED$ 件をスキップ",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "ページ $PAGE$ / $PAGES$",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "$COUNT$ 件のキャッシュ済みタスク ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "$COUNT$ 件の履歴エントリ",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "エクスポートに失敗しました: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "ページ $PAGE$ / $TOTAL$ をエクスポート中…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "ページ $PAGE$ / $TOTAL$ を認識中…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCRに失敗しました：$ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "$PROVIDER$ / $MODEL$ に $PAGES$ ページを送信しますか？料金が発生する可能性があります。",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "ページ $PAGE$ / $TOTAL$ を読み取り・翻訳中…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI画像認識に失敗しました：$ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "問題が発生しました：$ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

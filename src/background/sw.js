@@ -55,6 +55,10 @@ import {
 } from "../background/menuClickHelpers.js";
 import { createImageFetchHandler } from "../background/imageFetch.js";
 import {
+  registerDocumentHandoffBridge,
+  openDocumentTranslationForTab,
+} from "../background/documentHandoffBridge.js";
+import {
   createImageRefererRuleManager,
   shouldClearImageRefererRulesForRemovedPermissions,
 } from "../background/imageRefererRules.js";
@@ -735,7 +739,7 @@ if (typeof chrome.contextMenus !== "undefined") {
       showPopupLabel: chrome.i18n.getMessage("btnShowPopup"),
       neverTranslateLabel: chrome.i18n.getMessage("btnNeverTranslate"),
       moreOptionsLabel: chrome.i18n.getMessage("btnMoreOptions"),
-      pdfToHtmlLabel: chrome.i18n.getMessage("msgPDFtoHTML"),
+      pdfToHtmlLabel: chrome.i18n.getMessage("documentPdfMenuTitle"),
       // Firefox MV3 maps the legacy action contexts to "action" (plan 62 M2).
       isGecko: !!chrome.runtime.getManifest()?.browser_specific_settings?.gecko,
     }),
@@ -779,25 +783,13 @@ if (typeof chrome.contextMenus !== "undefined") {
         applyEffects: runMenuEffects,
       })
     }
-    // Menu action: PDF to HTML (browser action)
+    // Menu action: translate this PDF with the document translator
     else if (info.menuItemId == "browserAction-pdf-to-html") {
-      executePdfMenuFromStorage({
-        tabId: tab.id,
-        canOpenPopup: typeof chrome.action?.openPopup === "function",
-        popupTarget: "browserAction",
-        getStorage: boundStorageGet,
-        applyEffects: runMenuEffects,
-      });
+      await openDocumentTranslationForTab(tab);
     }
-    // Menu action: PDF to HTML (page action)
+    // Menu action: translate this PDF with the document translator
     else if (info.menuItemId == "pageAction-pdf-to-html") {
-      executePdfMenuFromStorage({
-        tabId: tab.id,
-        canOpenPopup: typeof chrome.pageAction?.openPopup === "function",
-        popupTarget: "pageAction",
-        getStorage: boundStorageGet,
-        applyEffects: runMenuEffects,
-      });
+      await openDocumentTranslationForTab(tab);
     }
   });
 
@@ -1309,6 +1301,8 @@ twpConfig.onReady(async () => {
     executeEffects: runAutoTranslateRuntimeEffects,
   });
 });
+
+registerDocumentHandoffBridge();
 
 export { };
 

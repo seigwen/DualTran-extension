@@ -679,9 +679,6 @@
     "message": "사이트 호스트 이름 입력",
     "description": "prompt() dialog for adding a site (always/never/hover lists)"
   },
-  "msgErrorDownloadingDocument": {
-    "message": "문서 다운로드 중 오류 발생"
-  },
   "msgErrorLoadingModels": {
     "message": "모델을 불러오는 중 오류 발생",
     "description": "Model dropdown row when the model list cannot be loaded at all."
@@ -691,15 +688,6 @@
   },
   "msgFeedbackCopied": {
     "message": "복사됨"
-  },
-  "msgFileLargerThan": {
-    "message": "이 서비스는 $FILE_SIZE$보다 큰 파일은 지원하지 않습니다",
-    "placeholders": {
-      "FILE_SIZE": {
-        "content": "$1",
-        "example": "10 MB"
-      }
-    }
   },
   "msgHotkeys": {
     "message": "단축키"
@@ -730,12 +718,6 @@
   },
   "msgOpenOnYandexTranslator": {
     "message": "Yandex Translate에서 열기"
-  },
-  "msgOpenTranslated": {
-    "message": "번역된 PDF 열기"
-  },
-  "msgPDFtoHTML": {
-    "message": "PDF를 HTML로"
   },
   "msgPleaseWait": {
     "message": "기다려 주세요..."
@@ -779,9 +761,6 @@
   "msgRecents": {
     "message": "최근"
   },
-  "msgSelectServiceConversion": {
-    "message": "변환할 서비스를 선택하세요"
-  },
   "msgSelectTargetLanguage": {
     "message": "웹사이트를 이 대상 언어로 번역"
   },
@@ -796,15 +775,6 @@
   },
   "msgStyle": {
     "message": "스타일"
-  },
-  "msgToTranslateThisDocument": {
-    "message": "이 $DOC_TYPE$ 문서를 번역하려면 HTML로 변환해야 합니다",
-    "placeholders": {
-      "DOC_TYPE": {
-        "content": "$1",
-        "example": "(.pdf)"
-      }
-    }
   },
   "msgTranslateSelectedText": {
     "message": "선택한 텍스트 번역"
@@ -894,9 +864,6 @@
   },
   "serviceMicrosoftTranslate": {
     "message": "Microsoft 번역기"
-  },
-  "serviceTranslateWebPages": {
-    "message": "DualTran"
   },
   "showOriginalText": {
     "message": "원문 표시"
@@ -1919,5 +1886,769 @@
       }
     },
     "description": "Toast when the export stops at the size limit"
+  },
+  "documentPageTitle": {
+    "message": "문서 번역"
+  },
+  "documentPageSubtitle": {
+    "message": "PDF, ePub, HTML, TXT, JSON, DOCX, Markdown 및 자막 파일을 로컬에서 번역합니다. 파일은 이 브라우저 밖으로 나가지 않습니다."
+  },
+  "documentModeSingle": {
+    "message": "단일 파일"
+  },
+  "documentModeBatch": {
+    "message": "일괄"
+  },
+  "documentDropTitle": {
+    "message": "여기에 문서를 끌어다 놓거나 클릭하여 파일을 선택하세요"
+  },
+  "documentChooseFile": {
+    "message": "파일 선택"
+  },
+  "documentSupportedFormats": {
+    "message": "PDF, ePub, DOCX, Markdown, HTML, TXT, JSON 및 SRT/VTT/ASS/LRC 자막 지원 (최대 50 MB)"
+  },
+  "documentLocalPrivacy": {
+    "message": "파일은 브라우저에서 분석되며, 추출된 텍스트만 선택한 번역 서비스로 전송됩니다."
+  },
+  "documentHistoryTitle": {
+    "message": "최근 번역"
+  },
+  "documentHistoryOpen": {
+    "message": "열기"
+  },
+  "documentHistoryDelete": {
+    "message": "삭제"
+  },
+  "documentHistoryClear": {
+    "message": "기록 지우기"
+  },
+  "documentHistoryFileMissing": {
+    "message": "원본 파일이 로컬 캐시에 더 이상 없습니다. 파일을 다시 선택해 주세요."
+  },
+  "documentBatchDropTitle": {
+    "message": "여기에 여러 문서를 끌어다 놓거나 클릭하여 파일을 선택하세요"
+  },
+  "documentBatchChooseFiles": {
+    "message": "파일 선택"
+  },
+  "documentBatchLimits": {
+    "message": "최대 20개 파일, 파일당 50 MB, 총 200 MB"
+  },
+  "documentBatchQueueTitle": {
+    "message": "대기열"
+  },
+  "documentBatchColumnFile": {
+    "message": "파일"
+  },
+  "documentBatchColumnStatus": {
+    "message": "상태"
+  },
+  "documentBatchColumnProgress": {
+    "message": "진행률"
+  },
+  "documentBatchColumnActions": {
+    "message": "작업"
+  },
+  "documentBatchStartAll": {
+    "message": "모두 번역"
+  },
+  "documentBatchCancelAll": {
+    "message": "모두 취소"
+  },
+  "documentBatchResumeAll": {
+    "message": "모두 재개"
+  },
+  "documentBatchClear": {
+    "message": "목록 지우기"
+  },
+  "documentBatchExportZip": {
+    "message": "전체 내보내기 (ZIP)"
+  },
+  "documentBatchStatusQueued": {
+    "message": "대기 중"
+  },
+  "documentBatchStatusParsing": {
+    "message": "분석 중"
+  },
+  "documentBatchStatusTranslating": {
+    "message": "번역 중"
+  },
+  "documentBatchStatusDone": {
+    "message": "완료"
+  },
+  "documentBatchStatusPartial": {
+    "message": "일부 실패"
+  },
+  "documentBatchStatusFailed": {
+    "message": "실패"
+  },
+  "documentBatchStatusCancelled": {
+    "message": "취소됨"
+  },
+  "documentBatchActionView": {
+    "message": "보기"
+  },
+  "documentBatchActionExport": {
+    "message": "내보내기"
+  },
+  "documentBatchActionRetry": {
+    "message": "다시 시도"
+  },
+  "documentBatchActionRemove": {
+    "message": "제거"
+  },
+  "documentBatchTooMany": {
+    "message": "한 번에 최대 20개의 파일을 추가할 수 있습니다."
+  },
+  "documentBatchTotalTooLarge": {
+    "message": "대기열의 총 크기가 200 MB를 초과합니다."
+  },
+  "documentBatchZipTitle": {
+    "message": "대기열을 ZIP으로 내보내기"
+  },
+  "documentBatchZipDesc": {
+    "message": "선택한 번역 모드로 완료된 파일을 내보냅니다. 실패한 항목은 건너뜁니다."
+  },
+  "documentService": {
+    "message": "번역 서비스"
+  },
+  "documentServiceGoogle": {
+    "message": "Google 번역 (무료)"
+  },
+  "documentServiceAi": {
+    "message": "AI (내 공급자)"
+  },
+  "documentProviderMissing": {
+    "message": "구성된 AI 공급자가 없습니다. 설정에서 구성하세요."
+  },
+  "documentConfigureAi": {
+    "message": "AI 공급자 구성"
+  },
+  "documentAiOnlyHint": {
+    "message": "용어집, 사용자 지정 프롬프트 및 컨텍스트는 AI 서비스에만 적용됩니다."
+  },
+  "documentDisplayMode": {
+    "message": "표시"
+  },
+  "documentDisplayBilingual": {
+    "message": "이중 언어"
+  },
+  "documentDisplayTranslation": {
+    "message": "번역만 표시"
+  },
+  "documentTxtBlankLines": {
+    "message": "줄바꿈 2개 이상을 문단 구분자로 처리"
+  },
+  "documentJsonScope": {
+    "message": "번역 대상"
+  },
+  "documentJsonScopeAll": {
+    "message": "키와 값"
+  },
+  "documentJsonScopeKey": {
+    "message": "키만"
+  },
+  "documentJsonScopeValue": {
+    "message": "값만"
+  },
+  "documentSubtitleOrder": {
+    "message": "순서"
+  },
+  "documentSubtitleOrderOriginal": {
+    "message": "원문 먼저"
+  },
+  "documentSubtitleOrderTranslation": {
+    "message": "번역 먼저"
+  },
+  "documentSubtitleTrack": {
+    "message": "트랙"
+  },
+  "documentSubtitleTrackSingle": {
+    "message": "단일 트랙"
+  },
+  "documentSubtitleTrackDual": {
+    "message": "이중 트랙"
+  },
+  "documentSubtitleIncludeTimestamp": {
+    "message": "타임스탬프 유지"
+  },
+  "documentSubtitleStart": {
+    "message": "시작"
+  },
+  "documentSubtitleEnd": {
+    "message": "종료"
+  },
+  "documentSubtitleAutoExport": {
+    "message": "번역된 자막 자동 다운로드"
+  },
+  "documentPdfMode": {
+    "message": "PDF 모드"
+  },
+  "documentPdfModeReflow": {
+    "message": "리플로우 읽기"
+  },
+  "documentPdfModeInplace": {
+    "message": "제자리 이중 언어 (베타)"
+  },
+  "documentPdfPageRange": {
+    "message": "페이지 (예: 1,3-5 또는 3--2)"
+  },
+  "documentPdfPageRangeHint": {
+    "message": "비워 두면 모든 페이지가 대상이 됩니다."
+  },
+  "documentPdfStyle": {
+    "message": "제자리 스타일"
+  },
+  "documentPdfStyleTone": {
+    "message": "읽기 톤"
+  },
+  "documentPdfToneOff": {
+    "message": "끄기"
+  },
+  "documentPdfToneDark": {
+    "message": "어두움"
+  },
+  "documentPdfToneGreen": {
+    "message": "녹색"
+  },
+  "documentPdfToneSepia": {
+    "message": "세피아"
+  },
+  "documentPdfToneAuto": {
+    "message": "자동"
+  },
+  "documentPdfStyleOverflow": {
+    "message": "오버플로 제한"
+  },
+  "documentPdfStyleCompact": {
+    "message": "간격 축소"
+  },
+  "documentPdfStyleIndent": {
+    "message": "첫 줄 들여쓰기"
+  },
+  "documentPdfStyleLineSpacing": {
+    "message": "줄 간격 (px)"
+  },
+  "documentPdfStyleAdjustLayout": {
+    "message": "텍스트 이동 (%)"
+  },
+  "documentPdfStyleFontSize": {
+    "message": "글꼴 크기 (%)"
+  },
+  "documentPdfZoomOut": {
+    "message": "축소"
+  },
+  "documentPdfZoomIn": {
+    "message": "확대"
+  },
+  "documentTabsPreview": {
+    "message": "미리 보기"
+  },
+  "documentTabsSegments": {
+    "message": "세그먼트"
+  },
+  "documentTabsEpub": {
+    "message": "챕터 읽기"
+  },
+  "documentSegmentsPrev": {
+    "message": "이전"
+  },
+  "documentSegmentsNext": {
+    "message": "다음"
+  },
+  "documentSegmentsTranslationPlaceholder": {
+    "message": "번역"
+  },
+  "documentOriginal": {
+    "message": "원문"
+  },
+  "documentTranslated": {
+    "message": "번역"
+  },
+  "documentExport": {
+    "message": "내보내기"
+  },
+  "documentExportDialogTitle": {
+    "message": "내보내기"
+  },
+  "documentExportMode": {
+    "message": "번역 모드"
+  },
+  "documentExportModeBilingual": {
+    "message": "이중 언어"
+  },
+  "documentExportModeTranslation": {
+    "message": "번역만"
+  },
+  "documentExportKind": {
+    "message": "형식"
+  },
+  "documentExportKindOriginal": {
+    "message": "원본 형식"
+  },
+  "documentExportKindHtml": {
+    "message": "HTML 읽기 보기"
+  },
+  "documentExportKindPrint": {
+    "message": "인쇄 / PDF로 저장"
+  },
+  "documentExportKindImagePdf": {
+    "message": "이미지 PDF (원본 페이지 유지)"
+  },
+  "documentExportKindPlainText": {
+    "message": "일반 텍스트"
+  },
+  "documentExportConfirm": {
+    "message": "내보내기"
+  },
+  "documentExportCancel": {
+    "message": "취소"
+  },
+  "documentExportDone": {
+    "message": "내보내기 완료"
+  },
+  "documentExportPrintBlocked": {
+    "message": "인쇄 창이 차단되었습니다. 팝업을 허용한 후 다시 시도하세요."
+  },
+  "documentCacheRestoreTitle": {
+    "message": "저장된 번역 발견"
+  },
+  "documentCacheResume": {
+    "message": "번역 이어하기"
+  },
+  "documentCacheRetranslate": {
+    "message": "다시 번역"
+  },
+  "documentCacheClear": {
+    "message": "캐시 지우기"
+  },
+  "documentCacheSaveFailed": {
+    "message": "로컬 캐시가 가득 찼습니다. 진행 상태를 저장하지 않고 번역을 계속합니다."
+  },
+  "documentSameLanguage": {
+    "message": "이 문서는 이미 대상 언어로 작성된 것 같습니다."
+  },
+  "documentSameLanguageProceed": {
+    "message": "그래도 번역"
+  },
+  "documentPdfScanned": {
+    "message": "이 PDF는 스캔된 것으로 보이며 텍스트 레이어가 없습니다."
+  },
+  "documentPdfOcrLocal": {
+    "message": "로컬 OCR (영어/라틴 문자, 무료)"
+  },
+  "documentPdfVision": {
+    "message": "AI 비전 (현재 AI)"
+  },
+  "documentPdfOcrUnsupportedLang": {
+    "message": "로컬 OCR은 영어와 라틴 문자만 지원합니다. 다른 언어는 AI 비전을 사용하세요."
+  },
+  "documentPdfOcrUnavailable": {
+    "message": "이 브라우저에서는 로컬 OCR을 사용할 수 없습니다. Chrome/Edge 또는 AI 비전을 사용하세요."
+  },
+  "documentPdfEncrypted": {
+    "message": "이 PDF는 암호화되어 있습니다. 비밀번호를 제거한 후 다시 시도하세요."
+  },
+  "documentPdfCorrupt": {
+    "message": "이 PDF를 읽을 수 없습니다."
+  },
+  "documentPdfInvalidRange": {
+    "message": "잘못된 페이지 범위입니다."
+  },
+  "documentErrorUnsupported": {
+    "message": "지원되지 않는 파일 형식입니다."
+  },
+  "documentErrorTooLarge": {
+    "message": "파일이 너무 큽니다 (최대 50 MB)."
+  },
+  "documentErrorJson": {
+    "message": "잘못된 JSON 파일입니다."
+  },
+  "documentErrorDocx": {
+    "message": "잘못된 DOCX 파일입니다."
+  },
+  "documentErrorEpub": {
+    "message": "잘못된 ePub 파일입니다."
+  },
+  "documentErrorProvider": {
+    "message": "먼저 AI 공급자를 설정하세요."
+  },
+  "documentNoText": {
+    "message": "이 문서에서 번역 가능한 텍스트를 찾을 수 없습니다."
+  },
+  "documentStatusReady": {
+    "message": "준비됨"
+  },
+  "documentStatusTranslating": {
+    "message": "번역 중…"
+  },
+  "documentStatusDone": {
+    "message": "번역 완료"
+  },
+  "documentStatusPartial": {
+    "message": "오류와 함께 번역 완료"
+  },
+  "documentStatusCancelled": {
+    "message": "번역 취소됨"
+  },
+  "documentStatusError": {
+    "message": "오류"
+  },
+  "documentEpubChapters": {
+    "message": "챕터"
+  },
+  "documentEpubTranslateChapter": {
+    "message": "챕터 번역"
+  },
+  "documentEpubPrev": {
+    "message": "이전 챕터"
+  },
+  "documentEpubNext": {
+    "message": "다음 챕터"
+  },
+  "documentStart": {
+    "message": "번역"
+  },
+  "documentCancel": {
+    "message": "취소"
+  },
+  "documentRetryFailed": {
+    "message": "실패한 문단 재시도"
+  },
+  "documentNewFile": {
+    "message": "새 파일 열기"
+  },
+  "documentConfirmOk": {
+    "message": "확인"
+  },
+  "documentConfirmCancel": {
+    "message": "취소"
+  },
+  "documentPromptSave": {
+    "message": "저장"
+  },
+  "documentPromptSaved": {
+    "message": "저장됨"
+  },
+  "documentOptionsTitle": {
+    "message": "문서 번역"
+  },
+  "documentOptionsDesc": {
+    "message": "로컬 작업 공간에서 PDF, ePub, DOCX, Markdown, HTML, TXT, JSON 및 자막 파일을 번역합니다. 파일은 브라우저 밖으로 나가지 않으며, 추출된 텍스트만 선택한 번역 서비스로 전송됩니다."
+  },
+  "documentOptionsOpen": {
+    "message": "문서 번역 열기"
+  },
+  "documentOptionsSupported": {
+    "message": "지원 형식: PDF, ePub, DOCX, Markdown, HTML, TXT, JSON, SRT, VTT, ASS, LRC (파일당 최대 50 MB)."
+  },
+  "documentOptionsPrivacy": {
+    "message": "개인정보 보호: 파싱 및 내보내기는 이 확장 프로그램에서 로컬로 처리됩니다. 추출된 텍스트 문단만 Google 또는 설정한 AI 공급자에게 전송됩니다."
+  },
+  "documentOptionsDefaultsGroup": {
+    "message": "기본 설정"
+  },
+  "documentOptionsCacheGroup": {
+    "message": "로컬 작업 캐시"
+  },
+  "documentOptionsCacheToggle": {
+    "message": "문서 번역 진행 상황을 로컬에 저장(닫은 후 이어서 진행)"
+  },
+  "documentOptionsCacheDesc": {
+    "message": "이 브라우저에 최대 5개 작업 / 200 MB를 14일간 보관하여 닫은 문서를 중단된 지점부터 이어서 진행할 수 있습니다. 아무것도 업로드되지 않습니다."
+  },
+  "documentOptionsCacheClear": {
+    "message": "문서 캐시 지우기"
+  },
+  "documentOptionsCacheCleared": {
+    "message": "문서 캐시가 지워졌습니다"
+  },
+  "documentOptionsPromptGroup": {
+    "message": "AI 용어집 및 프롬프트"
+  },
+  "documentGlossary": {
+    "message": "용어집"
+  },
+  "documentGlossaryDesc": {
+    "message": "한 줄에 한 항목씩: 원문 = 번역. AI 문서 번역에만 적용됩니다(최대 200개 항목)."
+  },
+  "documentCustomPrompt": {
+    "message": "추가 지침"
+  },
+  "documentCustomPromptDesc": {
+    "message": "각 AI 문서 번역 요청에 추가 지침이 덧붙여집니다(최대 1000자)."
+  },
+  "documentContextToggle": {
+    "message": "주변 문단을 문맥으로 사용"
+  },
+  "documentOptionsHistoryGroup": {
+    "message": "로컬 기록"
+  },
+  "documentOptionsHistoryDesc": {
+    "message": "최근 문서 이름은 로컬에 보관되며(30일간 최대 20개 항목) 캐시된 작업을 다시 열 수 있습니다."
+  },
+  "documentOptionsHistoryClear": {
+    "message": "문서 기록 지우기"
+  },
+  "documentOptionsHistoryCleared": {
+    "message": "문서 기록이 삭제되었습니다"
+  },
+  "documentPopupTranslate": {
+    "message": "DualTran으로 이 PDF 번역"
+  },
+  "documentPopupHint": {
+    "message": "PDF가 로컬 문서 작업 공간에서 열립니다. 파일은 절대 업로드되지 않습니다."
+  },
+  "documentPopupFetchFailed": {
+    "message": "이 PDF를 읽을 수 없습니다. 다운로드한 후 문서 번역기로 드롭해 주세요."
+  },
+  "documentPopupOpenApp": {
+    "message": "문서 번역기 열기"
+  },
+  "documentEmbeddedPdfToast": {
+    "message": "이 페이지에 포함된 PDF가 있습니다. DualTran으로 번역하시겠습니까?"
+  },
+  "documentEmbeddedPdfAction": {
+    "message": "문서 번역"
+  },
+  "documentEmbeddedPdfClose": {
+    "message": "닫기"
+  },
+  "documentEmbeddedPdfFetchFailed": {
+    "message": "페이지에 포함된 PDF를 읽을 수 없습니다. 다운로드한 후 여기로 드롭해 주세요."
+  },
+  "documentPdfMenuTitle": {
+    "message": "DualTran으로 이 PDF 번역"
+  },
+  "navDocumentTranslation": {
+    "message": "문서 번역"
+  },
+  "documentFormatPdf": {
+    "message": "PDF"
+  },
+  "documentFormatEpub": {
+    "message": "ePub"
+  },
+  "documentFormatDocx": {
+    "message": "DOCX"
+  },
+  "documentFormatMarkdown": {
+    "message": "Markdown"
+  },
+  "documentFormatHtml": {
+    "message": "HTML"
+  },
+  "documentFormatTxt": {
+    "message": "TXT"
+  },
+  "documentFormatJson": {
+    "message": "JSON"
+  },
+  "documentFormatSubtitle": {
+    "message": "자막"
+  },
+  "documentFormatFile": {
+    "message": "문서"
+  },
+  "documentGlossaryStatus": {
+    "message": "용어집 항목 $COUNT$개 적용됨",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentProviderReady": {
+    "message": "AI: $PROVIDER$ · $MODEL$",
+    "placeholders": {
+      "PROVIDER": {
+        "content": "$1"
+      },
+      "MODEL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentCacheRestoreDesc": {
+    "message": "$TOTAL$개 문단 중 $TRANSLATED$개 번역됨 $TIME$",
+    "placeholders": {
+      "TRANSLATED": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "TIME": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentProgress": {
+    "message": "문단 $DONE$ / $TOTAL$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchSummary": {
+    "message": "$DONE$/$TOTAL$ 완료 · 성공 $SUCCESS$ · 실패 $FAILED$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "SUCCESS": {
+        "content": "$3"
+      },
+      "FAILED": {
+        "content": "$4"
+      }
+    }
+  },
+  "documentBatchZipProgress": {
+    "message": "$TOTAL$개 중 $INDEX$번째 압축 중…",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentBatchZipDone": {
+    "message": "$EXPORTED$개 파일 내보냄, $SKIPPED$개 건너뜀",
+    "placeholders": {
+      "EXPORTED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentSegmentsPageInfo": {
+    "message": "$PAGES$페이지 중 $PAGE$페이지",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "PAGES": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsCacheStats": {
+    "message": "캐시된 작업 $COUNT$개 ($SIZE$ KB)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "SIZE": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentOptionsHistoryStats": {
+    "message": "기록 항목 $COUNT$개",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportFailed": {
+    "message": "내보내기 실패: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentExportProgress": {
+    "message": "$TOTAL$페이지 중 $PAGE$페이지 내보내는 중…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrRunning": {
+    "message": "$TOTAL$페이지 중 $PAGE$페이지 인식 중…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfOcrFailed": {
+    "message": "OCR 실패: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentPdfVisionConfirm": {
+    "message": "$PROVIDER$ / $MODEL$(으)로 $PAGES$페이지를 보내시겠습니까? 비용이 청구될 수 있습니다.",
+    "placeholders": {
+      "PAGES": {
+        "content": "$1"
+      },
+      "PROVIDER": {
+        "content": "$2"
+      },
+      "MODEL": {
+        "content": "$3"
+      }
+    }
+  },
+  "documentPdfVisionRunning": {
+    "message": "$TOTAL$페이지 중 $PAGE$페이지 읽고 번역하는 중…",
+    "placeholders": {
+      "PAGE": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "documentPdfVisionFailed": {
+    "message": "AI 비전 실패: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentErrorGeneric": {
+    "message": "문제가 발생했습니다: $ERROR$",
+    "placeholders": {
+      "ERROR": {
+        "content": "$1"
+      }
+    }
+  },
+  "documentSizeKb": {
+    "message": "$SIZE$ KB",
+    "placeholders": {
+      "SIZE": {
+        "content": "$1"
+      }
+    }
   }
 }

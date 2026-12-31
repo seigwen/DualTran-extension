@@ -27,6 +27,24 @@ const ALLOWED_WARNING_PAIRS = [
       "extension-controlled. Triage is tracked as existing accepted risk.",
   },
   {
+    code: "UNSAFE_VAR_ASSIGNMENT",
+    message: "Unsafe call to import for argument 0",
+    reason:
+      "The document workspace only dynamically imports locally bundled pdf-lib/JSZip " +
+      "chunks (webpack chunk URLs under the extension's own runtime.getURL), and the " +
+      "vendored pdf.js worker (legacy build, byte-identical to pdfjs-dist) uses " +
+      "dynamic import internally. Nothing is fetched from a remote origin.",
+  },
+  {
+    code: "UNSAFE_VAR_ASSIGNMENT",
+    message: "Unsafe call to e.document.write for argument 0",
+    reason:
+      "The print command opens a blank extension-origin window and writes the " +
+      "locally generated print HTML (escaped document text + inline styles) before " +
+      "calling print(). No remote or untrusted markup is fetched; equivalent to the " +
+      "existing print-window path.",
+  },
+  {
     code: "DANGEROUS_EVAL",
     message: "The Function constructor is eval.",
     reason:

@@ -19,6 +19,8 @@ describe("firefox lint warning policy", () => {
     expect(policy.ALLOWED_WARNING_PAIRS.map((p) => p.code).sort()).toEqual([
       "DANGEROUS_EVAL",
       "UNSAFE_VAR_ASSIGNMENT",
+      "UNSAFE_VAR_ASSIGNMENT",
+      "UNSAFE_VAR_ASSIGNMENT",
       "UNSUPPORTED_API",
     ]);
     for (const p of policy.ALLOWED_WARNING_PAIRS) {
